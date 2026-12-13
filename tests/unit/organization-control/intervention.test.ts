@@ -497,6 +497,17 @@ describe('M1.0 control plane: intervention — task', () => {
     expect(duplicate.failure?.code).toBe('INVALID_STATE');
   });
 
+  it('不同公司的任务存储彼此不可见', async () => {
+    const first = await createControlHarness();
+    const second = await createControlHarness();
+    const taskId = await injectTask(first, 'ceo', 'company-private-review');
+    const outcome = await second.plane.control.execute(
+      second.command('Task.RequestReview', { targetId: taskId }),
+    );
+    expect(outcome.status).toBe('rejected');
+    expect(outcome.failure?.code).toBe('NOT_FOUND');
+  });
+
   it('rejects every task command for an unknown task as NOT_FOUND', async () => {
     const h = await createControlHarness();
 
