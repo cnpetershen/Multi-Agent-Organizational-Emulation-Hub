@@ -21,6 +21,15 @@ export function evaluateVerification(
     if (missing.length > 0) {
       return { kind: 'fail', reason: `missing output keys: ${missing.join(', ')}` };
     }
+    // Reports may supply a verdict even when the workflow only requires the report itself.
+    if ('passed' in result.data && result.data['passed'] !== true) {
+      return {
+        kind: 'fail',
+        reason: result.data['passed'] === false
+          ? 'reported check failed: passed=false'
+          : 'invalid check verdict: passed must be a boolean',
+      };
+    }
     return { kind: 'pass' };
   }
   const approved = task.reviews.some((review) => review.verdict === 'approved');

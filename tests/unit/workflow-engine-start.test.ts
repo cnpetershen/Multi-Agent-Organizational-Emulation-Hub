@@ -387,6 +387,39 @@ describe('M0.8 工作流启动与推进（workflow-engine start/advance）', () 
     expect(fx.tasks.get(taskId)?.status).toBe('rejected');
   });
 
+  it.each([
+    { passed: false, retry: true },
+    { passed: 'false', retry: true },
+    { passed: true, retry: false },
+  ])('QA 报告字段齐全，验收案例 %#：passed=$passed 时重派=$retry', ({ passed, retry }) => {
+    const definition = singleStepDefinition({
+      workflowId: 'wf-qa',
+      verification: { kind: 'deterministic', requiredOutputKeys: ['qa_report'] },
+      maxAttempts: 2,
+    });
+    const fx = createWorkflowFixture({ definitions: [definition] });
+    const { instance } = must(fx.engine.start({
+      workflowId: 'wf-qa',
+      actor: fx.ceoActor,
+      simTime: sim(0),
+      title: 'Verify registration',
+      goal: 'Prevent duplicate registrations',
+    }), 'engine.start');
+    const taskId = instance.stepStates['do-work']?.taskId ?? '';
+    const event = driveIntakeToSubmitted(fx, taskId, {
+      qa_report: 'Duplicate registration check',
+      passed,
+    });
+    const result = must(fx.engine.advance({
+      instanceId: instance.instanceId,
+      actor: fx.ceoActor,
+      event,
+      simTime: sim(4),
+    }), 'engine.advance');
+    expect(result.events.map((item) => item.type)).toContain(retry ? 'Task.Rejected' : 'Task.Completed');
+    expect(fx.tasks.get(taskId)?.status).toBe(retry ? 'assigned' : 'completed');
+  });
+
   it('无 rejected 分支的步骤失败 → 自动重派 outcome=retried', () => {
     const definition = singleStepDefinition({
       workflowId: 'wf-retry',
