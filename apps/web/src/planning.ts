@@ -10,6 +10,14 @@ import { readNumber, readString, type Row } from './api';
 
 export type RequirementStatus = 'draft' | 'needs_clarification' | 'confirmed';
 
+export interface AcceptanceCheckView {
+  readonly id: string;
+  readonly description: string;
+  readonly procedure: string;
+  readonly expected: string;
+  readonly method: 'manual' | 'browser';
+}
+
 export interface ClarificationView {
   readonly id: string;
   readonly question: string;
@@ -32,6 +40,7 @@ export interface RequirementPlanView {
   readonly scope: { readonly inScope: readonly string[]; readonly outOfScope: readonly string[] };
   readonly deliverables: readonly string[];
   readonly acceptanceCriteria: readonly string[];
+  readonly acceptanceChecks: readonly AcceptanceCheckView[];
   readonly risks: readonly { readonly risk: string; readonly mitigation: string | null; readonly severity: string }[];
   readonly requiredCapabilities: readonly string[];
   readonly clarifications: readonly ClarificationView[];
@@ -152,6 +161,21 @@ export function parseRequirementPlan(value: unknown): RequirementPlanView {
   const source = objectOf(row['source']);
   const scope = objectOf(row['scope']);
   const provenance = objectOf(row['provenance']);
+  const criteria = strings(row['acceptanceCriteria']);
+  const checks = Array.isArray(row['acceptanceChecks'])
+    ? (row['acceptanceChecks'] as readonly unknown[]).map((entry) => {
+        const check = objectOf(entry);
+        return {
+          id: readString(check['id'], ''),
+          description: readString(check['description'], ''),
+          procedure: readString(check['procedure'], ''),
+          expected: readString(check['expected'], ''),
+          method: check['method'] === 'browser' ? 'browser' as const : 'manual' as const,
+        };
+      })
+    : criteria.map((description, index) => ({
+        id: `legacy-${String(index + 1)}`, description, procedure: '', expected: '', method: 'manual' as const,
+      }));
   return {
     requirementId: readString(row['requirementId'], ''),
     companyId: readString(row['companyId'], ''),
@@ -168,7 +192,8 @@ export function parseRequirementPlan(value: unknown): RequirementPlanView {
     constraints: strings(row['constraints']),
     scope: { inScope: strings(scope['inScope']), outOfScope: strings(scope['outOfScope']) },
     deliverables: strings(row['deliverables']),
-    acceptanceCriteria: strings(row['acceptanceCriteria']),
+    acceptanceCriteria: criteria,
+    acceptanceChecks: checks,
     risks: Array.isArray(row['risks'])
       ? (row['risks'] as readonly unknown[]).map((entry) => {
           const risk = objectOf(entry);

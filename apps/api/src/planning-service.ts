@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Organization } from '@maoeh/organization-model';
@@ -44,6 +45,7 @@ import {
 import type { PlanningStore } from './planning-store.js';
 import {
   ExecutionApprovalRecordSchema,
+  AcceptanceChecksSchema,
   ExecutionPlanSchema,
   ExecutionRecordSchema,
   PlanNodeSchema,
@@ -111,10 +113,16 @@ export const RequirementPatchSchema = z.object({
   outOfScope: z.array(z.string().max(500)).max(30).optional(),
   deliverables: z.array(z.string().max(500)).max(20).optional(),
   acceptanceCriteria: z.array(z.string().max(500)).max(30).optional(),
+  acceptanceChecks: AcceptanceChecksSchema.optional(),
   requiredCapabilities: z.array(z.string().min(1).max(64)).max(12).optional(),
   risks: z.array(RequirementRiskSchema).max(20).optional(),
   /** Answers to clarification questions, keyed by clarification id. */
   answers: z.record(z.string(), z.string().max(2000)).optional(),
+}).superRefine((patch, ctx) => {
+  if (patch.acceptanceChecks !== undefined && patch.acceptanceCriteria !== undefined &&
+      JSON.stringify(patch.acceptanceChecks.map((check) => check.description)) !== JSON.stringify(patch.acceptanceCriteria)) {
+    ctx.addIssue({ code: 'custom', path: ['acceptanceChecks'], message: 'Checks and acceptance criteria must match' });
+  }
 });
 
 export type RequirementPatch = z.infer<typeof RequirementPatchSchema>;
@@ -415,6 +423,9 @@ function buildPlan(input: {
     },
     deliverables: cleanList(input.analysis.deliverables, 20),
     acceptanceCriteria: cleanList(input.analysis.acceptanceCriteria, 30),
+    acceptanceChecks: cleanList(input.analysis.acceptanceCriteria, 30).map((description, index) => ({
+      id: `criterion-${String(index + 1)}`, description, procedure: '', expected: '', method: 'manual' as const,
+    })),
     risks: input.analysis.risks.slice(0, 20).map((risk) => ({
       risk: risk.risk,
       mitigation: risk.mitigation ?? null,
@@ -467,6 +478,12 @@ function applyAnswers(
 }
 
 function applyPatch(plan: RequirementPlan, patch: RequirementPatch, now: string): RequirementPlan {
+  const legacyCriteria = patch.acceptanceCriteria === undefined ? undefined : cleanList(patch.acceptanceCriteria, 30);
+  const checks = patch.acceptanceChecks ?? (legacyCriteria === undefined ? plan.acceptanceChecks : legacyCriteria.map((description) =>
+    plan.acceptanceChecks?.find((check) => check.description === description) ?? {
+      id: randomUUID(), description, procedure: '', expected: '', method: 'manual' as const,
+    },
+  ));
   const next: RequirementPlan = {
     ...plan,
     title: patch.title?.trim().slice(0, 200) ?? plan.title,
@@ -485,10 +502,10 @@ function applyPatch(plan: RequirementPlan, patch: RequirementPatch, now: string)
     },
     deliverables:
       patch.deliverables === undefined ? plan.deliverables : cleanList(patch.deliverables, 20),
-    acceptanceCriteria:
-      patch.acceptanceCriteria === undefined
-        ? plan.acceptanceCriteria
-        : cleanList(patch.acceptanceCriteria, 30),
+    acceptanceCriteria: patch.acceptanceChecks !== undefined
+      ? patch.acceptanceChecks.map((check) => check.description)
+      : patch.acceptanceCriteria === undefined ? plan.acceptanceCriteria : cleanList(patch.acceptanceCriteria, 30),
+    ...(checks === undefined ? {} : { acceptanceChecks: checks }),
     requiredCapabilities:
       patch.requiredCapabilities === undefined
         ? plan.requiredCapabilities

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { messageOf, readString, requestJson, type Row } from '../api';
 import { Empty, PageIntro, Panel, StatCard, StatusPill } from '../components';
+import { AcceptanceChecksEditor } from '../components/AcceptanceChecksEditor';
 import type { ConsoleControl } from '../control';
 import { useI18n, type MessageKey } from '../i18n';
 import {
@@ -17,6 +18,7 @@ import {
   type RequirementPlanView,
   type RequirementRecordView,
   type RequirementSummaryView,
+  type AcceptanceCheckView,
 } from '../planning';
 /**
  * M3.3 · 规划台：需求沙盘 → 智能体编排。
@@ -35,7 +37,7 @@ interface FormState {
   readonly inScope: string;
   readonly outOfScope: string;
   readonly deliverables: string;
-  readonly acceptance: string;
+  readonly acceptance: readonly AcceptanceCheckView[];
   readonly capabilities: string;
 }
 
@@ -54,7 +56,7 @@ const EMPTY_FORM: FormState = {
   inScope: '',
   outOfScope: '',
   deliverables: '',
-  acceptance: '',
+  acceptance: [],
   capabilities: '',
 };
 
@@ -67,7 +69,7 @@ function formOf(plan: RequirementPlanView): FormState {
     inScope: joinLines(plan.scope.inScope),
     outOfScope: joinLines(plan.scope.outOfScope),
     deliverables: joinLines(plan.deliverables),
-    acceptance: joinLines(plan.acceptanceCriteria),
+    acceptance: plan.acceptanceChecks,
     capabilities: joinCapabilities(plan.requiredCapabilities),
   };
 }
@@ -226,6 +228,9 @@ export function PlanningPage({ control }: { control: ConsoleControl }) {
     requirementId: string,
     baseVersion: number,
   ): Promise<RequirementPlanView> => {
+    if (form.acceptance.some((check) => check.description.trim() === '')) {
+      throw new Error(i18n.locale === 'zh-CN' ? '请填写每条验收标准的检查内容，或删除空白标准。' : 'Enter what to check for each criterion, or remove the blank one.');
+    }
     const raw = await requestJson(`/api/requirements/${encodeURIComponent(requirementId)}`, {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },
@@ -239,7 +244,7 @@ export function PlanningPage({ control }: { control: ConsoleControl }) {
           inScope: splitLines(form.inScope, 30),
           outOfScope: splitLines(form.outOfScope, 30),
           deliverables: splitLines(form.deliverables, 20),
-          acceptanceCriteria: splitLines(form.acceptance, 30),
+          acceptanceChecks: form.acceptance,
           requiredCapabilities: splitCapabilities(form.capabilities),
           answers,
         },
@@ -307,7 +312,7 @@ export function PlanningPage({ control }: { control: ConsoleControl }) {
     }
   };
 
-  const setField = (field: keyof FormState, value: string): void => {
+  const setField = (field: Exclude<keyof FormState, 'acceptance'>, value: string): void => {
     setForm((current) => ({ ...current, [field]: value }));
   };
 
@@ -508,10 +513,8 @@ export function PlanningPage({ control }: { control: ConsoleControl }) {
                   <span>{t('planning.field.deliverables')}</span>
                   <textarea rows={4} value={form.deliverables} onChange={(event) => setField('deliverables', event.target.value)} disabled={!editable} />
                 </label>
-                <label>
-                  <span>{t('planning.field.acceptance')}</span>
-                  <textarea rows={4} value={form.acceptance} onChange={(event) => setField('acceptance', event.target.value)} disabled={!editable} />
-                </label>
+                <AcceptanceChecksEditor checks={form.acceptance} editable={editable} locale={i18n.locale}
+                  onChange={(acceptance) => setForm((current) => ({ ...current, acceptance }))} />
                 <label className="wide">
                   <span>{t('planning.field.capabilities')}</span>
                   <input value={form.capabilities} onChange={(event) => setField('capabilities', event.target.value)} disabled={!editable} />

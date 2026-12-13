@@ -48,6 +48,23 @@ export const RequirementRiskSchema = z.object({
   severity: z.enum(RISK_SEVERITIES),
 });
 
+/** A proposed check, not a test result. The requirement version owns its history. */
+export const AcceptanceCheckSchema = z.object({
+  id: z.string().min(1).max(80),
+  description: z.string().trim().min(1).max(500),
+  procedure: z.string().trim().max(2000),
+  expected: z.string().trim().max(2000),
+  method: z.enum(['manual', 'browser']),
+}).strict();
+
+export const AcceptanceChecksSchema = z.array(AcceptanceCheckSchema).max(30).superRefine((checks, ctx) => {
+  const ids = new Set<string>();
+  for (const [index, check] of checks.entries()) {
+    if (ids.has(check.id)) ctx.addIssue({ code: 'custom', path: [index, 'id'], message: 'Duplicate check ID' });
+    ids.add(check.id);
+  }
+});
+
 export const RequirementPlanSchema = z.object({
   requirementId: z.string().min(1).max(64),
   companyId: z.string().min(1).max(64),
@@ -69,6 +86,8 @@ export const RequirementPlanSchema = z.object({
   }),
   deliverables: textList(20),
   acceptanceCriteria: textList(30),
+  /** Optional for documents saved before structured checks were introduced. */
+  acceptanceChecks: AcceptanceChecksSchema.optional(),
   risks: z.array(RequirementRiskSchema).max(20),
   requiredCapabilities: z.array(z.string().min(1).max(64)).max(12),
   clarifications: z.array(RequirementClarificationSchema).max(20),

@@ -1,0 +1,20 @@
+.acceptance-editor { display: grid; gap: 12px; margin: 8px 0; }
+.acceptance-editor-head, .acceptance-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.acceptance-editor-head h4 { margin: 0 0 4px; font-size: 14px; color: var(--ink, #17202a); }
+.acceptance-editor-head p, .acceptance-empty { margin: 0; color: var(--muted, #74808c); font-size: 12px; line-height: 1.6; }
+.acceptance-count { color: var(--muted, #74808c); font-size: 12px; white-space: nowrap; }
+.acceptance-list { display: grid; gap: 10px; }
+.acceptance-card { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--border, #e3e8ec); border-radius: 8px; background: var(--surface, #fff); }
+.acceptance-card-head b { font-size: 11px; color: var(--muted, #74808c); letter-spacing: .06em; }
+.acceptance-card-head button { border: 0; background: transparent; color: var(--muted, #74808c); cursor: pointer; font: inherit; font-size: 12px; }
+.acceptance-card-head button:hover { color: #c55555; }
+.acceptance-card-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.acceptance-description { grid-column: 1 / -1; }
+.planning-fields .acceptance-card input, .planning-fields .acceptance-card textarea { box-sizing: border-box; background: var(--surface-subtle, #fafbfc); color: var(--ink, #17202a); }
+.planning-fields .acceptance-card input:disabled, .planning-fields .acceptance-card textarea:disabled { background: var(--surface-subtle, #f7f8fa); color: var(--muted, #5c6a78); }
+.acceptance-card select { width: 100%; border: 1px solid var(--border-strong, #cbd2da); border-radius: 5px; padding: 8px 10px; font: inherit; font-size: 13px; color: var(--ink, #17202a); background: var(--surface, #fff); }
+.acceptance-editor .planning-actions button { background: var(--surface, #fff); color: var(--ink, #17202a); }
+.acceptance-editor .planning-actions button:hover { background: var(--surface-subtle, #f2f5f7); }
+.acceptance-card select:focus-visible, .acceptance-card-head button:focus-visible { outline: 2px solid #2c8b5b; outline-offset: 2px; }
+.acceptance-editor .planning-actions button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 680px) { .acceptance-card-fields { grid-template-columns: 1fr; } .acceptance-description { grid-column: auto; } }
