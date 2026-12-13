@@ -13,22 +13,7 @@ import {
   type PreviewTaskReader,
 } from '../../apps/api/src/preview-runtime';
 
-/**
- * M1.6 Preview Runtime: the delivered artifact really runs.
- *
- * The delivery page can show and download the files a task handed over, but "does it run?" is a
- * different claim. This test walks the real chain — hand the CEO the mandate the platform's own
- * acceptance uses, let the organization deliver it, then ask the API to *run* what was delivered —
- * and asserts on the served bytes, the live service and the state machine, using the same
- * `startApiServer` in-process route as `deliverables-http.test.ts`.
- *
- * The delivered product is split across the workflow's steps (wiring, front end, service), so the
- * preview must compose the whole workflow: three sources, nothing skipped.
- *
- * A real browser cannot be launched from a confined session (Chrome needs named pipes and
- * crashpad, both denied), so the pixel-level gameplay proof lives in `scripts/verify-preview.mjs`,
- * which drives the delivered page's own module in a browser when one is available.
- */
+/** Real workflow delivery stays readable while preview execution is refused. */
 
 const MANDATE = '开发一个俄罗斯方块程序\n前端Web SPA 后端用python，后端用来记录每次排名和得分';
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
@@ -104,13 +89,12 @@ function stubReader(recipes: Readonly<Record<string, PreviewRecipe>>): PreviewTa
   return { getPreviewRecipe: async (taskId: string) => recipes[taskId] ?? null };
 }
 
-describe('M1.6 Preview Runtime over HTTP: the delivered tetris artifact really runs', () => {
+describe('preview HTTP: workflow delivery remains readable while execution is disabled', () => {
   const previewRoot = mkdtempSync(join(tmpdir(), 'maoeh-preview-http-'));
   let server: Awaited<ReturnType<typeof startApiServer>>;
   let base = '';
   let taskId = '';
   let deliveredTasks: readonly Json[] = [];
-  let previewUrl: string | null = null;
 
   const get = async (pathname: string): Promise<Response> => fetch(`${base}${pathname}`, { headers: { connection: 'close' } });
   const post = async (pathname: string, body?: unknown): Promise<Response> =>
@@ -164,12 +148,12 @@ describe('M1.6 Preview Runtime over HTTP: the delivered tetris artifact really r
     rmSync(previewRoot, { recursive: true, force: true });
   });
 
-  it('composes the whole workflow product: three sources, none skipped', async () => {
+  it('describes the whole workflow product while reporting execution unavailable', async () => {
     const status = await previewOf(taskId);
-    expect(status['available']).toBe(true);
+    expect(status['available']).toBe(false);
     expect(status['state']).toBe('stopped');
-    expect(status['plan']).toBe('python-server');
-    expect(status['runCommand']).toBe('python server/app.py');
+    expect(status['plan']).toBe('none');
+    expect(status['runCommand']).toBe('');
     const sources = status['sources'] as readonly Json[];
     // The product is split across the workflow's steps; the preview composes all three of them.
     expect(sources.map((source) => String(source['title'])).sort()).toEqual(['Backend', 'Frontend', 'Implementation']);
@@ -178,42 +162,14 @@ describe('M1.6 Preview Runtime over HTTP: the delivered tetris artifact really r
     expect(String(status['projectName'])).toContain('俄罗斯方块');
   });
 
-  it('serves the delivered SPA and the delivered python service on a real port', async () => {
-    const started = viewOf(await (await post(`/preview/${encodeURIComponent(taskId)}/start`)).json());
-    expect(started['state'], JSON.stringify(started)).toBe('running');
-    previewUrl = String(started['previewUrl']);
-    expect(previewUrl).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/$/);
+  it('refuses to execute the delivered program over HTTP', async () => {
+    const response = await post(`/preview/${encodeURIComponent(taskId)}/start`);
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: 'preview_execution_disabled' });
+    expect((await previewOf(taskId))['previewUrl']).toBeNull();
+  });
 
-    const page = await fetch(previewUrl, { headers: { connection: 'close' } });
-    const html = await page.text();
-    expect(page.status).toBe(200);
-    expect(String(page.headers.get('content-type'))).toContain('text/html');
-    // The *delivered* page, not a screenshot, a mock or a placeholder: its own canvas, its own
-    // game loop and the mandate it answers.
-    expect(html).toContain('<canvas id="board"');
-    expect(html).toContain('requestAnimationFrame');
-    expect(html).toContain('ArrowLeft');
-    expect(html).toContain('开发一个俄罗斯方块程序');
-    expect(html.length).toBeGreaterThan(5_000);
-
-    const health = viewOf(await (await fetch(new URL('/api/health', previewUrl).href)).json());
-    expect(health['ok']).toBe(true);
-
-    const recorded = await fetch(new URL('/api/scores', previewUrl).href, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ player: 'vitest-ada', score: 310, lines: 9 }),
-    });
-    expect(recorded.status).toBe(201);
-    const rank = viewOf(await recorded.json());
-    expect(typeof rank['rank']).toBe('number');
-
-    const board = viewOf(await (await fetch(new URL('/api/scores?limit=10', previewUrl).href)).json());
-    const scores = board['scores'] as readonly Json[];
-    expect(scores.some((row) => row['player'] === 'vitest-ada' && Number(row['score']) === 310)).toBe(true);
-  }, 60_000);
-
-  it('keeps the normal API answering while a preview runs', async () => {
+  it('keeps the normal API answering while preview is disabled', async () => {
     const results = await Promise.all(['/snapshot', '/tasks', '/workflows'].map(async (pathname) => (await get(pathname)).status));
     expect(results).toEqual([200, 200, 200]);
   });
@@ -252,7 +208,7 @@ describe('M1.6 Preview Runtime over HTTP: the delivered tetris artifact really r
     expect(String(status['error']).length).toBeGreaterThan(0);
     // Starting it is refused with the reason, and nothing is spawned.
     const refused = await post(`/preview/${encodeURIComponent(docTaskId)}/start`);
-    expect(refused.status).toBe(422);
+    expect(refused.status).toBe(403);
     expect(String(viewOf(await refused.json())['error']).length).toBeGreaterThan(0);
   }, 120_000);
 
@@ -266,7 +222,7 @@ describe('M1.6 Preview Runtime over HTTP: the delivered tetris artifact really r
     // reported by scripts/verify-preview.mjs (item 5) rather than asserted here.
   }, 60_000);
 
-  it('leaves the delivery readable, byte for byte, with its artifacts', async () => {
+  it('leaves the delivered bytes unchanged and matches canonical fixture text', async () => {
     const artifacts = deliveredTasks.flatMap((record) => (viewOf(record['result'])['artifacts'] as readonly string[]) ?? []);
     const files = deliveredTasks.flatMap((record) => filesOf(record));
     expect(files.map((file) => file.path).sort()).toEqual([
@@ -279,9 +235,13 @@ describe('M1.6 Preview Runtime over HTTP: the delivered tetris artifact really r
     ]);
     expect(artifacts.sort()).toEqual(files.map((file) => file.path).sort());
     for (const file of files) {
-      // The delivered bytes are the pre-existing artifact on disk — the same project, not a copy.
+      // Git autocrlf may check out the text fixture as CRLF; generated fixture text uses LF.
       const onDisk = readFileSync(join(process.cwd(), 'deliverables', 'ss-tetris', ...file.path.split('/')), 'utf8');
-      expect(onDisk, file.path).toBe(file.content);
+      expect(onDisk.replace(/\r\n/g, '\n'), file.path).toBe(file.content);
+    }
+    for (const original of deliveredTasks) {
+      const current = viewOf(await (await get(`/tasks/${encodeURIComponent(String(original['taskId']))}`)).json());
+      expect(current['result']).toEqual(original['result']);
     }
   });
 
@@ -298,35 +258,33 @@ describe('M1.6 Preview Runtime failure paths (stub reader, no product surface ad
     return dir;
   };
 
-  it('reports a failing start as failed with a reason, and leaves no working directory', async () => {
-    const workspaceRoot = rootFor('broken');
+  it('refuses a runnable delivery before it creates a working directory', async () => {
+    const workspaceRoot = rootFor('blocked');
     const runtime = new PreviewRuntime(
       stubReader({ 'task-broken': recipeFor('task-broken', [{ path: 'server/app.py', language: 'python', content: BROKEN_SERVER }], 'Broken service') }),
       { workspaceRoot, readyTimeoutMs: 10_000, reapIntervalMs: 0 },
     );
-    await expect(runtime.start('task-broken')).resolves.toMatchObject({ available: true, state: 'failed', previewUrl: null });
-    const status = await runtime.status('task-broken');
-    // A failed run is not sticky: the next read re-plans the delivery, so a retry is a real retry.
-    expect(status['state']).toBe('stopped');
-    expect(existsSync(join(workspaceRoot, '.maoeh', 'preview', 'task-broken'))).toBe(false);
-    await runtime.dispose();
-    rmSync(workspaceRoot, { recursive: true, force: true });
-  }, 60_000);
+    try {
+      await expect(runtime.start('task-broken')).rejects.toBeInstanceOf(PreviewUnavailableError);
+      expect(existsSync(join(workspaceRoot, '.maoeh', 'preview', 'task-broken'))).toBe(false);
+    } finally {
+      await runtime.dispose();
+      rmSync(workspaceRoot, { recursive: true, force: true });
+    }
+  });
 
-  it('captures the failure reason from the process that died', async () => {
-    const workspaceRoot = rootFor('reason');
-    const runtime = new PreviewRuntime(
-      stubReader({ 'task-broken': recipeFor('task-broken', [{ path: 'server/app.py', language: 'python', content: BROKEN_SERVER }], 'Broken service') }),
-      { workspaceRoot, readyTimeoutMs: 10_000, reapIntervalMs: 0 },
-    );
-    const status = await runtime.start('task-broken');
-    expect(status['state']).toBe('failed');
-    expect(String(status['error'])).toMatch(/exited on its own/);
-    expect(status['plan']).toBe('python-server');
-    expect(status['runCommand']).toBe('python server/app.py');
-    await runtime.dispose();
-    rmSync(workspaceRoot, { recursive: true, force: true });
-  }, 60_000);
+  it('rejects host execution even before looking up a task', async () => {
+    const workspaceRoot = rootFor('no-read');
+    let reads = 0;
+    const runtime = new PreviewRuntime({ getPreviewRecipe: async () => { reads += 1; return null; } }, { workspaceRoot, reapIntervalMs: 0 });
+    try {
+      await expect(runtime.start('task-broken')).rejects.toBeInstanceOf(PreviewUnavailableError);
+      expect(reads).toBe(0);
+    } finally {
+      await runtime.dispose();
+      rmSync(workspaceRoot, { recursive: true, force: true });
+    }
+  });
 
   it('refuses a delivery with no web entry point', async () => {
     const workspaceRoot = rootFor('report');

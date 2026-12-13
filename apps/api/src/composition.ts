@@ -24,7 +24,7 @@ import { createPlanningService } from './planning-service.js';
 import { createPlanningStore } from './planning-store.js';
 import { serveTheaterStream, type TheaterStreamSource } from './theater-stream.js';
 import { deliveryFilesFromData, productNameOf } from './preview-plan.js';
-import { PreviewRuntime, type ArtifactFile, type PreviewRecipe } from './preview-runtime.js';
+import { PreviewUnavailableError, UnknownPreviewTaskError, type ArtifactFile, type PreviewRecipe, type PreviewStatus } from './preview-runtime.js';
 import { translateDocument } from './translation.js';
 
 /**
@@ -127,20 +127,26 @@ export function buildPreviewRecipe(query: ControlQuery, taskId: string): Preview
   };
 }
 
-/**
- * The Preview Runtime for one composed company: one child process and one dynamic port per
- * running preview, all of them under this company's own preview directory.
- */
-export function createPreviewApi(query: ControlQuery, workspaceRoot: string): PreviewApi & { dispose: () => Promise<void> } {
-  const runner = new PreviewRuntime(
-    { getPreviewRecipe: async (taskId) => buildPreviewRecipe(query, taskId) },
-    { workspaceRoot },
-  );
+/** Host execution is disabled until an isolated execution service is implemented. */
+export function createPreviewApi(query: ControlQuery, _workspaceRoot: string): PreviewApi & { dispose: () => Promise<void> } {
+  void _workspaceRoot;
+  const status = async (taskId: string): Promise<PreviewStatus> => {
+    const recipe = buildPreviewRecipe(query, taskId);
+    if (recipe === null) throw new UnknownPreviewTaskError(taskId);
+    return {
+      taskId, projectName: recipe.title, sources: recipe.sources, skipped: recipe.skipped,
+      available: false, state: 'stopped', error: 'Running delivered programs is disabled until isolated execution is available.',
+      runCommand: '', plan: 'none', previewUrl: null, startedAt: null, logs: [], note: null,
+    };
+  };
   return {
-    status: (taskId) => runner.status(taskId),
-    start: (taskId) => runner.start(taskId),
-    stop: (taskId) => runner.stop(taskId),
-    dispose: () => runner.dispose(),
+    status,
+    start: async (taskId) => {
+      await status(taskId);
+      throw new PreviewUnavailableError(taskId, 'Running delivered programs is disabled until isolated execution is available.');
+    },
+    stop: status,
+    dispose: async () => {},
   };
 }
 

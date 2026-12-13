@@ -845,6 +845,7 @@
       "empty": "This document has no previewable body."
     },
     "preview": {
+      "isolationPending": "Run preview is unavailable until isolated execution is ready. You can still view and download delivery files.",
       "panel": "Run preview",
       "hint": "This is the delivered project running on your machine, not a recording.",
       "sources": {

@@ -6,7 +6,7 @@
 > 让具有组织身份的 AI 员工（NPC Agent）在虚拟公司中工作、沟通、协作和参与决策，
 > 并把整个过程暴露为**可回放的事件流**，供人类观察者观看、干预、甚至与 AI 同事并肩工作。
 
-> **当前能力边界：**默认配置使用模拟模型；真实模型须单独配置。QA 的 `passed` 是 Agent 自述，不代表独立自动化测试。现有交付预览可能在宿主机运行交付程序，不是安全沙箱；请勿运行不可信的 AI 生成程序。独立隔离验收仍在设计中，见[隔离验收执行方案](docs/architecture/09-isolated-acceptance-execution.md)。下文的组织演化、数字孪生和长期学习包含项目愿景与路线图，不能视作已完成的实测结果。
+> **当前能力边界：**默认配置使用模拟模型；真实模型须单独配置。QA 的 `passed` 是 Agent 自述，不代表独立自动化测试。交付程序运行预览已停用；旧版本的宿主机预览不是安全沙箱，升级后须重启服务。独立隔离验收仍在设计中，见[隔离验收执行方案](docs/architecture/09-isolated-acceptance-execution.md)。下文的组织演化、数字孪生和长期学习包含项目愿景与路线图，不能视作已完成的实测结果。
 
 ---
 
@@ -368,7 +368,7 @@ Multi-Agent-Organizational-Emulation-Hub/
 | **Web 控制台** | ✅ 可用 | 中英双语 · 分组导航（公司 / 工作 / 决策 / 活动 / 系统）+ Foundry 建司 + Results 交付深链；**Network（协同网络画布）** / **Planning（需求沙盘）** / **PlanCanvas（调整画布）** / **Canvas（暗色改派工作室）** / **Theater（协作剧场）** / Deliverables / Tasks / Workflows / Approvals / **DeliveryApproval（交付审批）** / **Promotion（推广）** / **Publication（发布）** / Communications / Events / Runtime / Agents / Overview |
 | **协作剧场（M3.2）** | ✅ 可用 | 以 seq 为游标的真实 SSE 尾部 · 断线续传 · 七阶段证据透镜 · 只读回放 |
 | **业务闭环（M3.1–M3.9）** | ✅ 可用 | 需求 → 编排 → 人工确认 → Agent 任务 → 交付审批 → 推广 → 本地发布；2026-11-15 的真实模型验收及测试数字属于[历史记录](docs/competition/M3_END_TO_END_ACCEPTANCE.md)，不代表本次运行已经复测。|
-| **交付物预览** | ⚠️ 有安全限制 | 可查看和下载交付文件；部分预览会在宿主机启动交付程序，工作目录并非安全隔离。不要对不可信的 AI 生成程序启动预览。|
+| **交付物预览** | ⚠️ 运行已停用 | 可查看和下载交付文件；运行预览在隔离方案实现并验收前保持关闭。旧版本须重启服务才能应用本限制。|
 | **Authority / Policy Engine** | 📋 部分 | Authority：`levelFor` / `domainsFor` / `meets` 决策域等级查询；Policy 占位 |
 | **Decision / Meeting / Escalation** | 📋 占位 | 有 index.ts 导出，领域逻辑待实现 |
 | **Agent Memory / Tools / Knowledge** | 📋 占位 | MVP 规划的 Postgres + pgvector 方案暂未引入 |
@@ -394,9 +394,9 @@ Multi-Agent-Organizational-Emulation-Hub/
   冻结），点击环绕的信标，右侧检查器显示该员工的实时状态，与点左侧 Agent 卡片走同一条选择
   路径；信标只提供指针快捷方式，键盘/读屏用户仍走卡片。零依赖；关闭动效或
   `prefers-reduced-motion` 时全部静止，页面文字仍然完整可读。
-- **交付剧场**：游戏卡在这里真的启动运行时分配的预览端口（支持单文件 `index.html` 交付）；
+- **交付剧场**：游戏运行预览暂时停用，交付文件仍可查看和下载；
   文档卡按 Markdown / HTML 纸面渲染，HTML 运行在禁用脚本的 sandbox 帧。
-- **全链路**：控制台 → 任务书 → 工作流 → 任务 → 交付物 → 预览，均走既有事件/权限/审计
+- **全链路**：控制台 → 任务书 → 工作流 → 任务 → 交付物，沿用既有事件/权限/审计
   路径。设计细节见 [`docs/architecture/M2.0-network-canvas-delivery-preview.md`](docs/architecture/M2.0-network-canvas-delivery-preview.md)。
 
 ## 改派工作室与交付包（M2.1）
@@ -418,7 +418,7 @@ Multi-Agent-Organizational-Emulation-Hub/
 
 - Deliverables 顶部按工作流归组，点开进入该包的交付页。
 - 交付页的包视图把**游戏槽、文档纸面、3D 资产、全部文件**放在同一块暗色剧场里：
-  - 游戏槽跳到唯一的实时预览（不重复启动服务器）；
+  - 游戏运行预览暂不可用，文件仍可查看和下载；
   - 文档沿用安全 Markdown AST / sandbox HTML；
   - `.obj` / `.stl` 用零依赖线框 3D 预览，`.glb` / `.gltf` 如实标为“3D 资产可下载”；
   - 文件按步骤归组，支持逐个下载和**下载全部 `.zip`**（浏览器内 store-only ZIP）。

@@ -1,4 +1,5 @@
 /**
+ * Legacy host preview runner. Not wired to the application: it is not a security sandbox.
  * Preview Runtime: run a *delivered* artifact and hand back the URL it answers on.
  *
  * The delivery page can already show and download the files an AI company hands over, but files
@@ -14,8 +15,8 @@
  *   code, which is why the delivered API (`/api/scores`) works inside the preview.
  * - **The artifact is data, not a dependency.** A preview never runs in the repository tree and
  *   never touches `deliverables/`: the files are materialized into `.maoeh/preview/<task>/` and
- *   the child process is `cwd`-ed there, so a delivered project cannot read or clobber the
- *   platform. Anything it writes (a SQLite file, a log) lands in that private copy, and the
+ *   the child process is `cwd`-ed there. This does not prevent access to host files or the
+ *   network. Files the program writes may escape that directory, and the
  *   private copy carries a pid marker so a crash of this process leaves no silent orphan.
  * - **Isolated lifecycle.** One child process and one dynamic port per task; `stop` kills the
  *   whole process tree (a launcher may have started a grandchild); the port is discovered by
@@ -368,6 +369,11 @@ async function waitForSilence(url: string, timeoutMs: number): Promise<boolean> 
   }
 }
 
+/** No host-execution opt-in exists; the future isolated runner is a separate implementation. */
+function hostPreviewEnabled(): boolean {
+  return false;
+}
+
 /**
  * The Preview Runtime: one instance per API process, keyed by task.
  *
@@ -430,6 +436,9 @@ export class PreviewRuntime {
    * leak, not a feature.
    */
   async start(taskId: string): Promise<PreviewStatus> {
+    if (!hostPreviewEnabled()) {
+      throw new PreviewUnavailableError(taskId, 'Host preview execution is disabled until isolated execution is available.');
+    }
     const id = taskId.trim();
     if (id === '') throw new UnknownPreviewTaskError(taskId);
     const running = this.instances.get(id);

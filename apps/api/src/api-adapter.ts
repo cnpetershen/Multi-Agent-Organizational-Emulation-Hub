@@ -177,10 +177,9 @@ async function previewRoute(path: string, request: Request, api: ApiRuntime): Pr
     return json({ error: 'Not found' }, 404);
   }
   if (action === undefined && method !== 'GET') return json({ error: 'Not found' }, 404);
+  if (action === 'start') return json({ error: 'preview_execution_disabled', message: 'Running delivered programs is disabled until isolated execution is available.' }, 403);
   try {
-    const status = action === 'start'
-      ? await preview.start(taskId)
-      : action === 'stop' ? await preview.stop(taskId) : await preview.status(taskId);
+    const status = action === 'stop' ? await preview.stop(taskId) : await preview.status(taskId);
     return json(status);
   } catch (error) {
     if (error instanceof UnknownPreviewTaskError) return json({ error: error.message }, 404);
