@@ -231,9 +231,8 @@ function approvalStep(name: string, roles: readonly string[]): WorkflowStep {
  *        ├ rejected → fail            └ denied → fail
  *        └ failed   → fail
  *
- * `verification: null` means the task's own completion verdict is the step's verdict —
- * generated work is tracked and gated, its outputs are checked by the human observer, not
- * by a hand-written key list.
+ * `verification: null` leaves outputs to human review rather than a hand-written key list.
+ * Testing tasks must nevertheless report `passed: true` to advance to the human gate.
  */
 export function generateWorkflowDefinition(
   input: GenerateWorkflowInput,

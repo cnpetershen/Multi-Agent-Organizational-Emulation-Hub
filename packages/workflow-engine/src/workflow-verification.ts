@@ -10,9 +10,15 @@ export function evaluateVerification(
   rule: TaskVerification | null,
 ): VerificationVerdict {
   if (rule === null) {
-    return task.result === null
-      ? { kind: 'pending' }
-      : { kind: 'pass' };
+    if (task.result === null) return { kind: 'pending' };
+    // Generated business workflows omit a key-list rule. A testing task must still report its
+    // verdict explicitly; a result being present alone does not mean the checks succeeded.
+    if (task.capability === 'testing') {
+      const passed = task.result.data['passed'];
+      if (passed === false) return { kind: 'fail', reason: 'reported check failed: passed=false' };
+      if (passed !== true) return { kind: 'fail', reason: 'invalid check verdict: passed must be a boolean' };
+    }
+    return { kind: 'pass' };
   }
   if (rule.kind === 'deterministic') {
     const result = task.result;
