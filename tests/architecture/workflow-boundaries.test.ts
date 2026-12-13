@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const registryText = readFileSync(join(root, 'docs/architecture/package-registry.md'), 'utf8');
+const registryText = readFileSync(join(root, 'docs/architecture/package-registry.md'), 'utf8').replace(/\r\n/g, '\n');
 
 const packageNames = ['authority-engine', 'task-system', 'workflow-engine'] as const;
 
