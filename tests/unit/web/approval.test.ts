@@ -5,6 +5,7 @@ import {
   parseApprovalLists,
   parseApprovalRecord,
   parseExecutionReview,
+  qaSelfReportedVerdict,
 } from '../../../apps/web/src/approval';
 
 /**
@@ -60,6 +61,13 @@ const RECORD = {
 };
 
 describe('M3.6 approval view', () => {
+  it('shows only explicit boolean QA statements and does not infer verification', () => {
+    expect(qaSelfReportedVerdict({ passed: true })).toBe('passed');
+    expect(qaSelfReportedVerdict({ passed: false })).toBe('failed');
+    expect(qaSelfReportedVerdict({ passed: 'true' })).toBe('unknown');
+    expect(qaSelfReportedVerdict({})).toBe('unknown');
+    expect(qaSelfReportedVerdict(null)).toBe('unknown');
+  });
   it('parses a review with real tasks and history', () => {
     const review = parseExecutionReview({
       execution: EXECUTION,

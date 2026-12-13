@@ -11,6 +11,11 @@ import { parsePlan, type PlanView } from './plan';
 
 export type ApprovalAction = 'approve' | 'reject' | 'request_changes';
 
+/** A task's own statement, not evidence that an independent test ran. */
+export function qaSelfReportedVerdict(data: Readonly<Record<string, unknown>> | null): 'passed' | 'failed' | 'unknown' {
+  return data?.['passed'] === true ? 'passed' : data?.['passed'] === false ? 'failed' : 'unknown';
+}
+
 export interface ApprovalRecordView {
   readonly approvalId: string;
   readonly executionId: string;

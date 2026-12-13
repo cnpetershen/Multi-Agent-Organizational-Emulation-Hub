@@ -3,6 +3,7 @@ import { messageOf, requestJson } from '../api';
 import {
   approvalActionTone,
   artifactContent,
+  qaSelfReportedVerdict,
   parseApprovalLists,
   parseExecutionReview,
   type ApprovalAction,
@@ -246,6 +247,8 @@ export function DeliveryApprovalsPage({ control }: { control: ConsoleControl }) 
                   )}
                 </div>
 
+                <p className="delivery-evidence-note" role="note">{t('deliveryApproval.independentEvidenceNote')}</p>
+
                 <div className="delivery-review-tasks">
                   {review.execution.tasks.map((task) => {
                     const node = task.planNodeId === null ? undefined : planNodes.get(task.planNodeId);
@@ -269,6 +272,12 @@ export function DeliveryApprovalsPage({ control }: { control: ConsoleControl }) 
                         <div className="delivery-review-owner">
                           {task.assigneeName ?? t('canvasPlan.unassigned')} · {t('deliveryApproval.attempt', { attempt: task.attempt, max: task.maxAttempts })}
                         </div>
+                        {node?.capability === 'testing' && (
+                          <div className="delivery-qa-verdict">
+                            <span>{t('deliveryApproval.qaSelfReport')}</span>
+                            <b>{t(`deliveryApproval.qaVerdict.${qaSelfReportedVerdict(task.result?.data ?? null)}` as MessageKey)}</b>
+                          </div>
+                        )}
                         {node !== undefined && (
                           <div className="delivery-review-plan">
                             <div>
