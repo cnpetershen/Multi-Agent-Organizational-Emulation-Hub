@@ -283,6 +283,12 @@
     "rejected": "已驳回 — {title} 已记录你的决定"
   },
   "overview": {
+    "guide": {
+      "title": "三步了解公司", "hint": "从组织、任务到交付，按自己的节奏浏览",
+      "team": "认识组织", "teamDetail": "了解 AI 员工、岗位与职责",
+      "work": "查看任务", "workDetail": "查看分工、进度与协作状态",
+      "delivery": "查看交付", "deliveryDetail": "查看已提交的成果和文件"
+    },
     "eyebrow": "公司主页",
     "description": "查看此刻正在公司中流动的人、工作与决策。",
     "startWork": "开始工作",

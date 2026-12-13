@@ -283,6 +283,12 @@
     "rejected": "Rejected — {title} records your decision"
   },
   "overview": {
+    "guide": {
+      "title": "Explore in three steps", "hint": "Move from people to work to delivery at your own pace",
+      "team": "Meet the team", "teamDetail": "Explore AI employees, roles and responsibilities",
+      "work": "Review tasks", "workDetail": "See assignments, progress and collaboration",
+      "delivery": "Review deliveries", "deliveryDetail": "Inspect submitted results and files"
+    },
     "eyebrow": "COMPANY HOME",
     "description": "See the people, work, and decisions moving through the company right now.",
     "startWork": "Start work",
