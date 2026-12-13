@@ -461,6 +461,32 @@ describe('M0.8 任务生命周期（task-system）', () => {
     if (!review.ok) expect(review.error.code).toBe('verification_not_applicable');
   });
 
+  it('没有 verification 的提交也可以进入人工 review，并保留审核事实', () => {
+    const fx = createWorkflowFixture({ definitions: [] });
+    const taskId = createTask(fx, { assignment: { kind: 'employee', employeeId: eid('cto-john') } });
+    driveToStarted(fx, taskId, fx.ctoActor);
+    must(
+      fx.tasks.submit({
+        taskId,
+        actor: fx.ctoActor,
+        simTime: sim(5),
+        submission: { summary: 'ready for human review', data: { result: 'ok' } },
+      }),
+      'submit',
+    );
+    const reviewed = must(
+      fx.tasks.review({
+        taskId,
+        actor: fx.ceoActor,
+        simTime: sim(6),
+        review: { verdict: 'approved', reason: 'accepted by product owner' },
+      }),
+      'review',
+    );
+    expect(reviewed.task.status).toBe('submitted');
+    expect(reviewed.task.reviews[0]).toMatchObject({ verdict: 'approved', reason: 'accepted by product owner' });
+  });
+
   it('提交内容不合法 → invalid_result', () => {
     const fx = createWorkflowFixture({ definitions: [] });
     const taskId = createTask(fx);

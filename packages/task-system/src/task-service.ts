@@ -1200,8 +1200,13 @@ export function createTaskService(options: TaskServiceOptions): TaskService {
         };
       }
       const executorFailure = requireExecutor(task, input.actor);
-      if (executorFailure !== null) return { ok: false, error: executorFailure };
-      const permissionFailure = authorize(input.actor, 'RejectTask', task.taskId);
+      const reviewerPermission = task.status === 'submitted'
+        ? authorize(input.actor, 'ReviewProposal', task.taskId)
+        : null;
+      if (executorFailure !== null && reviewerPermission !== null) return { ok: false, error: executorFailure };
+      const permissionFailure = reviewerPermission === null
+        ? authorize(input.actor, 'RejectTask', task.taskId)
+        : reviewerPermission;
       if (permissionFailure !== null) return { ok: false, error: permissionFailure };
       return {
         ok: true,
@@ -1408,7 +1413,7 @@ export function createTaskService(options: TaskServiceOptions): TaskService {
 
   const review = (input: ReviewTaskInput): Result<TaskOperation, TaskFailure> =>
     transition(input, 'review', (task) => {
-      if (task.verification === null || task.verification.kind !== 'review') {
+      if (task.verification !== null && task.verification.kind !== 'review') {
         return {
           ok: false,
           error: taskError(

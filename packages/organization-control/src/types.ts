@@ -263,6 +263,8 @@ export interface WorkflowConfirmStartCommand extends ControlCommandBase {
 
 export interface TaskRequestReviewCommand extends ControlCommandBase {
   readonly commandType: 'Task.RequestReview';
+  /** When present, this is the human review decision for an existing request. */
+  readonly decision?: 'approved' | 'rejected' | 'returned';
 }
 
 export interface InjectTaskCommand extends ControlCommandBase {

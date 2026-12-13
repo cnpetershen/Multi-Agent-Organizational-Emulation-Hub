@@ -366,11 +366,16 @@ export function taskReassign(
   };
 }
 
-export function taskRequestReview(ctx: CommandContext, taskId: string): Command {
+export function taskRequestReview(
+  ctx: CommandContext,
+  taskId: string,
+  decision?: 'approved' | 'rejected' | 'returned',
+): Command {
   return {
     ...envelope(ctx, 'review requested from console'),
     commandType: 'Task.RequestReview',
     target: { targetType: 'task', targetId: taskId },
+    ...(decision === undefined ? {} : { decision }),
   };
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { EmployeeId, OrgEvent } from '@maoeh/shared-types';
+import { employeeActor } from '@maoeh/permission-system';
 import type { WorkflowDefinition } from '@maoeh/workflow-engine';
 import { loadWorkflowDefinitions } from '@maoeh/workflow-engine';
 import {
@@ -455,6 +456,45 @@ describe('M1.0 control plane: intervention — task', () => {
     expect(requested).toHaveLength(1);
     expect(payloadOf(requested[0])).toMatchObject({ commandId: outcome.commandId, taskId });
     expect(typeof payloadOf(requested[0])['reviewId']).toBe('string');
+  });
+
+  it('生产审核决定会实际推进任务，并拒绝重复决定', async () => {
+    const h = await createControlHarness();
+    const requester = employeeActor(h.simulation.identity.actorContext(h.operator().operatorId, 'corr-submit' as never));
+    const executor = employeeActor(h.simulation.identity.actorContext(CTO as EmployeeId, 'corr-execute' as never));
+    const created = must(h.simulation.tasks.create({
+      actor: requester,
+      simTime: 0,
+      title: '审核闭环任务',
+      goal: '提交后等待人类审核',
+      assignment: { kind: 'employee', employeeId: CTO as EmployeeId },
+    }), 'create');
+    const events = [
+      ...created.events,
+      ...must(h.simulation.tasks.assign({ taskId: created.task.taskId, actor: requester, simTime: 1 }), 'assign').events,
+      ...must(h.simulation.tasks.accept({ taskId: created.task.taskId, actor: executor, simTime: 2 }), 'accept').events,
+      ...must(h.simulation.tasks.start({ taskId: created.task.taskId, actor: executor, simTime: 3 }), 'start').events,
+      ...must(h.simulation.tasks.submit({
+        taskId: created.task.taskId,
+        actor: executor,
+        simTime: 4,
+        submission: { summary: 'ready', data: { output: 'ok' } },
+      }), 'submit').events,
+    ];
+    await h.simulation.inject(events);
+    const approved = await h.plane.control.execute(h.command('Task.RequestReview', {
+      targetId: created.task.taskId,
+      extra: { decision: 'approved' },
+    } as never));
+    expect(approved.status, JSON.stringify(approved.failure)).toBe('accepted');
+    expect(h.plane.control.query.getTask(created.task.taskId)?.status).toBe('completed');
+
+    const duplicate = await h.plane.control.execute(h.command('Task.RequestReview', {
+      targetId: created.task.taskId,
+      extra: { decision: 'approved' },
+    } as never));
+    expect(duplicate.status).toBe('rejected');
+    expect(duplicate.failure?.code).toBe('INVALID_STATE');
   });
 
   it('rejects every task command for an unknown task as NOT_FOUND', async () => {

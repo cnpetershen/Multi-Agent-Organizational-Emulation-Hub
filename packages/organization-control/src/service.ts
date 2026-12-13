@@ -1251,6 +1251,33 @@ export function createControlService(options: ControlServiceOptions): ControlPla
         });
       }
       case 'Task.RequestReview': {
+        if (command.decision !== undefined) {
+          if (command.decision === 'returned') {
+            const returned = tasks.reject({
+              taskId,
+              actor,
+              simTime: command.createdAtSim,
+              reason: command.reason,
+            });
+            if (!returned.ok) return bad(fromTaskFailure(returned.error));
+            return ok(returned.value.events, { taskId, decision: command.decision });
+          }
+          const reviewed = tasks.review({
+            taskId,
+            actor,
+            simTime: command.createdAtSim,
+            review: { verdict: command.decision, reason: command.reason },
+          });
+          if (!reviewed.ok) return bad(fromTaskFailure(reviewed.error));
+          if (command.decision === 'approved') {
+            const completed = tasks.complete({ taskId, actor, simTime: command.createdAtSim });
+            if (!completed.ok) return bad(fromTaskFailure(completed.error), reviewed.value.events);
+            return ok([...reviewed.value.events, ...completed.value.events], { taskId, decision: command.decision });
+          }
+          const rejected = tasks.reject({ taskId, actor, simTime: command.createdAtSim, reason: command.reason });
+          if (!rejected.ok) return bad(fromTaskFailure(rejected.error), reviewed.value.events);
+          return ok([...reviewed.value.events, ...rejected.value.events], { taskId, decision: command.decision });
+        }
         reviewSeq += 1;
         const reviewId = `review-${String(reviewSeq)}`;
         const created = emit(CONTROL_TASK_REVIEW_REQUESTED, command, 'task', {
