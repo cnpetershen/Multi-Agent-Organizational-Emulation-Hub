@@ -204,6 +204,15 @@ export function parseApprovals(value: unknown, path: string): readonly Row[] {
   return arrayOfRows(root['pending'], `${path} response.pending`);
 }
 
+export function parseApprovalInbox(value: unknown, path: string): { readonly pending: readonly Row[]; readonly pendingCount: number; readonly history: readonly Row[] } {
+  const root = recordOf(value, `${path} response`);
+  return {
+    pending: arrayOfRows(root['pending'], `${path} response.pending`),
+    pendingCount: readNumber(root['pendingCount']),
+    history: arrayOfRows(root['history'], `${path} response.history`),
+  };
+}
+
 export function parseRows(value: unknown, path: string): readonly Row[] {
   return arrayOfRows(value, `${path} response`);
 }

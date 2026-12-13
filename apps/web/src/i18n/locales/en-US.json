@@ -1302,6 +1302,7 @@
     "eyebrow": "COMPANY / DECISIONS",
     "description": "Make the decisions that keep company work moving. Every action is recorded and reflected in the runtime.",
     "pageCount": "{count} waiting for you",
+    "unified": { "panel": "Unified approval inbox", "hint": "{count} item(s) are waiting. Workflow gates and execution delivery approvals are shown together.", "history": "{count} execution approval history record(s)" },
     "executionPanel": "Execution deliveries",
     "openExecutionApprovals": "Open delivery approval",
     "executionPanelHint": "{count} execution delivery approval request(s) belong to the M3.6 delivery workbench, not the generic gate list.",

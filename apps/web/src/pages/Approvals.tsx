@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { parseApprovals, parseRows, parseWorkBriefs, readNumber, readString, type Row } from '../api';
+import { parseApprovalInbox, parseApprovals, parseRows, parseWorkBriefs, readNumber, readString, type Row } from '../api';
 import { workflowDecision, type CommandContext } from '../commands';
 import type { ConsoleControl } from '../control';
 import { Empty, EventLine, PageIntro, Panel, StatusPill, Table, eventDetail, payloadOf } from '../components';
@@ -23,6 +23,7 @@ export function ApprovalsPage({ control }: { control: ConsoleControl }) {
   const workflows = useJson('/api/workflows', parseRows, control.refreshToken);
   const briefs = useJson('/api/work-briefs', parseWorkBriefs, control.refreshToken);
   const escalations = useJson('/api/approvals', parseApprovals, control.refreshToken);
+  const inbox = useJson('/api/approval-inbox', parseApprovalInbox, control.refreshToken);
   const history = useJson('/api/events?prefix=Workflow.Approval&limit=40', parseRows, control.refreshToken);
   const [busy, setBusy] = useState<string | null>(null);
   // A5: a hiring request is a `hire-gate` workflow instance; it gets its own card (role, reason,
@@ -63,7 +64,10 @@ export function ApprovalsPage({ control }: { control: ConsoleControl }) {
     };
   });
   return <div className="stack">
-    <PageIntro eyebrow={t('approvals.eyebrow')} title={t('page.approvals.title')} description={t('approvals.description')} actions={<span className="page-count">{t('approvals.pageCount', { count: gates.length + pendingHires + executionGates.length })}</span>} />
+    <PageIntro eyebrow={t('approvals.eyebrow')} title={t('page.approvals.title')} description={t('approvals.description')} actions={<span className="page-count">{t('approvals.pageCount', { count: inbox.data?.pendingCount ?? gates.length + pendingHires + executionGates.length })}</span>} />
+    <Panel title={t('approvals.unified.panel')} actions={<span className="muted">{t('approvals.unified.history', { count: inbox.data?.history.length ?? 0 })}</span>}>
+      <p className="muted">{inbox.status === 'failed' ? (inbox.error ?? t('common.unknownError')) : t('approvals.unified.hint', { count: inbox.data?.pendingCount ?? 0 })}</p>
+    </Panel>
     {control.held && <div className="decision-hold" role="status"><span className="decision-pulse" /><div><b>{t('approvals.hold.title')}</b><p>{t('approvals.hold.detail')}</p></div></div>}
     {executionGates.length > 0 && <Panel title={t('approvals.executionPanel')} actions={<button type="button" className="primary" onClick={() => control.navigate('DeliveryApproval')}>{t('approvals.openExecutionApprovals')}</button>}>
       <p className="muted">{t('approvals.executionPanelHint', { count: executionGates.length })}</p>

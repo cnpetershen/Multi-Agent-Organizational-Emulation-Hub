@@ -906,6 +906,24 @@ async function planningRoute(
 
 async function queryRoute(path: string, params: URLSearchParams, api: ApiRuntime): Promise<Response> {
   const q = api.query; const limit = Number(params.get('limit')) > 0 ? Number(params.get('limit')) : 100;
+  if (path === '/approval-inbox') {
+    const workflows = q.getWorkflows()
+      .map((summary) => q.getWorkflow(summary.instanceId) ?? summary)
+      .filter((workflow) => {
+        const approval = workflow['approval'];
+        return typeof approval === 'object' && approval !== null && (approval as Record<string, unknown>)['status'] === 'open';
+      })
+      .map((workflow) => ({ kind: 'workflow', id: workflow['instanceId'], item: workflow }));
+    const planning = api.planning === undefined
+      ? { pending: [], history: [], approved: [] }
+      : await api.planning.listExecutionApprovals();
+    const executions = planning.pending.map((item) => ({ kind: 'execution', id: item.executionId, item }));
+    return json({
+      pending: [...workflows, ...executions],
+      pendingCount: workflows.length + executions.length,
+      history: planning.history,
+    });
+  }
   // Read one agent (M1.3 Agent Management): the by-id counterpart of the roster list. Archived
   // agents are readable too — archive is a status, never a deletion.
   if (path.startsWith('/agents/')) {

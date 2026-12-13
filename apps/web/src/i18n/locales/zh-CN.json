@@ -1302,6 +1302,7 @@
     "eyebrow": "公司 / 决策",
     "description": "做出让公司工作持续推进的决策。每个动作都会被记录并反映到运行时。",
     "pageCount": "{count} 项等待你处理",
+    "unified": { "panel": "统一审批收件箱", "hint": "当前共有 {count} 项待处理，工作流闸门与执行交付审批统一汇总。", "history": "已记录 {count} 条执行审批历史" },
     "executionPanel": "执行交付审批",
     "openExecutionApprovals": "打开交付审批",
     "executionPanelHint": "{count} 个执行交付审批请求属于 M3.6 交付工作台，不在此通用闸门列表处理。",
