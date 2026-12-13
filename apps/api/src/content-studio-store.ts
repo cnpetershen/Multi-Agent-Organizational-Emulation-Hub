@@ -1,10 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import type { ContentAsset, ContentProvenance, ContentStudioResult } from './content-studio.js';
+import type { ContentAsset, ContentPlatform, ContentProvenance, ContentStudioResult } from './content-studio.js';
 
 export type ContentReviewDecision = 'approved' | 'rejected';
 
 export interface ContentReview {
+  readonly platform: ContentPlatform;
   readonly decision: ContentReviewDecision;
   readonly reviewer: string;
   readonly note: string | null;
@@ -28,7 +29,8 @@ export interface ContentStudioRecord {
 export interface ContentStudioStore {
   save(result: ContentStudioResult): ContentStudioRecord;
   list(limit?: number): readonly ContentStudioRecord[];
-  review(id: string, decision: ContentReviewDecision, reviewer: string, note?: string): ContentStudioRecord | null;
+  update(id: string, assets: readonly ContentAsset[]): ContentStudioRecord | null;
+  review(id: string, platform: ContentPlatform, decision: ContentReviewDecision, reviewer: string, note?: string): ContentStudioRecord | null;
 }
 
 interface PersistedContentStudio {
@@ -94,7 +96,22 @@ export function createContentStudioStore(options: { readonly path?: string | nul
         reviews: record.reviews.map((review) => ({ ...review })),
       }));
     },
-    review(id, decision, reviewer, note) {
+    update(id, assets) {
+      const index = records.findIndex((record) => record.id === id);
+      if (index < 0) return null;
+      const current = records[index];
+      if (current === undefined) return null;
+      const updated: ContentStudioRecord = {
+        ...current,
+        assets: assets.map((asset) => ({ ...asset })),
+        status: 'draft',
+        updatedAt: new Date().toISOString(),
+      };
+      records[index] = updated;
+      save();
+      return updated;
+    },
+    review(id, platform, decision, reviewer, note) {
       const index = records.findIndex((record) => record.id === id);
       if (index < 0) return null;
       const current = records[index];
@@ -104,10 +121,15 @@ export function createContentStudioStore(options: { readonly path?: string | nul
         ...current,
         status: decision,
         updatedAt: now,
-        reviews: [
-          ...current.reviews,
-          { decision, reviewer: reviewer.trim().slice(0, 120) || 'operator', note: cleanNote(note), at: now },
-        ],
+        reviews: current.reviews.some((entry) => entry.platform === platform && entry.decision === decision)
+          ? current.reviews
+          : [...current.reviews, {
+            platform,
+            decision,
+            reviewer: reviewer.trim().slice(0, 120) || 'operator',
+            note: cleanNote(note),
+            at: now,
+          }],
       };
       records[index] = updated;
       save();

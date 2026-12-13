@@ -19,18 +19,21 @@ describe('content studio store', () => {
     const store = createContentStudioStore({ path });
     const saved = store.save(result);
     expect(store.list()).toHaveLength(1);
-    const reviewed = store.review(saved.id, 'approved', 'alice', 'looks good');
+    const reviewed = store.review(saved.id, 'douyin', 'approved', 'alice', 'looks good');
     expect(reviewed?.status).toBe('approved');
     expect(reviewed?.reviews).toEqual([
-      expect.objectContaining({ decision: 'approved', reviewer: 'alice', note: 'looks good' }),
+      expect.objectContaining({ platform: 'douyin', decision: 'approved', reviewer: 'alice', note: 'looks good' }),
     ]);
-    expect(JSON.parse(readFileSync(path, 'utf8')).records[0].id).toBe(saved.id);
-
     const reopened = createContentStudioStore({ path });
     expect(reopened.list()[0]?.status).toBe('approved');
+    const edited = store.update(saved.id, [{ ...result.assets[0], text: 'edited copy' }]);
+    expect(edited?.status).toBe('draft');
+    expect(edited?.assets[0]?.text).toBe('edited copy');
+    expect(JSON.parse(readFileSync(path, 'utf8')).records[0].id).toBe(saved.id);
+
   });
 
   it('returns null for unknown review ids', () => {
-    expect(createContentStudioStore({ path: null }).review('missing', 'rejected', 'operator')).toBeNull();
+    expect(createContentStudioStore({ path: null }).review('missing', 'douyin', 'rejected', 'operator')).toBeNull();
   });
 });

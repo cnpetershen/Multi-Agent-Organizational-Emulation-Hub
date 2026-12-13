@@ -14,7 +14,7 @@ import { createAuthzService } from '@maoeh/permission-system';
 import { controlPolicyForPosition, type ControlPlane, type ControlQuery } from '@maoeh/organization-control';
 import { loadWorkflowDefinitions, type WorkflowSourceReader } from '@maoeh/workflow-engine';
 import { createApiHandler, type ApiRuntime, type ContentStudioApi, type OwnershipApi, type PreviewApi, type SandboxApi } from './api-adapter.js';
-import { createContentStudio, type ContentStudioInput } from './content-studio.js';
+import { createContentStudio, type ContentPlatform, type ContentStudioInput } from './content-studio.js';
 import { contentStudioPage } from './content-studio-page.js';
 import { createContentStudioStore } from './content-studio-store.js';
 import { createSandboxService } from './sandbox-session.js';
@@ -579,7 +579,15 @@ export async function startApiServer(
     generate: (input: ContentStudioInput) => currentContent().generate(input),
     save: (result) => contentStudioStore.save(result),
     list: (limit) => contentStudioStore.list(limit),
-    review: (id, decision, reviewer, note) => contentStudioStore.review(id, decision, reviewer, note),
+    update: (id, assets) => contentStudioStore.update(id, assets),
+    review: (id, platform, decision, reviewer, note) =>
+      contentStudioStore.review(id, platform as ContentPlatform, decision, reviewer, note),
+    canReview: (reviewer) => {
+      const employee = runtime.simulation.organization.employees.find((entry) => String(entry.id) === reviewer);
+      if (employee === undefined) return false;
+      const position = String(employee.positionId).toLowerCase();
+      return position === 'ceo' || position === 'cpo' || position.includes('marketing') || position.includes('content');
+    },
   };
   /**
    * 赛博沙盘 runs on its own composed runtime with its own event log.

@@ -136,8 +136,10 @@ describe('一鱼多吃 workbench over HTTP', () => {
       generate: async () => RESULT,
       save: (value: ContentStudioResult) => store.save(value),
       list: (limit?: number) => store.list(limit),
-      review: (id: string, decision: 'approved' | 'rejected', reviewer: string, note?: string) =>
-        store.review(id, decision, reviewer, note),
+      update: (id: string, assets: ContentStudioResult['assets']) => store.update(id, assets),
+      review: (id: string, platform: string, decision: 'approved' | 'rejected', reviewer: string, note?: string) =>
+        store.review(id, platform as 'douyin', decision, reviewer, note),
+      canReview: (reviewer: string) => reviewer === 'judge',
     };
     const saved = await handleApiRequest(post('/api/content/assets', RESULT), runtimeWith(content));
     expect(saved.status).toBe(201);
@@ -147,7 +149,8 @@ describe('一鱼多吃 workbench over HTTP', () => {
     const reviewed = await handleApiRequest(
       post(`/api/content/assets/${encodeURIComponent(record.id)}/review`, {
         decision: 'approved',
-        reviewer: 'judge',
+        platform: 'douyin',
+        reviewerId: 'judge',
         note: 'meets brief',
       }),
       runtimeWith(content),
@@ -158,6 +161,31 @@ describe('一鱼多吃 workbench over HTTP', () => {
       status: 'approved',
       reviews: [expect.objectContaining({ reviewer: 'judge', note: 'meets brief' })],
     });
+    const forbidden = await handleApiRequest(
+      post(`/api/content/assets/${encodeURIComponent(record.id)}/review`, {
+        decision: 'approved', platform: 'douyin', reviewerId: 'engineer',
+      }),
+      runtimeWith(content),
+    );
+    expect(forbidden.status).toBe(403);
+    const duplicate = await handleApiRequest(
+      post(`/api/content/assets/${encodeURIComponent(record.id)}/review`, {
+        decision: 'approved', platform: 'douyin', reviewerId: 'judge', note: 'same decision',
+      }),
+      runtimeWith(content),
+    );
+    expect(duplicate.status).toBe(200);
+    expect((await duplicate.json()).record.reviews).toHaveLength(1);
+    const edited = await handleApiRequest(
+      new Request(`http://localhost/api/content/assets/${encodeURIComponent(record.id)}`, {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ assets: [{ ...RESULT.assets[0], text: 'edited copy' }] }),
+      }),
+      runtimeWith(content),
+    );
+    expect(edited.status).toBe(200);
+    expect((await edited.json()).record).toMatchObject({ status: 'draft', assets: [expect.objectContaining({ text: 'edited copy' })] });
     const listed = await handleApiRequest(get('/api/content/assets'), runtimeWith(content));
     expect((await listed.json()).records).toHaveLength(1);
   });

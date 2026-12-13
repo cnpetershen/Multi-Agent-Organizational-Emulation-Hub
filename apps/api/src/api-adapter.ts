@@ -1,7 +1,7 @@
 import type { EmployeeId, PositionId } from '@maoeh/shared-types';
 import type { OwnershipState } from '@maoeh/organization-model';
 import type { ControlCommand, ControlPlane, ControlQuery, EventStreamFilter } from '@maoeh/organization-control';
-import { ContentStudioError, type ContentStudioInput, type ContentStudioResult } from './content-studio.js';
+import { CONTENT_PLATFORMS, ContentStudioError, type ContentStudioInput, type ContentStudioResult } from './content-studio.js';
 import {
   SandboxBriefError,
   buildSandboxBriefCommand,
@@ -65,7 +65,9 @@ export interface ContentStudioApi {
   generate(input: ContentStudioInput): Promise<ContentStudioResult>;
   save?: (result: ContentStudioResult) => ContentStudioRecord;
   list?: (limit?: number) => readonly ContentStudioRecord[];
-  review?: (id: string, decision: ContentReviewDecision, reviewer: string, note?: string) => ContentStudioRecord | null;
+  update?: (id: string, assets: ContentStudioResult['assets']) => ContentStudioRecord | null;
+  review?: (id: string, platform: string, decision: ContentReviewDecision, reviewer: string, note?: string) => ContentStudioRecord | null;
+  canReview?: (reviewer: string) => boolean;
 }
 /**
  * 赛博沙盘 as the HTTP layer sees it: a page, a start verb and two read verbs.
@@ -298,17 +300,41 @@ async function contentAssetsRoute(path: string, request: Request, api: ApiRuntim
     return json({ record: content.save(result) }, 201);
   }
   const segments = path.split('/').filter(Boolean);
+  if (segments.length === 3 && segments[2] !== undefined && request.method === 'PUT') {
+    if (content.update === undefined) return json({ error: 'content_persistence_unavailable' }, 501);
+    let body: unknown;
+    try { body = await request.json(); } catch { return json({ error: 'invalid_content' }, 400); }
+    const value = typeof body === 'object' && body !== null ? body as Record<string, unknown> : {};
+    const assets = Array.isArray(value['assets']) ? value['assets'] : [];
+    const validAssets = assets.filter((asset): asset is ContentStudioResult['assets'][number] =>
+      typeof asset === 'object' && asset !== null
+      && typeof (asset as Record<string, unknown>)['platform'] === 'string'
+      && typeof (asset as Record<string, unknown>)['name'] === 'string'
+      && typeof (asset as Record<string, unknown>)['kind'] === 'string'
+      && typeof (asset as Record<string, unknown>)['text'] === 'string',
+    );
+    if (validAssets.length === 0) return json({ error: 'invalid_content', message: 'assets are invalid' }, 400);
+    const updated = content.update(decodeURIComponent(segments[2]), validAssets);
+    return updated === null ? json({ error: 'content_not_found' }, 404) : json({ record: updated });
+  }
   if (segments.length === 4 && segments[2] !== undefined && segments[3] === 'review' && request.method === 'POST') {
     if (content.review === undefined) return json({ error: 'content_persistence_unavailable' }, 501);
     let body: unknown;
     try { body = await request.json(); } catch { return json({ error: 'invalid_review' }, 400); }
     const value = typeof body === 'object' && body !== null ? body as Record<string, unknown> : {};
     const decision = value['decision'] === 'approved' || value['decision'] === 'rejected' ? value['decision'] : null;
+    const platform = typeof value['platform'] === 'string' ? value['platform'] : '';
+    const reviewer = typeof value['reviewerId'] === 'string' ? value['reviewerId'].trim() : '';
     if (decision === null) return json({ error: 'invalid_review', message: 'decision must be approved or rejected' }, 400);
+    if (platform === '' || reviewer === '' || !CONTENT_PLATFORMS.includes(platform as (typeof CONTENT_PLATFORMS)[number])) {
+      return json({ error: 'invalid_review', message: 'platform and reviewerId are required' }, 400);
+    }
+    if (content.canReview !== undefined && !content.canReview(reviewer)) return json({ error: 'review_forbidden' }, 403);
     const record = content.review(
       decodeURIComponent(segments[2]),
+      platform as (typeof CONTENT_PLATFORMS)[number],
       decision,
-      typeof value['reviewer'] === 'string' ? value['reviewer'] : 'operator',
+      reviewer,
       typeof value['note'] === 'string' ? value['note'] : undefined,
     );
     return record === null ? json({ error: 'content_not_found' }, 404) : json({ record });

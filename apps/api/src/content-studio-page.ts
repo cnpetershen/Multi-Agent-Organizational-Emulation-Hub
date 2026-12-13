@@ -167,7 +167,17 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
       var body = document.createElement('textarea');
       body.value = asset.text;
-      body.addEventListener('input', function () { asset.text = body.value; count(); });
+      body.addEventListener('input', function () {
+        asset.text = body.value;
+        if (state.recordId) {
+          fetch('/api/content/assets/' + encodeURIComponent(state.recordId), {
+            method: 'PUT', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ assets: state.assets })
+          }).catch(function () { $('status').textContent = '文案已修改，但保存失败，请重试。'; });
+          state.approved[asset.platform] = false;
+        }
+        count();
+      });
 
       var foot = document.createElement('div');
       foot.className = 'foot';
@@ -178,7 +188,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
         if (!state.recordId) { state.approved[asset.platform] = next; render(); return; }
         fetch('/api/content/assets/' + encodeURIComponent(state.recordId) + '/review', {
           method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ decision: next ? 'approved' : 'rejected', reviewer: 'operator', note: asset.platform })
+          body: JSON.stringify({ decision: next ? 'approved' : 'rejected', platform: asset.platform, reviewerId: 'ceo-alex', note: asset.platform })
         }).then(function (response) {
           if (!response.ok) throw new Error('审核记录保存失败');
           state.approved[asset.platform] = next;
