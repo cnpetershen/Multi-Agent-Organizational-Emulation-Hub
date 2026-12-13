@@ -754,6 +754,9 @@ export function ResultsPage({ control, taskId }: { control: ConsoleControl; task
             {state.kind === 'completed' && (
               <>
                 <button type="button" className="primary" onClick={() => scrollTo('final-deliverable')}>{t('results.actions.view')}</button>
+                <a className="button" href={`/api/studio?taskId=${encodeURIComponent(task.taskId)}`} target="_blank" rel="noreferrer">
+                  {t('results.actions.openStudio')}
+                </a>
                 <button type="button" onClick={() => control.navigate('Tasks')}>{t('results.actions.newTask')}</button>
                 {task.result !== null && (
                   <button type="button" disabled={busy !== null} onClick={() => void optimize()}>

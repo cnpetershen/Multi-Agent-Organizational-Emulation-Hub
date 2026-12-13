@@ -567,7 +567,7 @@ export async function startApiServer(
     return content;
   };
   const forwardedContent: ContentStudioApi = {
-    page: () => currentContent().page(),
+    page: (initialSource) => currentContent().page(initialSource),
     generate: (input: ContentStudioInput) => currentContent().generate(input),
   };
   /**

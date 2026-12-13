@@ -60,7 +60,7 @@ export interface PreviewApi {
  * two together keep the workbench reachable without pretending the organization did the work.
  */
 export interface ContentStudioApi {
-  page(): string;
+  page(initialSource?: string): string;
   generate(input: ContentStudioInput): Promise<ContentStudioResult>;
 }
 /**
@@ -113,7 +113,7 @@ export async function handleApiRequest(request: Request, apiRuntime: ApiRuntime 
     if (path === '/preview' || path.startsWith('/preview/')) return await previewRoute(path, request, apiRuntime);
     // The 一鱼多吃 workbench is served by the API itself: same origin as its endpoint, no build
     // step, and no API key anywhere near the browser.
-    if (request.method === 'GET' && path === '/studio') return await contentPageRoute(apiRuntime);
+    if (request.method === 'GET' && path === '/studio') return await contentPageRoute(request, apiRuntime);
     if (request.method === 'POST' && path === '/content/generate') return await contentGenerateRoute(request, apiRuntime);
     // M2: the sandbox → brief bridge. It lives before the generic sandbox route because that
     // route owns every `/sandbox/*` path and has no access to the main company's control plane.
@@ -193,7 +193,7 @@ async function previewRoute(path: string, request: Request, api: ApiRuntime): Pr
  * A missing content service is a `503` page rather than a JSON error: this route is opened in a
  * browser tab, and a person should read a sentence, not a payload.
  */
-async function contentPageRoute(api: ApiRuntime): Promise<Response> {
+async function contentPageRoute(request: Request, api: ApiRuntime): Promise<Response> {
   const content = api.content;
   if (content === undefined) {
     return html(
@@ -202,7 +202,14 @@ async function contentPageRoute(api: ApiRuntime): Promise<Response> {
       503,
     );
   }
-  return html(content.page());
+  const taskId = new URL(request.url).searchParams.get('taskId')?.trim() ?? '';
+  const task = taskId === '' ? null : api.query.getTask(taskId);
+  const initialSource = task === null
+    ? ''
+    : [task.title, task.goal, task.result?.summary ?? '']
+        .filter((part) => typeof part === 'string' && part.trim() !== '')
+        .join('\n\n');
+  return html(content.page(initialSource));
 }
 
 /**

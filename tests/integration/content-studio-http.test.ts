@@ -51,6 +51,36 @@ describe('一鱼多吃 workbench over HTTP', () => {
     expect(page).not.toContain('3 个让你效率翻倍的小技巧');
   });
 
+  it('prefills the studio from a completed task when taskId is supplied', async () => {
+    const runtime = {
+      ...runtimeWith({ page: contentStudioPage, generate: async () => RESULT }),
+      query: {
+      getTask: (taskId: string) => taskId === 'task-1'
+        ? { title: 'Launch brief', goal: 'Explain the product clearly', result: { summary: 'Use three customer proof points.' } }
+        : null,
+      },
+    } as never;
+    const response = await handleApiRequest(get('/api/studio?taskId=task-1'), runtime);
+    expect(response.status).toBe(200);
+    const page = await response.text();
+    expect(page).toContain('Launch brief');
+    expect(page).toContain('Explain the product clearly');
+    expect(page).toContain('Use three customer proof points.');
+  });
+
+  it('escapes task material before embedding it in the studio page', async () => {
+    const runtime = {
+      ...runtimeWith({ page: contentStudioPage, generate: async () => RESULT }),
+      query: {
+        getTask: () => ({ title: '<script>alert(1)</script>', goal: 'A & B', result: { summary: '"quoted"' } }),
+      },
+    } as never;
+    const response = await handleApiRequest(get('/api/studio?taskId=task-x'), runtime);
+    const page = await response.text();
+    expect(page).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(page).not.toContain('<script>alert(1)</script>');
+  });
+
   it('generates through the port and returns the provenance with the assets', async () => {
     const response = await handleApiRequest(
       post('/api/content/generate', { source: 'source material', platforms: ['xiaohongshu', 'wechat'] }),

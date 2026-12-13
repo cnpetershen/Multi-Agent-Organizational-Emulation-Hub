@@ -924,6 +924,7 @@
       "goToApprovals": "Go to Approvals",
       "goToRuntime": "Open Runtime",
       "view": "View deliverable",
+      "openStudio": "Open in Content Studio",
       "progress": "View progress",
       "newTask": "Create a new task",
       "optimize": "Optimize result",
