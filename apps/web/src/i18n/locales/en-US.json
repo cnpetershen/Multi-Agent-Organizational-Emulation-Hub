@@ -14,6 +14,11 @@
       "title": "The console failed to render"
     }
   },
+  "modelMode": {
+    "mock": { "label": "Simulated reasoning", "detail": "The current runtime uses a mock model. Historical results may have a different origin." },
+    "live": { "label": "Live model configured", "detail": "This is the current configuration, not proof of a successful call or the origin of historical results." },
+    "unknown": { "label": "Model mode unknown", "detail": "The current model configuration could not be confirmed." }
+  },
   "foundry": {
     "eyebrow": "AI COMPANY PLATFORM",
     "title": "Create Your AI Company",

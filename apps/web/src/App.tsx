@@ -7,6 +7,7 @@ import { isOpenApproval } from './derive';
 import { useJson } from './hooks';
 import { useI18n, type MessageKey } from './i18n';
 import { LanguageSwitch } from './i18n/LanguageSwitch';
+import { ModelModeIndicator } from './components/ModelModeIndicator';
 import { AgentsPage } from './pages/Agents';
 import { NetworkPage } from './pages/Network';
 import { ApprovalsPage } from './pages/Approvals';
@@ -368,7 +369,7 @@ export function App() {
       <div className="side-foot"><i className="connection-dot" data-connected={connected} /><span className="side-connection-text">{connected ? t('shell.connected') : t('shell.disconnected')}</span><span className={`side-runtime ${simulation?.paused || held ? 'paused' : 'running'}`}>{runtimeLabel}</span><button type="button" className="founder-switch" onClick={leaveCompany} title={t('foundry.switchCompany')}><span className="founder-switch-text">{t('foundry.switchCompany')}</span></button><button type="button" className="founder-switch founder-new" onClick={startNewCompany} title={t('foundry.newCompany')}><span className="founder-switch-text">{t('foundry.newCompany')}</span></button></div>
     </aside>
     <main>
-      <header className="topbar"><div className="topbar-left"><button className="menu-toggle" type="button" onClick={() => setSidebarOpen(true)} aria-label={t('nav.openMenu')}>☰</button><div><p className="eyebrow">{snapshot?.company.name ?? t('app.eyebrowFallback')}</p><h1>{t(heading)}</h1></div></div><div className="topbar-right"><span className={`connection-status ${connected ? 'connected' : 'offline'}`}><i />{connected ? t('shell.statusConnected') : t('shell.statusOffline')}</span>{simulation !== null && <span className="runtime-status"><b>{runtimeDescription}</b><span>{t('shell.tick', { tick: simulation.tick })}</span></span>}<LanguageSwitch /><button type="button" className="topbar-refresh" onClick={snapshotRefresh}>{t('common.refresh')}</button></div></header>
+      <header className="topbar"><div className="topbar-left"><button className="menu-toggle" type="button" onClick={() => setSidebarOpen(true)} aria-label={t('nav.openMenu')}>☰</button><div><p className="eyebrow">{snapshot?.company.name ?? t('app.eyebrowFallback')}</p><h1>{t(heading)}</h1></div></div><div className="topbar-right"><span className={`connection-status ${connected ? 'connected' : 'offline'}`}><i />{connected ? t('shell.statusConnected') : t('shell.statusOffline')}</span>{simulation !== null && <span className="runtime-status"><b>{runtimeDescription}</b><span>{t('shell.tick', { tick: simulation.tick })}</span></span>}<ModelModeIndicator key={snapshot?.company.id ?? 'unknown'} refreshToken={refreshToken} /><LanguageSwitch /><button type="button" className="topbar-refresh" onClick={snapshotRefresh}>{t('common.refresh')}</button></div></header>
       <FeedbackBanner feedback={feedback} />
       <section className="content">{control === null ? <Panel title={t(PAGE_KEYS[page].label)}>{snapshotState.error !== null ? <LoadError message={t('app.dataUnavailable')} onRetry={snapshotState.reload} /> : <div className="loading-state"><span className="loading-bar" /><span>{t('app.loadingWorkspace')}</span></div>}</Panel> : route.kind === 'results' ? <ResultsPage control={control} taskId={route.taskId} /> : renderPage(page, control)}</section>
     </main>
