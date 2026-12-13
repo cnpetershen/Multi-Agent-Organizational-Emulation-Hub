@@ -33,7 +33,7 @@ const reader = {
 
 const result = loadOrganization(reader);
 if (!result.ok) {
-  console.error('load failed', JSON.stringify(result.error));
+  console.error('load failed');
   process.exit(1);
 }
 const org = result.value;
@@ -50,8 +50,8 @@ const starter = {
 const staffed = (organization) =>
   new Set(organization.employees.map((e) => String(e.positionId)));
 
-console.log('full seed roster:', org.employees.map((e) => `${e.id}@${e.positionId}`).join(', '));
-console.log('starter roster  :', starter.employees.map((e) => `${e.id}@${e.positionId}`).join(', '));
+console.log('full seed roster:', org.employees.length);
+console.log('starter roster  :', starter.employees.length);
 console.log('positions       :', starter.positions.length);
 
 /* ------------------------------------------------------- the pre-fix algorithm, verbatim ---- */
@@ -147,15 +147,13 @@ const held = staffed(starter);
 console.log('\n=== BEFORE (the defect) — planner picked two least-loaded seats ===');
 for (const seat of dispatchSeats(workCatalogSeats(prompt), 'ceo')) {
   console.log(
-    `DispatchWork -> ${seat.positionId} | ${held.has(seat.positionId) ? 'STAFFED' : 'VACANT'}`,
+    `DispatchWork -> ${held.has(seat.positionId) ? 'STAFFED' : 'VACANT'}`,
   );
 }
 
 console.log('\n=== AFTER (current) — same prompt, planner names no seat ===');
 const parsed = JSON.parse(deterministicCognitionText({ prompt, system: 'You are Alex' }));
-for (const step of parsed.plan.steps) {
-  console.log(step.action, JSON.stringify(step.args));
-}
+console.log(`plan steps: ${parsed.plan.steps.length}`);
 console.log(
   '\nA `DispatchWork` to a VACANT seat is a task with `assigneeEmployeeId: null`:\n' +
     '`TaskService.assign` permits it, `eligibleAgentsFor` wakes nobody for it, so it sits\n' +

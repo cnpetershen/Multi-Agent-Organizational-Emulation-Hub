@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadAgentDefinitions, type AgentDefinitionSourceReader } from '@maoeh/agent-definition';
 import { createCognitionExecutor, loadCognitionProfiles, type CognitionSourceReader } from '@maoeh/agent-cognition';
+import { safeLog } from '@maoeh/observability';
 import { createFileEventStore, type FileEventStore } from '@maoeh/event-store';
 import { createLlmGatewayFromConfig, createMockLlmProvider, loadLlmGatewayConfig, type LlmGateway } from '@maoeh/llm-gateway';
 import { createSimulation, createKernelControlPlane, recoverControlPlane, startTickDriver, type Simulation, type TickDriver, type TickDriverOptions } from '@maoeh/kernel';
@@ -18,12 +19,13 @@ import { contentStudioPage } from './content-studio-page.js';
 import { createSandboxService } from './sandbox-session.js';
 import { sandboxPage } from './sandbox-page.js';
 import { deterministicCognitionText } from './deterministic-cognition.js';
+import { createLlmUsageMeter } from './llm-usage.js';
 import { createOwnershipStore, type CreateCompanyInput, type OwnershipResult, type OwnershipStore } from './ownership-store.js';
 import { createPlanningService } from './planning-service.js';
 import { createPlanningStore } from './planning-store.js';
 import { serveTheaterStream, type TheaterStreamSource } from './theater-stream.js';
 import { deliveryFilesFromData, productNameOf } from './preview-plan.js';
-import { PreviewRuntime, type ArtifactFile, type PreviewRecipe } from './preview-runtime.js';
+import { PreviewUnavailableError, UnknownPreviewTaskError, type ArtifactFile, type PreviewRecipe, type PreviewStatus } from './preview-runtime.js';
 import { translateDocument } from './translation.js';
 
 /**
@@ -126,20 +128,26 @@ export function buildPreviewRecipe(query: ControlQuery, taskId: string): Preview
   };
 }
 
-/**
- * The Preview Runtime for one composed company: one child process and one dynamic port per
- * running preview, all of them under this company's own preview directory.
- */
-export function createPreviewApi(query: ControlQuery, workspaceRoot: string): PreviewApi & { dispose: () => Promise<void> } {
-  const runner = new PreviewRuntime(
-    { getPreviewRecipe: async (taskId) => buildPreviewRecipe(query, taskId) },
-    { workspaceRoot },
-  );
+/** Host execution is disabled until an isolated execution service is implemented. */
+export function createPreviewApi(query: ControlQuery, _workspaceRoot: string): PreviewApi & { dispose: () => Promise<void> } {
+  void _workspaceRoot;
+  const status = async (taskId: string): Promise<PreviewStatus> => {
+    const recipe = buildPreviewRecipe(query, taskId);
+    if (recipe === null) throw new UnknownPreviewTaskError(taskId);
+    return {
+      taskId, projectName: recipe.title, sources: recipe.sources, skipped: recipe.skipped,
+      available: false, state: 'stopped', error: 'Running delivered programs is disabled until isolated execution is available.',
+      runCommand: '', plan: 'none', previewUrl: null, startedAt: null, logs: [], note: null,
+    };
+  };
   return {
-    status: (taskId) => runner.status(taskId),
-    start: (taskId) => runner.start(taskId),
-    stop: (taskId) => runner.stop(taskId),
-    dispose: () => runner.dispose(),
+    status,
+    start: async (taskId) => {
+      await status(taskId);
+      throw new PreviewUnavailableError(taskId, 'Running delivered programs is disabled until isolated execution is available.');
+    },
+    stop: status,
+    dispose: async () => {},
   };
 }
 
@@ -376,9 +384,11 @@ export async function createComposedRuntime(options: ComposedRuntimeOptions = {}
     );
   }
   const llmProviderConfig = llmConfig.value.providers[0];
+  const usage = createLlmUsageMeter();
   const assembled = createLlmGatewayFromConfig(llmConfig.value, {
     createMockProvider: () => provider,
     now: () => 1,
+    onAttempt: usage.record,
   });
   if (!assembled.ok) {
     throw new Error(
@@ -437,6 +447,7 @@ export async function createComposedRuntime(options: ComposedRuntimeOptions = {}
         callCount: llmConfig.value.mode === 'mock' ? provider.callCount : liveCallCount,
         provider: llmConfig.value.defaultProvider,
         mode: llmConfig.value.mode,
+        usage: usage.snapshot(),
         ...(llmProviderConfig === undefined ? {} : { model: llmProviderConfig.model }),
       }),
       content: {
@@ -466,7 +477,7 @@ export interface StartApiServerOptions {
 export async function startApiServer(
   port = Number(process.env.PORT ?? 3001),
   options: StartApiServerOptions = {},
-): Promise<{ close: () => Promise<void>; runtime: ComposedRuntime; port: number; driver: TickDriver }> {
+): Promise<{ close: () => Promise<void>; runtime: ComposedRuntime; host: string; port: number; driver: TickDriver }> {
   // An explicit event log path (tests, e2e, CI) means "this run is isolated", so the ownership
   // record is isolated with it; the default boot owns the real file beside the event logs.
   const ownership = createOwnershipStore({ path: resolveOwnershipStorePath(options.eventLogPath) });
@@ -556,7 +567,7 @@ export async function startApiServer(
     return content;
   };
   const forwardedContent: ContentStudioApi = {
-    page: () => currentContent().page(),
+    page: (initialSource) => currentContent().page(initialSource),
     generate: (input: ContentStudioInput) => currentContent().generate(input),
   };
   /**
@@ -573,10 +584,10 @@ export async function startApiServer(
       sandboxRuntime = createComposedRuntime({
         eventLogPath: join(sandboxStateDir, 'events.jsonl'),
         requirePlanConfirmation: false,
-      }).catch((error: unknown) => {
+      }).catch(() => {
         // An unwritable state directory must not take the workbench down; the session still runs,
         // it just does not survive a restart — and the failure is announced.
-        console.warn(`[sandbox] falling back to an in-memory session log: ${String(error)}`);
+        safeLog('api.sandbox.persistence_failed');
         return createComposedRuntime({ eventLogPath: null, requirePlanConfirmation: false });
       });
     }
@@ -695,9 +706,13 @@ export async function startApiServer(
     await gate;
     const apiResponse = await handler(apiRequest); response.statusCode = apiResponse.status; apiResponse.headers.forEach((value, key) => response.setHeader(key, value)); response.end(Buffer.from(await apiResponse.arrayBuffer()));
   });
-  await new Promise<void>((resolve) => server.listen(port, resolve)); const address = server.address(); const actualPort = typeof address === 'object' && address !== null ? address.port : port;
+  await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve));
+  const address = server.address();
+  const actualHost = typeof address === 'object' && address !== null ? address.address : 'unknown';
+  const actualPort = typeof address === 'object' && address !== null ? address.port : port;
   return {
     get runtime() { return runtime; },
+    host: actualHost,
     port: actualPort,
     get driver() { return driver; },
     close: async () => {
@@ -724,12 +739,9 @@ export async function startApiServer(
 function describeRuntime(runtime: ComposedRuntime): void {
   const recovered = runtime.simulation.recovery;
   const employees = runtime.simulation.organization.employees.length;
-  const company = runtime.simulation.organization.company.name;
-  console.log(
-    runtime.eventLogPath === null
-      ? runtime.eventLogFailure === null
-        ? `[api] company: ${company} — event log: in-memory (nothing survives a restart)`
-        : `[api] company: ${company} — event log: in-memory — could not open ${runtime.eventLogFailure}`
-      : `[api] company: ${company} — event log: ${runtime.eventLogPath} (recovered ${String(recovered.eventCount)} events, ${String(employees)} employees)`,
-  );
+  if (runtime.eventLogPath !== null) {
+    safeLog('api.runtime.persistent', { events: recovered.eventCount, employees });
+  } else {
+    safeLog(runtime.eventLogFailure === null ? 'api.runtime.memory' : 'api.runtime.persistence_failed');
+  }
 }

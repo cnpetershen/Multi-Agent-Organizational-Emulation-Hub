@@ -1,7 +1,7 @@
-import { ACTIONS } from '@maoeh/shared-types';
+import { PLAN_SUPPORTED_ACTIONS } from '@maoeh/shared-types';
 import type { CognitionContext } from '../context/cognition-context.js';
 
-const ACTION_SPACE = ACTIONS.join(', ');
+const ACTION_SPACE = PLAN_SUPPORTED_ACTIONS.join(', ');
 
 function renderMembers(
   title: string,
@@ -266,8 +266,9 @@ export function buildCognitionPrompt(context: CognitionContext): string {
     'Rules the JSON must satisfy — DeepSeek respects examples over descriptions, so every',
     'expected field is shown with its real value type:',
     '- `reasonRef` is an integer index into `considerations` (0-based) and is MANDATORY for every step.',
-    '- `steps[].action` must be one of these executor action codes:',
+    '- `steps[].action` must be one of these executor-bound action codes (subject to permission and runtime availability):',
     `[${ACTION_SPACE}]`,
+    '- `Reflect` is currently a no-op; it does not write memory or perform reflection.',
     '- `confidence` is a number between 0 and 1 (e.g. 0.72), not a string, not a percentage.',
     '- `steps[].args` must be an object matching the action you picked.',
     JSON.stringify(

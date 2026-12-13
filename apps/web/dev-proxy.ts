@@ -27,7 +27,7 @@ export interface ProxyFailure {
 
 /** The `host:port` the console's dev/preview proxy forwards `/api` to. */
 export function proxyTarget(port: string | undefined = process.env['PORT']): string {
-  return `http://localhost:${port === undefined || port.trim() === '' ? '3001' : port.trim()}`;
+  return `http://127.0.0.1:${port === undefined || port.trim() === '' ? '3001' : port.trim()}`;
 }
 
 /**

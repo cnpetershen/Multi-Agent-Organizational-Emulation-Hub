@@ -10,7 +10,9 @@ for await (const line of rl) {
   let e; try { e = JSON.parse(line); } catch { continue; }
   if (/^System\.SimClockTicked$/.test(e.type)) continue;
   if (filter && !new RegExp(filter, 'i').test(e.type)) continue;
-  if (n++ >= limit) break;
-  console.log(`--- #${e.seq} sim=${e.occurredAtSim} actor=${e.actorId} ${e.type}`);
-  console.log(JSON.stringify(e.payload));
+  if (n >= limit) break;
+  n += 1;
+  // Event payloads can contain prompts, model responses or credentials. This diagnostic
+  // deliberately reports only a count; use the event store itself for authorized exports.
 }
+console.log(`matching events: ${n}`);

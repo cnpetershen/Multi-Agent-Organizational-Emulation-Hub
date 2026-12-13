@@ -90,32 +90,6 @@ for await (const line of rl) {
   }
 }
 
-const top = (m, n = 40) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
-
-console.log(`file: ${file}`);
 console.log(`lines: ${lines}`);
-console.log('\n=== event type counts ===');
-for (const [k, v] of top(typeCounts, 60)) console.log(String(v).padStart(8), k);
-
-console.log('\n=== Task lifecycle (per task) ===');
-for (const k of tasks.values()) {
-  const created = k.created ?? {};
-  const asg = k.assigned?.assignment ?? created.assign ?? {};
-  const who = k.started?.employeeId ?? asg.assigneeEmployeeId ?? asg.positionId ?? asg.capability ?? '?';
-  const state = k.completed ? 'COMPLETED' : k.submitted ? (k.rejected ? 'REJECTED' : 'SUBMITTED') : k.blocked ? 'BLOCKED' : k.started ? 'STARTED' : k.accepted ? 'ACCEPTED' : k.assigned ? 'ASSIGNED' : 'CREATED';
-  console.log(
-    `${k.id} [${state}] who=${who} title=${JSON.stringify(String(created.title ?? '').slice(0, 40))} keys=${JSON.stringify(created.verification?.requiredOutputKeys ?? null)}`,
-  );
-}
-
-console.log('\n=== per-employee ===');
-for (const s of [...employeeStats.values()].sort((a, b) => b.cycles - a.cycles)) {
-  if (s.cycles === 0 && s.assigned === 0 && s.submitted === 0) continue;
-  console.log(`${s.id} cycles=${s.cycles} steps=${s.steps} assigned=${s.assigned} started=${s.started} submitted=${s.submitted} failures=${s.failures}`);
-}
-
-console.log('\n=== failure / anomaly aggregates ===');
-for (const [k, v] of top(failures, 60)) console.log(String(v).padStart(8), k);
-
-console.log('\n=== result/assignment keys ===');
-for (const [k, v] of top(resultKeys, 60)) console.log(String(v).padStart(8), k);
+console.log(`tasks: ${tasks.size}, employees: ${employeeStats.size}, event categories: ${typeCounts.size}`);
+console.log(`failure categories: ${failures.size}, action failure categories: ${actionFailures.size}`);

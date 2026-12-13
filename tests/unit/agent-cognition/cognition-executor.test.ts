@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { CognitionExecutor, CognitionRequest } from '@maoeh/agent-cognition';
 import { createCognitionExecutor } from '@maoeh/agent-cognition';
 import type { LlmGateway, LlmProvider } from '@maoeh/llm-gateway';
@@ -41,6 +41,24 @@ function buildRequest(overrides: Partial<CognitionRequest> = {}): CognitionReque
 }
 
 describe('agent-cognition: 执行管线（Context → Gateway → Schema → Reasoning → Plan）', () => {
+  it('does not log model output or prompt during successful and malformed calls', async () => {
+    const spies = (['log', 'info', 'warn', 'error', 'debug'] as const).map((level) =>
+      vi.spyOn(console, level).mockImplementation(() => {}),
+    );
+    try {
+      const response = validOutput({ interpretation: 'private model output token' });
+      const good = executorFor(response);
+      const bad = executorFor('private malformed response');
+      expect((await good.executor.execute(buildRequest())).ok).toBe(true);
+      expect((await bad.executor.execute(buildRequest())).ok).toBe(false);
+      const logged = JSON.stringify(spies.flatMap((spy) => spy.mock.calls));
+      expect(logged).not.toContain('private model output token');
+      expect(logged).not.toContain('private malformed response');
+      expect(logged).not.toContain(good.provider.requests[0]?.prompt);
+      expect(logged).not.toContain(good.provider.requests[0]?.system);
+    } finally { spies.forEach((spy) => spy.mockRestore()); }
+  });
+
   it('合法输出 → 结构化认知结果，幂等键由 requestId 派生', async () => {
     const { executor, provider } = executorFor(validOutput());
 

@@ -32,6 +32,4 @@ out.client = { status: client.status, bytes: client.body.length, isSpa: client.b
 out.clientCallsService = client.body.includes('/api/scores');
 out.badPlay = await post('/api/scores', { player: 'ada', score: -5, lines: 0 });
 
-for (const [key, value] of Object.entries(out)) {
-  console.log(key, '=>', JSON.stringify(value));
-}
+console.log('probe complete');

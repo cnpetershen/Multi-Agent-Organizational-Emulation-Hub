@@ -1,5 +1,14 @@
 import { CONTENT_PLATFORMS, PLATFORM_BRIEFS } from './content-studio.js';
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
 /**
  * The 一鱼多吃 workbench, served by the API itself.
  *
@@ -12,7 +21,7 @@ import { CONTENT_PLATFORMS, PLATFORM_BRIEFS } from './content-studio.js';
  * Served from the same origin as the API on purpose: the page needs no build step, no CORS
  * configuration and no API key in the browser.
  */
-export function contentStudioPage(): string {
+export function contentStudioPage(initialSource = ''): string {
   const briefs = CONTENT_PLATFORMS.map((id) => PLATFORM_BRIEFS[id]);
   const platformMarkup = briefs
     .map(
@@ -80,7 +89,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <main>
   <section>
     <h2>1 · 源素材</h2>
-    <textarea id="source" placeholder="粘贴一篇长文、一段发布会记录或产品资料……"></textarea>
+    <textarea id="source" placeholder="粘贴一篇长文、一段发布会记录或产品资料……">${escapeHtml(initialSource)}</textarea>
     <div class="row"><span class="hint" id="sourceCount">0 字</span></div>
     <h2 style="margin-top:16px">2 · 目标平台</h2>
     ${platformMarkup}

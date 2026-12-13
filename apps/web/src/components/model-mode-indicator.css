@@ -1,0 +1,6 @@
+.model-mode { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--border, #e2e6eb); border-radius: 999px; background: var(--surface-subtle, #fafbfc); color: var(--ink-soft, #425466); font-size: 11px; font-weight: 650; line-height: 1.3; white-space: nowrap; }
+.model-mode i { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--muted, #71808f); }
+.model-mode-live i { background: var(--green, #25855a); }
+.model-mode-mock i { background: var(--amber, #a36b12); }
+.model-mode:focus-visible { outline: 2px solid var(--green, #25855a); outline-offset: 2px; }
+@media (max-width: 700px) { .model-mode { padding: 4px 7px; font-size: 10px; } }

@@ -17,6 +17,7 @@ import { PreviewUnavailableError, UnknownPreviewTaskError, type PreviewStatus } 
 import { TranslationError, type TranslationInput } from './translation.js';
 import type { CreateCompanyInput, OwnershipResult } from './ownership-store.js';
 import { PlanningError, type PlanningService } from './planning-service.js';
+import type { LlmUsageSummary } from './llm-usage.js';
 
 export interface LlmObservation {
   readonly callCount: number;
@@ -24,6 +25,7 @@ export interface LlmObservation {
   /** Which substrate is answering: the deterministic mock, or a live provider. */
   readonly mode?: 'mock' | 'live';
   readonly model?: string;
+  readonly usage?: LlmUsageSummary;
 }
 /**
  * M1.5 · company ownership, the non-login kind.
@@ -58,7 +60,7 @@ export interface PreviewApi {
  * two together keep the workbench reachable without pretending the organization did the work.
  */
 export interface ContentStudioApi {
-  page(): string;
+  page(initialSource?: string): string;
   generate(input: ContentStudioInput): Promise<ContentStudioResult>;
 }
 /**
@@ -111,7 +113,7 @@ export async function handleApiRequest(request: Request, apiRuntime: ApiRuntime 
     if (path === '/preview' || path.startsWith('/preview/')) return await previewRoute(path, request, apiRuntime);
     // The 一鱼多吃 workbench is served by the API itself: same origin as its endpoint, no build
     // step, and no API key anywhere near the browser.
-    if (request.method === 'GET' && path === '/studio') return await contentPageRoute(apiRuntime);
+    if (request.method === 'GET' && path === '/studio') return await contentPageRoute(request, apiRuntime);
     if (request.method === 'POST' && path === '/content/generate') return await contentGenerateRoute(request, apiRuntime);
     // M2: the sandbox → brief bridge. It lives before the generic sandbox route because that
     // route owns every `/sandbox/*` path and has no access to the main company's control plane.
@@ -175,10 +177,9 @@ async function previewRoute(path: string, request: Request, api: ApiRuntime): Pr
     return json({ error: 'Not found' }, 404);
   }
   if (action === undefined && method !== 'GET') return json({ error: 'Not found' }, 404);
+  if (action === 'start') return json({ error: 'preview_execution_disabled', message: 'Running delivered programs is disabled until isolated execution is available.' }, 403);
   try {
-    const status = action === 'start'
-      ? await preview.start(taskId)
-      : action === 'stop' ? await preview.stop(taskId) : await preview.status(taskId);
+    const status = action === 'stop' ? await preview.stop(taskId) : await preview.status(taskId);
     return json(status);
   } catch (error) {
     if (error instanceof UnknownPreviewTaskError) return json({ error: error.message }, 404);
@@ -192,7 +193,7 @@ async function previewRoute(path: string, request: Request, api: ApiRuntime): Pr
  * A missing content service is a `503` page rather than a JSON error: this route is opened in a
  * browser tab, and a person should read a sentence, not a payload.
  */
-async function contentPageRoute(api: ApiRuntime): Promise<Response> {
+async function contentPageRoute(request: Request, api: ApiRuntime): Promise<Response> {
   const content = api.content;
   if (content === undefined) {
     return html(
@@ -201,7 +202,14 @@ async function contentPageRoute(api: ApiRuntime): Promise<Response> {
       503,
     );
   }
-  return html(content.page());
+  const taskId = new URL(request.url).searchParams.get('taskId')?.trim() ?? '';
+  const task = taskId === '' ? null : api.query.getTask(taskId);
+  const initialSource = task === null
+    ? ''
+    : [task.title, task.goal, task.result?.summary ?? '']
+        .filter((part) => typeof part === 'string' && part.trim() !== '')
+        .join('\n\n');
+  return html(content.page(initialSource));
 }
 
 /**

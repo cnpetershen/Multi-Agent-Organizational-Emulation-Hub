@@ -14,6 +14,28 @@
       "title": "The console failed to render"
     }
   },
+  "requirementDiff": {
+    "title": "Compare saved requirements", "versions": "v{before} → v{after} · {count} changed sections",
+    "savedOnly": "Compares saved versions only. Unsaved edits and downstream task changes are not included.",
+    "noChanges": "No requirement content changed; confirmation status may differ.",
+    "before": "Earlier version", "after": "Selected version", "procedure": "Steps", "expected": "Expected", "method": "Method",
+    "manual": "Manual", "browser": "Browser (planned)", "blocking": "Blocking", "optional": "Optional", "answer": "Answer", "mitigation": "Mitigation",
+    "fields": { "title": "Title", "background": "Background", "audience": "Audience", "constraints": "Constraints", "inScope": "In scope", "outOfScope": "Out of scope", "deliverables": "Deliverables", "acceptance": "Acceptance checks", "capabilities": "Required capabilities", "risks": "Risks", "clarifications": "Clarifications", "gaps": "Gaps" }
+  },
+  "llmUsage": {
+    "title": "Model usage · current runtime",
+    "attempts": "Provider attempts", "failed": "Failed attempts", "input": "Reported input tokens", "output": "Reported output tokens",
+    "reported": "Reported for {reported} of {total} attempts",
+    "unavailable": "Usage data is unavailable for the current runtime.",
+    "mockNote": "Simulation mode: no real token usage is claimed.",
+    "liveNote": "Token totals only include values reported by the provider; failures or missing usage may still incur charges. No price is estimated.",
+    "scopeNote": "Since this company runtime started; retries count separately. Sandbox sessions and document translation are excluded. Restart or company switch resets these counters."
+  },
+  "modelMode": {
+    "mock": { "label": "Simulated reasoning", "detail": "The current runtime uses a mock model. Historical results may have a different origin." },
+    "live": { "label": "Live model configured", "detail": "This is the current configuration, not proof of a successful call or the origin of historical results." },
+    "unknown": { "label": "Model mode unknown", "detail": "The current model configuration could not be confirmed." }
+  },
   "foundry": {
     "eyebrow": "AI COMPANY PLATFORM",
     "title": "Create Your AI Company",
@@ -261,6 +283,12 @@
     "rejected": "Rejected — {title} records your decision"
   },
   "overview": {
+    "guide": {
+      "title": "Explore in three steps", "hint": "Move from people to work to delivery at your own pace",
+      "team": "Meet the team", "teamDetail": "Explore AI employees, roles and responsibilities",
+      "work": "Review tasks", "workDetail": "See assignments, progress and collaboration",
+      "delivery": "Review deliveries", "deliveryDetail": "Inspect submitted results and files"
+    },
     "eyebrow": "COMPANY HOME",
     "description": "See the people, work, and decisions moving through the company right now.",
     "startWork": "Start work",
@@ -823,6 +851,7 @@
       "empty": "This document has no previewable body."
     },
     "preview": {
+      "isolationPending": "Run preview is unavailable until isolated execution is ready. You can still view and download delivery files.",
       "panel": "Run preview",
       "hint": "This is the delivered project running on your machine, not a recording.",
       "sources": {
@@ -895,6 +924,7 @@
       "goToApprovals": "Go to Approvals",
       "goToRuntime": "Open Runtime",
       "view": "View deliverable",
+      "openStudio": "Open in Content Studio",
       "progress": "View progress",
       "newTask": "Create a new task",
       "optimize": "Optimize result",
@@ -1553,6 +1583,9 @@
     "artifactCount": "{count} artifacts",
     "confirmedBy": "plan confirmed by {name}",
     "gateOpen": "approval gate open",
+    "independentEvidenceNote": "This page does not provide independent automated test results. Review the report and delivery before deciding.",
+    "qaSelfReport": "Agent-reported QA verdict",
+    "qaVerdict": { "passed": "Reported as passed", "failed": "Reported as failed", "unknown": "Not reported" },
     "task": "Task",
     "attempt": "attempt {attempt}/{max}",
     "goal": "Goal",

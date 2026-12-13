@@ -88,6 +88,10 @@ describe('delivery routes', () => {
     expect(parseRoute('/results/%E0%A4%A')).toEqual({ kind: 'console' });
     expect(parseRoute('/results/%20')).toEqual({ kind: 'console' });
   });
+
+  it('builds a task-scoped Content Studio handoff URL', () => {
+    expect(`/api/studio?taskId=${encodeURIComponent('task 1/x')}`).toBe('/api/studio?taskId=task%201%2Fx');
+  });
 });
 
 describe('delivery states', () => {

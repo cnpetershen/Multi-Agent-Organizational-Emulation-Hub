@@ -234,20 +234,7 @@ function ProductStep({
   );
 }
 
-/**
- * The delivered project itself, running — the panel that makes a delivery checkable instead of
- * merely readable.
- *
- * It renders nothing for a delivery that is not a runnable web app (`available: false`) or one
- * the preview runtime does not know (`404`), so the page keeps its shape for every other kind of
- * delivery. It renders a single line when the preview could not be *read*, because silently
- * dropping the panel would look like the feature was never there.
- *
- * The `<iframe>` deliberately carries no `sandbox` attribute and `allow="fullscreen"`: the project
- * is served from its own local origin, and the delivered game only works if its own scripts run
- * and its canvas keeps keyboard focus. A sandbox that permits scripts *and* same-origin is no
- * sandbox at all, so the honest choice is to frame the operator's own project plainly.
- */
+/** Run preview stays unavailable until isolated execution has passed security checks. */
 function PreviewPanel({ taskId, control }: { taskId: string; control: ConsoleControl }) {
   const { t, tp } = useI18n();
   const preview = usePreview(taskId, control.refreshToken);
@@ -267,7 +254,11 @@ function PreviewPanel({ taskId, control }: { taskId: string; control: ConsoleCon
       </Panel>
     );
   }
-  if (!status.available) return null;
+  if (!status.available) return (
+    <Panel title={t('results.preview.panel')} className="result-preview">
+      <p className="preview-hint muted" role="status">{status.error}</p>
+    </Panel>
+  );
 
   const previewUrl = status.previewUrl;
   const running = status.state === 'running' && previewUrl !== null;
@@ -763,6 +754,9 @@ export function ResultsPage({ control, taskId }: { control: ConsoleControl; task
             {state.kind === 'completed' && (
               <>
                 <button type="button" className="primary" onClick={() => scrollTo('final-deliverable')}>{t('results.actions.view')}</button>
+                <a className="button" href={`/api/studio?taskId=${encodeURIComponent(task.taskId)}`} target="_blank" rel="noreferrer">
+                  {t('results.actions.openStudio')}
+                </a>
                 <button type="button" onClick={() => control.navigate('Tasks')}>{t('results.actions.newTask')}</button>
                 {task.result !== null && (
                   <button type="button" disabled={busy !== null} onClick={() => void optimize()}>

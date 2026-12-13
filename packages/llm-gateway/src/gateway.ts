@@ -1,5 +1,5 @@
 import type { ActorContext, Result } from '@maoeh/shared-types';
-import { recordLlmCall } from '@maoeh/observability';
+import { recordLlmCall, type LlmCallInput, type LlmCallRecord } from '@maoeh/observability';
 import type { CallBudget } from './budget.js';
 import type { LlmError, LlmErrorCode, LlmFailure } from './errors.js';
 import { llmFailure } from './errors.js';
@@ -31,6 +31,8 @@ export interface LlmGatewayOptions {
    */
   readonly maxAttempts?: number;
   readonly now?: () => number;
+  /** Optional per-gateway observation, invoked once for each actual provider attempt. */
+  readonly onAttempt?: (record: LlmCallRecord) => void;
 }
 
 export interface LlmGateway {
@@ -111,6 +113,10 @@ async function invokeProvider(
 export function createLlmGateway(options: LlmGatewayOptions): LlmGateway {
   const now = options.now ?? Date.now;
   const maxAttempts = Math.max(1, Math.floor(options.maxAttempts ?? 1));
+  const observe = (input: LlmCallInput): void => {
+    const record = recordLlmCall(input);
+    try { options.onAttempt?.(record); } catch { /* observation must not change inference */ }
+  };
 
   return {
     async generate(input): Promise<Result<LlmResponse, LlmError>> {
@@ -173,7 +179,7 @@ export function createLlmGateway(options: LlmGatewayOptions): LlmGateway {
         const latencyMs = Math.max(0, now() - startedAt);
 
         if (!outcome.ok) {
-          recordLlmCall({
+          observe({
             requestId: request.requestId,
             agentId: actorContext.employeeId,
             provider: provider.name,
@@ -194,7 +200,7 @@ export function createLlmGateway(options: LlmGatewayOptions): LlmGateway {
           latencyMs,
         };
 
-        recordLlmCall({
+        observe({
           requestId: request.requestId,
           agentId: actorContext.employeeId,
           provider: response.provider,

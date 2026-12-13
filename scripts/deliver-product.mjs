@@ -12,7 +12,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(path, init) {
   const response = await fetch(BASE + path, init);
   const text = await response.text();
-  if (!response.ok) throw new Error(`${path} -> HTTP ${response.status}: ${text.slice(0, 300)}`);
+  if (!response.ok) throw new Error(`API request failed: HTTP ${response.status}`);
   return text === '' ? null : JSON.parse(text);
 }
 
@@ -28,12 +28,12 @@ const command = {
   instruction: MANDATE,
 };
 
-const instructed = await json('/api/command', {
+await json('/api/command', {
   method: 'POST',
   headers: { 'content-type': 'application/json' },
   body: JSON.stringify(command),
 });
-console.log('instruct ->', instructed.status, instructed.failure ?? '');
+console.log('instruction submitted');
 
 let tasks = [];
 for (let attempt = 0; attempt < 120; attempt += 1) {
@@ -72,4 +72,4 @@ for (const record of records) {
 }
 
 writeFileSync(resolve('.tmp-diag/e2e/delivery.json'), JSON.stringify(report, null, 2), 'utf8');
-console.log(JSON.stringify(report, null, 2));
+console.log(`delivery exported: ${report.tasks.length} tasks, ${report.files.length} files`);

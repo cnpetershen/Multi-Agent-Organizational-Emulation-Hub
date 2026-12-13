@@ -14,6 +14,28 @@
       "title": "控制台渲染失败"
     }
   },
+  "requirementDiff": {
+    "title": "对比已保存需求", "versions": "v{before} → v{after} · {count} 处内容变化",
+    "savedOnly": "仅对比已保存版本，不包含未保存编辑或下游任务变化。",
+    "noChanges": "需求内容没有变化；确认状态可能不同。",
+    "before": "较早版本", "after": "所选版本", "procedure": "步骤", "expected": "预期", "method": "方式",
+    "manual": "人工", "browser": "浏览器（待执行）", "blocking": "阻塞", "optional": "非阻塞", "answer": "回答", "mitigation": "应对",
+    "fields": { "title": "标题", "background": "背景", "audience": "受众", "constraints": "约束", "inScope": "范围内", "outOfScope": "范围外", "deliverables": "交付物", "acceptance": "验收标准", "capabilities": "所需能力", "risks": "风险", "clarifications": "澄清问题", "gaps": "需求缺口" }
+  },
+  "llmUsage": {
+    "title": "模型用量 · 当前运行时",
+    "attempts": "模型调用尝试", "failed": "失败次数", "input": "已报告输入 Token", "output": "已报告输出 Token",
+    "reported": "{total} 次尝试中有 {reported} 次返回数据",
+    "unavailable": "当前运行时的用量数据暂不可用。",
+    "mockNote": "当前为模拟模式，不计为真实 Token 用量。",
+    "liveNote": "仅汇总服务商返回的 Token；失败或未返回用量的调用仍可能产生费用。此处不估算金额。",
+    "scopeNote": "统计当前公司运行时启动后的调用，重试分别计数；不含沙盘会话和文档翻译。重启或切换公司后重置。"
+  },
+  "modelMode": {
+    "mock": { "label": "模拟推理", "detail": "当前运行时使用模拟模型；历史结果的来源可能不同。" },
+    "live": { "label": "已配置真实模型", "detail": "这只表示当前配置，不代表调用成功，也不证明历史结果的来源。" },
+    "unknown": { "label": "模型模式未知", "detail": "无法确认当前模型配置。" }
+  },
   "foundry": {
     "eyebrow": "AI 公司平台",
     "title": "创建你的 AI 公司",
@@ -261,6 +283,12 @@
     "rejected": "已驳回 — {title} 已记录你的决定"
   },
   "overview": {
+    "guide": {
+      "title": "三步了解公司", "hint": "从组织、任务到交付，按自己的节奏浏览",
+      "team": "认识组织", "teamDetail": "了解 AI 员工、岗位与职责",
+      "work": "查看任务", "workDetail": "查看分工、进度与协作状态",
+      "delivery": "查看交付", "deliveryDetail": "查看已提交的成果和文件"
+    },
     "eyebrow": "公司主页",
     "description": "查看此刻正在公司中流动的人、工作与决策。",
     "startWork": "开始工作",
@@ -823,6 +851,7 @@
       "empty": "这份文档没有可预览的正文。"
     },
     "preview": {
+      "isolationPending": "运行预览暂不可用：隔离执行环境尚未完成。你仍可查看和下载交付文件。",
       "panel": "运行预览",
       "hint": "这里运行的是本次交付的真实项目，不是录屏或截图。",
       "sources": {
@@ -895,6 +924,7 @@
       "goToApprovals": "前往审批",
       "goToRuntime": "打开运行时",
       "view": "查看成果",
+      "openStudio": "交给内容工坊",
       "progress": "查看进度",
       "newTask": "创建新任务",
       "optimize": "优化成果",
@@ -1553,6 +1583,9 @@
     "artifactCount": "{count} 个交付物",
     "confirmedBy": "方案确认人 {name}",
     "gateOpen": "审批门已打开",
+    "independentEvidenceNote": "此页面未提供独立自动验收结果，请在决策前核对报告与交付物。",
+    "qaSelfReport": "Agent 自述的验收结论",
+    "qaVerdict": { "passed": "自述通过", "failed": "自述失败", "unknown": "未提供" },
     "task": "任务",
     "attempt": "第 {attempt}/{max} 次尝试",
     "goal": "目标",

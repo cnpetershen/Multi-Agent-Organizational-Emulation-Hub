@@ -844,10 +844,7 @@ const server = createServer((request, response) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log('score service for ${product}');
-  console.log('client:  http://' + HOST + ':' + PORT + '/');
-  console.log('api:     http://' + HOST + ':' + PORT + '/api/scores');
-  console.log('storage: ' + DB_PATH);
+  console.log('score service started');
   console.log('press Ctrl+C to stop');
 });
 `;

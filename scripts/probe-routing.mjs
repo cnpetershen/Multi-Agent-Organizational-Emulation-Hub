@@ -69,17 +69,17 @@ const payload = {
 
 const out = planFor(payload);
 console.log('=== brief plan ===');
-for (const step of out.plan.steps) console.log(step.action, JSON.stringify(step.args));
+console.log(`steps: ${out.plan.steps.length}`);
 
 const caps = out.plan.steps[0].args.capabilities;
-console.log('\ncapabilities requested:', JSON.stringify(caps));
+console.log(`\ncapabilities requested: ${caps.length}`);
 
 for (const [label, organization] of [['LAB (full roster)', org], ['STARTER (CEO only)', starter]]) {
   const assignments = resolveCapabilityAssignments(organization, caps, { excludeSeatIds: ['ceo'] });
   const staffed = new Set(organization.employees.map((e) => String(e.positionId)));
   console.log(`\n${label}: plan = ${assignments.length === 0 ? 'NO WORKFLOW (no staffed seat declares any requested capability)' : ''}`);
   for (const a of assignments) {
-    console.log(`  ${a.capability} -> ${a.positionId} ${staffed.has(String(a.positionId)) ? '(STAFFED, will execute)' : '(VACANT)'}${a.escalated ? ` escalated from ${a.matchedPositionId}` : ''}`);
+    console.log(`  assignment: ${staffed.has(String(a.positionId)) ? 'staffed' : 'vacant'}${a.escalated ? ' escalated' : ''}`);
   }
 }
 

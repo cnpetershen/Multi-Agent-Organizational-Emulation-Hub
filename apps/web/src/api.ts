@@ -372,6 +372,32 @@ export interface LlmView {
   readonly provider: string | null;
   readonly mode: 'mock' | 'live' | null;
   readonly model: string | null;
+  readonly usage: LlmUsageView | null;
+}
+
+export interface LlmUsageView {
+  readonly scope: 'current-runtime';
+  readonly attempts: number;
+  readonly failedAttempts: number;
+  readonly inputTokens: number;
+  readonly outputTokens: number;
+  readonly inputReportedAttempts: number;
+  readonly outputReportedAttempts: number;
+}
+
+function parseLlmUsage(value: unknown): LlmUsageView | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
+  const usage = value as Record<string, unknown>;
+  const names = ['attempts', 'failedAttempts', 'inputTokens', 'outputTokens', 'inputReportedAttempts', 'outputReportedAttempts'] as const;
+  if (usage['scope'] !== 'current-runtime' || names.some((key) =>
+    typeof usage[key] !== 'number' || !Number.isSafeInteger(usage[key]) || (usage[key] as number) < 0)) return null;
+  const attempts = usage['attempts'] as number;
+  const failedAttempts = usage['failedAttempts'] as number;
+  const inputReportedAttempts = usage['inputReportedAttempts'] as number;
+  const outputReportedAttempts = usage['outputReportedAttempts'] as number;
+  if (failedAttempts > attempts || inputReportedAttempts > attempts || outputReportedAttempts > attempts) return null;
+  return { scope: 'current-runtime', attempts, failedAttempts, inputTokens: usage['inputTokens'] as number,
+    outputTokens: usage['outputTokens'] as number, inputReportedAttempts, outputReportedAttempts };
 }
 
 /** Parse `/api/llm` defensively: callCount is the only field the Network metrics require. */
@@ -383,6 +409,7 @@ export function parseLlm(value: unknown): LlmView {
     provider: optionalString(root['provider']),
     mode: mode === 'mock' || mode === 'live' ? mode : null,
     model: optionalString(root['model']),
+    usage: parseLlmUsage(root['usage']),
   };
 }
 

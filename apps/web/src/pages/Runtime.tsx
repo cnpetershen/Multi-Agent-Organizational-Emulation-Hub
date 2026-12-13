@@ -5,6 +5,7 @@ import { AgentAvatar, avatarStatusOf, Empty, EventLine, Panel, StatusPill, Submi
 import { agentState, agentStateLabel, employeeName, isOpenApproval, positionTitle, stepProgress, taskById } from '../derive';
 import { useJson } from '../hooks';
 import { useI18n, type I18n } from '../i18n';
+import { LlmUsagePanel } from '../components/LlmUsagePanel';
 import '../runtime.css';
 
 /**
@@ -262,6 +263,8 @@ export function RuntimePage({ control }: { control: ConsoleControl }) {
           </span>
         </div>
       </section>
+
+      <LlmUsagePanel key={control.companyId} refreshToken={control.refreshToken} />
 
       <div className="runtime-columns">
         <Panel

@@ -59,6 +59,9 @@ importers:
       '@maoeh/llm-gateway':
         specifier: workspace:*
         version: link:../../packages/llm-gateway
+      '@maoeh/observability':
+        specifier: workspace:*
+        version: link:../../packages/observability
       '@maoeh/organization-control':
         specifier: workspace:*
         version: link:../../packages/organization-control

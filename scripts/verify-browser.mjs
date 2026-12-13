@@ -314,7 +314,6 @@ try {
   };
   report.downloads.push(...afterFiles.map((name) => join(downloadsDir, name)));
   report.screenshots.push(await cdp.shot('04-content-studio'));
-  if (exported !== null) writeFileSync(join(runDir, 'content-assets.json'), JSON.stringify(exported, null, 2), 'utf8');
 
   // ── 5. Legacy entry: still served, still linked? ─────────────────────────────────────────
   const legacy = await fetch(`${BASE}/sandbox.html`);
@@ -337,31 +336,23 @@ try {
     legacyNotLinked: resultsCheck.legacyLinks === 0,
   };
   report.verdict = verdict;
-  writeFileSync(join(runDir, 'report.json'), JSON.stringify(report, null, 2), 'utf8');
+  writeFileSync(join(runDir, 'report.json'), JSON.stringify({ verdict }, null, 2), 'utf8');
 
-  log(`results page: ${JSON.stringify(resultsCheck)}`);
-  log(`sandbox: roles=${String(sandbox.roles.length)} turns=${String(sandbox.turns.length)} total=${String(sandbox.total)} cited=${String(sandbox.cited)}/${String(sandbox.dimensions.length)} provenance=${sandbox.provenance}`);
-  log(`sandbox turns: ${sandbox.turns.map((turn) => `${turn.role}:${turn.head}`).join(' | ')}`);
-  log(`history reopen: ${JSON.stringify(report.checks.sandboxHistory)}`);
-  log(`studio: ${JSON.stringify(report.checks.studio)}`);
-  log(`legacy /sandbox.html: ${JSON.stringify(report.checks.legacySandbox)}`);
   log(`verdict: ${JSON.stringify(verdict)}`);
-  log(`evidence: ${runDir}`);
   process.exitCode = Object.values(verdict).every((value) => value === true) ? 0 : 2;
-} catch (error) {
-  report.error = String(error?.stack ?? error);
+} catch {
+  report.error = 'Browser verification failed';
   // A failed run still has to say what was on screen; a stack trace alone is not evidence.
   try {
     if (cdp !== undefined) {
       report.failure = {
         url: await cdp.evaluate('location.href'),
-        text: await cdp.evaluate('document.body.innerText.slice(0, 1200)'),
       };
       report.screenshots.push(await cdp.shot('99-failure'));
     }
   } catch { /* the browser may already be gone */ }
-  writeFileSync(join(runDir, 'report.json'), JSON.stringify(report, null, 2), 'utf8');
-  log(`FAILED: ${error instanceof Error ? error.message : String(error)}`);
+  writeFileSync(join(runDir, 'report.json'), JSON.stringify({ error: 'Browser verification failed' }, null, 2), 'utf8');
+  log('FAILED: browser verification did not complete');
   process.exitCode = 1;
 } finally {
   if (cdp !== undefined) cdp.close();

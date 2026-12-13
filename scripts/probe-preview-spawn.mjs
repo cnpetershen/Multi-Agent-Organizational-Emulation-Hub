@@ -3,6 +3,10 @@
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 
+// This legacy probe starts a delivered program on the host and must not run.
+console.error('Preview spawn probe is disabled until isolated execution is available.');
+process.exit(1);
+
 const ROOT = 'deliverables/ss-tetris';
 const PORT = 18123;
 

@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { safeLog } from '@maoeh/observability';
 
 export * from './api-adapter.js';
 export * from './composition.js';
@@ -18,5 +19,5 @@ const entryPoint = process.argv[1];
 if (entryPoint !== undefined && resolve(entryPoint) === resolve(fileURLToPath(import.meta.url))) {
   const { startApiServer } = await import('./composition.js');
   const server = await startApiServer();
-  console.log(`[api] listening on http://localhost:${String(server.port)}`);
+  safeLog('api.listening', { port: server.port });
 }

@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "turbo run build",
+    "check:environment": "node scripts/doctor.mjs",
     "dev": "turbo watch build dev",
     "lint": "eslint .",
     "typecheck": "turbo run typecheck",

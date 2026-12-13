@@ -31,7 +31,7 @@ const kernelControlSources = sourcesOf(kernelControlRoot);
 const combined = controlSources.map((entry) => entry.source).join('\n');
 const kernelCombined = kernelControlSources.map((entry) => entry.source).join('\n');
 
-const registryText = readFileSync(join(root, 'docs/architecture/package-registry.md'), 'utf8');
+const registryText = readFileSync(join(root, 'docs/architecture/package-registry.md'), 'utf8').replace(/\r\n/g, '\n');
 
 describe('M1.0 architecture boundary: Organization Control Plane (ADR-013)', () => {
   it('scans non-empty sources (guard never idles)', () => {

@@ -29,6 +29,7 @@ import { hiringRequests } from '../hiring';
 import { HiringRequestCard } from '../hiring-views';
 import { useI18n, type MessageKey } from '../i18n';
 import { overviewWorkStatus, statusLabel, taskStatus } from '../status';
+import { OverviewGuide } from '../components/OverviewGuide';
 
 /**
  * How long the console keeps stepping a held runtime while waiting for the Chief Officer to
@@ -223,6 +224,7 @@ export function OverviewPage({ control }: { control: ConsoleControl }) {
   const status = control.held ? t('overview.status.held') : simulation.paused ? t('overview.status.paused') : t('overview.status.normal');
   return <div className="stack">
     <PageIntro eyebrow={t('overview.eyebrow')} title={snapshot.company.name} description={t('overview.description')} actions={<button type="button" className="primary" onClick={() => document.getElementById('start-work')?.scrollIntoView({ behavior: 'smooth' })}>{t('overview.startWork')}</button>} />
+    <OverviewGuide navigate={control.navigate} />
     <section className="overview-hero"><div><span className="live-label"><i />{status}</span><h3>{activeWorkflows.length > 0 ? tp('overview.workInMotion', activeWorkflows.length) : t('overview.ready')}</h3><p>{t('overview.heroMeta', { tick: simulation.tick, simTime: simulation.simTime, queue: simulation.queueDepth })}</p></div><div className="hero-people">{agentRows.slice(0, 5).map((agent) => <AgentAvatar key={readString(agent['employeeId'])} name={readString(agent['name'], t('common.agentFallback'))} positionId={readString(agent['positionId'], '')} positionTitle={readString(agent['position'], '')} status={avatarStatusOf(readString(agent['stateKind'], 'idle'))} />)}{agentRows.length > 5 && <span className="avatar-more">+{String(agentRows.length - 5)}</span>}</div></section>
     <div className="stat-grid"><StatCard label={t('overview.stat.agents')} value={snapshot.agents.length} detail={t('overview.stat.agentsDetail', { count: workingAgents.length })} tone="green" /><StatCard label={t('overview.stat.activeWork')} value={activeTasks.length} detail={t('overview.stat.activeWorkDetail', { count: snapshot.tasks.length })} tone="blue" /><StatCard label={t('overview.stat.workflows')} value={activeWorkflows.length} detail={t('overview.stat.workflowsDetail', { count: workflowRows.length })} /><StatCard label={t('overview.stat.waiting')} value={openGates} detail={openGates > 0 ? t('overview.stat.approvalRequired') : t('overview.stat.noDecisions')} tone={openGates > 0 ? 'amber' : 'green'} /></div>
     <Panel title={t('overview.brief.panel')} actions={<span className="muted">{t('overview.brief.hint')}</span>}><div id="start-work" className="form-grid brief-form">
