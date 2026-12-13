@@ -484,11 +484,6 @@ export async function startApiServer(
   // An explicit event log path (tests, e2e, CI) means "this run is isolated", so the ownership
   // record is isolated with it; the default boot owns the real file beside the event logs.
   const ownership = createOwnershipStore({ path: resolveOwnershipStorePath(options.eventLogPath) });
-  const contentStudioStore = createContentStudioStore({
-    path: options.contentStudioPath === undefined
-      ? join(defaultStateDir(), 'content-studio.json')
-      : options.contentStudioPath,
-  });
   /**
    * M1.9: the console confirms generated plans on the canvas by default. Headless harnesses
    * (the e2e scripts, a CI boot) may opt out with `MAOEH_REQUIRE_PLAN_CONFIRMATION=0` and keep
@@ -503,6 +498,21 @@ export async function startApiServer(
     ownership,
   };
   let runtime = await createComposedRuntime(runtimeOptions);
+  const contentStores = new Map<string, ReturnType<typeof createContentStudioStore>>();
+  const contentStoreFor = (): ReturnType<typeof createContentStudioStore> => {
+    const companyId = String(runtime.organizationId);
+    const existing = contentStores.get(companyId);
+    if (existing !== undefined) return existing;
+    const configured = options.contentStudioPath;
+    const path = configured === null
+      ? null
+      : configured === undefined
+        ? join(defaultStateDir(), 'content-studio', `${companyId}.json`)
+        : join(dirname(configured), 'content-studio', `${companyId}.json`);
+    const store = createContentStudioStore({ path });
+    contentStores.set(companyId, store);
+    return store;
+  };
   const tickOptions = options.tick ?? {};
   let driver = startTickDriver(runtime.simulation, tickOptions);
   describeRuntime(runtime);
@@ -577,11 +587,11 @@ export async function startApiServer(
   const forwardedContent: ContentStudioApi = {
     page: (initialSource) => currentContent().page(initialSource),
     generate: (input: ContentStudioInput) => currentContent().generate(input),
-    save: (result) => contentStudioStore.save(result),
-    list: (limit) => contentStudioStore.list(limit),
-    update: (id, assets) => contentStudioStore.update(id, assets),
+    save: (result) => contentStoreFor().save(result),
+    list: (limit) => contentStoreFor().list(limit),
+    update: (id, assets) => contentStoreFor().update(id, assets),
     review: (id, platform, decision, reviewer, note) =>
-      contentStudioStore.review(id, platform as ContentPlatform, decision, reviewer, note),
+      contentStoreFor().review(id, platform as ContentPlatform, decision, reviewer, note),
     canReview: (reviewer) => {
       const employee = runtime.simulation.organization.employees.find((entry) => String(entry.id) === reviewer);
       if (employee === undefined) return false;
