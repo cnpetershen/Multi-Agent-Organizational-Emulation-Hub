@@ -2,6 +2,7 @@ import type {
   CorrelationId,
   EmployeeId,
   OrgEvent,
+  PlanSupportedAction,
   PositionId,
   Result,
   SimTime,
@@ -46,7 +47,7 @@ export const PLAN_ACTION_BINDINGS: Readonly<Record<string, string>> = Object.fre
   UpdatePresence: 'runtime.presenceChanged',
   RecommendHire: 'agents.create',
   Reflect: 'noop',
-});
+} satisfies Record<PlanSupportedAction, string>);
 
 export interface KernelPlanExecutorDeps {
   readonly tasks: TaskService;

@@ -145,6 +145,16 @@ export const ACTIONS = [
 
 export type Action = (typeof ACTIONS)[number];
 
+/** Actions recognized by the kernel plan executor; execution still requires authorization. */
+export const PLAN_SUPPORTED_ACTIONS = [
+  'CreateProposal', 'DispatchWork', 'ProduceArtifact', 'AcceptTask', 'StartTask',
+  'ProgressReport', 'SubmitReport', 'CompleteTask', 'RejectTask', 'BlockTask',
+  'CastVote', 'ApproveStep', 'RejectStep', 'SendMessage', 'RequestCollaboration',
+  'HandoffTask', 'AcceptHandoff', 'DeclineHandoff', 'UpdatePresence', 'RecommendHire', 'Reflect',
+] as const satisfies readonly Action[];
+
+export type PlanSupportedAction = (typeof PLAN_SUPPORTED_ACTIONS)[number];
+
 export const CONTROL_ACTIONS = [
   'ControlSimulation',
   'ControlAgent',
