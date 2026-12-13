@@ -35,8 +35,12 @@
 
 ```bash
 node scripts/compare-experiments.mjs path/to/study.json > report.json
+# 生成离线静态报告；同样不会执行交付物
+node scripts/render-experiment-report.mjs path/to/study.json > report.html
 ```
 
 输出按模式、provider 和模型分组；每组只汇总任务、重复序号、评分规则及预算一致且三组齐全的试次。缺组、预算不一致或评分规则不一致会列在 `excludedTrials` 中。每组显示运行状态数量、评分覆盖、条件通过数、平均耗时的覆盖数及已报告 Token 的覆盖数；全部缺失时为 `null`。
 
 比较结果只反映已配对记录，不能代表全部任务或证明多 Agent 一定优于单 Agent。实验者需要审查原始证据、披露缺失及排除的试次，并在答辩材料中区分模拟结果与真实模型结果。
+
+静态 HTML 不加载外部资源，报告本身不包含脚本；模型名称等输入会转义显示。请将报告按实际来源标注，分享前仍需人工检查数据和隐私。
