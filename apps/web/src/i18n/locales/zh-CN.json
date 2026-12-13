@@ -14,6 +14,14 @@
       "title": "控制台渲染失败"
     }
   },
+  "requirementDiff": {
+    "title": "对比已保存需求", "versions": "v{before} → v{after} · {count} 处内容变化",
+    "savedOnly": "仅对比已保存版本，不包含未保存编辑或下游任务变化。",
+    "noChanges": "需求内容没有变化；确认状态可能不同。",
+    "before": "较早版本", "after": "所选版本", "procedure": "步骤", "expected": "预期", "method": "方式",
+    "manual": "人工", "browser": "浏览器（待执行）", "blocking": "阻塞", "optional": "非阻塞", "answer": "回答", "mitigation": "应对",
+    "fields": { "title": "标题", "background": "背景", "audience": "受众", "constraints": "约束", "inScope": "范围内", "outOfScope": "范围外", "deliverables": "交付物", "acceptance": "验收标准", "capabilities": "所需能力", "risks": "风险", "clarifications": "澄清问题", "gaps": "需求缺口" }
+  },
   "llmUsage": {
     "title": "模型用量 · 当前运行时",
     "attempts": "模型调用尝试", "failed": "失败次数", "input": "已报告输入 Token", "output": "已报告输出 Token",

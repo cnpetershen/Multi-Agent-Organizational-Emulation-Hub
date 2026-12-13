@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { messageOf, readString, requestJson, type Row } from '../api';
 import { Empty, PageIntro, Panel, StatCard, StatusPill } from '../components';
 import { AcceptanceChecksEditor } from '../components/AcceptanceChecksEditor';
+import { RequirementVersionDiff } from '../components/RequirementVersionDiff';
+import { previousRequirementVersion } from '../requirement-diff';
 import type { ConsoleControl } from '../control';
 import { useI18n, type MessageKey } from '../i18n';
 import {
@@ -153,6 +155,7 @@ export function PlanningPage({ control }: { control: ConsoleControl }) {
   }, [record, selectedVersion]);
 
   const editable = record !== null && plan !== null && plan.version === record.currentVersion;
+  const previousPlan = record === null || plan === null ? null : previousRequirementVersion(record.versions, plan);
   const dirty =
     plan !== null &&
     (JSON.stringify(form) !== JSON.stringify(formOf(plan)) ||
@@ -533,6 +536,7 @@ export function PlanningPage({ control }: { control: ConsoleControl }) {
                 </div>
               )}
 
+              {previousPlan !== null && <RequirementVersionDiff before={previousPlan} after={plan} />}
               <div className="planning-versionbar">
                 <label>
                   <span>{t('planning.plan.versions')}</span>
