@@ -18,6 +18,7 @@ import { contentStudioPage } from './content-studio-page.js';
 import { createSandboxService } from './sandbox-session.js';
 import { sandboxPage } from './sandbox-page.js';
 import { deterministicCognitionText } from './deterministic-cognition.js';
+import { createLlmUsageMeter } from './llm-usage.js';
 import { createOwnershipStore, type CreateCompanyInput, type OwnershipResult, type OwnershipStore } from './ownership-store.js';
 import { createPlanningService } from './planning-service.js';
 import { createPlanningStore } from './planning-store.js';
@@ -376,9 +377,11 @@ export async function createComposedRuntime(options: ComposedRuntimeOptions = {}
     );
   }
   const llmProviderConfig = llmConfig.value.providers[0];
+  const usage = createLlmUsageMeter();
   const assembled = createLlmGatewayFromConfig(llmConfig.value, {
     createMockProvider: () => provider,
     now: () => 1,
+    onAttempt: usage.record,
   });
   if (!assembled.ok) {
     throw new Error(
@@ -437,6 +440,7 @@ export async function createComposedRuntime(options: ComposedRuntimeOptions = {}
         callCount: llmConfig.value.mode === 'mock' ? provider.callCount : liveCallCount,
         provider: llmConfig.value.defaultProvider,
         mode: llmConfig.value.mode,
+        usage: usage.snapshot(),
         ...(llmProviderConfig === undefined ? {} : { model: llmProviderConfig.model }),
       }),
       content: {

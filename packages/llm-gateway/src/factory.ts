@@ -1,4 +1,5 @@
 import type { Result } from '@maoeh/shared-types';
+import type { LlmCallRecord } from '@maoeh/observability';
 import type { LlmConfigError, LlmConfigIssue, LlmGatewayConfig, LlmProviderConfig } from './config.js';
 import type { LlmGateway } from './gateway.js';
 import { createLlmGateway } from './gateway.js';
@@ -18,6 +19,7 @@ export interface LlmGatewayFromConfigDeps {
    * deterministic timestamps it had before configuration existed.
    */
   readonly now?: () => number;
+  readonly onAttempt?: (record: LlmCallRecord) => void;
 }
 
 /** `null` means "this kind is not something we can build", never "fall back to the mock". */
@@ -86,6 +88,7 @@ export function createLlmGatewayFromConfig(
       ...(defaultConfig === undefined ? {} : { timeoutMs: defaultConfig.timeoutMs }),
       maxAttempts: pConfig.maxAttempts,
       ...(pDeps.now === undefined ? {} : { now: pDeps.now }),
+      ...(pDeps.onAttempt === undefined ? {} : { onAttempt: pDeps.onAttempt }),
     }),
   };
 }

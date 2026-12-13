@@ -17,6 +17,7 @@ import { PreviewUnavailableError, UnknownPreviewTaskError, type PreviewStatus } 
 import { TranslationError, type TranslationInput } from './translation.js';
 import type { CreateCompanyInput, OwnershipResult } from './ownership-store.js';
 import { PlanningError, type PlanningService } from './planning-service.js';
+import type { LlmUsageSummary } from './llm-usage.js';
 
 export interface LlmObservation {
   readonly callCount: number;
@@ -24,6 +25,7 @@ export interface LlmObservation {
   /** Which substrate is answering: the deterministic mock, or a live provider. */
   readonly mode?: 'mock' | 'live';
   readonly model?: string;
+  readonly usage?: LlmUsageSummary;
 }
 /**
  * M1.5 · company ownership, the non-login kind.

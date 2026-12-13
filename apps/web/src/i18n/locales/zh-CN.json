@@ -14,6 +14,15 @@
       "title": "控制台渲染失败"
     }
   },
+  "llmUsage": {
+    "title": "模型用量 · 当前运行时",
+    "attempts": "模型调用尝试", "failed": "失败次数", "input": "已报告输入 Token", "output": "已报告输出 Token",
+    "reported": "{total} 次尝试中有 {reported} 次返回数据",
+    "unavailable": "当前运行时的用量数据暂不可用。",
+    "mockNote": "当前为模拟模式，不计为真实 Token 用量。",
+    "liveNote": "仅汇总服务商返回的 Token；失败或未返回用量的调用仍可能产生费用。此处不估算金额。",
+    "scopeNote": "统计当前公司运行时启动后的调用，重试分别计数；不含沙盘会话和文档翻译。重启或切换公司后重置。"
+  },
   "modelMode": {
     "mock": { "label": "模拟推理", "detail": "当前运行时使用模拟模型；历史结果的来源可能不同。" },
     "live": { "label": "已配置真实模型", "detail": "这只表示当前配置，不代表调用成功，也不证明历史结果的来源。" },

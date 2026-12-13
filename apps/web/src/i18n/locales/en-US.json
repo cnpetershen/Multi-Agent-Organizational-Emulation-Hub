@@ -14,6 +14,15 @@
       "title": "The console failed to render"
     }
   },
+  "llmUsage": {
+    "title": "Model usage · current runtime",
+    "attempts": "Provider attempts", "failed": "Failed attempts", "input": "Reported input tokens", "output": "Reported output tokens",
+    "reported": "Reported for {reported} of {total} attempts",
+    "unavailable": "Usage data is unavailable for the current runtime.",
+    "mockNote": "Simulation mode: no real token usage is claimed.",
+    "liveNote": "Token totals only include values reported by the provider; failures or missing usage may still incur charges. No price is estimated.",
+    "scopeNote": "Since this company runtime started; retries count separately. Sandbox sessions and document translation are excluded. Restart or company switch resets these counters."
+  },
   "modelMode": {
     "mock": { "label": "Simulated reasoning", "detail": "The current runtime uses a mock model. Historical results may have a different origin." },
     "live": { "label": "Live model configured", "detail": "This is the current configuration, not proof of a successful call or the origin of historical results." },
