@@ -19,7 +19,8 @@
     "test:integration": "vitest run tests/integration --passWithNoTests",
     "test:e2e": "node tests/e2e/console-loop.mjs",
     "test:e2e:brief": "node tests/e2e/work-brief.mjs",
-    "test:e2e:create": "node tests/e2e/create-company-smoke.mjs"
+    "test:e2e:create": "node tests/e2e/create-company-smoke.mjs",
+    "test:e2e:report": "node scripts/run-browser-e2e.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

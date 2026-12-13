@@ -25,7 +25,7 @@ import { enterConsole } from './gate.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const API_PORT = 3199;
 const CDP_PORT = 9444;
-const ARTIFACTS = path.join(ROOT, 'tests', 'e2e', 'artifacts');
+const ARTIFACTS = process.env['MAOEH_E2E_ARTIFACTS'] ?? path.join(ROOT, 'tests', 'e2e', 'artifacts');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -270,7 +270,30 @@ const INSTALL_ERROR_WATCH = `
 })()`;
 
 /** The eleven destinations every operator page must render from the real snapshot. */
-const PAGES = ['Overview', 'Network', 'Agents', 'Deliverables', 'Tasks', 'Workflows', 'Canvas', 'Approvals', 'Communications', 'Runtime', 'Events'];
+const PAGES = ['Overview', 'Network', 'Agents', 'Planning', 'Deliverables', 'Tasks', 'Workflows', 'Canvas', 'Approvals', 'DeliveryApproval', 'Promotion', 'Publication', 'Theater', 'Communications', 'Events', 'Runtime'];
+const PAGE_HEADINGS = {
+  Overview: 'Overview',
+  Network: 'Network',
+  Agents: 'Agents',
+  Planning: 'Planning Studio',
+  Deliverables: 'Deliverables',
+  Tasks: 'Tasks',
+  Workflows: 'Workflows',
+  Canvas: 'Canvas',
+  Approvals: 'Approvals',
+  DeliveryApproval: 'Delivery Approval',
+  Promotion: 'Promotion',
+  Publication: 'Publication',
+  Theater: 'Collaboration Theater',
+  Communications: 'Communications',
+  Events: 'Events',
+  Runtime: 'Runtime',
+};
+const PAGE_NAV_LABELS = {
+  ...PAGE_HEADINGS,
+  DeliveryApproval: 'Delivery Approval',
+  Theater: 'Collaboration Theater',
+};
 
 const FILL = `
 (() => {
@@ -338,7 +361,12 @@ const CLICK_STEP_ONCE = `
 
 const NAVIGATE = (page) => `
 (() => {
-  const button = [...document.querySelectorAll('nav button')].find((b) => b.textContent.trim() === ${JSON.stringify(page)});
+  const button = [...document.querySelectorAll('nav button')].find((candidate) =>
+    candidate.textContent.trim() === ${JSON.stringify(page)} ||
+    candidate.getAttribute('aria-label') === ${JSON.stringify(page)} ||
+    candidate.getAttribute('title') === ${JSON.stringify(page)} ||
+    candidate.getAttribute('aria-label') === ${JSON.stringify(PAGE_NAV_LABELS[page])} ||
+    candidate.getAttribute('title') === ${JSON.stringify(PAGE_NAV_LABELS[page])});
   if (!button) return false;
   button.click();
   return true;
@@ -518,8 +546,8 @@ async function main() {
     log(`[1b] company gate screenshot: ${gateShot}`);
     await enterConsole(cdp);
     await cdp.waitFor(
-      `document.querySelector('h1')?.textContent === 'Overview' && document.querySelectorAll('nav button').length === 11`,
-      'the console shell with its eleven nav destinations',
+      `document.querySelector('h1')?.textContent === 'Overview' && document.querySelectorAll('nav button').length >= 16`,
+      'the console shell with its navigation destinations',
     );
     // Prove the watcher is really installed (installed before the document loads) and that it
     // records —otherwise the "no console.error" assertions below would pass vacuously.
@@ -776,10 +804,12 @@ async function main() {
       // snapshot must fill.
       const panelSelector = page === 'Network'
         ? '.network-deck'
-        : page === 'Canvas' ? '.canvas-board' : '.panel';
+        : page === 'Canvas' ? '.canvas-board'
+          : page === 'Theater' ? '.theater-page'
+            : '.panel';
       check(await cdp.evaluate(NAVIGATE(page)), `${page} nav button must be clickable`);
       await cdp.waitFor(
-        `document.querySelector('h1')?.textContent === ${JSON.stringify(page)}`,
+        `document.querySelector('h1')?.textContent === ${JSON.stringify(PAGE_HEADINGS[page])}`,
         `${page} heading`,
         30_000,
       );
@@ -802,7 +832,7 @@ async function main() {
           })`,
         ),
       );
-      check(state.heading === page, `${page} heading drifted to ${String(state.heading)}`);
+      check(state.heading === PAGE_HEADINGS[page], `${page} heading drifted to ${String(state.heading)}`);
       check(state.failure === null, `${page} shows a load failure: ${String(state.failure)}`);
       check(state.boundary === null, `${page} hit the ErrorBoundary: ${String(state.boundary)}`);
       check(Array.isArray(state.errors) && state.errors.length === 0, `${page} logged: ${String(state.errors)}`);
