@@ -105,8 +105,8 @@ function main() {
     if (statSync(path).size > 4 * 1024 * 1024) throw new Error('Study file exceeds 4 MiB');
     const study = JSON.parse(readFileSync(path, 'utf8'));
     console.log(JSON.stringify(compareStudy(study), null, 2));
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : 'Unable to read study');
+  } catch {
+    console.error('Unable to read or compare study');
     process.exitCode = 1;
   }
 }

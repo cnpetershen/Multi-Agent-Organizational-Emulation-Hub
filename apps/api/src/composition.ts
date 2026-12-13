@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadAgentDefinitions, type AgentDefinitionSourceReader } from '@maoeh/agent-definition';
 import { createCognitionExecutor, loadCognitionProfiles, type CognitionSourceReader } from '@maoeh/agent-cognition';
+import { safeLog } from '@maoeh/observability';
 import { createFileEventStore, type FileEventStore } from '@maoeh/event-store';
 import { createLlmGatewayFromConfig, createMockLlmProvider, loadLlmGatewayConfig, type LlmGateway } from '@maoeh/llm-gateway';
 import { createSimulation, createKernelControlPlane, recoverControlPlane, startTickDriver, type Simulation, type TickDriver, type TickDriverOptions } from '@maoeh/kernel';
@@ -583,10 +584,10 @@ export async function startApiServer(
       sandboxRuntime = createComposedRuntime({
         eventLogPath: join(sandboxStateDir, 'events.jsonl'),
         requirePlanConfirmation: false,
-      }).catch((error: unknown) => {
+      }).catch(() => {
         // An unwritable state directory must not take the workbench down; the session still runs,
         // it just does not survive a restart — and the failure is announced.
-        console.warn(`[sandbox] falling back to an in-memory session log: ${String(error)}`);
+        safeLog('api.sandbox.persistence_failed');
         return createComposedRuntime({ eventLogPath: null, requirePlanConfirmation: false });
       });
     }
@@ -738,12 +739,9 @@ export async function startApiServer(
 function describeRuntime(runtime: ComposedRuntime): void {
   const recovered = runtime.simulation.recovery;
   const employees = runtime.simulation.organization.employees.length;
-  const company = runtime.simulation.organization.company.name;
-  console.log(
-    runtime.eventLogPath === null
-      ? runtime.eventLogFailure === null
-        ? `[api] company: ${company} — event log: in-memory (nothing survives a restart)`
-        : `[api] company: ${company} — event log: in-memory — could not open ${runtime.eventLogFailure}`
-      : `[api] company: ${company} — event log: ${runtime.eventLogPath} (recovered ${String(recovered.eventCount)} events, ${String(employees)} employees)`,
-  );
+  if (runtime.eventLogPath !== null) {
+    safeLog('api.runtime.persistent', { events: recovered.eventCount, employees });
+  } else {
+    safeLog(runtime.eventLogFailure === null ? 'api.runtime.memory' : 'api.runtime.persistence_failed');
+  }
 }

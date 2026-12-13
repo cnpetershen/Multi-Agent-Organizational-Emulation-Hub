@@ -32,6 +32,11 @@ import process from 'node:process';
 import vm from 'node:vm';
 import { deflateSync } from 'node:zlib';
 
+// This legacy verifier starts delivered programs on the host. Keep it disabled until an
+// independently verified isolated execution backend is available.
+console.error('Preview verification is disabled until isolated execution is available.');
+process.exit(1);
+
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, '.tmp-diag', 'e2e');
 const MANDATE = '开发一个俄罗斯方块程序\n前端Web SPA 后端用python，后端用来记录每次排名和得分';

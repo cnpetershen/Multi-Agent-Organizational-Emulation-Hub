@@ -264,7 +264,8 @@ try {
       deliverablePackages: document.querySelectorAll('.project-card').length,
     };
   })()`);
-  process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
+  void summary;
+  process.stdout.write('UI snapshot captured\n');
   process.stdout.write(`wrote ${OUT}\n`);
 
   const action = process.env['ACTION'];
@@ -280,13 +281,10 @@ try {
     })()`);
     if (!opened) throw new Error('could not open the 一鱼多吃 project');
     await waitFor(cdp, `location.pathname === '/results/task-32'`, 'the implementation delivery page');
-    process.stdout.write(`project opens ${await cdp.evaluate('location.pathname')}\n`);
+    process.stdout.write('project opened\n');
     await waitFor(cdp, `document.querySelector('.result-preview iframe') !== null`, 'the live preview iframe', 30_000);
     await sleep(2500);
-    process.stdout.write(`preview iframe: ${JSON.stringify(await cdp.evaluate(`(() => {
-      const frame = document.querySelector('.result-preview iframe');
-      return { src: frame?.getAttribute('src') ?? null, pageHost: location.hostname };
-    })()`))}\n`);
+    process.stdout.write('preview iframe found\n');
     const tree = await cdp.send('Page.getFrameTree');
     const child = (tree.frameTree.childFrames ?? []).find((entry) => entry.frame.url.includes('127.0.0.1'));
     if (child !== undefined) {
@@ -296,7 +294,8 @@ try {
         returnByValue: true,
         contextId: world.executionContextId,
       });
-      process.stdout.write(`preview frame: ${JSON.stringify({ url: child.frame.url, value: content.result?.value })}\n`);
+      void content;
+      process.stdout.write('preview frame inspected\n');
     } else {
       process.stdout.write('preview frame: no child frame found\n');
     }
@@ -364,7 +363,7 @@ try {
       };
     })()`);
     if (staged === null || staged.count === 0) throw new Error('tap-to-stage did not pin a node');
-    process.stdout.write(`tap-to-stage: ${JSON.stringify(staged)}\n`);
+    process.stdout.write('tap-to-stage completed\n');
   }
   if (PAGE === 'Network' && action === 'game') {
     const started = await cdp.evaluate(`(() => {
@@ -382,7 +381,8 @@ try {
       const style = getComputedStyle(button);
       return { text: button.textContent, disabled: button.disabled, background: style.backgroundColor, color: style.color, opacity: style.opacity, outline: style.outline, selection: window.getSelection()?.toString() ?? '' };
     })))()`);
-    process.stdout.write(`${JSON.stringify(footer)}\n`);
+    void footer;
+    process.stdout.write('preview controls inspected\n');
     await sleep(300);
     const viewportShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     const out = path.resolve(ROOT, '.screenshots/network-game-preview.png');
@@ -475,7 +475,8 @@ try {
       inspector: document.querySelector('.network-inspector h3')?.textContent ?? '',
       kicker: document.querySelector('.network-inspector .network-kicker')?.textContent ?? '',
     }))()`);
-    process.stdout.write(`beacon: ${JSON.stringify(selected)}\n`);
+    void selected;
+    process.stdout.write('beacon selected\n');
     const beaconShot = await cdp.send('Page.captureScreenshot', { format: 'png' });
     const out = path.resolve(ROOT, '.screenshots/network-beacon.png');
     await writeFile(out, Buffer.from(beaconShot.data, 'base64'));

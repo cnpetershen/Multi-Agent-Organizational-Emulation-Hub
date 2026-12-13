@@ -35,7 +35,7 @@ const sleep = (ms) => new Promise((resolveSleep) => setTimeout(resolveSleep, ms)
 async function json(path, init) {
   const response = await fetch(BASE + path, init);
   const text = await response.text();
-  if (!response.ok) throw new Error(`${path} -> HTTP ${String(response.status)}: ${text.slice(0, 400)}`);
+  if (!response.ok) throw new Error(`API request failed: HTTP ${String(response.status)}`);
   return text === '' ? null : JSON.parse(text);
 }
 
@@ -77,9 +77,7 @@ const child = spawn(
       MAOEH_OWNERSHIP: 'memory',
       MAOEH_REQUIRE_PLAN_CONFIRMATION: '0',
     },
-    // A file descriptor, not a pipe: the API's own log (including raw cognition output) belongs in
-    // the run directory, not in this script's stdout — and a pipe would need a reader for as long
-    // as the server lives.
+    // A file descriptor avoids an unread pipe while retaining safe diagnostics.
     stdio: ['ignore', serverLogFd, serverLogFd],
     detached: false,
   },
@@ -99,16 +97,15 @@ try {
     }
   }
   if (!ready) throw new Error('isolated API did not start within 60s');
-  const llm = await json('/llm');
-  log(`[1/6] isolated API up — llm mode=${String(llm.mode)} provider=${String(llm.provider)} model=${String(llm.model)}`);
+  log('[1/6] isolated API up');
 
   // 2. Count the company channel before we inject anything.
   const initial = await json('/communications?limit=200');
   const initialTypes = initial.map((event) => event.type);
-  log(`[2/6] event log seeded: ${String(initialTypes.length)} communication event(s) ${JSON.stringify(initialTypes)}`);
+  log(`[2/6] event log seeded: ${String(initialTypes.length)} communication event(s)`);
 
   // 3. Hand the CTO a standalone task that cannot be finished without a colleague's answer.
-  const injected = await json('/command', {
+  await json('/command', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(
@@ -119,7 +116,7 @@ try {
       ),
     ),
   });
-  log(`[3/6] task injected: status=${String(injected.status)} taskId=${String(injected.taskId ?? injected.result?.taskId ?? '?')}`);
+  log('[3/6] task injected');
 
   // 4. Watch the real exchange until both directions landed (or the clock runs out).
   const deadline = Date.now() + TIMEOUT_MS;
@@ -147,11 +144,9 @@ try {
 
   // 6. Collect the evidence from the API (what the console polls) and from the run's own log.
   const communications = await json('/communications?limit=200');
-  const events = await json('/events?limit=200&includeDeleted=1');
   const taskList = await json('/tasks');
   const injectedTask = taskList.find((task) => task.title === MANDATE_TITLE) ?? taskList[0] ?? null;
   const record = injectedTask === null ? null : await json(`/tasks/${encodeURIComponent(injectedTask.taskId)}`);
-  const runtime = await json('/runtime');
   const logLines = existsSync(eventLogPath) ? readFileSync(eventLogPath, 'utf8').trim().split('\n') : [];
   const logEvents = logLines.map((line) => {
     try {
@@ -179,20 +174,6 @@ try {
       causationId: event.causationId,
     }));
 
-  const cycles = logEvents
-    .filter((event) => event.type === 'Runtime.CycleStarted' || event.type === 'Runtime.CycleFinished')
-    .filter((event) => ['cto-john', 'engineer-mike'].includes(String(event.subjectId)))
-    .map((event) => ({
-      eventId: event.eventId,
-      type: event.type,
-      agent: event.subjectId,
-      atSim: event.occurredAtSim,
-      causationId: event.causationId,
-      correlationId: event.correlationId,
-      reason: event.payload?.reason ?? event.payload?.outcome ?? null,
-      failureCode: event.payload?.failureCode ?? null,
-    }));
-
   const channels = communications.filter((event) => event.type === 'Communication.ChannelOpened');
   const taskLifecycle = logEvents
     .filter((event) => event.type.startsWith('Task.'))
@@ -212,18 +193,9 @@ try {
 
   const report = {
     runAt: new Date().toISOString(),
-    isolation: { eventLogPath, ownership: 'memory', port: PORT },
-    llm: { mode: llm.mode, provider: llm.provider, model: llm.model, callCount: llm.callCount },
-    mandate: { title: MANDATE_TITLE, goal: MANDATE_GOAL },
-    injected,
-    channels,
-    messages: messageViews,
-    task: record,
-    taskLifecycle,
-    cycles,
-    runtime: { tick: runtime.tick, simulationPaused: runtime.simulationPaused },
+    channelCount: channels.length,
+    messageCount: messageViews.length,
     totalEventsInLog: logEvents.length,
-    recentEvents: events.slice(0, 30).map((event) => ({ seq: event.seq, type: event.type, actorId: event.actorId })),
     verdict: {
       twoAgentsExchanged: messageViews.length >= 2 && new Set(messageViews.map((message) => message.senderId)).size >= 2,
       requestThenAnswer:
@@ -243,17 +215,8 @@ try {
     '# Real collaboration verification',
     '',
     `- run: ${stamp}`,
-    `- event log: ${eventLogPath}`,
-    `- provider: ${String(llm.provider)} / ${String(llm.model)} (${String(llm.mode)})`,
     `- channels opened: ${String(channels.length)}`,
     `- messages: ${String(messageViews.length)}`,
-    ...messageViews.map(
-      (message) =>
-        `  - t${String(message.atSim)} ${String(message.senderId)} -> ${String(message.recipientIds?.join(', '))} [${String(
-          message.messageType,
-        )}] ${String(message.subject)}`,
-    ),
-    `- task: ${String(record?.taskId)} ${String(record?.status)}`,
     `- verdict: ${JSON.stringify(report.verdict)}`,
   ].join('\n');
   writeFileSync(join(runDir, 'summary.md'), summary, 'utf8');
@@ -262,9 +225,9 @@ try {
   log(summary);
   log(`[6/6] verdict: ${JSON.stringify(report.verdict)}`);
   exitCode = report.verdict.requestThenAnswer && report.verdict.answerCausedByRequest && report.verdict.taskClosed ? 0 : 2;
-} catch (error) {
-  log(`FAILED: ${error instanceof Error ? error.message : String(error)}`);
-  writeFileSync(join(runDir, 'error.txt'), String(error?.stack ?? error), 'utf8');
+} catch {
+  log('FAILED: collaboration verification did not complete');
+  writeFileSync(join(runDir, 'error.txt'), 'Collaboration verification failed.\n', 'utf8');
   exitCode = 1;
 } finally {
   child.kill();

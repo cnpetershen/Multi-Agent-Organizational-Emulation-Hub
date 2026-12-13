@@ -40,8 +40,8 @@ function main() {
     if (path === undefined) throw new Error('Usage: node scripts/render-experiment-report.mjs <study.json>');
     if (statSync(path).size > 4 * 1024 * 1024) throw new Error('Study file exceeds 4 MiB');
     console.log(renderExperimentReport(JSON.parse(readFileSync(path, 'utf8'))));
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : 'Unable to render study');
+  } catch {
+    console.error('Unable to render study');
     process.exitCode = 1;
   }
 }
