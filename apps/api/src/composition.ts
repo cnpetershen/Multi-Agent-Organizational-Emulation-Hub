@@ -476,7 +476,7 @@ export interface StartApiServerOptions {
 export async function startApiServer(
   port = Number(process.env.PORT ?? 3001),
   options: StartApiServerOptions = {},
-): Promise<{ close: () => Promise<void>; runtime: ComposedRuntime; port: number; driver: TickDriver }> {
+): Promise<{ close: () => Promise<void>; runtime: ComposedRuntime; host: string; port: number; driver: TickDriver }> {
   // An explicit event log path (tests, e2e, CI) means "this run is isolated", so the ownership
   // record is isolated with it; the default boot owns the real file beside the event logs.
   const ownership = createOwnershipStore({ path: resolveOwnershipStorePath(options.eventLogPath) });
@@ -705,9 +705,13 @@ export async function startApiServer(
     await gate;
     const apiResponse = await handler(apiRequest); response.statusCode = apiResponse.status; apiResponse.headers.forEach((value, key) => response.setHeader(key, value)); response.end(Buffer.from(await apiResponse.arrayBuffer()));
   });
-  await new Promise<void>((resolve) => server.listen(port, resolve)); const address = server.address(); const actualPort = typeof address === 'object' && address !== null ? address.port : port;
+  await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve));
+  const address = server.address();
+  const actualHost = typeof address === 'object' && address !== null ? address.address : 'unknown';
+  const actualPort = typeof address === 'object' && address !== null ? address.port : port;
   return {
     get runtime() { return runtime; },
+    host: actualHost,
     port: actualPort,
     get driver() { return driver; },
     close: async () => {

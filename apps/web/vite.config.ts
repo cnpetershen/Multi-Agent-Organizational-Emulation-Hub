@@ -26,7 +26,7 @@ const proxy = { '/api': apiProxy };
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: '0.0.0.0',
+    host: '127.0.0.1',
     port: 5173,
     proxy,
      allowedHosts: [
@@ -36,6 +36,7 @@ export default defineConfig({
   // `vite preview` serves the production bundle; without the same proxy the built
   // console would receive index.html for every /api call instead of the real API.
   preview: {
+    host: '127.0.0.1',
     proxy,
   },
   

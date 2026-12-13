@@ -20,15 +20,15 @@ afterEach(() => {
 
 describe('the console dev proxy explains an unreachable API', () => {
   it('forwards to the same port the API defaults to', () => {
-    expect(proxyTarget('3100')).toBe('http://localhost:3100');
+    expect(proxyTarget('3100')).toBe('http://127.0.0.1:3100');
     // The API and the proxy must agree on `PORT`: a blank one falls back, it never builds `:`.
-    expect(proxyTarget('')).toBe('http://localhost:3001');
-    expect(proxyTarget('   ')).toBe('http://localhost:3001');
+    expect(proxyTarget('')).toBe('http://127.0.0.1:3001');
+    expect(proxyTarget('   ')).toBe('http://127.0.0.1:3001');
   });
 
   it('follows the PORT the dev command was started with', () => {
     process.env['PORT'] = '4321';
-    expect(proxyTarget()).toBe('http://localhost:4321');
+    expect(proxyTarget()).toBe('http://127.0.0.1:4321');
   });
 
   it('answers with a body that names the target and the reason', () => {

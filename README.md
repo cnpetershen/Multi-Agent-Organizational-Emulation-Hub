@@ -488,9 +488,11 @@ pnpm --filter @maoeh/api dev    # API 服务
 pnpm --filter @maoeh/web dev   # Web 控制台
 
 # 默认地址
-# Web: http://localhost:5173
-# API: http://localhost:3001
+# Web: http://127.0.0.1:5173
+# API: http://127.0.0.1:3001
 ```
+
+> API 和 Web 开发服务默认仅监听本机 IPv4 回环地址；接口尚无登录认证。本机其他程序、浏览器页面或端口转发仍可能访问服务，禁止将其直接暴露到公网或不可信网络。
 
 ### 运行测试
 
