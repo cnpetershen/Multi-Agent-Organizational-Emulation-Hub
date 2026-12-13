@@ -474,6 +474,9 @@ Multi-Agent-Organizational-Emulation-Hub/
 # 安装依赖（首次）
 pnpm install
 
+# 检查 Node、pnpm、依赖与默认端口（不读取或输出 API 密钥）
+pnpm run check:environment
+
 # 开发模式（watch build + dev server 并发）
 pnpm dev
 
