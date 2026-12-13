@@ -113,7 +113,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </main>
 <script>
 (function () {
-  var state = { assets: [], approved: {}, provenance: null, provider: null, model: null, calls: 0 };
+  var state = { assets: [], approved: {}, provenance: null, provider: null, model: null, calls: 0, recordId: null };
   var $ = function (id) { return document.getElementById(id); };
 
   function sourceText() { return $('source').value.trim(); }
@@ -174,8 +174,16 @@ button:disabled{opacity:.45;cursor:not-allowed}
       var approve = document.createElement('button');
       approve.textContent = state.approved[asset.platform] ? '撤销审核' : '通过审核';
       approve.addEventListener('click', function () {
-        state.approved[asset.platform] = !state.approved[asset.platform];
-        render();
+        var next = !state.approved[asset.platform];
+        if (!state.recordId) { state.approved[asset.platform] = next; render(); return; }
+        fetch('/api/content/assets/' + encodeURIComponent(state.recordId) + '/review', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ decision: next ? 'approved' : 'rejected', reviewer: 'operator', note: asset.platform })
+        }).then(function (response) {
+          if (!response.ok) throw new Error('审核记录保存失败');
+          state.approved[asset.platform] = next;
+          render();
+        }).catch(function (error) { $('status').textContent = error.message; });
       });
       var copy = document.createElement('button');
       copy.textContent = '复制';
@@ -243,8 +251,17 @@ button:disabled{opacity:.45;cursor:not-allowed}
       state.provenance = result.provenance;
       state.calls = result.calls;
       setProvenance(result);
-      $('status').textContent = '已完成：' + state.assets.length + ' 个平台，' + result.calls + ' 次模型调用。文案可直接修改后审核、导出。';
-      render();
+      return fetch('/api/content/assets', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(result)
+      }).then(function (saveResponse) {
+        if (!saveResponse.ok) throw new Error('生成成功，但资产保存失败');
+        return saveResponse.json();
+      }).then(function (saved) {
+        state.recordId = saved.record && saved.record.id || null;
+        $('status').textContent = '已完成并保存：' + state.assets.length + ' 个平台，' + result.calls + ' 次模型调用。';
+        render();
+      });
     }).catch(function (error) {
       state.assets = [];
       $('status').textContent = '生成失败：' + error.message;

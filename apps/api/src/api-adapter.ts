@@ -18,6 +18,7 @@ import { TranslationError, type TranslationInput } from './translation.js';
 import type { CreateCompanyInput, OwnershipResult } from './ownership-store.js';
 import { PlanningError, type PlanningService } from './planning-service.js';
 import type { LlmUsageSummary } from './llm-usage.js';
+import type { ContentReviewDecision, ContentStudioRecord } from './content-studio-store.js';
 
 export interface LlmObservation {
   readonly callCount: number;
@@ -62,6 +63,9 @@ export interface PreviewApi {
 export interface ContentStudioApi {
   page(initialSource?: string): string;
   generate(input: ContentStudioInput): Promise<ContentStudioResult>;
+  save?: (result: ContentStudioResult) => ContentStudioRecord;
+  list?: (limit?: number) => readonly ContentStudioRecord[];
+  review?: (id: string, decision: ContentReviewDecision, reviewer: string, note?: string) => ContentStudioRecord | null;
 }
 /**
  * 赛博沙盘 as the HTTP layer sees it: a page, a start verb and two read verbs.
@@ -115,6 +119,9 @@ export async function handleApiRequest(request: Request, apiRuntime: ApiRuntime 
     // step, and no API key anywhere near the browser.
     if (request.method === 'GET' && path === '/studio') return await contentPageRoute(request, apiRuntime);
     if (request.method === 'POST' && path === '/content/generate') return await contentGenerateRoute(request, apiRuntime);
+    if (path === '/content/assets' || path.startsWith('/content/assets/')) {
+      return await contentAssetsRoute(path, request, apiRuntime);
+    }
     // M2: the sandbox → brief bridge. It lives before the generic sandbox route because that
     // route owns every `/sandbox/*` path and has no access to the main company's control plane.
     if (path.startsWith('/sandbox/sessions/') && path.endsWith('/brief')) {
@@ -252,6 +259,61 @@ async function contentGenerateRoute(request: Request, api: ApiRuntime): Promise<
       502,
     );
   }
+}
+
+async function contentAssetsRoute(path: string, request: Request, api: ApiRuntime): Promise<Response> {
+  const content = api.content;
+  if (content === undefined) return json({ error: 'content_unavailable' }, 501);
+  if (path === '/content/assets' && request.method === 'GET') {
+    if (content.list === undefined) return json({ error: 'content_persistence_unavailable' }, 501);
+    const limit = Number(new URL(request.url).searchParams.get('limit') ?? '50');
+    return json({ records: content.list(limit) });
+  }
+  if (path === '/content/assets' && request.method === 'POST') {
+    if (content.save === undefined) return json({ error: 'content_persistence_unavailable' }, 501);
+    let body: unknown;
+    try { body = await request.json(); } catch { return json({ error: 'invalid_content', message: 'body must be JSON' }, 400); }
+    if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+      return json({ error: 'invalid_content', message: 'body must be an object' }, 400);
+    }
+    const record = body as Readonly<Record<string, unknown>>;
+    const assets = Array.isArray(record['assets']) ? record['assets'] : [];
+    const source = typeof record['source'] === 'string' ? record['source'].trim() : '';
+    if (source === '' || assets.length === 0) return json({ error: 'invalid_content', message: 'source and assets are required' }, 400);
+    const result: ContentStudioResult = {
+      source,
+      assets: assets.filter((asset): asset is ContentStudioResult['assets'][number] =>
+        typeof asset === 'object' && asset !== null
+        && typeof (asset as Record<string, unknown>)['platform'] === 'string'
+        && typeof (asset as Record<string, unknown>)['name'] === 'string'
+        && typeof (asset as Record<string, unknown>)['kind'] === 'string'
+        && typeof (asset as Record<string, unknown>)['text'] === 'string',
+      ),
+      provenance: record['provenance'] === 'live' ? 'live' : 'mock',
+      provider: typeof record['provider'] === 'string' ? record['provider'] : null,
+      model: typeof record['model'] === 'string' ? record['model'] : null,
+      calls: typeof record['calls'] === 'number' && Number.isFinite(record['calls']) ? record['calls'] : 0,
+    };
+    if (result.assets.length === 0) return json({ error: 'invalid_content', message: 'assets are invalid' }, 400);
+    return json({ record: content.save(result) }, 201);
+  }
+  const segments = path.split('/').filter(Boolean);
+  if (segments.length === 4 && segments[2] !== undefined && segments[3] === 'review' && request.method === 'POST') {
+    if (content.review === undefined) return json({ error: 'content_persistence_unavailable' }, 501);
+    let body: unknown;
+    try { body = await request.json(); } catch { return json({ error: 'invalid_review' }, 400); }
+    const value = typeof body === 'object' && body !== null ? body as Record<string, unknown> : {};
+    const decision = value['decision'] === 'approved' || value['decision'] === 'rejected' ? value['decision'] : null;
+    if (decision === null) return json({ error: 'invalid_review', message: 'decision must be approved or rejected' }, 400);
+    const record = content.review(
+      decodeURIComponent(segments[2]),
+      decision,
+      typeof value['reviewer'] === 'string' ? value['reviewer'] : 'operator',
+      typeof value['note'] === 'string' ? value['note'] : undefined,
+    );
+    return record === null ? json({ error: 'content_not_found' }, 404) : json({ record });
+  }
+  return json({ error: 'Not found' }, 404);
 }
 
 /**

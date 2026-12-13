@@ -4,6 +4,7 @@ import { handleApiRequest } from '../../apps/api/src/api-adapter';
 import type { ContentStudioResult } from '../../apps/api/src/content-studio';
 import { ContentStudioError } from '../../apps/api/src/content-studio';
 import { contentStudioPage } from '../../apps/api/src/content-studio-page';
+import { createContentStudioStore } from '../../apps/api/src/content-studio-store';
 
 /**
  * The two HTTP surfaces of the 一鱼多吃 workbench.
@@ -126,5 +127,38 @@ describe('一鱼多吃 workbench over HTTP', () => {
       runtimeWith(undefined),
     );
     expect(generate.status).toBe(501);
+  });
+
+  it('persists an asset set and records an approval decision', async () => {
+    const store = createContentStudioStore({ path: null });
+    const content = {
+      page: contentStudioPage,
+      generate: async () => RESULT,
+      save: (value: ContentStudioResult) => store.save(value),
+      list: (limit?: number) => store.list(limit),
+      review: (id: string, decision: 'approved' | 'rejected', reviewer: string, note?: string) =>
+        store.review(id, decision, reviewer, note),
+    };
+    const saved = await handleApiRequest(post('/api/content/assets', RESULT), runtimeWith(content));
+    expect(saved.status).toBe(201);
+    const record = (await saved.json()).record;
+    expect(record.status).toBe('draft');
+
+    const reviewed = await handleApiRequest(
+      post(`/api/content/assets/${encodeURIComponent(record.id)}/review`, {
+        decision: 'approved',
+        reviewer: 'judge',
+        note: 'meets brief',
+      }),
+      runtimeWith(content),
+    );
+    expect(reviewed.status).toBe(200);
+    expect((await reviewed.json()).record).toMatchObject({
+      id: record.id,
+      status: 'approved',
+      reviews: [expect.objectContaining({ reviewer: 'judge', note: 'meets brief' })],
+    });
+    const listed = await handleApiRequest(get('/api/content/assets'), runtimeWith(content));
+    expect((await listed.json()).records).toHaveLength(1);
   });
 });

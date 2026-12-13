@@ -16,6 +16,7 @@ import { loadWorkflowDefinitions, type WorkflowSourceReader } from '@maoeh/workf
 import { createApiHandler, type ApiRuntime, type ContentStudioApi, type OwnershipApi, type PreviewApi, type SandboxApi } from './api-adapter.js';
 import { createContentStudio, type ContentStudioInput } from './content-studio.js';
 import { contentStudioPage } from './content-studio-page.js';
+import { createContentStudioStore } from './content-studio-store.js';
 import { createSandboxService } from './sandbox-session.js';
 import { sandboxPage } from './sandbox-page.js';
 import { deterministicCognitionText } from './deterministic-cognition.js';
@@ -472,6 +473,8 @@ export interface StartApiServerOptions {
   readonly sandboxStateDir?: string;
   /** M3.3: requirement/orchestration drafts; isolated runs pass a temp directory. */
   readonly planningDir?: string;
+  /** Content studio asset and review history file. */
+  readonly contentStudioPath?: string | null;
 }
 
 export async function startApiServer(
@@ -481,6 +484,11 @@ export async function startApiServer(
   // An explicit event log path (tests, e2e, CI) means "this run is isolated", so the ownership
   // record is isolated with it; the default boot owns the real file beside the event logs.
   const ownership = createOwnershipStore({ path: resolveOwnershipStorePath(options.eventLogPath) });
+  const contentStudioStore = createContentStudioStore({
+    path: options.contentStudioPath === undefined
+      ? join(defaultStateDir(), 'content-studio.json')
+      : options.contentStudioPath,
+  });
   /**
    * M1.9: the console confirms generated plans on the canvas by default. Headless harnesses
    * (the e2e scripts, a CI boot) may opt out with `MAOEH_REQUIRE_PLAN_CONFIRMATION=0` and keep
@@ -569,6 +577,9 @@ export async function startApiServer(
   const forwardedContent: ContentStudioApi = {
     page: (initialSource) => currentContent().page(initialSource),
     generate: (input: ContentStudioInput) => currentContent().generate(input),
+    save: (result) => contentStudioStore.save(result),
+    list: (limit) => contentStudioStore.list(limit),
+    review: (id, decision, reviewer, note) => contentStudioStore.review(id, decision, reviewer, note),
   };
   /**
    * 赛博沙盘 runs on its own composed runtime with its own event log.
