@@ -9,6 +9,7 @@ import { createCallBudget, createLlmGatewayFromConfig, loadLlmGatewayConfig } fr
 import { topics, repetitions } from './generalization-cases.mjs';
 import { privateStudy } from './private-study.mjs';
 
+const candidate = process.argv[4] === '--study-ballot';
 const transfer = process.argv[3] === '--transfer';
 const reviewCost = process.argv[3] === '--review-cost';
 const boundary = process.argv[3] === '--boundary';
@@ -65,7 +66,7 @@ async function run(caseId, arm, repeat) {
   } };
   try {
     if (arm === 'maoeh') {
-      const service = createSandboxService({ runtime: async () => runtime, gateway: () => gateway,
+      const service = createSandboxService({ studyBallot: candidate, runtime: async () => runtime, gateway: () => gateway,
         companyId: () => String(sim.organization.company.id), provenance: () => 'live',
         provider: () => run.provider, model: () => model, sessionsDir: join(dir, generalize ? evidenceRef : caseId) });
       const session = await service.start({ topic, rounds: 1 });

@@ -302,16 +302,16 @@ function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, tu
       return `${turn.role} ${turn.name}: ${evidence}`;
     });
     const goal = {
-      proposer: 'Apply every requirement, including rounding at its specified unit.',
-      challenger: 'Recompute each condition from the topic. Audit the combined result; flag only real errors.',
-      defender: 'Recompute from the topic independently. Check units and each condition before deciding.',
+      proposer: 'Account for each exclusion once. Round per specified unit.',
+      challenger: 'Audit from source facts for omitted or double-counted terms. Report discrepancies or concise checks.',
+      defender: 'Recalculate independently from the topic. Verify exclusions and units.',
     }[role];
     return [
       topic,
       ...discussion,
       `${role}: ${goal}`,
-      'Compare exactly: equality passes inclusive limits only. Combine condition results with the stated AND/OR.',
-      'Topic language. One row per item: comparisons with true/false, combined result, digit. Verify the digit follows those truth values. No recap. DECISION: only on the final line in original order.',
+      'Check inclusive vs strict bounds and AND/OR. For intervals sum only eligible segments.',
+      'Check comparisons with true/false internally; ensure each digit follows those truth values. Output one short labelled equation per item in topic language. No recap. DECISION: once at end in order.',
     ].join('\n');
   }
   const ballot = /\bDECISION[：:]/i.test(topic);
