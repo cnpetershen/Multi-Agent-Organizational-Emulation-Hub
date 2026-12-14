@@ -633,6 +633,7 @@ export async function startApiServer(
   const sandboxApi: SandboxApi = {
     page: sandboxPage,
     start: (input) => sandboxService.start(input),
+    retry: (sessionId) => sandboxService.retry(sessionId),
     list: (limit) => sandboxService.list(limit),
     get: (sessionId) => sandboxService.get(sessionId),
   };

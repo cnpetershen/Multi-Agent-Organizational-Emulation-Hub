@@ -136,6 +136,14 @@ describe('赛博沙盘 over HTTP', () => {
     expect(missing.status).toBe(404);
   });
 
+  it('exposes retry only for services that support it', async () => {
+    const response = await handleApiRequest(
+      new Request('http://localhost/api/sandbox/sessions/nope/retry', { method: 'POST' }),
+      runtimeWith({ page: sandboxPage, start: async () => SESSION, list: async () => [], get: async () => null }),
+    );
+    expect(response.status).toBe(501);
+  });
+
   it('is honestly unavailable when the runtime has no sandbox service', async () => {
     const page = await handleApiRequest(get('/api/sandbox'), runtimeWith(undefined));
     expect(page.status).toBe(503);

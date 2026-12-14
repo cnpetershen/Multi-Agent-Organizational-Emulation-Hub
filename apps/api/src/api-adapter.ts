@@ -79,6 +79,7 @@ export interface ContentStudioApi {
 export interface SandboxApi {
   page(): string;
   start(input: SandboxSessionInput): Promise<SandboxSession>;
+  retry?(sessionId: string): Promise<SandboxSession>;
   list(limit?: number): Promise<readonly SandboxSession[]>;
   get(sessionId: string): Promise<SandboxSession | null>;
 }
@@ -569,6 +570,15 @@ async function sandboxRoute(path: string, request: Request, api: ApiRuntime): Pr
     const rounds = typeof record['rounds'] === 'number' ? record['rounds'] : undefined;
     try {
       return json(await sandbox.start({ topic, ...(rounds === undefined ? {} : { rounds }) }), 201);
+    } catch (error) {
+      return sandboxFailure(error);
+    }
+  }
+  if (path.startsWith('/sandbox/sessions/') && path.endsWith('/retry') && method === 'POST') {
+    if (sandbox.retry === undefined) return json({ error: 'sandbox_retry_unavailable' }, 501);
+    const sessionId = decodeURIComponent(path.slice('/sandbox/sessions/'.length, -'/retry'.length));
+    try {
+      return json(await sandbox.retry(sessionId), 201);
     } catch (error) {
       return sandboxFailure(error);
     }

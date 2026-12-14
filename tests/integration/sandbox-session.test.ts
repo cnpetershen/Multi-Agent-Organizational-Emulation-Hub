@@ -179,5 +179,17 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
       sessionsDir: mkdtempSync(join(tmpdir(), 'maoeh-sandbox-')),
     });
     await expect(service.start({ topic: 'x', rounds: 1 })).rejects.toMatchObject({ code: 'provider' });
+    const failed = await service.list();
+    expect(failed).toHaveLength(1);
+    expect(failed[0]?.status).toBe('failed');
+    expect(failed[0]?.error?.code).toBe('provider');
+    await expect(service.retry(failed[0]!.sessionId)).rejects.toMatchObject({ code: 'provider' });
+    expect((await service.list())[0]?.status).toBe('failed');
+  });
+
+  it('rejects retrying a completed session and enforces the active-session cap', async () => {
+    const { service } = await fixture();
+    const completed = await service.start({ topic: 'done', rounds: 1 });
+    await expect(service.retry(completed.sessionId)).rejects.toMatchObject({ code: 'invalid' });
   });
 });

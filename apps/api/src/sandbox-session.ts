@@ -82,6 +82,8 @@ export interface SandboxSession {
   readonly startedAt: string;
   readonly finishedAt: string;
   readonly durationMs: number;
+  readonly status?: 'running' | 'completed' | 'failed';
+  readonly error?: { readonly code: SandboxError['code']; readonly message: string } | null;
 }
 
 export interface SandboxSessionInput {
@@ -119,6 +121,7 @@ export interface SandboxDeps {
 
 export interface SandboxService {
   start(input: SandboxSessionInput): Promise<SandboxSession>;
+  retry(sessionId: string): Promise<SandboxSession>;
   list(limit?: number): Promise<readonly SandboxSession[]>;
   get(sessionId: string): Promise<SandboxSession | null>;
 }
@@ -329,9 +332,13 @@ interface SessionIndexEntry {
   readonly rounds: number;
   readonly startedAt: string;
   readonly roles: readonly { readonly employeeId: string; readonly role: SandboxRole; readonly name: string; readonly title: string }[];
+  readonly status?: 'running' | 'completed' | 'failed';
+  readonly error?: { readonly code: SandboxError['code']; readonly message: string } | null;
 }
 
 export function createSandboxService(deps: SandboxDeps): SandboxService {
+  let active = 0;
+  const MAX_ACTIVE = 2;
   let runtimePromise: Promise<SandboxRuntime> | null = null;
   const runtime = (): Promise<SandboxRuntime> => {
     if (runtimePromise === null) runtimePromise = deps.runtime();
@@ -423,11 +430,19 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
       throw new SandboxError('invalid', `topic must be at most ${String(MAX_TOPIC_CHARS)} characters`);
     }
     const rounds = clampRounds(input.rounds);
+    if (active >= MAX_ACTIVE) throw new SandboxError('unavailable', 'sandbox concurrency limit reached');
+    active += 1;
     const startedAt = new Date();
     const sessionId = `sandbox-session-${startedAt.toISOString().replace(/[-:TZ.]/g, '').slice(0, 14)}-${String(Math.floor(Math.random() * 4096)).padStart(4, '0')}`;
     const channelId = channelIdFor(startedAt);
 
-    const composed = await runtime();
+    let composed: SandboxRuntime;
+    try {
+      composed = await runtime();
+    } catch (error) {
+      active -= 1;
+      throw new SandboxError('unavailable', error instanceof Error ? error.message : String(error));
+    }
     const { simulation } = composed;
     const companyName = simulation.organization.company.name;
     const cast = castSession(simulation);
@@ -441,6 +456,23 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
     if (members.length < 2) throw new SandboxError('no_roles', 'the session needs at least two distinct employees');
 
     // The channel is a real fact: opened by the proposer, through the service, recorded in the log.
+    const initialEntry = (status: 'running' | 'failed' | 'completed', error: SessionIndexEntry['error'] = null): SessionIndexEntry => ({
+      sessionId,
+      companyId: String(simulation.organization.company.id),
+      channelId,
+      topic,
+      rounds,
+      startedAt: startedAt.toISOString(),
+      roles: cast.map((entry) => ({
+        role: entry.role,
+        employeeId: String(entry.candidate.employeeId),
+        name: entry.candidate.name,
+        title: entry.candidate.title,
+      })),
+      status,
+      error,
+    });
+    writeIndex(initialEntry('running'));
     const opened = simulation.communication.createChannel({
       channelId,
       channelType: 'group',
@@ -449,7 +481,10 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
       simTime: simulation.scheduler.clock.simTime,
     });
     if (!opened.ok) {
-      throw new SandboxError('unavailable', `the session channel could not be opened: ${opened.error.code}`);
+      const failure = new SandboxError('unavailable', `the session channel could not be opened: ${opened.error.code}`);
+      writeIndex(initialEntry('failed', { code: failure.code, message: failure.message }));
+      active -= 1;
+      throw failure;
     }
     await simulation.inject([opened.value.event]);
 
@@ -528,12 +563,13 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
     const defender = cast.find((entry) => entry.role === 'defender')!;
     const evaluator = cast.find((entry) => entry.role === 'evaluator')!;
 
-    await speak(proposer);
-    for (let round = 0; round < rounds; round += 1) {
-      await speak(challenger);
-      await speak(defender);
-      if (round + 1 < rounds) await speak(proposer);
-    }
+    try {
+      await speak(proposer);
+      for (let round = 0; round < rounds; round += 1) {
+        await speak(challenger);
+        await speak(defender);
+        if (round + 1 < rounds) await speak(proposer);
+      }
 
     // The verdict is a real message on the channel: the page can read the score, and so can the log.
     const verdictBudget = createCallBudget(1);
@@ -604,6 +640,8 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
       startedAt: startedAt.toISOString(),
       finishedAt: finishedAt.toISOString(),
       durationMs: finishedAt.getTime() - startedAt.getTime(),
+      status: 'completed',
+      error: null,
     };
     const roles = cast.map((entry) => ({
       role: entry.role,
@@ -619,8 +657,19 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
       rounds,
       startedAt: session.startedAt,
       roles: roles.map((role) => ({ ...role, employeeId: String(role.employeeId) })),
+      status: 'completed',
+      error: null,
     });
+    active -= 1;
     return session;
+    } catch (error) {
+      const failure = error instanceof SandboxError
+        ? error
+        : new SandboxError('unavailable', error instanceof Error ? error.message : String(error));
+      writeIndex(initialEntry('failed', { code: failure.code, message: failure.message }));
+      active -= 1;
+      throw failure;
+    }
   };
 
   const rebuild = (entry: SessionIndexEntry, events: readonly SandboxEventLike[]): SandboxSession => {
@@ -650,6 +699,8 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
       startedAt: entry.startedAt,
       finishedAt: entry.startedAt,
       durationMs: 0,
+      status: entry.status ?? (verdictTurn === undefined ? 'running' : 'completed'),
+      error: entry.error ?? null,
     };
   };
 
@@ -671,5 +722,12 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
     return rebuild(entry, events);
   };
 
-  return { start, list, get };
+  const retry = async (sessionId: string): Promise<SandboxSession> => {
+    const entry = readIndex().find((candidate) => candidate.sessionId === sessionId);
+    if (entry === undefined) throw new SandboxError('invalid', `unknown sandbox session "${sessionId}"`);
+    if (entry.status !== 'failed') throw new SandboxError('invalid', 'only failed sessions can be retried');
+    return start({ topic: entry.topic, rounds: entry.rounds });
+  };
+
+  return { start, retry, list, get };
 }
