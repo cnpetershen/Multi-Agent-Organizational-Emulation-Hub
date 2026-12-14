@@ -11,6 +11,19 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 
 ---
 
+## DSH / Codex Collaboration Protocol (Mandatory)
+
+GitHub `main` (`origin/main` of `cnpetershen/Multi-Agent-Organizational-Emulation-Hub`) is the only official baseline. The full protocol is in [`docs/development/COLLABORATION.md`](docs/development/COLLABORATION.md).
+
+- Before every work item: check the worktree and run `git fetch origin main`; sync with a fast-forward only. Never start from a stale baseline.
+- DSH uses the original project workspace for continuous development. Codex uses an independent Git Worktree for audits and targeted fixes. Do not edit another actor's workspace or worktree.
+- One writer per workspace at a time. Never copy or overwrite project files to transfer work between workspaces; synchronize only through Git.
+- Every completed item: run the relevant tests, commit only the intended files, then push with a normal push. Never use force push, hard reset, force worktree removal, or any operation that discards another actor's work.
+- Only one actor may push `main` at a time. Re-fetch `origin/main` immediately before pushing; if it advanced, or if a push/rebase/merge conflicts or cannot fast-forward, stop and coordinate. Preserve unsaved work in a named stash or temporary branch before syncing.
+- Codex pushes its `codex/<topic>` branch and coordinates a serialized integration window before `main` is updated.
+
+---
+
 # Multi-Agent Organizational Emulation Hub
 
 ## Project Identity
