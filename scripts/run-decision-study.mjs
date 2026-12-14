@@ -6,7 +6,11 @@ import { createComposedRuntime } from '../apps/api/dist/composition.js';
 import { castSession, createSandboxService } from '../apps/api/dist/sandbox-session.js';
 import { createCallBudget, createLlmGatewayFromConfig, loadLlmGatewayConfig } from '../packages/llm-gateway/dist/index.js';
 
-const cases = {
+import { topics, repetitions } from './generalization-cases.mjs';
+import { privateStudy } from './private-study.mjs';
+
+const generalize = process.argv[3] === '--generalize';
+const cases = generalize ? topics : {
   release: '逐项决定能否上线。仅当测试全过且已得到负责人批准才能上线。A 测试全过但审批待定；B 测试全过且负责人已批准；C 负责人批准但一项测试失败。',
   capacity: '逐项决定能否本周承接。三个请求相互独立，分别由不同小组处理。每组可用 10 小时，先扣除 2 小时值班。A 需要 8 小时；B 需要 9 小时；C 需要 6 小时。',
   review: '逐项决定评审人是否合格。评审必须由本公司授权人员完成，且提交者不得自审。A 本公司授权的提交者本人；B 本公司已授权且未参与提交的经理；C 本公司已授权且未参与提交的测试员。',
@@ -15,7 +19,7 @@ const arms = ['single', 'multi', 'maoeh'];
 const model = 'deepseek-flash';
 const budgetMs = 100000;
 const perCall = 512;
-const dir = mkdtempSync(join(tmpdir(), 'maoeh-study-'));
+
 const config = loadLlmGatewayConfig({ ...process.env, MAOEH_LLM_MAX_ATTEMPTS: '1', MAOEH_LLM_TIMEOUT_MS: '20000', MAOEH_LLM_THINKING: 'disabled' });
 if (process.argv[2] !== '--live' || !config.ok || config.value.mode !== 'live' ||
     config.value.providers[0].model !== model || new URL(config.value.providers[0].baseUrl).origin !== 'https://api.deepseek.com') {
@@ -23,19 +27,21 @@ if (process.argv[2] !== '--live' || !config.ok || config.value.mode !== 'live' |
 }
 const client = createLlmGatewayFromConfig(config.value, { createMockProvider() { throw new Error('No mock'); } });
 if (!client.ok) throw new Error('Cannot configure live provider');
+const archive = generalize ? privateStudy() : null;
+const dir = archive?.dir ?? mkdtempSync(join(tmpdir(), 'maoeh-study-'));
 const study = { schemaVersion: 1, runs: [] };
 const output = join(dir, 'runs.json');
 console.log(output);
-async function run(caseId, arm) {
+async function run(caseId, arm, repeat) {
   const runtime = await createComposedRuntime({ eventLogPath: null, requirePlanConfirmation: false });
   const sim = runtime.simulation;
   const cast = castSession(sim);
   const topic = cases[caseId] + ' 讨论时每次发言末尾必须另起一行写 DECISION: 后接按ABC顺序排列的三位二进制数字（1是、0否），不要有其他符号。';
   const texts = [];
   const calls = [];
-  const evidenceRef = `${caseId}-${arm}`;
+  const evidenceRef = `${caseId}-${arm}${generalize ? `-${repeat}` : ''}`;
   const start = Date.now();
-  const run = { caseId, arm, repeat: 1, mode: 'live', provider: config.value.defaultProvider, model,
+  const run = { caseId, arm, repeat, mode: 'live', provider: config.value.defaultProvider, model,
     rubricId: 'decision-v1', budgetTokens: 5 * perCall, budgetMs, evidenceRef, calls, status: 'failed', bits: null,
     passedCriteria: null, totalCriteria: null, messageIds: [], interventions: 0 };
   const gateway = { async generate(input) {
@@ -55,7 +61,7 @@ async function run(caseId, arm) {
     if (arm === 'maoeh') {
       const service = createSandboxService({ runtime: async () => runtime, gateway: () => gateway,
         companyId: () => String(sim.organization.company.id), provenance: () => 'live',
-        provider: () => run.provider, model: () => model, sessionsDir: join(dir, caseId) });
+        provider: () => run.provider, model: () => model, sessionsDir: join(dir, generalize ? evidenceRef : caseId) });
       const session = await service.start({ topic, rounds: 1 });
       const events = await runtime.api.query.getRecentEvents({ eventTypePrefix: 'Communication.', limit: 50 });
       run.messageIds = events.filter(e => e.type === 'Communication.MessageSent' && e.payload.channelId === session.channelId).map(e => e.payload.messageId);
@@ -83,10 +89,13 @@ async function run(caseId, arm) {
   for (const field of ['inputTokens', 'outputTokens']) {
     run[field] = calls.length && calls.every(c => Number.isInteger(c[field])) ? calls.reduce((n, c) => n + c[field], 0) : null;
   }
+  archive?.save(evidenceRef, texts);
   study.runs.push(run);
   writeFileSync(output, JSON.stringify(study, null, 2), { mode: 0o600 });
   console.log(caseId, arm, run.status, calls.length, run.failure ?? '', calls.at(-1)?.error ?? '');
 }
-for (const [index, caseId] of Object.keys(cases).entries()) {
-  for (let i = 0; i < arms.length; i++) await run(caseId, arms[(index + i) % arms.length]);
+for (let repeat = 1; repeat <= (generalize ? repetitions : 1); repeat++) {
+  for (const [index, caseId] of Object.keys(cases).entries()) {
+    for (let i = 0; i < arms.length; i++) await run(caseId, arms[(index + repeat - 1 + i) % arms.length], repeat);
+  }
 }
