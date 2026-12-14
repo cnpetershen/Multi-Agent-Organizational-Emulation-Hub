@@ -4,11 +4,11 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Keep original synthetic-study replies outside Git, encrypted for this Windows user only.
-export function privateStudy() {
+export function privateStudy(prefix = 'generalization-') {
   if (process.platform !== 'win32' || !process.env.LOCALAPPDATA) throw new Error('Windows DPAPI required');
   const root = join(process.env.LOCALAPPDATA, 'MAOEH', 'studies');
   mkdirSync(root, { recursive: true });
-  const dir = mkdtempSync(join(root, 'generalization-'));
+  const dir = mkdtempSync(join(root, prefix));
   const key = randomBytes(32);
   const wrapped = execFileSync(join(process.env.SystemRoot, 'System32/WindowsPowerShell/v1.0/powershell.exe'),
     ['-NoProfile', '-NonInteractive', '-Command', `
