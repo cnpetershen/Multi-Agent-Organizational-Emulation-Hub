@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "note": "Decision-v1, three items per run. Timeout slots are retained, unavailable and scored zero in complete-design accuracy. Token sums include recorded model usage; timeout responses without usage are excluded from token totals.",
+  "inputRuns": 36,
+  "arms": {
+    "single": {
+      "runs": 12,
+      "completed": 11,
+      "timeouts": 1,
+      "correctItems": 32,
+      "designItems": 36,
+      "completedAccuracy": 0.9696969696969697,
+      "meanMs": 7281,
+      "inputTokens": 9420,
+      "outputTokens": 3460,
+      "totalTokens": 12880,
+      "calls": 34
+    },
+    "multi": {
+      "runs": 12,
+      "completed": 11,
+      "timeouts": 1,
+      "correctItems": 31,
+      "designItems": 36,
+      "completedAccuracy": 0.9393939393939394,
+      "meanMs": 7588.67,
+      "inputTokens": 9503,
+      "outputTokens": 3538,
+      "totalTokens": 13041,
+      "calls": 34
+    },
+    "maoeh": {
+      "runs": 12,
+      "completed": 12,
+      "timeouts": 0,
+      "correctItems": 36,
+      "designItems": 36,
+      "completedAccuracy": 1.0,
+      "meanMs": 8258.17,
+      "inputTokens": 24995,
+      "outputTokens": 6386,
+      "totalTokens": 31381,
+      "calls": 48
+    }
+  },
+  "consistency": {
+    "single": {
+      "charter": {
+        "validDecisions": 2,
+        "designSlots": 3,
+        "pairs": 1,
+        "equal": 1,
+        "unanimous": false
+      },
+      "bursary": {
+        "validDecisions": 3,
+        "designSlots": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "gifts": {
+        "validDecisions": 3,
+        "designSlots": 3,
+        "pairs": 3,
+        "equal": 1,
+        "unanimous": false
+      },
+      "attendance": {
+        "validDecisions": 3,
+        "designSlots": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    },
+    "multi": {
+      "charter": {
+        "validDecisions": 2,
+        "designSlots": 3,
+        "pairs": 1,
+        "equal": 1,
+        "unanimous": false
+      },
+      "bursary": {
+        "validDecisions": 3,
+        "designSlots": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "gifts": {
+        "validDecisions": 3,
+        "designSlots": 3,
+        "pairs": 3,
+        "equal": 1,
+        "unanimous": false
+      },
+      "attendance": {
+        "validDecisions": 3,
+        "designSlots": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    },
+    "maoeh": {
+      "charter": {
+        "validDecisions": 3,
+        "designSlots": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "bursary": {
+        "validDecisions": 3,
+        "designSlots": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "gifts": {
+        "validDecisions": 3,
+        "designSlots": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "attendance": {
+        "validDecisions": 3,
+        "designSlots": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    }
+  },
+  "scores": [
+    {
+      "evidenceRef": "charter-single-1",
+      "status": "timeout",
+      "passedCriteria": 0,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "charter-multi-1",
+      "status": "timeout",
+      "passedCriteria": 0,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "charter-maoeh-1",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "bursary-multi-1",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "bursary-maoeh-1",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "bursary-single-1",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "gifts-maoeh-1",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "gifts-single-1",
+      "status": "completed",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "gifts-multi-1",
+      "status": "completed",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "attendance-single-1",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "attendance-multi-1",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "attendance-maoeh-1",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "charter-multi-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "charter-maoeh-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "charter-single-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "bursary-maoeh-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "bursary-single-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "bursary-multi-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "gifts-single-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "gifts-multi-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "gifts-maoeh-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "attendance-multi-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "attendance-maoeh-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "attendance-single-2",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "charter-maoeh-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "charter-single-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "charter-multi-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "bursary-single-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "bursary-multi-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "bursary-maoeh-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "gifts-multi-3",
+      "status": "completed",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "gifts-maoeh-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "gifts-single-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "attendance-maoeh-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "attendance-single-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "attendance-multi-3",
+      "status": "completed",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    }
+  ]
+}
