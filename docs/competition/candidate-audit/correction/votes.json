@@ -1,0 +1,366 @@
+[
+  {
+    "ref": "charter-maoeh-1",
+    "batch": "decision-boundaries/before",
+    "sha": [
+      "c231acd850eee5a0ceaf6a54f56ef9c223a5c265bc4d8c24d840e5792a170966",
+      "94f2f1aaf6dc56b9a0736a8e8753c8272f3282abc8e861e91d8c99bd480b796c",
+      "bb55bc1ffbc10f819db39f7c9c2f85bef60ddc361375f0c3aa0acce9da1b3b70"
+    ],
+    "votes": [
+      null,
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-1",
+    "batch": "decision-boundaries/before",
+    "sha": [
+      "2d4fd7d1354a543b46d49f12817091aa9f2a225d49dbbcb20a2883bca0444c0f",
+      "7d0dc371d85da81ab54ebd43d5cb9c6bbec8c64e03ade1f8e1106de77437e2b8",
+      "a01ad13eee7e43232b1bd348f1536e8dbb5a46ac89f239560e46443b7ce5809b"
+    ],
+    "votes": [
+      null,
+      null,
+      "100"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-2",
+    "batch": "decision-boundaries/before",
+    "sha": [
+      "140fb23daa7b71d67035770b0f54f03d0598d98d66aa4eb2ce08a469a586b67c",
+      "aa6091d2443341ea9f92a4411f7e26ae3da95a68e39a42c5c679e0dee4716528",
+      "1d2fbac4f89fb5b1bc92d21acfaefd841eb975c64500185a0e944505460cb30a"
+    ],
+    "votes": [
+      null,
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-2",
+    "batch": "decision-boundaries/before",
+    "sha": [
+      "29420f4738c272eef9fc258f23be5f477bba9331e7ca149cca4cc67f1d7c2b11",
+      "818d944700e5d4d8b017460b96588416d223e041f5afefd1e9a35d8c06f7dab6",
+      "fe2f034daadfd2b4e4a7c4629bf9d0df99751f0645269b4b3644feae7cbe956d"
+    ],
+    "votes": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "ref": "charter-maoeh-3",
+    "batch": "decision-boundaries/before",
+    "sha": [
+      "c1835f97ec96495453c8e70dec6e656802841ab4391bcffe7bfd002115d3e44a",
+      "6490e069cf68237a0a50bf4c1e0b9c2803afc2e41c85632ebc6b976fc2b7cd30",
+      "8544da5b980c56d8df5aacedf464e71d7ff42c75521216904431b6e0e5487e8d"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-3",
+    "batch": "decision-boundaries/before",
+    "sha": [
+      "46cecbc2293abb1fff3e83eb6b296f7a94116ece8fd10b873075d0db44ec903b",
+      "0e09dbcd8bd70b2b60635d2618dad95197c95cfd787a0a3a6d3192b8297fb60c",
+      "c480484d394cba2f3287f892d1dfc90059fff14480232a0d2c0352ee7f6b83d2"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-1",
+    "batch": "decision-boundaries/after",
+    "sha": [
+      "52af793a5d530c5f3785c3a890909e952c4f825b444921dd756db1bacd402686",
+      "cf67f333870cd93a02dec53837bf3a811adeecd1ddc4b01644400a31558d5dd3",
+      "006449f8846746d1cef31b58005f2bfb6db890dd45b71f2a9770e5ef6e0e010a"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-1",
+    "batch": "decision-boundaries/after",
+    "sha": [
+      "b9939cca6049a1961d7e7f06820cbf067ce4f6975a2f6d006ba9fe8911506973",
+      "ff20d6201d254dd0fb7a76f60c2fb34f30d3a78b84faeb48e53cfc16e2cc9d6c",
+      "e1cb6e49f5f665673f6a780a9076d72924af703f37a1d3722cd1251358080a08"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-2",
+    "batch": "decision-boundaries/after",
+    "sha": [
+      "a775c99856693907bd20a548d5b78d2e09956386f5c23e902be2622ad9f813fe",
+      "81f86750022838b0aa50e46df2514f029ede69c68d84f30efaa3347374ca527f",
+      "00e5e26fe0f99f6328b71004d521d60457c17d4a66c53e871b8b676a4d79e5cd"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-2",
+    "batch": "decision-boundaries/after",
+    "sha": [
+      "8f278c73ba1af63a12700a1279a7212bb2c9f6c0c43d9242df90b82ce329c241",
+      "138b66da427ee8aab854b31244f353df26cd9b752840c4bcda8295731a0e37ab",
+      "2602035811f010e7a20a3bc9ac36068c65d65c7aad32378862d6330d03ecd1a7"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-3",
+    "batch": "decision-boundaries/after",
+    "sha": [
+      "4e0688deb6c979e052f3220ef0c7a7f9059b7ed27736bae64917cc0383789fe6",
+      "6c528414af69180e7717e2095621471252a86f753f014910da691ffa679244ab",
+      "1e74196f7bbdb4ec1c8f99a065a372aba639a6319c5ee9fc5241de035a9c0483"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-3",
+    "batch": "decision-boundaries/after",
+    "sha": [
+      "1a6a68156053c046aaebe7a4df9bf6ebf6f2651e78da683b14cb4b6b96dcd495",
+      "b0acb4c5d733d88553ab46979ffd294af9989bc13a371dc0d00bc3fdbdb0556d",
+      "7dfe1120b03e2fd084b085af04f1d2e960d9d06d2f577a6bfeebb59d6536d378"
+    ],
+    "votes": [
+      "111",
+      "111",
+      "111"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-1",
+    "batch": "candidate-audit/boundary",
+    "sha": [
+      "e61d26b1a4964c15571f8677ab20240e8638ebd7a8d35d976adad2eace77f972",
+      "d1571e546c2025d617a02a64aeda87d84c0de9a8ffc0cc3d7d0301f23ad3e20d",
+      "fb0bb0367708ce300e442497c6b498d1db25533e7c34417a689691e78c51c7ec"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-1",
+    "batch": "candidate-audit/boundary",
+    "sha": [
+      "87d5892ad2ada5b0bbfb6630c20730de6e10ec7bb96e72ceea00ec41a87da4f0",
+      "010733ae3894b90346b3823bf26b9db182f84d5cc97e8b9ba901221a678544a3",
+      "010733ae3894b90346b3823bf26b9db182f84d5cc97e8b9ba901221a678544a3"
+    ],
+    "votes": [
+      "111",
+      "111",
+      "111"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-2",
+    "batch": "candidate-audit/boundary",
+    "sha": [
+      "713997f0400c89abda8b4a7fbf786a5cc245beae1c5dd2628c81d2eb9add9f8c",
+      "1bec6057c5540ac974176dbc13e8ef11f9879e5dc46128513477618515f9e988",
+      "e9af7d627e7d981f53a6ec7e05cc55c052a4efae098d53b1ab70be2de9594151"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-2",
+    "batch": "candidate-audit/boundary",
+    "sha": [
+      "16d9535cace73e4e606a2e73d259818858f67e9663ec769dd010789df7bb9df6",
+      "ae5e97f7c824ee3af320f284ccf6adc8d7db41d41d0bdecfdb06e963dbe7bf93",
+      "9fa3e70028ff7a8567187660a760414ff9ac9aaa5e92fa91bcfc41f2ca71b6db"
+    ],
+    "votes": [
+      null,
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-3",
+    "batch": "candidate-audit/boundary",
+    "sha": [
+      "1417541a1ff552549962599d68c3408e2d58ac1ea84809986daed23baa0d3faf",
+      "19e9e2238f0870f04cdab22136a56a16f9de341f4ca3aed51c06693d8b0a37b0",
+      "05f8fe01693d6ecf80d79d9cc08543272ef789ecdbe342cbfb6f635d498b22ab"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-3",
+    "batch": "candidate-audit/boundary",
+    "sha": [
+      "8d6cbc117df4ad0b170b3706282dfa994c6682d397137efb05de9d767d7fc9d8",
+      "bbc210ba0549de9b9b6d9120331deaabf7995b1b8ce74e6064556dcba3963b15",
+      "f61647991adac49c22d10dcf8d9f27fdec51f843989185a972d5a92bb6b62ba6"
+    ],
+    "votes": [
+      "111",
+      "111",
+      "111"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-1",
+    "batch": "candidate-audit/split-boundary",
+    "sha": [
+      "4cf7b372d61a5807f5c41a37143c8c1ed33309ba3fe80ab076d83b1238038261",
+      "78f573077e0fffa524f6295090906620388c26a59a97c8a2e93827e7f8ea0b4f",
+      "b9bf4b414594ea5ae4f06b9bca03bdba065401e7cf360df66ccf2b8f5f450eea"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-1",
+    "batch": "candidate-audit/split-boundary",
+    "sha": [
+      "93cd35c5856f5571b126905c1941424811da3e28bb6c5dbd3fcefd78d855578a",
+      "0ea10f402fdcbd7520293ea3d7762ad349f543eb19c75ea64ab562e8c516783d",
+      "bc46d4fba81ebd261a5c6b71d8b2f5ec32f0de9cf4ca023a577b65dea6b77627"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-2",
+    "batch": "candidate-audit/split-boundary",
+    "sha": [
+      "a89efff34d649cf7498edd90dd77097ca125afae9f4e96a1bcbf196e49cf08cd",
+      "fafca338c025e89006714ef11dcc558095ead37b46d963e181e71457899fdb6f",
+      "0be8f6fbe88d2d062d38baccfc83df35aff10c29b6662288c3c80fdab251254e"
+    ],
+    "votes": [
+      "100",
+      "101",
+      "101"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-2",
+    "batch": "candidate-audit/split-boundary",
+    "sha": [
+      "c6281f6fe55d252d31aa77772baa9ea00442a25420bfd0689e4b0c8ab19dcc82",
+      "84356ea30d32f0eac43290f662c06423c6b17e434716183b75afb09cbd443204",
+      "0422f1d562a2ce1bd185dbb67e6608c1279b54db5ee1a1a3e215ec432182d947"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-3",
+    "batch": "candidate-audit/split-boundary",
+    "sha": [
+      "b913bac7b78ee58427e61ea1c22ebffc98e0c85a9a0f1187c22f96d01e0b2a50",
+      "a739794986dedeaa2c47cc64d611572fe97d73bae4693b408d126fdc095521d0",
+      "b5f35ff5646607215d7bd05c6c58c919e19df06ced2497be84aebbc37b9c0950"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-3",
+    "batch": "candidate-audit/split-boundary",
+    "sha": [
+      "6063241d026d489a5cf07af8226e0a6445e5c556a9922597b42ed36b3a14ecf9",
+      "07b09026861f2868c0407bd1472d538c1168e9ba2727c8e9718b643cdd25821c",
+      "910d1446381e23c0589a932af714bea9ca89e1478ce19de4226bc03c5d760672"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "attendance-maoeh-1",
+    "batch": "candidate-audit/blind-probe",
+    "sha": [
+      "2cae460deff1e1c1eea229139cf40967c71a5a9dd8d33e5f3202115dd650342a",
+      "280a3f19a5367c79e74454c7935f2bac7a8e150abfe825d528ff93c6bcf90038",
+      "9785ed7b631d9332f0ae04292bd7ae4a6495ee11da17c29b7af628f5f650d742"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  },
+  {
+    "ref": "charter-maoeh-1",
+    "batch": "candidate-audit/blind-probe",
+    "sha": [
+      "b7b143e8b3b533e49fb3fc2ff32d30e1bfb399ef1127aed0c0a1ba8469485ec4",
+      "7610eb24694c6e818b0549faf82653db191e31f0c319b81810165d4d775c58a9",
+      "ede74dbe54c3c7f43cadbd953f937e66a7f1402ed4efb68e41f453554de2cb96"
+    ],
+    "votes": [
+      "100",
+      "100",
+      "100"
+    ]
+  }
+]

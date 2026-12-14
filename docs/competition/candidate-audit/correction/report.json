@@ -1,0 +1,57 @@
+[
+  {
+    "batch": "decision-boundaries/before",
+    "runs": 6,
+    "unscorable": 4,
+    "errors": 0,
+    "detected": 0,
+    "confirmed": 0,
+    "falseChallenges": 0,
+    "regressions": 0,
+    "correctionRate": null
+  },
+  {
+    "batch": "decision-boundaries/after",
+    "runs": 6,
+    "unscorable": 0,
+    "errors": 2,
+    "detected": 0,
+    "confirmed": 0,
+    "falseChallenges": 0,
+    "regressions": 0,
+    "correctionRate": 0
+  },
+  {
+    "batch": "candidate-audit/boundary",
+    "runs": 6,
+    "unscorable": 1,
+    "errors": 4,
+    "detected": 0,
+    "confirmed": 0,
+    "falseChallenges": 0,
+    "regressions": 0,
+    "correctionRate": 0
+  },
+  {
+    "batch": "candidate-audit/split-boundary",
+    "runs": 6,
+    "unscorable": 0,
+    "errors": 0,
+    "detected": 0,
+    "confirmed": 0,
+    "falseChallenges": 1,
+    "regressions": 1,
+    "correctionRate": null
+  },
+  {
+    "batch": "candidate-audit/blind-probe",
+    "runs": 2,
+    "unscorable": 0,
+    "errors": 0,
+    "detected": 0,
+    "confirmed": 0,
+    "falseChallenges": 0,
+    "regressions": 0,
+    "correctionRate": null
+  }
+]
