@@ -623,6 +623,7 @@ export async function startApiServer(
     return sandboxRuntime;
   };
   const sandboxService = createSandboxService({
+    companyId: () => String(runtime.organizationId),
     runtime: () => ensureSandboxRuntime(),
     gateway: () => runtime.gateway,
     provenance: () => (runtime.api.llm?.().mode === 'live' ? 'live' : 'mock'),

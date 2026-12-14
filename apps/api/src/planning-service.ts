@@ -1709,10 +1709,10 @@ export function createPlanningService(deps: PlanningServiceDeps): PlanningServic
         }
         const session = await deps.sandbox(sourceSessionId);
         if (session === null) throw new PlanningError('not_found', `unknown sandbox session "${sourceSessionId}"`);
-        if (session.companyId !== undefined && session.companyId !== runtime.companyId) {
+        if (session.companyId !== runtime.companyId) {
           throw new PlanningError('not_found', `sandbox session "${sourceSessionId}" belongs to another company`);
         }
-        if (session.turns.length < 2) {
+        if ((session.status !== undefined && session.status !== 'completed') || session.turns.length < 2) {
           throw new PlanningError('sandbox_not_ready', 'the sandbox session has too few turns');
         }
         const analysis = analysisFromSandbox(session);

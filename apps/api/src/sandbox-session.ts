@@ -1,4 +1,5 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 import type { CorrelationId, EmployeeId, SimTime } from '@maoeh/shared-types';
@@ -93,13 +94,23 @@ export interface SandboxSessionInput {
 
 export class SandboxError extends Error {
   constructor(
-    readonly code: 'invalid' | 'no_roles' | 'provider' | 'unavailable',
+    readonly code: 'invalid' | 'not_found' | 'retry_denied' | 'no_roles' | 'provider' | 'unavailable',
     message: string,
   ) {
     super(message);
     this.name = 'SandboxError';
   }
 }
+
+/** Public failure text is selected by code and never comes from an exception. */
+export const SANDBOX_ERROR_MESSAGES = {
+  invalid: 'Invalid sandbox request.',
+  not_found: 'Sandbox session not found.',
+  retry_denied: 'This session cannot be retried. It must be failed, unused, and within the two-retry limit.',
+  no_roles: 'The sandbox needs at least two available participants.',
+  provider: 'Sandbox model generation failed.',
+  unavailable: 'Sandbox is unavailable. Try again later.',
+} as const satisfies Record<SandboxError['code'], string>;
 
 /** The parts of a composed runtime this service needs. Structural, so no composition import cycles. */
 export interface SandboxRuntime {
@@ -117,6 +128,7 @@ export interface SandboxDeps {
   readonly model: () => string | null;
   /** Where the small session index is written. The transcript itself is always the event log. */
   readonly sessionsDir: string;
+  readonly companyId: () => string;
 }
 
 export interface SandboxService {
@@ -166,11 +178,6 @@ const SCORE_SCHEMA = z.object({
 function clampRounds(value: number | undefined): number {
   if (value === undefined || !Number.isFinite(value)) return 2;
   return Math.min(MAX_ROUNDS, Math.max(MIN_ROUNDS, Math.floor(value)));
-}
-
-function channelIdFor(now: Date): string {
-  const stamp = now.toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
-  return `sandbox-${stamp}-${String(Math.floor(Math.random() * 4096)).padStart(4, '0')}`;
 }
 
 interface Candidate {
@@ -333,15 +340,25 @@ interface SessionIndexEntry {
   readonly startedAt: string;
   readonly roles: readonly { readonly employeeId: string; readonly role: SandboxRole; readonly name: string; readonly title: string }[];
   readonly status?: 'running' | 'completed' | 'failed';
-  readonly error?: { readonly code: SandboxError['code']; readonly message: string } | null;
+  readonly error?: { readonly code: SandboxError['code'] } | null;
+  readonly retryDepth?: number;
+  readonly retried?: boolean;
+  readonly retryOf?: string;
+  readonly modelInfo?: Pick<SandboxSession, 'provenance' | 'provider' | 'model'>;
 }
 
 export function createSandboxService(deps: SandboxDeps): SandboxService {
-  let active = 0;
+  const running = new Set<string>();
+  const MAX_RETRIES = 2;
   const MAX_ACTIVE = 2;
   let runtimePromise: Promise<SandboxRuntime> | null = null;
   const runtime = (): Promise<SandboxRuntime> => {
-    if (runtimePromise === null) runtimePromise = deps.runtime();
+    if (runtimePromise === null) {
+      runtimePromise = deps.runtime().catch((error: unknown) => {
+        runtimePromise = null;
+        throw error;
+      });
+    }
     return runtimePromise;
   };
 
@@ -351,20 +368,27 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
     try {
       const raw = readFileSync(indexFile(), 'utf8');
       const parsed: unknown = JSON.parse(raw);
-      return Array.isArray(parsed) ? (parsed as readonly SessionIndexEntry[]) : [];
-    } catch {
-      return [];
+      if (!Array.isArray(parsed)) throw new Error('Invalid sandbox session index');
+      return parsed as readonly SessionIndexEntry[];
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+      throw error;
     }
   };
 
-  const writeIndex = (entry: SessionIndexEntry): void => {
-    try {
-      mkdirSync(deps.sessionsDir, { recursive: true });
-      const entries = readIndex().filter((existing) => existing.sessionId !== entry.sessionId);
-      writeFileSync(indexFile(), JSON.stringify([entry, ...entries].slice(0, 100), null, 2), 'utf8');
-    } catch {
-      // The index is a convenience: the transcript is the event log and is never lost with it.
-    }
+  const writeIndex = (entry: SessionIndexEntry, parent?: SessionIndexEntry): void => {
+    mkdirSync(deps.sessionsDir, { recursive: true });
+    const entries = readIndex().filter((existing) => existing.sessionId !== entry.sessionId);
+    const updated = entries.map((existing) => existing.sessionId === parent?.sessionId
+      ? { ...existing, retried: true }
+      : existing);
+    const records = [entry, ...updated].slice(0, 100).map((record) => ({
+      ...record,
+      error: record.error == null ? null : { code: record.error.code },
+    }));
+    const temporary = `${indexFile()}.tmp`;
+    writeFileSync(temporary, JSON.stringify(records, null, 2), 'utf8');
+    renameSync(temporary, indexFile());
   };
 
   const turnsOf = (events: readonly SandboxEventLike[], channelId: string, roles: Map<string, { role: SandboxRole; name: string; title: string }>): readonly SandboxTurn[] =>
@@ -423,147 +447,126 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
     };
   };
 
-  const start = async (input: SandboxSessionInput): Promise<SandboxSession> => {
+  const start = async (input: SandboxSessionInput, parent?: SessionIndexEntry): Promise<SandboxSession> => {
+    const companyId = deps.companyId();
     const topic = input.topic.trim();
-    if (topic === '') throw new SandboxError('invalid', 'topic must not be empty');
-    if (topic.length > MAX_TOPIC_CHARS) {
-      throw new SandboxError('invalid', `topic must be at most ${String(MAX_TOPIC_CHARS)} characters`);
+    if (topic === '' || topic.length > MAX_TOPIC_CHARS) {
+      throw new SandboxError('invalid', `Topic must contain 1–${String(MAX_TOPIC_CHARS)} characters.`);
     }
+    if (running.size >= MAX_ACTIVE) throw new SandboxError('unavailable', 'Sandbox concurrency limit reached.');
     const rounds = clampRounds(input.rounds);
-    if (active >= MAX_ACTIVE) throw new SandboxError('unavailable', 'sandbox concurrency limit reached');
-    active += 1;
     const startedAt = new Date();
-    const sessionId = `sandbox-session-${startedAt.toISOString().replace(/[-:TZ.]/g, '').slice(0, 14)}-${String(Math.floor(Math.random() * 4096)).padStart(4, '0')}`;
-    const channelId = channelIdFor(startedAt);
-
-    let composed: SandboxRuntime;
-    try {
-      composed = await runtime();
-    } catch (error) {
-      active -= 1;
-      throw new SandboxError('unavailable', error instanceof Error ? error.message : String(error));
-    }
-    const { simulation } = composed;
-    const companyName = simulation.organization.company.name;
-    const cast = castSession(simulation);
-    const roleByEmployee = new Map<string, { role: SandboxRole; name: string; title: string }>(
-      cast.map((entry) => [
-        String(entry.candidate.employeeId),
-        { role: entry.role, name: entry.candidate.name, title: entry.candidate.title },
-      ]),
-    );
-    const members = [...new Set(cast.map((entry) => entry.candidate.employeeId))];
-    if (members.length < 2) throw new SandboxError('no_roles', 'the session needs at least two distinct employees');
-
-    // The channel is a real fact: opened by the proposer, through the service, recorded in the log.
-    const initialEntry = (status: 'running' | 'failed' | 'completed', error: SessionIndexEntry['error'] = null): SessionIndexEntry => ({
-      sessionId,
-      companyId: String(simulation.organization.company.id),
-      channelId,
-      topic,
-      rounds,
-      startedAt: startedAt.toISOString(),
-      roles: cast.map((entry) => ({
-        role: entry.role,
-        employeeId: String(entry.candidate.employeeId),
-        name: entry.candidate.name,
-        title: entry.candidate.title,
-      })),
-      status,
-      error,
-    });
-    writeIndex(initialEntry('running'));
-    const opened = simulation.communication.createChannel({
-      channelId,
-      channelType: 'group',
-      memberIds: members,
-      actor: simulation.identity.actorContext(members[0]!, `corr-${sessionId}` as CorrelationId),
-      simTime: simulation.scheduler.clock.simTime,
-    });
-    if (!opened.ok) {
-      const failure = new SandboxError('unavailable', `the session channel could not be opened: ${opened.error.code}`);
-      writeIndex(initialEntry('failed', { code: failure.code, message: failure.message }));
-      active -= 1;
-      throw failure;
-    }
-    await simulation.inject([opened.value.event]);
-
-    const turns: SandboxTurn[] = [];
+    const id = randomUUID();
+    const sessionId = `sandbox-session-${id}`;
+    const channelId = `sandbox-${id}`;
     const gateway = deps.gateway();
-    const baseSim = Number(simulation.scheduler.clock.simTime);
-    let elapsed = 0;
-
-    /** The next speaker on the channel, never the sender (the service refuses self-addressing). */
-    const recipientFor = (speaker: EmployeeId, preferred: EmployeeId): EmployeeId => {
-      if (preferred !== speaker) return preferred;
-      const alternative = members.find((member) => member !== speaker);
-      if (alternative === undefined) {
-        throw new SandboxError('no_roles', 'the session needs at least two distinct employees');
-      }
-      return alternative;
+    const modelInfo = { provenance: deps.provenance(), provider: deps.provider(), model: deps.model() };
+    let entry: SessionIndexEntry = {
+      sessionId, companyId, channelId, topic, rounds, roles: [], modelInfo,
+      startedAt: startedAt.toISOString(),
+      status: 'running',
+      ...(parent === undefined ? {} : { retryOf: parent.sessionId, retryDepth: (parent.retryDepth ?? 0) + 1 }),
     };
-
-    const speak = async (entry: { role: SandboxRole; candidate: Candidate }): Promise<void> => {
-      const role = entry.role === 'evaluator' ? 'evaluator' : entry.role;
-      if (role === 'evaluator') return;
-      const budget = createCallBudget(1);
-      const prompt = speechPrompt(topic, role, turns);
-      const response = await gateway.generate({
-        actorContext: simulation.identity.actorContext(entry.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
-        request: {
-          requestId: `${sessionId}-${String(elapsed)}-${role}`,
-          system: systemPromptFor(entry.candidate, companyName),
-          prompt,
-          responseFormat: 'text',
-          temperature: 0.8,
-        },
-        budget,
-      });
-      elapsed += 1;
-      if (!response.ok) {
-        throw new SandboxError('provider', `${role} generation failed: ${response.error.code}`);
-      }
-      const body = response.value.text.trim();
-      if (body === '') throw new SandboxError('provider', `${role} returned no text`);
-      const preferred = role === 'defender'
-        ? cast.find((candidate) => candidate.role === 'evaluator')!.candidate.employeeId
-        : cast[(cast.findIndex((candidate) => candidate.role === role) + 1) % cast.length]!.candidate.employeeId;
-      const sent = simulation.communication.sendMessage({
-        actor: simulation.identity.actorContext(entry.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
-        senderEmployeeId: entry.candidate.employeeId,
-        channelId,
-        recipientIds: [recipientFor(entry.candidate.employeeId, preferred)],
-        subject: `[${ROLE_TITLE[role]}] ${topic.slice(0, 40)}`,
-        body,
-        messageType: 'response',
-        simTime: (baseSim + elapsed) as SimTime,
-      });
-      if (!sent.ok) {
-        throw new SandboxError('unavailable', `the ${role} message was refused: ${sent.error.code}`);
-      }
-      await simulation.inject([sent.value.event]);
-      simulation.communication.deliverFromEvent(sent.value.event);
-      const known = roleByEmployee.get(String(entry.candidate.employeeId));
-      turns.push({
-        seq: turns.length + 1,
-        messageId: sent.value.message.messageId,
-        eventId: sent.value.event.eventId,
-        channelId,
-        atSim: Number(sent.value.message.createdAtSim),
-        role,
-        employeeId: entry.candidate.employeeId,
-        name: known?.name ?? entry.candidate.name,
-        title: known?.title ?? entry.candidate.title,
-        body,
-      });
-    };
-
-    const proposer = cast.find((entry) => entry.role === 'proposer')!;
-    const challenger = cast.find((entry) => entry.role === 'challenger')!;
-    const defender = cast.find((entry) => entry.role === 'defender')!;
-    const evaluator = cast.find((entry) => entry.role === 'evaluator')!;
-
+    running.add(sessionId);
+    let registered = false;
     try {
+      // Reserve the retry before awaiting model or runtime work, in the same write as the child.
+      writeIndex(entry, parent);
+      registered = true;
+      const { simulation } = await runtime();
+      const companyName = simulation.organization.company.name;
+      const cast = castSession(simulation);
+      const roles = cast.map(({ role, candidate }) => ({
+        role, employeeId: candidate.employeeId, name: candidate.name, title: candidate.title,
+      }));
+      const roleByEmployee = new Map(roles.map((role) => [String(role.employeeId), role]));
+      const members = [...new Set(roles.map((role) => role.employeeId))];
+      entry = { ...entry, roles };
+      writeIndex(entry);
+      const opened = simulation.communication.createChannel({
+        channelId,
+        channelType: 'group',
+        memberIds: members,
+        actor: simulation.identity.actorContext(members[0]!, `corr-${sessionId}` as CorrelationId),
+        simTime: simulation.scheduler.clock.simTime,
+      });
+      if (!opened.ok) throw new SandboxError('unavailable', 'Could not open sandbox channel.');
+      await simulation.inject([opened.value.event]);
+
+      const turns: SandboxTurn[] = [];
+      const baseSim = Number(simulation.scheduler.clock.simTime);
+      let elapsed = 0;
+
+      /** The next speaker on the channel, never the sender (the service refuses self-addressing). */
+      const recipientFor = (speaker: EmployeeId, preferred: EmployeeId): EmployeeId => {
+        if (preferred !== speaker) return preferred;
+        const alternative = members.find((member) => member !== speaker);
+        if (alternative === undefined) {
+          throw new SandboxError('no_roles', 'the session needs at least two distinct employees');
+        }
+        return alternative;
+      };
+
+      const speak = async (entry: { role: SandboxRole; candidate: Candidate }): Promise<void> => {
+        const role = entry.role === 'evaluator' ? 'evaluator' : entry.role;
+        if (role === 'evaluator') return;
+        const budget = createCallBudget(1);
+        const prompt = speechPrompt(topic, role, turns);
+        const response = await gateway.generate({
+          actorContext: simulation.identity.actorContext(entry.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
+          request: {
+            requestId: `${sessionId}-${String(elapsed)}-${role}`,
+            system: systemPromptFor(entry.candidate, companyName),
+            prompt,
+            responseFormat: 'text',
+            temperature: 0.8,
+          },
+          budget,
+        });
+        elapsed += 1;
+        if (!response.ok) {
+          throw new SandboxError('provider', `${role} generation failed: ${response.error.code}`);
+        }
+        const body = response.value.text.trim();
+        if (body === '') throw new SandboxError('provider', `${role} returned no text`);
+        const preferred = role === 'defender'
+          ? cast.find((candidate) => candidate.role === 'evaluator')!.candidate.employeeId
+          : cast[(cast.findIndex((candidate) => candidate.role === role) + 1) % cast.length]!.candidate.employeeId;
+        const sent = simulation.communication.sendMessage({
+          actor: simulation.identity.actorContext(entry.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
+          senderEmployeeId: entry.candidate.employeeId,
+          channelId,
+          recipientIds: [recipientFor(entry.candidate.employeeId, preferred)],
+          subject: `[${ROLE_TITLE[role]}] ${topic.slice(0, 40)}`,
+          body,
+          messageType: 'response',
+          simTime: (baseSim + elapsed) as SimTime,
+        });
+        if (!sent.ok) {
+          throw new SandboxError('unavailable', `the ${role} message was refused: ${sent.error.code}`);
+        }
+        await simulation.inject([sent.value.event]);
+        simulation.communication.deliverFromEvent(sent.value.event);
+        const known = roleByEmployee.get(String(entry.candidate.employeeId));
+        turns.push({
+          seq: turns.length + 1,
+          messageId: sent.value.message.messageId,
+          eventId: sent.value.event.eventId,
+          channelId,
+          atSim: Number(sent.value.message.createdAtSim),
+          role,
+          employeeId: entry.candidate.employeeId,
+          name: known?.name ?? entry.candidate.name,
+          title: known?.title ?? entry.candidate.title,
+          body,
+        });
+      };
+
+      const proposer = cast.find((entry) => entry.role === 'proposer')!;
+      const challenger = cast.find((entry) => entry.role === 'challenger')!;
+      const defender = cast.find((entry) => entry.role === 'defender')!;
+      const evaluator = cast.find((entry) => entry.role === 'evaluator')!;
+
       await speak(proposer);
       for (let round = 0; round < rounds; round += 1) {
         await speak(challenger);
@@ -571,106 +574,76 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
         if (round + 1 < rounds) await speak(proposer);
       }
 
-    // The verdict is a real message on the channel: the page can read the score, and so can the log.
-    const verdictBudget = createCallBudget(1);
-    const verdict = await gateway.generate({
-      actorContext: simulation.identity.actorContext(evaluator.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
-      request: {
-        requestId: `${sessionId}-verdict`,
-        system: systemPromptFor(evaluator.candidate, companyName),
-        prompt: evaluationPrompt(topic, turns),
-        responseFormat: 'json',
-        temperature: 0.2,
-      },
-      budget: verdictBudget,
-    });
-    elapsed += 1;
-    if (!verdict.ok) {
-      throw new SandboxError('provider', `evaluator generation failed: ${verdict.error.code}`);
-    }
-    const rawVerdict = verdict.value.text.trim();
-    const scores = parseScores(rawVerdict, turns);
-    const sentVerdict = simulation.communication.sendMessage({
-      actor: simulation.identity.actorContext(evaluator.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
-      senderEmployeeId: evaluator.candidate.employeeId,
-      channelId,
-      recipientIds: [recipientFor(evaluator.candidate.employeeId, proposer.candidate.employeeId)],
-      subject: `[评审] ${topic.slice(0, 40)}`,
-      body: rawVerdict,
-      messageType: 'response',
-      simTime: (baseSim + elapsed) as SimTime,
-    });
-    if (!sentVerdict.ok) {
-      throw new SandboxError('unavailable', `the verdict was refused: ${sentVerdict.error.code}`);
-    }
-    await simulation.inject([sentVerdict.value.event]);
-    simulation.communication.deliverFromEvent(sentVerdict.value.event);
-    turns.push({
-      seq: turns.length + 1,
-      messageId: sentVerdict.value.message.messageId,
-      eventId: sentVerdict.value.event.eventId,
-      channelId,
-      atSim: Number(sentVerdict.value.message.createdAtSim),
-      role: 'evaluator',
-      employeeId: evaluator.candidate.employeeId,
-      name: evaluator.candidate.name,
-      title: evaluator.candidate.title,
-      body: rawVerdict,
-    });
+      // The verdict is a real message on the channel: the page can read the score, and so can the log.
+      const verdictBudget = createCallBudget(1);
+      const verdict = await gateway.generate({
+        actorContext: simulation.identity.actorContext(evaluator.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
+        request: {
+          requestId: `${sessionId}-verdict`,
+          system: systemPromptFor(evaluator.candidate, companyName),
+          prompt: evaluationPrompt(topic, turns),
+          responseFormat: 'json',
+          temperature: 0.2,
+        },
+        budget: verdictBudget,
+      });
+      elapsed += 1;
+      if (!verdict.ok) {
+        throw new SandboxError('provider', `evaluator generation failed: ${verdict.error.code}`);
+      }
+      const rawVerdict = verdict.value.text.trim();
+      const scores = parseScores(rawVerdict, turns);
+      const sentVerdict = simulation.communication.sendMessage({
+        actor: simulation.identity.actorContext(evaluator.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
+        senderEmployeeId: evaluator.candidate.employeeId,
+        channelId,
+        recipientIds: [recipientFor(evaluator.candidate.employeeId, proposer.candidate.employeeId)],
+        subject: `[评审] ${topic.slice(0, 40)}`,
+        body: rawVerdict,
+        messageType: 'response',
+        simTime: (baseSim + elapsed) as SimTime,
+      });
+      if (!sentVerdict.ok) {
+        throw new SandboxError('unavailable', `the verdict was refused: ${sentVerdict.error.code}`);
+      }
+      await simulation.inject([sentVerdict.value.event]);
+      simulation.communication.deliverFromEvent(sentVerdict.value.event);
+      turns.push({
+        seq: turns.length + 1,
+        messageId: sentVerdict.value.message.messageId,
+        eventId: sentVerdict.value.event.eventId,
+        channelId,
+        atSim: Number(sentVerdict.value.message.createdAtSim),
+        role: 'evaluator',
+        employeeId: evaluator.candidate.employeeId,
+        name: evaluator.candidate.name,
+        title: evaluator.candidate.title,
+        body: rawVerdict,
+      });
 
-    const finishedAt = new Date();
-    const session: SandboxSession = {
-      sessionId,
-      companyId: String(simulation.organization.company.id),
-      channelId,
-      topic,
-      rounds,
-      roles: cast.map((entry) => ({
-        role: entry.role,
-        employeeId: entry.candidate.employeeId,
-        name: entry.candidate.name,
-        title: entry.candidate.title,
-      })),
-      turns,
-      scores,
-      scoringRaw: scores === null ? rawVerdict : null,
-      provenance: deps.provenance(),
-      provider: deps.provider(),
-      model: deps.model(),
-      startedAt: startedAt.toISOString(),
-      finishedAt: finishedAt.toISOString(),
-      durationMs: finishedAt.getTime() - startedAt.getTime(),
-      status: 'completed',
-      error: null,
-    };
-    const roles = cast.map((entry) => ({
-      role: entry.role,
-      employeeId: entry.candidate.employeeId,
-      name: entry.candidate.name,
-      title: entry.candidate.title,
-    }));
-    writeIndex({
-      sessionId,
-      companyId: String(simulation.organization.company.id),
-      channelId,
-      topic,
-      rounds,
-      startedAt: session.startedAt,
-      roles: roles.map((role) => ({ ...role, employeeId: String(role.employeeId) })),
-      status: 'completed',
-      error: null,
-    });
-    active -= 1;
-    return session;
+      const finishedAt = new Date();
+      writeIndex({ ...entry, status: 'completed' });
+      return {
+        sessionId, companyId, channelId, topic, rounds, roles, turns, scores,
+        scoringRaw: scores === null ? rawVerdict : null,
+        ...modelInfo,
+        startedAt: entry.startedAt,
+        finishedAt: finishedAt.toISOString(),
+        durationMs: finishedAt.getTime() - startedAt.getTime(),
+        status: 'completed',
+        error: null,
+      };
     } catch (error) {
-      const failure = error instanceof SandboxError
-        ? error
-        : new SandboxError('unavailable', error instanceof Error ? error.message : String(error));
-      writeIndex(initialEntry('failed', { code: failure.code, message: failure.message }));
-      active -= 1;
-      throw failure;
+      const code = error instanceof SandboxError ? error.code : 'unavailable';
+      if (registered) writeIndex({ ...entry, status: 'failed', error: { code } });
+      throw new SandboxError(code, SANDBOX_ERROR_MESSAGES[code]);
+    } finally {
+      running.delete(sessionId);
     }
   };
+
+  const statusOf = (entry: SessionIndexEntry): SandboxSession['status'] =>
+    entry.status === 'running' && !running.has(entry.sessionId) ? 'failed' : entry.status;
 
   const rebuild = (entry: SessionIndexEntry, events: readonly SandboxEventLike[]): SandboxSession => {
     const roleMap = new Map<string, { role: SandboxRole; name: string; title: string }>(
@@ -678,6 +651,8 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
     );
     const turns = turnsOf(events, entry.channelId, roleMap);
     const verdictTurn = [...turns].reverse().find((turn) => turn.role === 'evaluator');
+    const status = statusOf(entry) ?? 'completed';
+    const code = entry.error?.code ?? 'unavailable';
     return {
       sessionId: entry.sessionId,
       ...(entry.companyId === undefined ? {} : { companyId: entry.companyId }),
@@ -693,41 +668,47 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
       turns,
       scores: verdictTurn === undefined ? null : parseScores(verdictTurn.body, turns),
       scoringRaw: verdictTurn === undefined ? null : verdictTurn.body,
-      provenance: deps.provenance(),
-      provider: deps.provider(),
-      model: deps.model(),
+      ...(entry.modelInfo ?? { provenance: 'mock', provider: null, model: null }),
       startedAt: entry.startedAt,
       finishedAt: entry.startedAt,
       durationMs: 0,
-      status: entry.status ?? (verdictTurn === undefined ? 'running' : 'completed'),
-      error: entry.error ?? null,
+      status,
+      error: status === 'failed' ? { code, message: SANDBOX_ERROR_MESSAGES[code] ?? SANDBOX_ERROR_MESSAGES.unavailable } : null,
     };
   };
 
   const list = async (limit = 10): Promise<readonly SandboxSession[]> => {
-    const composed = await runtime().catch(() => null);
-    if (composed === null) return [];
+    const companyId = deps.companyId();
+    const entries = readIndex().filter((entry) => entry.companyId === companyId);
+    if (entries.length === 0) return [];
+    const composed = await runtime();
     const events = await composed.api.query.getRecentEvents({ eventTypePrefix: 'Communication.', limit: 500 });
-    return readIndex()
+    return entries
       .slice(0, Math.max(1, Math.min(50, limit)))
       .map((entry) => rebuild(entry, events));
   };
 
+  const ownedEntry = (sessionId: string): SessionIndexEntry | undefined => {
+    const companyId = deps.companyId();
+    return readIndex().find((entry) => entry.companyId === companyId && entry.sessionId === sessionId);
+  };
+
   const get = async (sessionId: string): Promise<SandboxSession | null> => {
-    const entry = readIndex().find((candidate) => candidate.sessionId === sessionId);
+    const entry = ownedEntry(sessionId);
     if (entry === undefined) return null;
-    const composed = await runtime().catch(() => null);
-    if (composed === null) return null;
+    const composed = await runtime();
     const events = await composed.api.query.getRecentEvents({ eventTypePrefix: 'Communication.', limit: 500 });
     return rebuild(entry, events);
   };
 
   const retry = async (sessionId: string): Promise<SandboxSession> => {
-    const entry = readIndex().find((candidate) => candidate.sessionId === sessionId);
-    if (entry === undefined) throw new SandboxError('invalid', `unknown sandbox session "${sessionId}"`);
-    if (entry.status !== 'failed') throw new SandboxError('invalid', 'only failed sessions can be retried');
-    return start({ topic: entry.topic, rounds: entry.rounds });
+    const entry = ownedEntry(sessionId);
+    if (entry === undefined) throw new SandboxError('not_found', SANDBOX_ERROR_MESSAGES.not_found);
+    if (statusOf(entry) !== 'failed' || entry.retried || (entry.retryDepth ?? 0) >= MAX_RETRIES) {
+      throw new SandboxError('retry_denied', SANDBOX_ERROR_MESSAGES.retry_denied);
+    }
+    return start({ topic: entry.topic, rounds: entry.rounds }, entry);
   };
 
-  return { start, retry, list, get };
+  return { start: (input) => start(input), retry, list, get };
 }

@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -6,6 +6,7 @@ import type { LlmGateway, LlmGenerateInput } from '@maoeh/llm-gateway';
 import { createComposedRuntime } from '../../apps/api/src/composition';
 import type { SandboxRuntime } from '../../apps/api/src/sandbox-session';
 import { SandboxError, createSandboxService } from '../../apps/api/src/sandbox-session';
+import { handleApiRequest } from '../../apps/api/src/api-adapter';
 
 /**
  * 赛博沙盘, tested against a real composed runtime and a scripted model.
@@ -75,6 +76,7 @@ async function fixture(overrides: { calls?: { kind: 'speech' | 'verdict'; prompt
   const sessionsDir = mkdtempSync(join(tmpdir(), 'maoeh-sandbox-'));
   const gateway = scriptedGateway(calls);
   const service = createSandboxService({
+    companyId: () => String(runtime.simulation.organization.company.id),
     runtime: async () => runtime,
     gateway: () => gateway,
     provenance: () => 'mock',
@@ -171,6 +173,7 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
       },
     };
     const service = createSandboxService({
+      companyId: () => String(runtime.simulation.organization.company.id),
       runtime: async () => runtime,
       gateway: () => failing,
       provenance: () => 'live',
@@ -187,9 +190,95 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect((await service.list())[0]?.status).toBe('failed');
   });
 
-  it('rejects retrying a completed session and enforces the active-session cap', async () => {
+  it('rejects retrying a completed session', async () => {
     const { service } = await fixture();
     const completed = await service.start({ topic: 'done', rounds: 1 });
-    await expect(service.retry(completed.sessionId)).rejects.toMatchObject({ code: 'invalid' });
+    await expect(service.retry(completed.sessionId)).rejects.toMatchObject({ code: 'retry_denied' });
   });
+  it('scopes history and retries to the serving company and does not store exception text', async () => {
+    const { runtime, sessionsDir } = await fixture();
+    let companyId = 'company-a';
+    let calls = 0;
+    const service = createSandboxService({
+      runtime: async () => runtime,
+      companyId: () => companyId,
+      sessionsDir,
+      gateway: () => ({ async generate() { calls += 1; throw new Error('private provider token'); } }),
+      provenance: () => 'mock', provider: () => null, model: () => null,
+    });
+    await expect(service.start({ topic: 'Private topic' })).rejects.toMatchObject({ message: 'Sandbox is unavailable. Try again later.' });
+    const [session] = await service.list();
+    expect(session).toMatchObject({ companyId: 'company-a', status: 'failed' });
+    const file = join(sessionsDir, 'sessions.json');
+    expect(readFileSync(file, 'utf8')).not.toContain('private provider token');
+    writeFileSync(file, JSON.stringify([{ ...session, error: { code: 'provider', message: 'old private error' } }]));
+    expect((await service.get(session!.sessionId))?.error).toEqual({ code: 'provider', message: 'Sandbox model generation failed.' });
+    companyId = 'company-b';
+    expect(await service.list()).toEqual([]);
+    expect(await service.get(session!.sessionId)).toBeNull();
+    const api = { control: null as never, query: null as never, sandbox: { ...service, page: () => '' } };
+    const sessionUrl = `http://localhost/api/sandbox/sessions/${session!.sessionId}`;
+    expect((await handleApiRequest(new Request(sessionUrl), api)).status).toBe(404);
+    const denied = await handleApiRequest(new Request(`${sessionUrl}/retry`, { method: 'POST' }), api);
+    expect(denied.status).toBe(404);
+    expect(await denied.json()).toEqual({ error: 'unknown_session' });
+    expect(calls).toBe(1);
+  });
+
+  it('releases both running slots after runtime initialization fails', async () => {
+    const { runtime, sessionsDir, calls } = await fixture();
+    let initialize: (runtime: SandboxRuntime) => void = () => {};
+    let rejectInitialization: (error: Error) => void = () => {};
+    const pending = new Promise<SandboxRuntime>((_resolve, reject) => {
+      initialize = resolve;
+      rejectInitialization = reject;
+    });
+    let first = true;
+    const service = createSandboxService({
+      companyId: () => 'owner', sessionsDir,
+      runtime: () => {
+        if (!first) return Promise.resolve(runtime);
+        first = false;
+        return pending;
+      },
+      gateway: () => scriptedGateway(calls),
+      provenance: () => 'mock', provider: () => null, model: () => null,
+    });
+    const initial = Promise.allSettled([
+      service.start({ topic: 'One' }),
+      service.start({ topic: 'Two' }),
+    ]);
+    await expect(service.start({ topic: 'At capacity' })).rejects.toMatchObject({ code: 'unavailable' });
+    rejectInitialization(new Error('private setup detail'));
+    expect((await initial).map((result) => result.status)).toEqual(['rejected', 'rejected']);
+    initialize(runtime);
+    await expect(service.start({ topic: 'After recovery', rounds: 1 })).resolves.toMatchObject({ status: 'completed' });
+    expect((await service.list()).filter((session) => session.status === 'failed')).toHaveLength(2);
+  });
+
+  it('reserves retries once and enforces a two-retry chain across service restarts', async () => {
+    const { runtime, sessionsDir } = await fixture();
+    let calls = 0;
+    const open = () => createSandboxService({
+      runtime: async () => runtime,
+      companyId: () => 'owner', sessionsDir,
+      gateway: () => ({ async generate() { calls += 1; throw new Error('provider offline'); } }),
+      provenance: () => 'mock', provider: () => null, model: () => null,
+    });
+    const first = open();
+    await expect(first.start({ topic: 'Retry budget' })).rejects.toMatchObject({ code: 'unavailable' });
+    const [root] = await first.list();
+    const second = open();
+    const attempt = second.retry(root!.sessionId);
+    await expect(second.retry(root!.sessionId)).rejects.toMatchObject({ code: 'retry_denied' });
+    await expect(attempt).rejects.toMatchObject({ code: 'unavailable' });
+    const [child] = await second.list();
+    const third = open();
+    await expect(third.retry(child!.sessionId)).rejects.toMatchObject({ code: 'unavailable' });
+    const [last] = await third.list();
+    await expect(open().retry(last!.sessionId)).rejects.toMatchObject({ code: 'retry_denied' });
+    await expect(open().retry(root!.sessionId)).rejects.toMatchObject({ code: 'retry_denied' });
+    expect(calls).toBe(3);
+  });
+
 });

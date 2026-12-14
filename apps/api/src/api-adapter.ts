@@ -9,6 +9,7 @@ import {
   normalizeSandboxBriefInput,
 } from './sandbox-brief.js';
 import {
+  SANDBOX_ERROR_MESSAGES,
   SandboxError,
   type SandboxSession,
   type SandboxSessionInput,
@@ -384,7 +385,7 @@ async function sandboxBriefRoute(
   try {
     session = await sandbox.get(sessionId);
   } catch (error) {
-    return json({ error: 'sandbox_failed', message: error instanceof Error ? error.message : 'sandbox read failed' }, 500);
+    return sandboxFailure(error);
   }
   if (session === null) {
     return json({ error: 'unknown_session', message: `unknown sandbox session "${sessionId}"` }, 404);
@@ -409,7 +410,7 @@ async function sandboxBriefRoute(
       409,
     );
   }
-  if (session.turns.length < 2) {
+  if ((session.status !== undefined && session.status !== 'completed') || session.turns.length < 2) {
     return json(
       {
         error: 'sandbox_session_not_ready',
@@ -576,8 +577,8 @@ async function sandboxRoute(path: string, request: Request, api: ApiRuntime): Pr
   }
   if (path.startsWith('/sandbox/sessions/') && path.endsWith('/retry') && method === 'POST') {
     if (sandbox.retry === undefined) return json({ error: 'sandbox_retry_unavailable' }, 501);
-    const sessionId = decodeURIComponent(path.slice('/sandbox/sessions/'.length, -'/retry'.length));
     try {
+      const sessionId = decodeURIComponent(path.slice('/sandbox/sessions/'.length, -'/retry'.length));
       return json(await sandbox.retry(sessionId), 201);
     } catch (error) {
       return sandboxFailure(error);
@@ -591,9 +592,9 @@ async function sandboxRoute(path: string, request: Request, api: ApiRuntime): Pr
     }
   }
   if (path.startsWith('/sandbox/sessions/') && method === 'GET') {
-    const sessionId = decodeURIComponent(path.slice('/sandbox/sessions/'.length));
-    if (sessionId.trim() === '') return json({ error: 'invalid_sandbox', message: 'session id is required' }, 400);
     try {
+      const sessionId = decodeURIComponent(path.slice('/sandbox/sessions/'.length));
+      if (sessionId.trim() === '') return json({ error: 'invalid_sandbox', message: 'session id is required' }, 400);
       const session = await sandbox.get(sessionId);
       return session === null ? json({ error: 'unknown_session' }, 404) : json(session);
     } catch (error) {
@@ -604,22 +605,26 @@ async function sandboxRoute(path: string, request: Request, api: ApiRuntime): Pr
 }
 
 function sandboxFailure(error: unknown): Response {
+  if (error instanceof URIError) return json({ error: 'invalid_sandbox' }, 400);
   if (error instanceof SandboxError) {
+    const message = SANDBOX_ERROR_MESSAGES[error.code];
     switch (error.code) {
+      case 'not_found':
+        return json({ error: 'unknown_session' }, 404);
+      case 'retry_denied':
+        return json({ error: 'sandbox_retry_denied', message }, 409);
       case 'invalid':
-        return json({ error: 'invalid_sandbox', message: error.message }, 400);
+        return json({ error: 'invalid_sandbox', message }, 400);
       case 'no_roles':
-        return json({ error: 'sandbox_no_roles', message: error.message }, 409);
+        return json({ error: 'sandbox_no_roles', message }, 409);
       case 'provider':
-        return json({ error: 'sandbox_generation_failed', message: error.message }, 502);
+        return json({ error: 'sandbox_generation_failed', message }, 502);
       case 'unavailable':
-        return json({ error: 'sandbox_unavailable', message: error.message }, 503);
-      default:
-        return json({ error: 'sandbox_failed', message: error.message }, 500);
+        return json({ error: 'sandbox_unavailable', message }, 503);
     }
   }
   return json(
-    { error: 'sandbox_failed', message: error instanceof Error ? error.message : 'sandbox failed' },
+    { error: 'sandbox_failed', message: SANDBOX_ERROR_MESSAGES.unavailable },
     500,
   );
 }
