@@ -119,6 +119,8 @@ export interface SandboxRuntime {
 }
 
 export interface SandboxDeps {
+  /** Offline research harness only. No HTTP or environment switch. */
+  readonly studyBallot?: boolean;
   /** Lazily created runtime whose event log belongs to the sandbox, not to the demo company. */
   readonly runtime: () => Promise<SandboxRuntime>;
   /** Borrowed from the serving runtime so `/api/llm` counts these calls. */
@@ -291,10 +293,10 @@ function systemPromptFor(candidate: Candidate, companyName: string): string {
   ].join(' ');
 }
 
-function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, turns: readonly SandboxTurn[], ballot: boolean): string {
+function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, turns: readonly SandboxTurn[], studyBallot: boolean): string {
   // Suppress prior machine-readable votes only in the next speaker's view. Keep the
   // original message, including any contradiction, for the evaluator and event replay.
-  if (ballot) {
+  if (studyBallot) {
     const discussion = turns.map(turn => {
       const evidence = turn.body.replace(/\bDECISION[：:][ \t]*[01][01 \t]*$/gim, '').trimEnd();
       return `${turn.role} ${turn.name}: ${evidence}`;
@@ -310,6 +312,24 @@ function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, tu
       `${role}: ${goal}`,
       'Compare exactly: equality passes inclusive limits only. Combine condition results with the stated AND/OR.',
       'Topic language. One row per item: comparisons with true/false, combined result, digit. Verify the digit follows those truth values. No recap. DECISION: only on the final line in original order.',
+    ].join('\n');
+  }
+  const ballot = /\bDECISION[：:]/i.test(topic);
+  if (ballot) {
+    const discussion = turns.map(turn => ({
+      ...turn, body: turn.body.replace(/(?:^|\n)[ \t]*DECISION[：:][ \t]*[01]+[ \t]*$/i, ''),
+    }));
+    const goal = {
+      proposer: 'Give the controlling rule and apply it to each item.',
+      challenger: 'Audit the comparisons. Flag only actual errors or missing facts; do not invent exceptions.',
+      defender: 'Recompute from the topic. Check units, equality and original item order. Resolve conflicts.',
+    }[role];
+    return [
+      `Session topic: ${topic}`,
+      `Your role this round: ${role} (${ROLE_TITLE[role]}).`,
+      transcriptFor(discussion),
+      goal,
+      'Use the topic language. One short comparison per item with label and decision digit. No recap. Copy your own digits in order to the requested final line.',
     ].join('\n');
   }
   return [
@@ -540,7 +560,7 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
         return alternative;
       };
 
-      const ballot = /\bDECISION[：:]/i.test(topic);
+      const ballot = deps.studyBallot === true && /\bDECISION[：:]/i.test(topic);
       const speak = async (entry: { role: SandboxRole; candidate: Candidate }): Promise<void> => {
         const role = entry.role === 'evaluator' ? 'evaluator' : entry.role;
         if (role === 'evaluator') return;

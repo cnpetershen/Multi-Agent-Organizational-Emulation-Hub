@@ -68,7 +68,7 @@ function scriptedGateway(calls: { kind: 'speech' | 'verdict'; prompt: string }[]
   };
 }
 
-async function fixture(overrides: { calls?: { kind: 'speech' | 'verdict'; prompt: string }[]; runtime?: SandboxRuntime; gateway?: LlmGateway } = {}) {
+async function fixture(overrides: { studyBallot?: boolean; calls?: { kind: 'speech' | 'verdict'; prompt: string }[]; runtime?: SandboxRuntime; gateway?: LlmGateway } = {}) {
   const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = overrides.calls ?? [];
   const runtime =
     overrides.runtime
@@ -78,6 +78,7 @@ async function fixture(overrides: { calls?: { kind: 'speech' | 'verdict'; prompt
   const service = createSandboxService({
     companyId: () => String(runtime.simulation.organization.company.id),
     runtime: async () => runtime,
+    studyBallot: overrides.studyBallot === true,
     gateway: () => gateway,
     provenance: () => 'mock',
     provider: () => 'scripted',
@@ -164,11 +165,22 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(calls).toHaveLength(7);
   });
 
+  it('uses the baseline speaker policy by default even for explicit ballots', async () => {
+    const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
+    const { service } = await fixture({ calls });
+    const { turns } = await service.start({ topic: '按顺序判断 DECISION:', rounds: 1 });
+    expect(calls).toHaveLength(4);
+    expect(calls[0]!.prompt).toContain('Give the controlling rule');
+    expect(calls[1]!.prompt).toContain('Audit the comparisons');
+    expect(calls[2]!.prompt).toContain('Resolve conflicts');
+    for (const turn of turns.slice(0, 3)) expect(calls[3]!.prompt).toContain(turn.messageId);
+  });
+
   it('isolates repeated ballot tags without losing comparisons, contrary evidence or the original event', async () => {
     const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
     const base = scriptedGateway(calls);
     const proposal = '甲 15≥15 且 8>7 DECISION: 0\r\n乙 7=7 decision：1\n记录 DECISION: 1 有争议\nDECISION: 0 1';
-    const { service } = await fixture({ gateway: { async generate(input) {
+    const { service } = await fixture({ studyBallot: true, gateway: { async generate(input) {
       const response = await base.generate(input);
       return response.ok && calls.length === 1 ? { ...response, value: { ...response.value, text: proposal } } : response;
     } } });
@@ -191,7 +203,7 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
   it('retains speaker identity and ordered reasons while reserving message IDs for review', async () => {
     const inputs: LlmGenerateInput[] = [];
     const base = scriptedGateway([]);
-    const { service } = await fixture({ gateway: { async generate(input) {
+    const { service } = await fixture({ studyBallot: true, gateway: { async generate(input) {
       inputs.push(input);
       return base.generate(input);
     } } });
