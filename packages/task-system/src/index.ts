@@ -119,10 +119,14 @@ export type {
   ReworkRisk,
   ReworkStatus,
   ReworkTaskInput,
+  FileReworkStore,
+  ReworkStore,
   TaskReworkCoordinatorOptions,
 } from './rework.js';
 export {
   createTaskReworkCoordinator,
+  createFileReworkStore,
+  createInMemoryReworkStore,
   createReworkCoordinator,
   REWORK_FAILURE_CATEGORIES,
   REWORK_RISK_LEVELS,

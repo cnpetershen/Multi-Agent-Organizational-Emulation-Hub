@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import type { CommandActor } from '@maoeh/permission-system';
 import type { SimTime } from '@maoeh/shared-types';
 import type { TaskService } from './task-service.js';
@@ -51,6 +53,62 @@ export interface ReworkRecord {
   readonly history: readonly { readonly at: string; readonly status: ReworkStatus; readonly detail: string }[];
 }
 
+export interface ReworkStore {
+  all(): readonly ReworkRecord[];
+  save(record: ReworkRecord): void;
+}
+
+export interface FileReworkStore extends ReworkStore {
+  readonly path: string;
+  readonly recovered: { readonly records: number; readonly skipped: number };
+}
+
+export function createInMemoryReworkStore(
+  initial: readonly ReworkRecord[] = [],
+): ReworkStore {
+  const records = new Map(initial.map((record) => [record.reworkId, record]));
+  return {
+    all: () => Object.freeze([...records.values()]),
+    save: (record) => {
+      records.set(record.reworkId, record);
+    },
+  };
+}
+
+export function createFileReworkStore(options: { readonly path: string }): FileReworkStore {
+  mkdirSync(dirname(options.path), { recursive: true });
+  const records = new Map<string, ReworkRecord>();
+  let skipped = 0;
+  if (existsSync(options.path)) {
+    for (const line of readFileSync(options.path, 'utf8').split('\n')) {
+      if (line.trim() === '') continue;
+      try {
+        const parsed = JSON.parse(line) as ReworkRecord;
+        if (
+          typeof parsed.reworkId !== 'string' ||
+          typeof parsed.taskId !== 'string' ||
+          !Array.isArray(parsed.history)
+        ) {
+          skipped += 1;
+          continue;
+        }
+        records.set(parsed.reworkId, parsed);
+      } catch {
+        skipped += 1;
+      }
+    }
+  }
+  return {
+    path: options.path,
+    recovered: Object.freeze({ records: records.size, skipped }),
+    all: () => Object.freeze([...records.values()]),
+    save: (record) => {
+      records.set(record.reworkId, record);
+      appendFileSync(options.path, `${JSON.stringify(record)}\n`, 'utf8');
+    },
+  };
+}
+
 export interface ReworkTaskInput {
   readonly reworkId: string;
   readonly sourceTaskId: string;
@@ -63,6 +121,7 @@ export interface ReworkCoordinatorOptions {
   readonly maxAttempts?: number;
   readonly createReworkTask?: (input: ReworkTaskInput) => string | null;
   readonly authorizeApproval?: (reviewerId: string, record: ReworkRecord) => boolean;
+  readonly store?: ReworkStore;
   readonly execute: (record: ReworkRecord) => Promise<ReworkExecution>;
   readonly verify: (record: ReworkRecord, execution: ReworkExecution) => Promise<boolean>;
   readonly now?: () => string;
@@ -103,9 +162,19 @@ function riskOf(category: ReworkFailureCategory, evidence: FailureEvidence): Rew
 export function createReworkCoordinator(options: ReworkCoordinatorOptions): ReworkCoordinator {
   const maxAttempts = Math.max(1, Math.min(5, Math.floor(options.maxAttempts ?? 2)));
   const now = options.now ?? (() => new Date().toISOString());
-  const records = new Map<string, ReworkRecord>();
+  const records = new Map((options.store?.all() ?? []).map((record) => [record.reworkId, record]));
   const recordsByRun = new Map<string, string>();
   const createInputs = new Map<string, ReworkTaskInput>();
+  for (const record of records.values()) {
+    recordsByRun.set(record.analysis.evidence.runId, record.reworkId);
+    createInputs.set(record.reworkId, {
+      reworkId: record.reworkId,
+      sourceTaskId: record.taskId,
+      title: `Rework ${record.taskId}`,
+      goal: record.analysis.suggestedChange,
+      risk: record.analysis.risk,
+    });
+  }
 
   const update = (
     record: ReworkRecord,
@@ -120,6 +189,7 @@ export function createReworkCoordinator(options: ReworkCoordinatorOptions): Rewo
       history: [...record.history, { at: now(), status, detail }],
     };
     records.set(next.reworkId, next);
+    options.store?.save(next);
     return next;
   };
 

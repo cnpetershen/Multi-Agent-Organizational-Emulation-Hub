@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createReworkCoordinator, createTaskReworkCoordinator } from '@maoeh/task-system';
+import { createFileReworkStore } from '@maoeh/task-system';
 import { createWorkflowFixture, must, sim } from '../helpers/workflow-fixtures';
+import { mkdtemp, appendFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 
 const evidence = (overrides: Record<string, unknown> = {}) => ({
   runId: 'run-1',
@@ -183,5 +187,54 @@ describe('G1.4 failure rework coordinator', () => {
     expect(approved.status).toBe('queued');
     expect(approved.reworkTaskId).toBeTruthy();
     expect(fixture.tasks.all()).toHaveLength(before + 1);
+  });
+
+  it('recovers records after restart and keeps duplicate run requests idempotent', async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'maoeh-rework-'));
+    const storePath = path.join(dir, 'rework.jsonl');
+    const firstStore = createFileReworkStore({ path: storePath });
+    const first = createReworkCoordinator({
+      store: firstStore,
+      createReworkTask: () => 'task-rework-persisted',
+      execute: async () => ({ passed: true, resultSummary: 'fixed' }),
+      verify: async () => true,
+    });
+    const created = first.request('task-persisted', evidence({ runId: 'restart-run' }));
+    const secondStore = createFileReworkStore({ path: storePath });
+    const second = createReworkCoordinator({
+      store: secondStore,
+      createReworkTask: () => 'should-not-create-again',
+      execute: async () => ({ passed: true, resultSummary: 'fixed after restart' }),
+      verify: async () => true,
+    });
+    const recovered = second.request('task-persisted', evidence({ runId: 'restart-run' }));
+    expect(secondStore.recovered.records).toBeGreaterThan(0);
+    expect(recovered.reworkId).toBe(created.reworkId);
+    expect(recovered.reworkTaskId).toBe('task-rework-persisted');
+    expect((await second.run(recovered.reworkId)).status).toBe('passed');
+    const restartedAgain = createReworkCoordinator({
+      store: createFileReworkStore({ path: storePath }),
+      execute: async () => ({ passed: true, resultSummary: 'must not run' }),
+      verify: async () => true,
+    });
+    expect(restartedAgain.get(recovered.reworkId)?.status).toBe('passed');
+  });
+
+  it('skips a truncated persistence tail and continues from the last valid state', async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'maoeh-rework-tail-'));
+    const storePath = path.join(dir, 'rework.jsonl');
+    const store = createFileReworkStore({ path: storePath });
+    const coordinator = createReworkCoordinator({
+      store,
+      createReworkTask: () => 'task-tail',
+      execute: async () => ({ passed: true, resultSummary: 'fixed' }),
+      verify: async () => true,
+    });
+    const record = coordinator.request('task-tail', evidence({ runId: 'tail-run' }));
+    await coordinator.run(record.reworkId);
+    await appendFile(storePath, '{"reworkId":"truncated"', 'utf8');
+    const recovered = createFileReworkStore({ path: storePath });
+    expect(recovered.recovered.skipped).toBe(1);
+    expect(recovered.all()[0]?.status).toBe('passed');
   });
 });
