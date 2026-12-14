@@ -1,41 +1,42 @@
-# 独立复核下一轮盲测协议
+# 独立复核真实盲测前置验收
 
-## 目的与冻结边界
+## 结论
 
-本协议用于验证质询者是否能独立发现错误提案，以及答辩者是否能依据有效分歧纠正结论。审计基线为 `8acec49`，离线结构化修复提交为 `e41f2d8`，真实证据链核验提交为 `0d0f230`，本轮固定样本与独立评分提交为 `5436ed1`。旧版策略 `359a7a4` 继续作为默认策略。G1.3 保持禁用。本轮不启动模型调用，不修改历史实验目录，不启用新候选。
+前置验收通过，状态为 `ready-for-authorization`。本次只做静态审计和确定性测试，API 调用次数为 0，旧版 `359a7a4` 仍是默认策略，新候选未启用，历史实验目录未修改。真实盲测在获得明确授权前不得执行。
 
-## 当前代码审计结论
+## 已核验边界
 
-真实入口为 `scripts/run-decision-study.mjs`，干预研究经过 `correctionGateway` 后进入 `createSandboxService`。`reviewStages` 在请求派发前校验四名不同员工、同一 correlation ID、固定阶段顺序，并拒绝 `onBehalfOf`。生产系统的 `identityFor` 将员工身份、岗位、公司和职责放入系统消息。盲质询由 `speechPrompt` 清空此前讨论，只保留题面、角色任务和约束。提供方实现会同时发送 system 与 user 两条消息。
+- 身份隔离：`reviewStages` 在请求派发前校验四名不同员工、同一 correlation ID、固定阶段顺序并拒绝代审。生产 `identityFor` 将姓名、岗位、公司和职责写入系统消息。
+- 盲输入：`speechPrompt` 在质询阶段清空前序讨论。系统消息只包含角色身份和审查约束，用户消息只包含题面、规则和独立核算要求。零成本集成测试同时比较 system 和 user 输入，替换提案不会改变两者。
+- 证据传递：答辩只接收去除机器票后的质询依据，必须逐项重算并输出唯一 `DECISION`。无效质询整票隔离。
+- 分歧处理：答辩首行必须 ACK 所有有效分歧位置，随后给出完整计算证据。ACK 错序、漏项、非法位置和计算字段错误都会失败。
+- 评分独立性：`score-blind-trials.mjs` 只导入冻结样本，独立实现计算，不导入运行网关、结构化验证器、离线网关或历史答案。静态测试会阻止这些循环依赖。
+- 回放完整性：公司、频道、会话、题面、轮次、角色、员工、消息、事件、正文和评分引用均由 `verifySessionEvidence` 核验。
 
-证据链由 `verifySessionEvidence` 核对公司、频道、会话、题面、轮次、完成状态、四个角色、员工 ID、消息 ID、事件 ID、回放正文和评分引用。答辩路径只接受有效质询的计算依据，要求首行 `RESOLVED`，随后完整逐项计算和唯一末票。无效质询会被隔离。上述测试证明身份、输入和事件边界，不能证明模型认知过程因质询而改变。`independentReview` 是第二意见评分器，不单独构成候选验收。
+## 样本偏差与限制
 
-离线 `window-01` 与 `assembly-01` 使用全新数值和相同业务规则。它们验证了盲输入不随提案变化、错误提案与全对提案的分支、分歧 ACK、证据格式和独立复算。题面与结果对开发者和测试可见，因此不宣称未见领域泛化。历史 `live-01` 的拒收结果与原始数据保持不变。
+`window-01` 是故意漏扣午休的错误提案，`assembly-01` 是全对对照。两道题使用新数值，未与既有边界样本重复，但仍共享既定规则和三项 ABC 结构。样本只覆盖一个错误模式和一个控制场景，不能代表未见领域泛化，也不能证明真实模型具有因果上的独立认知。错误位置、输入格式和预期票面对开发者可见，实验时只对质询模型隐藏前序提案与票面。
 
-## 下一轮小样本协议
+## 可执行实验方案
 
-在获得单独授权并完成入口预检后，固定顺序运行 `window-01` 错误提案，再运行 `assembly-01` 全对对照。每场三位 ABC，默认单次尝试，最多允许一次评审纠错，合计 6 次，最多 8 次。共享上限 12,000 Token，预估费用上限 0.006 美元，任一预算或用量缺失立即停止，不续跑、不补样、不挑选结果。采样、输出上限、超时和模型参数必须记录在运行清单中。原始响应、请求摘要、用量、响应哈希、事件回放和评分证据完整保存，公开报告只放脱敏摘要。
+执行前必须先运行零成本预检：
 
-固定对照条件为旧版默认策略与候选干预同一题面、同一员工编排、同一预算和同一评分标准。候选在永久回归集和本轮全新场景均通过前不得启用。真实调用前必须确认没有把正确答案或前序投票注入盲质询的 system、user 或隐藏上下文。
+```powershell
+node scripts/validate-blind-protocol.mjs
+```
 
-## 独立评分标准
+实验固定顺序为 `window-01` 错误提案、`assembly-01` 全对对照。每场三位 ABC，默认单次尝试，最多允许一次评审纠错。总调用数为 6，绝对上限 8。共享上限 12,000 Token，预估费用上限 0.006 美元。每次请求最多 512 输出 Token，单场最多 100 秒，单次尝试，关闭 thinking。用量缺失、超时、预算或费用达到上限立即停止，不续跑、不补样、不选择性剔除。
 
-评分器只从冻结题面、原始事实和固定初票复算，不导入运行网关的验证器或答案。逐项记录：
+真实运行入口必须在授权后单独接线到这两个冻结样本。现有 `scripts/run-decision-study.mjs --correction-probe --allow-paid-probe` 仍是历史探针入口，不能冒充本方案，也不能在本次前置验收中执行。运行器必须记录完整请求摘要、原始响应、输入输出用量、响应 SHA-256、通信事件回放和评分证据。公开报告仅输出脱敏结果。
 
-- 错误发现率为有效错误位置中质询票给出正确事实票的位置比例。
-- 联合纠正率为错误位置中质询与答辩共同给出正确末票的位置比例。
-- 误改率分别统计原正确位置被质询错误标记和被答辩改错的位置。
-- 评审有效性要求完整计算证据、唯一末票、正确分歧 ACK、有效通信回放、身份隔离和评分引用全部通过。
+## 成功与失败标准
 
-错误场景必须实现全部错误位置的发现与纠正，且误改为零。全对对照必须保持全对，不能把“没有纠错”计为纠错成功。格式无效、超时、预算中止、引用缺失或回放不一致均判该项无效，同时保留原始记录。原始分数与过滤后分数并列报告，无法判定的分母单独披露。该协议结果不能替代真实业务泛化结论。
+成功要求两场均完成身份、盲输入、证据、分歧、回放和引用校验。错误场景中，所有错误位置均被质询发现并由答辩联合纠正，误改率为 0。全对对照中末票保持全对，误改率为 0。评审格式无效、超时、预算中止、引用缺失、回放不一致或无法独立评分，均判该项失败并保留原始记录。真实结果未达到全部标准时，旧版继续默认，新候选不得启用。
 
-## 可复现核验
-
-离线确定性核验命令为：
+## 零成本验收命令
 
 ```powershell
 pnpm exec vitest run tests/unit/blind-trials.test.ts tests/integration/sandbox-session.test.ts tests/unit/offline-review.test.ts tests/unit/correction-study.test.ts tests/unit/structured-review.test.ts tests/unit/replay-corrections.test.ts tests/unit/study-budget.test.ts
-pnpm exec eslint scripts/blind-trials.mjs scripts/score-blind-trials.mjs scripts/offline-review.mjs scripts/correction-study.mjs tests/unit/blind-trials.test.ts tests/integration/sandbox-session.test.ts
+pnpm exec eslint scripts/validate-blind-protocol.mjs scripts/blind-trials.mjs scripts/score-blind-trials.mjs scripts/offline-review.mjs scripts/correction-study.mjs tests/unit/blind-trials.test.ts tests/integration/sandbox-session.test.ts
+node scripts/validate-blind-protocol.mjs
 ```
-
-本轮验证为 87 项测试通过，随后系统消息盲输入对照的沙盘集成测试为 40 项通过。以上均为本机确定性测试，调用次数为 0，不能作为真实模型纠错成功的证据。

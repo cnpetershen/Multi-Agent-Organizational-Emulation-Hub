@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { it, expect } from 'vitest';
 import { trials, preparedInput } from '../../scripts/blind-trials.mjs';
 import { independentReview } from '../../scripts/score-blind-trials.mjs';
@@ -10,6 +11,10 @@ it('freezes distinct inputs and keeps intervention metadata outside the topic', 
     expect(proposal).toMatch(/DECISION: [01]{3}$/);
     for (const row of trial.rows) expect(scenarios[trial.kind as keyof typeof scenarios].rows).not.toContainEqual(row);
   }
+});
+it('keeps the independent scorer free of the runtime validator and recorded answers', () => {
+  const source = readFileSync(new URL('../../scripts/score-blind-trials.mjs', import.meta.url), 'utf8');
+  expect(source).not.toMatch(/structured-review|offline-review|correction-study|boundary-cases/);
 });
 it.each([
   ['window-01', 'A 180 179 359\nB 163 197 360\nC 116 240 356\nDECISION: 010', '1,3'],
