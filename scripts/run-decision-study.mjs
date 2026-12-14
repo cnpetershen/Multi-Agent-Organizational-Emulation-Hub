@@ -10,8 +10,10 @@ import { topics, repetitions } from './generalization-cases.mjs';
 import { privateStudy } from './private-study.mjs';
 
 const transfer = process.argv[3] === '--transfer';
-const generalize = transfer || process.argv[3] === '--generalize';
-const activeTopics = transfer ? (await import('./transfer-cases.mjs')).topics : topics;
+const reviewCost = process.argv[3] === '--review-cost';
+const generalize = reviewCost || transfer || process.argv[3] === '--generalize';
+const activeTopics = reviewCost ? (await import('./review-cost-cases.mjs')).topics
+  : transfer ? (await import('./transfer-cases.mjs')).topics : topics;
 const cases = generalize ? activeTopics : {
   release: '逐项决定能否上线。仅当测试全过且已得到负责人批准才能上线。A 测试全过但审批待定；B 测试全过且负责人已批准；C 负责人批准但一项测试失败。',
   capacity: '逐项决定能否本周承接。三个请求相互独立，分别由不同小组处理。每组可用 10 小时，先扣除 2 小时值班。A 需要 8 小时；B 需要 9 小时；C 需要 6 小时。',
