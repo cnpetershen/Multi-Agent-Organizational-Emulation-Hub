@@ -1,5 +1,5 @@
 import { scenarios, topics } from './boundary-cases.mjs';
-import { ballot, injectedProposal, scoreCorrection, verifySessionEvidence } from './correction-study.mjs';
+import { ballot, injectedProposal, scoreCorrection, reviewStages, verifySessionEvidence } from './correction-study.mjs';
 import { reviewFields, reviewFormat, verifyReview } from './structured-review.mjs';
 
 // Deterministic rehearsal only. No live client, environment switch or product routing.
@@ -23,10 +23,9 @@ export function offlineReview(id, proposal = injectedProposal(id)) {
     topic,
     gateway(scripted) {
       let challenge;
-      let index = 0;
+      const next = reviewStages();
       return { async generate(input) {
-        const stage = ['proposer', 'challenger', 'defender', 'verdict', 'verdict-retry'][index++];
-        if (!stage || !input.request.requestId.endsWith(`-${stage}`)) throw new Error('Unexpected research stage');
+        const stage = next(input);
         if (stage === 'proposer') return { ok: true, value: { text: proposal, provider: 'fixture', model: 'offline', latencyMs: 0 } };
         if (stage === 'verdict' || stage === 'verdict-retry') return scripted.generate(input);
         let prompt;

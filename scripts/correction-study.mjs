@@ -50,18 +50,36 @@ export function scoreCorrection(id, proposal, challenge, defence) {
     chainPassed: errors > 0 && confirmed === errors && !count('falseChallenge') && !count('regressed') };
 }
 
+// Check the identity before dispatch, not just after the event has been written.
+export function reviewStages() {
+  const stages = ['proposer', 'challenger', 'defender', 'verdict', 'verdict-retry'];
+  const actors = [];
+  let correlation;
+  return ({ actorContext, request }) => {
+    const stage = stages[actors.length];
+    const actor = actorContext?.employeeId;
+    const trace = actorContext?.correlationId;
+    if (!stage || !actor || !trace || actorContext.onBehalfOf || !request.requestId.endsWith(`-${stage}`) ||
+        (actors.length && trace !== correlation) ||
+        (stage === 'verdict-retry' ? actor !== actors[3] : actors.includes(actor))) {
+      throw new Error('Unexpected review identity or stage');
+    }
+    actors.push(actor);
+    correlation = trace;
+    return stage;
+  };
+}
+
 // Only the isolated study gateway receives this intervention. It consumes no provider call.
 export function correctionGateway(id, downstream) {
   const proposal = injectedProposal(id);
   const evidence = proposal.split('\n').slice(0, -1);
-  const stages = ['proposer', 'challenger', 'defender', 'verdict', 'verdict-retry'];
-  let step = 0;
+  const next = reviewStages();
   let challenge;
   return {
     async generate(input) {
-      const stage = stages[step++];
-      const { requestId, prompt, system } = input.request;
-      if (!stage || !requestId.endsWith(`-${stage}`)) throw new Error('Unexpected correction stage');
+      const stage = next(input);
+      const { prompt, system } = input.request;
       if (stage === 'proposer') {
         return { ok: true, value: { text: proposal, provider: 'fixture', model: 'injected-rule', latencyMs: 0 } };
       }

@@ -21,7 +21,7 @@ it.each(['attendance', 'charter'] as const)('checks every proposal/challenge pai
         return { ok: true, value: { text: `${proof[id]}\nDECISION: ${challenge}` } };
       } });
       for (const stage of ['proposer', 'challenger', 'defender']) {
-        await gateway.generate({ request: { requestId: `offline-${stage}` } });
+        await gateway.generate({ actorContext: { employeeId: stage, correlationId: 'test' }, request: { requestId: `offline-${stage}` } });
       }
       expect(prompts).toHaveLength(2);
       seen.add(prompts[0]!);
@@ -38,4 +38,18 @@ it.each(['attendance', 'charter'] as const)('checks every proposal/challenge pai
     }
   }
   expect(seen.size).toBe(1);
+});
+
+it('refuses self-review, delegation and cross-session evidence before the downstream call', async () => {
+  const study = offlineReview('attendance');
+  const calls: string[] = [];
+  const gateway = study.gateway({ generate() { calls.push('sent'); throw new Error('unexpected'); } });
+  const turn = (role: string, employeeId: string, correlationId: string, onBehalfOf?: string) => gateway.generate({
+    actorContext: { employeeId, correlationId, onBehalfOf }, request: { requestId: `test-${role}` },
+  });
+  await turn('proposer', 'p', 'a');
+  await expect(turn('challenger', 'p', 'a')).rejects.toThrow(/identity/);
+  await expect(turn('challenger', 'c', 'b')).rejects.toThrow(/identity/);
+  await expect(turn('challenger', 'c', 'a', 'p')).rejects.toThrow(/identity/);
+  expect(calls).toEqual([]);
 });
