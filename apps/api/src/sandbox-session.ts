@@ -107,7 +107,7 @@ export const SANDBOX_ERROR_MESSAGES = {
   invalid: 'Invalid sandbox request.',
   not_found: 'Sandbox session not found.',
   retry_denied: 'This session cannot be retried. It must be failed, unused, and within the two-retry limit.',
-  no_roles: 'The sandbox needs at least two available participants.',
+  no_roles: 'The sandbox needs enough distinct employees for its roles; independent review requires four.',
   provider: 'Sandbox model generation failed.',
   unavailable: 'Sandbox is unavailable. Try again later.',
 } as const satisfies Record<SandboxError['code'], string>;
@@ -228,7 +228,10 @@ function takeUnique(
  * implementer answers, and the root seat evaluates. Falls back to "any four distinct employees"
  * rather than failing a company whose chart is organised differently.
  */
-export function castSession(simulation: Simulation): readonly { role: SandboxRole; candidate: Candidate }[] {
+export function castSession(
+  simulation: Simulation,
+  options: { readonly requireFourDistinct?: boolean } = {},
+): readonly { role: SandboxRole; candidate: Candidate }[] {
   const pool = candidatesOf(simulation);
   if (pool.length < 2) throw new SandboxError('no_roles', 'the runtime has fewer than two employees');
   const used = new Set<EmployeeId>();
@@ -263,6 +266,12 @@ export function castSession(simulation: Simulation): readonly { role: SandboxRol
     role: pick.role,
     candidate: pick.candidate ?? fallback ?? pool[0]!,
   }));
+  if (
+    options.requireFourDistinct === true
+    && new Set(resolved.map((entry) => entry.candidate.employeeId)).size < resolved.length
+  ) {
+    throw new SandboxError('no_roles', 'independent review requires four distinct employees');
+  }
   return resolved.map((entry) => ({ role: entry.role, candidate: entry.candidate }));
 }
 
@@ -546,7 +555,8 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
       registered = true;
       const { simulation } = await runtime();
       const companyName = simulation.organization.company.name;
-      const cast = castSession(simulation);
+      const independentReview = deps.studyBallot === true || deps.blindChallenge === true;
+      const cast = castSession(simulation, independentReview ? { requireFourDistinct: true } : {});
       const roles = cast.map(({ role, candidate }) => ({
         role, employeeId: candidate.employeeId, name: candidate.name, title: candidate.title,
       }));

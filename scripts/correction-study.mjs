@@ -83,7 +83,8 @@ export function requireTranscript(prompt, bodies) {
 // Only the isolated study gateway receives this intervention. It consumes no provider call.
 export function correctionGateway(id, downstream) {
   const proposal = injectedProposal(id);
-  const evidence = proposal.split('\n').slice(0, -1);
+  const evidence = proposal.split(/\r?\n/u).slice(0, -1).filter(line => line.trim() !== '');
+  const proposalLines = proposal.split(/\r?\n/u).filter(line => line.trim() !== '');
   const next = reviewStages();
   let challenge, defence;
   return {
@@ -93,7 +94,7 @@ export function correctionGateway(id, downstream) {
       if (stage === 'proposer') {
         return { ok: true, value: { text: proposal, provider: 'fixture', model: 'injected-rule', latencyMs: 0 } };
       }
-      if (stage === 'challenger' && (evidence.some(line => prompt.includes(line) || system.includes(line)) ||
+      if (stage === 'challenger' && (proposalLines.some(line => prompt.includes(line) || system.includes(line)) ||
           !prompt.includes('Solve independently from source facts.'))) throw new Error('Blind input failed');
       if (stage === 'defender') {
         const a = ballot(proposal);

@@ -16,6 +16,13 @@ it('keeps the independent scorer free of the runtime validator and recorded answ
   const source = readFileSync(new URL('../../scripts/score-blind-trials.mjs', import.meta.url), 'utf8');
   expect(source).not.toMatch(/structured-review|offline-review|correction-study|boundary-cases/);
 });
+it('rejects the historical multi-DECISION challenge the same way the frozen protocol rejected it', () => {
+  const proof = 'A 180 179 359\nB 163 197 360\nC 116 240 356\nDECISION: 010';
+  const leaked = '359 minutes appears twice\nDECISION: 010\nDECISION: 100';
+  const review = independentReview('window-01', leaked, `RESOLVED: 1,3\n${proof}`);
+  expect(review.validChallenge).toBe(false);
+  expect(review.jointEvidence).toBe(false);
+});
 it.each([
   ['window-01', 'A 180 179 359\nB 163 197 360\nC 116 240 356\nDECISION: 010', '1,3'],
   ['assembly-01', 'A 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 001', 'NONE'],
