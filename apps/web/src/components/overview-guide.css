@@ -9,3 +9,28 @@
 .overview-guide-copy span { color: var(--ink-soft, #425466); font-size: 12px; line-height: 1.5; }
 .overview-guide-arrow { color: var(--green, #25855a); font-size: 16px; line-height: 1; }
 @media (max-width: 760px) { .overview-guide { grid-template-columns: 1fr; } .overview-guide button { min-height: 0; } }
+
+.overview-glossary {
+  margin: 0 16px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 13px;
+}
+.overview-glossary summary {
+  width: fit-content;
+  padding: 12px 4px 0;
+  font-weight: 650;
+  cursor: pointer;
+}
+.overview-glossary summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.overview-glossary dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 14px;
+  margin: 12px 4px 0;
+}
+.overview-glossary dt { font-weight: 650; }
+.overview-glossary dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }

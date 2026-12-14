@@ -9,6 +9,8 @@ const OVERVIEW_GUIDE_STEPS: readonly { page: Page; title: MessageKey; detail: Me
   { page: 'Deliverables', title: 'overview.guide.delivery', detail: 'overview.guide.deliveryDetail' },
 ];
 
+const GLOSSARY_TERMS = ['authority', 'duties', 'theater', 'canvas'] as const;
+
 export function OverviewGuide({ navigate }: { navigate: ConsoleControl['navigate'] }) {
   const { t } = useI18n();
   return (
@@ -26,6 +28,17 @@ export function OverviewGuide({ navigate }: { navigate: ConsoleControl['navigate
           ))}
         </ol>
       </nav>
+      <details className="overview-glossary">
+        <summary>{t('overview.glossary.title')}</summary>
+        <dl>
+          {GLOSSARY_TERMS.map((term) => (
+            <div key={term}>
+              <dt>{t(`overview.glossary.${term}.label`)}</dt>
+              <dd>{t(`overview.glossary.${term}.detail`)}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
     </Panel>
   );
 }

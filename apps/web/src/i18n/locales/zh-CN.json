@@ -289,6 +289,13 @@
       "work": "查看任务", "workDetail": "查看分工、进度与协作状态",
       "delivery": "查看交付", "deliveryDetail": "查看已提交的成果和文件"
     },
+    "glossary": {
+      "title": "控制台术语",
+      "authority": { "label": "L0–L5 决策权", "detail": "岗位在某个决策域中的权力等级，从 L0 执行到 L5 最终裁决。" },
+      "duties": { "label": "职责分离（SoD）", "detail": "将执行和验收交给不同的人，例如由另一位同事验收开发者提交的任务。" },
+      "theater": { "label": "协作剧场", "detail": "按事件查看谁提出请求、谁响应，以及交接如何推进。" },
+      "canvas": { "label": "计划画布", "detail": "在启动工作前查看步骤依赖、负责人和审批节点，并确认计划。" }
+    },
     "eyebrow": "公司主页",
     "description": "查看此刻正在公司中流动的人、工作与决策。",
     "startWork": "开始工作",

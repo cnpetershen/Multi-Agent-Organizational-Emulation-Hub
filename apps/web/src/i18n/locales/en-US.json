@@ -289,6 +289,13 @@
       "work": "Review tasks", "workDetail": "See assignments, progress and collaboration",
       "delivery": "Review deliveries", "deliveryDetail": "Inspect submitted results and files"
     },
+    "glossary": {
+      "title": "Console glossary",
+      "authority": { "label": "L0–L5 decision authority", "detail": "A role’s decision level in a specific domain, from L0 execution to L5 final decision." },
+      "duties": { "label": "Separation of duties (SoD)", "detail": "Assign execution and verification to different people. For example, a colleague reviews a developer’s submission." },
+      "theater": { "label": "Collaboration Theater", "detail": "Follow events to see who made a request, who responded, and how the handoff progressed." },
+      "canvas": { "label": "Plan Canvas", "detail": "Review step dependencies, assignees, and approvals before confirming and starting a plan." }
+    },
     "eyebrow": "COMPANY HOME",
     "description": "See the people, work, and decisions moving through the company right now.",
     "startWork": "Start work",
