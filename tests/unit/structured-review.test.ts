@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { parseReview, reviewFormat } from '../../scripts/structured-review.mjs';
+import { parseReview, reviewFormat, verifyReview } from '../../scripts/structured-review.mjs';
 
 const sample = 'A 0 1 1\nB 2 3 5\nC 4 5 9\nDECISION: 010';
 it('accepts only ordered complete integer rows and one terminal ballot', () => {
@@ -17,4 +17,33 @@ it.each([
   ...['-1', '01', '1e2', 'NaN', '1.0', 'Infinity', '0x1', '9999999999999999999', '０'].map(x => sample.replace('0 ', `${x} `)),
 ])('isolates malformed review %#', value => {
   expect(parseReview(value, 3)).toBeNull();
+});
+
+const times = [['09:00', '16:00'], ['08:10', '15:59'], ['10:01', '17:55']];
+const timeProof = 'A 180 180 360\nB 180 179 359\nC 119 240 359\nDECISION: 100';
+const votes = [[50, 30, 21], [50, 30, 20], [51, 30, 30]];
+const voteProof = 'A 150 150 63 60\nB 150 150 60 60\nC 150 153 90 60\nDECISION: 100';
+it('checks clamping, lunch and exact minutes, including compensating errors', () => {
+  expect(verifyReview('attendance', times, timeProof).valid).toBe(true);
+  expect(verifyReview('attendance', times, timeProof.replace('180 179', '179 180'))).toMatchObject({
+    valid: false, bits: null, issues: [{ position: 2, fields: [1, 2], inconsistent: false }],
+  });
+  const breaks = [['12:00', '13:00'], ['08:00', '09:00'], ['12:10', '13:01']];
+  expect(verifyReview('attendance', breaks, 'A 0 0 0\nB 0 0 0\nC 0 1 1\nDECISION: 000').valid).toBe(true);
+});
+it('distinguishes inclusive quorum and strict majority without rounding or accepting a lucky vote', () => {
+  expect(verifyReview('charter', votes, voteProof).valid).toBe(true);
+  expect(verifyReview('charter', votes, voteProof.replace('100', '111'))).toMatchObject({
+    bits: null, issues: [{ position: 2, inconsistent: true }, { position: 3, inconsistent: true }],
+  });
+  expect(verifyReview('charter', votes, voteProof.replace('153', '150')).valid).toBe(false);
+  expect(verifyReview('charter', votes, voteProof + '\nDECISION: 100').issue).toBe('format');
+});
+it('fails closed on impossible source data', () => {
+  for (const row of [[0, 0, 0], [1, 2, 1], [3, 1, 2], [4.5, 2, 1], [Number.MAX_SAFE_INTEGER, 2, 1]]) {
+    expect(() => verifyReview('charter', [row, ...votes.slice(1)], voteProof)).toThrow();
+  }
+  for (const row of [['24:00', '25:01'], ['13:01', '13:00'], ['09:61', '12:00']]) {
+    expect(() => verifyReview('attendance', [row, ...times.slice(1)], timeProof)).toThrow();
+  }
 });

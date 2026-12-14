@@ -26,3 +26,45 @@ export function reviewFormat(kind) {
   return `严格四行。前三行按 A B C 顺序，每行一个字母及以下非负整数，单空格分隔：${fields[kind]}。` +
     '第四行仅写 DECISION: 加一个空格和三位二进制结论。禁止其他文字、标签和代码块。';
 }
+
+function minute(time) {
+  if (typeof time !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new Error('Invalid clock');
+  return Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+}
+
+// Independently recompute from the supplied facts, never from a stored answer or score.
+function calculation(kind, row) {
+  if (!Array.isArray(row)) throw new Error('Invalid facts');
+  if (kind === 'attendance' && row.length === 2) {
+    const [start, end] = row.map(minute);
+    if (start > end) throw new Error('Invalid interval');
+    const overlap = (lo, hi) => Math.max(0, Math.min(end, hi) - Math.max(start, lo));
+    const morning = overlap(540, 720);
+    const afternoon = overlap(780, 1020);
+    return { terms: [morning, afternoon, morning + afternoon], pass: morning + afternoon >= 360 };
+  }
+  if (kind === 'charter' && row.length === 3 && row.every(n => Number.isSafeInteger(n) && n >= 0)) {
+    const [members, present, votes] = row;
+    if (!members || votes > present || present > members) throw new Error('Invalid counts');
+    const terms = [present * 5, members * 3, votes * 3, present * 2];
+    if (terms.some(n => !integer.test(String(n)))) throw new Error('Counts outside contract');
+    return { terms, pass: terms[0] >= terms[1] && terms[2] > terms[3] };
+  }
+  throw new Error('Invalid facts');
+}
+
+export function verifyReview(kind, facts, text) {
+  if (!Array.isArray(facts) || facts.length !== labels.length) throw new Error('Invalid facts');
+  const computed = facts.map(row => calculation(kind, row));
+  const parsed = parseReview(text, computed[0].terms.length);
+  if (!parsed) return { valid: false, issue: 'format', bits: null, issues: [] };
+  const issues = [];
+  for (const [i, { terms, pass }] of computed.entries()) {
+    const fields = terms.flatMap((n, j) => parsed.rows[i][j] === n ? [] : [j + 1]);
+    const inconsistent = parsed.bits[i] !== String(Number(pass));
+    if (fields.length || inconsistent) issues.push({ position: i + 1, fields, inconsistent });
+  }
+  // One unverified item quarantines the entire vote. Never substitute calculated bits.
+  return issues.length ? { valid: false, issue: 'calculation', bits: null, issues }
+    : { valid: true, bits: parsed.bits, issues };
+}
