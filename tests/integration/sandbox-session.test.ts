@@ -176,6 +176,33 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     for (const i of [1, 2, 3]) expect(closed.calls[3]?.prompt).toContain(`scripted speech ${String(i)}`);
   });
 
+  it('passes all ordered evidence with one ID per turn to the independent evaluator on first pass', async () => {
+    const inputs: LlmGenerateInput[] = [];
+    const gateway = scriptedGateway([]);
+    const { service } = await fixture({ gateway: { async generate(input) {
+      inputs.push(input);
+      return gateway.generate(input);
+    } } });
+    const topic = '校园预算评议';
+    const session = await service.start({ topic, rounds: 2 });
+    expect(inputs).toHaveLength(7);
+    const review = inputs[6]!;
+    const evaluator = session.turns[6]!;
+    expect(review.actorContext.employeeId).toBe(evaluator.employeeId);
+    expect(inputs.slice(0, 6).every(i => i.actorContext.employeeId !== evaluator.employeeId)).toBe(true);
+    expect(review.request.system).toContain(evaluator.name);
+    expect(review.request.system).toContain(evaluator.title);
+    expect(review.request.system).toContain('evidence only');
+    expect(review.request.system).not.toContain('Output only what you say');
+    expect(review.request.responseFormat).toBe('json');
+    expect(review.request.prompt).toContain(topic);
+    expect(review.request.prompt).toMatch(/"name".*"score".*"evidence".*"messageId"/);
+    const speeches = session.turns.slice(0, 6);
+    expect(review.request.prompt.match(/msg-\d+/g)).toEqual(speeches.map(t => t.messageId));
+    for (const t of speeches) expect(review.request.prompt).toContain(`[${t.messageId}] ${t.role} ${t.name}: ${t.body}`);
+    expect(session.scores).not.toBeNull();
+  });
+
   it('scores with evidence that cites messages which exist in the transcript', async () => {
     const { service } = await fixture();
     const session = await service.start({ topic: 'topic', rounds: 1 });
