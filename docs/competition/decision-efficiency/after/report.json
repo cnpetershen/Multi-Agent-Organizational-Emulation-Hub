@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "schemaVersion": 1,
+    "note": "Self-reported records; evidence and scoring must be independently reviewed. No code was executed by this report.",
+    "inputRuns": 36,
+    "cohorts": [
+      {
+        "mode": "live",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "matchedTrials": 12,
+        "arms": {
+          "single": {
+            "runs": 12,
+            "completed": 12,
+            "failed": 0,
+            "timedOut": 0,
+            "criteria": {
+              "assessedRuns": 12,
+              "passed": 34,
+              "total": 36,
+              "recordedRuns": 12
+            },
+            "durationMs": {
+              "mean": 2699.17,
+              "reportedRuns": 12
+            },
+            "inputTokens": {
+              "total": 10203,
+              "reportedRuns": 12
+            },
+            "outputTokens": {
+              "total": 3704,
+              "reportedRuns": 12
+            }
+          },
+          "multi": {
+            "runs": 12,
+            "completed": 12,
+            "failed": 0,
+            "timedOut": 0,
+            "criteria": {
+              "assessedRuns": 12,
+              "passed": 36,
+              "total": 36,
+              "recordedRuns": 12
+            },
+            "durationMs": {
+              "mean": 2535.42,
+              "reportedRuns": 12
+            },
+            "inputTokens": {
+              "total": 10482,
+              "reportedRuns": 12
+            },
+            "outputTokens": {
+              "total": 3858,
+              "reportedRuns": 12
+            }
+          },
+          "maoeh": {
+            "runs": 12,
+            "completed": 12,
+            "failed": 0,
+            "timedOut": 0,
+            "criteria": {
+              "assessedRuns": 12,
+              "passed": 36,
+              "total": 36,
+              "recordedRuns": 12
+            },
+            "durationMs": {
+              "mean": 3120.17,
+              "reportedRuns": 12
+            },
+            "inputTokens": {
+              "total": 24788,
+              "reportedRuns": 12
+            },
+            "outputTokens": {
+              "total": 5969,
+              "reportedRuns": 12
+            }
+          }
+        }
+      }
+    ],
+    "excludedTrials": []
+  },
+  "consistency": {
+    "single": {
+      "lab": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "credits": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "returns": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "dispatch": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 1,
+        "unanimous": false
+      }
+    },
+    "multi": {
+      "lab": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "credits": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "returns": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "dispatch": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    },
+    "maoeh": {
+      "lab": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "credits": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "returns": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "dispatch": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    }
+  },
+  "scores": [
+    {
+      "evidenceRef": "lab-single-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "lab-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "lab-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "credits-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "credits-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "credits-single-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "returns-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "returns-single-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "returns-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "dispatch-single-1",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "dispatch-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "dispatch-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "lab-multi-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "lab-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "lab-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "credits-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "credits-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "credits-multi-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "returns-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "returns-multi-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "returns-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "dispatch-multi-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "dispatch-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "dispatch-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "lab-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "lab-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "lab-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "credits-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "credits-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "credits-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "returns-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "returns-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "returns-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "dispatch-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "dispatch-single-3",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "dispatch-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    }
+  ]
+}

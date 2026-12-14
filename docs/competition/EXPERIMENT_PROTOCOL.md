@@ -1,6 +1,6 @@
 # 多 Agent 对照实验：记录与汇总
 
-本工具只校验并汇总人工提供的实验记录，不调用模型、不启动或执行交付物，也不证明所填数据真实。[三组组织决策实测](decision-study/README.md)提供实际运行记录、独立程序评分及失败案例。另见[同条件决策质量复测](decision-study/retest-1fbfd11/README.md)。[新业务泛化验证](generalization/README.md)记录了四题三轮的正确率、重复一致性与用量。下方示例仍是合成数据，仅用于解释格式。
+本工具只校验并汇总人工提供的实验记录，不调用模型、不启动或执行交付物，也不证明所填数据真实。[三组组织决策实测](decision-study/README.md)提供实际运行记录、独立程序评分及失败案例。另见[同条件决策质量复测](decision-study/retest-1fbfd11/README.md)。[新业务泛化验证](generalization/README.md)记录了四题三轮的正确率、重复一致性与用量。[协作效率复测](decision-efficiency/README.md)区分原题回归与新题前后对照。下方示例仍是合成数据，仅用于解释格式。
 
 ## 采集原则
 
