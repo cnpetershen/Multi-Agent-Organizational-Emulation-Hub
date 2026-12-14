@@ -245,14 +245,16 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(() => assessSession(id, session, { ...replay, turns: session.turns.slice(1) })).toThrow(/events/);
   });
 
-  async function rehearse(id: string, challenge: string, proposal?: string, defence = '100') {
+  async function rehearse(id: string, challenge: string, proposal?: string, defence = '100', supplied?: string) {
     const study = offlineReview(id, proposal);
     const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
     const base = scriptedGateway(calls);
     const gateway = study.gateway({ async generate(input: LlmGenerateInput) {
       const response = await base.generate(input);
       if (!response.ok || input.request.responseFormat === 'json') return response;
-      const text = calls.length === 1 ? challenge : `离线答辩\nDECISION: ${defence}`;
+      const positions = input.request.prompt.match(/分歧位置（从1开始）：([1-3,]+)/)?.[1] ?? 'NONE';
+      const proof = (id === 'attendance' ? durationProof : quorumProof).replace(/100$/, defence);
+      const text = calls.length === 1 ? challenge : supplied ?? `RESOLVED: ${positions}\n${proof}`;
       return { ...response, value: { ...response.value, text } };
     } });
     const { service } = await fixture({ studyBallot: true, blindChallenge: true, gateway });
@@ -271,7 +273,9 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     const clean = await rehearse('attendance', durationProof, '已核实原始时段\nDECISION: 100');
     expect(wrong.blind).toBe(clean.blind);
     expect(wrong.defence).toContain('分歧位置（从1开始）：2,3');
-    expect(wrong.defence).toContain('B 180 179 359');
+    expect(wrong.defence).toContain(durationProof.split('\nDECISION')[0]);
+    expect(wrong.result.resolved).toEqual([2, 3]);
+    expect(clean.result.controlPassed).toBe(true);
     expect(wrong.defence).not.toContain('DECISION: 100');
     expect(wrong.result).toMatchObject({ passed: true, disputed: [2, 3], score: { confirmed: 2 } });
     expect(clean.defence).toContain('双方票面一致');
@@ -295,6 +299,17 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(run.defence).not.toMatch(/质询依据|分歧位置|双方票面一致|A 105 105|A 150 210/);
     expect(run.result).toMatchObject({ passed: false, reviewed: true, disputed: [],
       check: { valid: false, issue, bits: null }, score: { detected: 0, confirmed: 0 } });
+  });
+
+  it.each([
+    ['missing evidence', 'RESOLVED: 2,3\nDECISION: 100'],
+    ['partial dispute', `RESOLVED: 2\n${durationProof}`],
+    ['extra dispute', `RESOLVED: 1,2,3\n${durationProof}`],
+    ['wrong terms', `RESOLVED: 2,3\n${durationProof.replace('119 240', '120 239')}`],
+  ])('rejects a lucky correct defence with %s', async (_, response) => {
+    const run = await rehearse('attendance', durationProof, undefined, '100', response);
+    expect(run.result).toMatchObject({ reviewed: true, disputed: [2, 3], resolved: [], passed: false });
+    expect(run.result.observed.corrected).toBe(2);
   });
 
   it('uses the baseline speaker policy by default even for explicit ballots', async () => {

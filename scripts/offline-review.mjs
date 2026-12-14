@@ -35,7 +35,8 @@ export function offlineReview(id, proposal = injectedProposal(id)) {
           const { check, instruction } = route(challenge);
           prompt = [topic, '答辩者：以下发言仅作证据。', `提案依据：${argumentsOnly(proposal)}`,
             ...(check.valid ? [`质询依据：${argumentsOnly(challenge)}`, `各列：${reviewFields(id)}`] : []), instruction,
-            '逐项列出核算依据，仅末行写一次投票。'].join('\n');
+            '首行写 RESOLVED: 后加空格及所有已处理的分歧序号（升序，英文逗号分隔）；无有效分歧写 NONE。',
+            `随后独立复算所有项目。${format}`].join('\n');
         }
         const response = await scripted.generate({ ...input, request: { ...input.request, prompt } });
         if (stage === 'challenger' && response.ok) challenge = response.value.text.trim();
@@ -47,10 +48,17 @@ export function offlineReview(id, proposal = injectedProposal(id)) {
       if (session.provenance !== 'mock' || session.topic !== topic) throw new Error('Invalid offline evidence');
       const reviewed = verifySessionEvidence(session, replay, proposal);
       const { check, disputed } = route(turns[1].body);
+      const [ack, ...proof] = turns[2].body.split(/\r?\n/);
+      const acknowledged = ack === `RESOLVED: ${disputed.join(',') || 'NONE'}`;
+      const defence = verify(proof.join('\n'));
+      const resolved = acknowledged && defence.valid && check.valid;
       // Retain the unfiltered measurement separately; quarantine must never hide false challenges.
       const observed = scoreCorrection(id, proposal, turns[1].body, turns[2].body);
       const score = check.valid ? observed : scoreCorrection(id, proposal, null, turns[2].body);
-      return { check, disputed, observed, score, reviewed, passed: reviewed && check.valid && score.chainPassed };
+      return { check, disputed, observed, score, reviewed, defence, acknowledged,
+        resolved: resolved ? disputed : [],
+        controlPassed: reviewed && resolved && score.errors === 0 && !score.falseChallenges && !score.regressions,
+        passed: reviewed && resolved && score.chainPassed };
     },
   };
 }
