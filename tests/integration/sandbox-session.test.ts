@@ -216,6 +216,8 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
       expect(request.prompt.split(topic)).toHaveLength(2);
       expect(request.prompt).not.toContain('session has not started');
       expect(request.prompt).not.toMatch(/msg-\d+/);
+      expect(request.prompt).toContain('split at every excluded interval');
+      expect(request.prompt).toContain('disjoint eligible overlaps');
       expect(request.prompt).toContain('comparisons with true/false');
       expect(request.prompt).toContain('digit follows those truth values');
       expect(request.prompt.match(/scripted speech \d+/g) ?? []).toEqual(turns.slice(0, i).map(t => t.body));

@@ -303,14 +303,14 @@ function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, tu
     });
     const goal = {
       proposer: 'Account for each exclusion once. Round per specified unit.',
-      challenger: 'Audit from source facts for omitted or double-counted terms. Report discrepancies or concise checks.',
+      challenger: 'Audit every exclusion from source facts. Flag omissions or duplicate deductions.',
       defender: 'Recalculate independently from the topic. Verify exclusions and units.',
     }[role];
     return [
       topic,
       ...discussion,
       `${role}: ${goal}`,
-      'Check inclusive vs strict bounds and AND/OR. For intervals sum only eligible segments.',
+      'Check inclusive vs strict bounds and AND/OR. For time windows, first split at every excluded interval. Show the sum of disjoint eligible overlaps, never just the outer span.',
       'Check comparisons with true/false internally; ensure each digit follows those truth values. Output one short labelled equation per item in topic language. No recap. DECISION: once at end in order.',
     ].join('\n');
   }
