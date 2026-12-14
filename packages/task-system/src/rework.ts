@@ -79,8 +79,11 @@ export function createFileReworkStore(options: { readonly path: string }): FileR
   mkdirSync(dirname(options.path), { recursive: true });
   const records = new Map<string, ReworkRecord>();
   let skipped = 0;
+  let needsSeparator = false;
   if (existsSync(options.path)) {
-    for (const line of readFileSync(options.path, 'utf8').split('\n')) {
+    const contents = readFileSync(options.path, 'utf8');
+    needsSeparator = contents.length > 0 && !contents.endsWith('\n');
+    for (const line of contents.split('\n')) {
       if (line.trim() === '') continue;
       try {
         const parsed = JSON.parse(line) as ReworkRecord;
@@ -103,8 +106,9 @@ export function createFileReworkStore(options: { readonly path: string }): FileR
     recovered: Object.freeze({ records: records.size, skipped }),
     all: () => Object.freeze([...records.values()]),
     save: (record) => {
+      appendFileSync(options.path, `${needsSeparator ? '\n' : ''}${JSON.stringify(record)}\n`, 'utf8');
+      needsSeparator = false;
       records.set(record.reworkId, record);
-      appendFileSync(options.path, `${JSON.stringify(record)}\n`, 'utf8');
     },
   };
 }
@@ -160,7 +164,8 @@ function riskOf(category: ReworkFailureCategory, evidence: FailureEvidence): Rew
 }
 
 export function createReworkCoordinator(options: ReworkCoordinatorOptions): ReworkCoordinator {
-  const maxAttempts = Math.max(1, Math.min(5, Math.floor(options.maxAttempts ?? 2)));
+  const requestedMax = options.maxAttempts ?? 2;
+  const maxAttempts = Number.isFinite(requestedMax) ? Math.max(1, Math.min(5, Math.floor(requestedMax))) : 2;
   const now = options.now ?? (() => new Date().toISOString());
   const records = new Map((options.store?.all() ?? []).map((record) => [record.reworkId, record]));
   const recordsByRun = new Map<string, string>();
@@ -188,10 +193,22 @@ export function createReworkCoordinator(options: ReworkCoordinatorOptions): Rewo
       status,
       history: [...record.history, { at: now(), status, detail }],
     };
-    records.set(next.reworkId, next);
     options.store?.save(next);
+    records.set(next.reworkId, next);
     return next;
   };
+
+  const pendingApproval = { status: 'pending' as const, decidedBy: null, reason: null };
+  for (const record of records.values()) {
+    if (record.status !== 'executing' && record.status !== 'awaiting_reverification') continue;
+    if (record.attempt >= record.maxAttempts) {
+      update(record, 'exhausted', 'restart interrupted the final attempt');
+    } else {
+      update(record, 'awaiting_approval', 'restart interrupted the attempt; review required before retry', {
+        approval: pendingApproval,
+      });
+    }
+  }
 
   const analyze = (taskId: string, evidence: FailureEvidence): FailureAnalysis => {
     const category = categoryOf(evidence);
@@ -273,7 +290,7 @@ export function createReworkCoordinator(options: ReworkCoordinatorOptions): Rewo
     if (current === undefined) throw new Error('rework_not_found');
     if (current.status !== 'awaiting_approval') throw new Error('approval_not_open');
     if (reviewerId.trim() === '') throw new Error('reviewer_required');
-    if (options.authorizeApproval !== undefined && !options.authorizeApproval(reviewerId, current)) {
+    if (options.authorizeApproval?.(reviewerId, current) !== true) {
       throw new Error('approval_forbidden');
     }
     if (!approved && !reason?.trim()) throw new Error('rejection_reason_required');
@@ -335,7 +352,7 @@ export function createReworkCoordinator(options: ReworkCoordinatorOptions): Rewo
       }
       const nextStatus = executing.analysis.risk === 'high' ? 'awaiting_approval' : 'queued';
       const approval = nextStatus === 'awaiting_approval'
-        ? { status: 'pending' as const, decidedBy: null, reason: null }
+        ? pendingApproval
         : executing.approval;
       return update(executing, nextStatus, `rework failed: ${execution.resultSummary}`, { approval });
     }
@@ -350,15 +367,14 @@ export function createReworkCoordinator(options: ReworkCoordinatorOptions): Rewo
     } catch {
       verified = false;
     }
-    return update(
-      awaiting,
-      verified
-        ? 'passed'
-        : (awaiting.attempt >= awaiting.maxAttempts
-          ? 'exhausted'
-          : (awaiting.analysis.risk === 'high' ? 'awaiting_approval' : 'queued')),
-      verified ? 'independent re-verification passed' : 'independent re-verification failed',
-    );
+    if (verified) return update(awaiting, 'passed', 'independent re-verification passed');
+    if (awaiting.attempt >= awaiting.maxAttempts) {
+      return update(awaiting, 'exhausted', 'independent re-verification failed');
+    }
+    if (awaiting.analysis.risk === 'high') {
+      return update(awaiting, 'awaiting_approval', 'independent re-verification failed', { approval: pendingApproval });
+    }
+    return update(awaiting, 'queued', 'independent re-verification failed');
   };
 
   return {

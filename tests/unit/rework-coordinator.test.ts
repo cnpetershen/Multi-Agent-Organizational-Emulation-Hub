@@ -44,6 +44,7 @@ describe('G1.4 failure rework coordinator', () => {
   it('requires human approval for high-risk failures and rejects invalid decisions', async () => {
     const coordinator = createReworkCoordinator({
       createReworkTask: () => 'task-rework-high',
+      authorizeApproval: (reviewer) => reviewer === 'reviewer',
       execute: async () => ({ passed: true, resultSummary: 'should not run' }),
       verify: async () => true,
     });
@@ -57,6 +58,25 @@ describe('G1.4 failure rework coordinator', () => {
     expect(() => coordinator.reject(record.reworkId, 'reviewer', '')).toThrow('rejection_reason_required');
     const approved = coordinator.approve(record.reworkId, 'reviewer', 'approved after review');
     expect(approved.status).toBe('queued');
+  });
+
+  it('requires a configured authorizer and clears approval after a high-risk re-verification fails', async () => {
+    const options = {
+      createReworkTask: () => 'task-rework-high',
+      execute: async () => ({ passed: true, resultSummary: 'work finished' }),
+      verify: async () => false,
+    };
+    const failure = evidence({ failedStep: 'security check' });
+    const closed = createReworkCoordinator(options);
+    expect(() => closed.approve(closed.request('task-1', failure).reworkId, 'reviewer')).toThrow('approval_forbidden');
+    const coordinator = createReworkCoordinator({ ...options, authorizeApproval: () => true });
+    const { reworkId } = coordinator.request('task-1', failure);
+    coordinator.approve(reworkId, 'reviewer');
+    expect(await coordinator.run(reworkId)).toMatchObject({
+      status: 'awaiting_approval',
+      approval: { status: 'pending', decidedBy: null },
+    });
+    await expect(coordinator.run(reworkId)).rejects.toThrow('rework_not_runnable');
   });
 
   it('stops after the retry cap and never loops indefinitely', async () => {
@@ -236,5 +256,48 @@ describe('G1.4 failure rework coordinator', () => {
     const recovered = createFileReworkStore({ path: storePath });
     expect(recovered.recovered.skipped).toBe(1);
     expect(recovered.all()[0]?.status).toBe('passed');
+    recovered.save({ ...record, reworkId: 'next-rework' });
+    expect(createFileReworkStore({ path: storePath }).all()).toHaveLength(2);
+  });
+
+  it.each([
+    ['executing', 2, 'awaiting_approval'],
+    ['awaiting_reverification', 2, 'awaiting_approval'],
+    ['executing', 1, 'exhausted'],
+  ] as const)('recovers an interrupted %s with cap %s as %s', async (phase, maxAttempts, status) => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'maoeh-rework-interrupted-'));
+    const storePath = path.join(dir, 'rework.jsonl');
+    const store = createFileReworkStore({ path: storePath });
+    const first = createReworkCoordinator({
+      maxAttempts,
+      store: { ...store, save: (record) => {
+        if (record.history.at(-2)?.status === phase) throw new Error('persistence interrupted');
+        store.save(record);
+      } },
+      createReworkTask: () => 'existing-rework-task',
+      execute: async () => ({ passed: true, resultSummary: 'work finished' }),
+      verify: async () => true,
+    });
+    const { reworkId } = first.request('source-task', evidence());
+    await expect(first.run(reworkId)).rejects.toThrow('persistence interrupted');
+
+    const reopenedStore = createFileReworkStore({ path: storePath });
+    expect(reopenedStore.all()[0]?.status).toBe(phase);
+    const restarted = createReworkCoordinator({
+      store: reopenedStore,
+      authorizeApproval: (reviewer) => reviewer === 'reviewer',
+      createReworkTask: () => { throw new Error('must reuse existing task'); },
+      execute: async () => ({ passed: true, resultSummary: 'work finished' }),
+      verify: async () => true,
+    });
+    expect(restarted.request('source-task', evidence())).toMatchObject({
+      reworkId, reworkTaskId: 'existing-rework-task', attempt: 1, status,
+    });
+    expect(createFileReworkStore({ path: storePath }).all()[0]?.status).toBe(status);
+    await expect(restarted.run(reworkId)).rejects.toThrow('rework_not_runnable');
+    if (status === 'awaiting_approval') {
+      restarted.approve(reworkId, 'reviewer');
+      expect(await restarted.run(reworkId)).toMatchObject({ status: 'passed', attempt: 2 });
+    }
   });
 });
