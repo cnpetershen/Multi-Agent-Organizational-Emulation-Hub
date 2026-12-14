@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { preparedInput, trials } from './blind-trials.mjs';
 import { independentReview } from './score-blind-trials.mjs';
 import { blindTrial } from './offline-review.mjs';
+import { REVIEW_CONTRACT_VERSION, reviewFormat } from './structured-review.mjs';
 import { limits, studyBudget } from './study-budget.mjs';
 import { privateStudy } from './private-study.mjs';
 
@@ -70,6 +71,14 @@ export function validateFrozenSamples() {
       initialVote: input.proposal.slice(-3),
     };
   });
+}
+
+export function reviewContractSummary() {
+  return {
+    version: REVIEW_CONTRACT_VERSION,
+    attendanceSha256: sha256Text(reviewFormat('attendance')),
+    charterSha256: sha256Text(reviewFormat('charter')),
+  };
 }
 
 export function parseArgs(argv) {
@@ -266,6 +275,7 @@ async function executePaidRun({ config, runId }) {
       sessionTimeoutMs: SESSION_BUDGET_MS,
       maxCallsPerTrial: MAX_CALLS_PER_TRIAL,
     },
+    reviewContract: reviewContractSummary(),
     samples,
     archive: archiveName,
     rawEvidence: rawEvidencePath,
@@ -583,6 +593,7 @@ async function main() {
           sessionTimeoutMs: SESSION_BUDGET_MS,
           maxCallsPerTrial: MAX_CALLS_PER_TRIAL,
         },
+        reviewContract: reviewContractSummary(),
         model: safeConfigSummary(config),
         runId: flags.runId,
         runDirectoryAvailable,

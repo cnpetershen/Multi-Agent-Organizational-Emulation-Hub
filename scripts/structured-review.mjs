@@ -1,4 +1,5 @@
 // Offline study contract. A single terminal vote is mandatory; no salvage or retries.
+export const REVIEW_CONTRACT_VERSION = 'v2';
 const labels = ['A', 'B', 'C'];
 const integer = /^(?:0|[1-9][0-9]{0,8})$/;
 
@@ -19,15 +20,28 @@ export function parseReview(text, width) {
 
 export function reviewFields(kind) {
   const fields = {
-    attendance: '上午有效分钟 下午有效分钟 合计分钟',
+    attendance: '上午有效分钟（09:00–12:00内） 下午有效分钟（13:00–17:00内） 合计分钟',
     charter: '出席人数乘5 全体人数乘3 赞成票乘3 出席人数乘2',
   };
   if (!Object.hasOwn(fields, kind)) throw new Error('Unsupported review contract');
   return fields[kind];
 }
 
+function reviewRule(kind) {
+  const rules = {
+    attendance:
+      '判定：上午有效分钟为进入/离开区间与09:00–12:00的交集，下午有效分钟为区间与13:00–17:00的交集，' +
+      '合计=上午+下午；合计大于等于360记1，否则0。',
+    charter:
+      '判定：出席×5大于等于全体×3（≥），且赞成×3严格大于出席×2（>）；两项同时成立记1，否则0。',
+  };
+  if (!Object.hasOwn(rules, kind)) throw new Error('Unsupported review contract');
+  return rules[kind];
+}
+
 export function reviewFormat(kind) {
   return `严格四行。前三行按 A B C 顺序，每行一个字母及以下非负整数，单空格分隔：${reviewFields(kind)}。` +
+    `${reviewRule(kind)}` +
     '第四行仅写 DECISION: 加一个空格和三位二进制结论。禁止其他文字、标签和代码块。';
 }
 

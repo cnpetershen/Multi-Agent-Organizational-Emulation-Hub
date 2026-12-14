@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseArgs, sha256Text, validateFrozenSamples, validateLimits } from '../../scripts/run-blind-next.mjs';
+import { parseArgs, reviewContractSummary, sha256Text, validateFrozenSamples, validateLimits } from '../../scripts/run-blind-next.mjs';
 
 describe('G2.1 frozen blind-next runner guards', () => {
   it('pins both frozen samples and their final three-bit proposals', () => {
@@ -12,6 +12,13 @@ describe('G2.1 frozen blind-next runner guards', () => {
 
   it('keeps the frozen budget at 8 calls, 12000 tokens and 0.006 estimated USD', () => {
     expect(validateLimits()).toEqual({ calls: 8, tokens: 12000, estimatedUsd: 0.006 });
+  });
+
+  it('records the v2 review contract by digest', () => {
+    const contract = reviewContractSummary();
+    expect(contract.version).toBe('v2');
+    expect(contract.attendanceSha256).toMatch(/^[0-9a-f]{64}$/u);
+    expect(contract.charterSha256).toMatch(/^[0-9a-f]{64}$/u);
   });
 
   it('requires the explicit paid flag and a safe new run id for a live run', () => {

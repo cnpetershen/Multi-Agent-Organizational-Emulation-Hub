@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { offlineReview } from '../../scripts/offline-review.mjs';
+import { offlineReview, offlineTrial } from '../../scripts/offline-review.mjs';
 import { scenarios } from '../../scripts/boundary-cases.mjs';
 import { checks } from '../../scripts/score-boundary.mjs';
 
@@ -38,6 +38,35 @@ it.each(['attendance', 'charter'] as const)('checks every proposal/challenge pai
     }
   }
   expect(seen.size).toBe(1);
+});
+
+it('delivers the v2 field contract and isolates the run-01 invalid challenge before defence', async () => {
+  const study = offlineTrial('window-01');
+  const prompts: string[] = [];
+  const gateway = study.gateway({ async generate({ request }: { request: { prompt: string } }) {
+    prompts.push(request.prompt);
+    return {
+      ok: true,
+      value: {
+        text: prompts.length === 1
+          ? 'A 120 179 299\nB 120 197 317\nC 120 239 359\nDECISION: 011'
+          : 'RESOLVED: NONE\nA 180 179 359\nB 163 197 360\nC 116 240 356\nDECISION: 010',
+      },
+    };
+  } });
+  for (const stage of ['proposer', 'challenger', 'defender']) {
+    await gateway.generate({
+      actorContext: { employeeId: stage, correlationId: 'test' },
+      request: { requestId: `offline-${stage}` },
+    });
+  }
+  expect(prompts).toHaveLength(2);
+  expect(prompts[0]).toContain('09:00–12:00');
+  expect(prompts[0]).toContain('13:00–17:00');
+  expect(prompts[1]).toContain('质询无效，隔离整票');
+  expect(prompts[1]).toContain('不得把正确项改错');
+  expect(prompts[1]).not.toContain('质询依据');
+  expect(prompts[1]).not.toContain('A 120 179 299');
 });
 
 it('refuses self-review, delegation and cross-session evidence before the downstream call', async () => {

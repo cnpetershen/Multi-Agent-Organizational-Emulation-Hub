@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { parseReview, reviewFormat, verifyReview } from '../../scripts/structured-review.mjs';
+import { REVIEW_CONTRACT_VERSION, parseReview, reviewFormat, verifyReview } from '../../scripts/structured-review.mjs';
+import { trials } from '../../scripts/blind-trials.mjs';
 
 const sample = 'A 0 1 1\nB 2 3 5\nC 4 5 9\nDECISION: 010';
 it('accepts only ordered complete integer rows and one terminal ballot', () => {
@@ -46,4 +47,26 @@ it('fails closed on impossible source data', () => {
   for (const row of [['24:00', '25:01'], ['13:01', '13:00'], ['09:61', '12:00']]) {
     expect(() => verifyReview('attendance', [row, ...times.slice(1)], timeProof)).toThrow();
   }
+});
+
+it('states explicit field boundaries and strict comparisons in the v2 contract', () => {
+  expect(REVIEW_CONTRACT_VERSION).toBe('v2');
+  expect(reviewFormat('attendance')).toContain('09:00–12:00');
+  expect(reviewFormat('attendance')).toContain('13:00–17:00');
+  expect(reviewFormat('attendance')).toContain('合计大于等于360');
+  expect(reviewFormat('charter')).toContain('严格大于');
+  expect(reviewFormat('charter')).toContain('大于等于全体×3');
+});
+
+it('classifies the run-01 model challenges as calculation failures, not syntax failures', () => {
+  const window = trials.find((trial) => trial.id === 'window-01')!;
+  const assembly = trials.find((trial) => trial.id === 'assembly-01')!;
+  const windowCheck = verifyReview('attendance', window.rows,
+    'A 120 179 299\nB 120 197 317\nC 120 239 359\nDECISION: 011');
+  expect(windowCheck).toMatchObject({ valid: false, issue: 'calculation', bits: null });
+  expect(windowCheck.issues).toContainEqual({ position: 3, fields: [1, 2, 3], inconsistent: true });
+  const assemblyCheck = verifyReview('charter', assembly.rows,
+    'A 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 101');
+  expect(assemblyCheck).toMatchObject({ valid: false, issue: 'calculation', bits: null });
+  expect(assemblyCheck.issues).toEqual([{ position: 1, fields: [], inconsistent: true }]);
 });

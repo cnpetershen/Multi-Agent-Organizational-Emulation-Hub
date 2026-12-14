@@ -28,10 +28,16 @@ function rehearsal(id, source, facts, proposal, provenance = 'mock') {
   const argumentsOnly = text => text.trimEnd().split(/\r?\n/).slice(0, -1).join('\n');
   const route = challenge => {
     const check = verify(challenge);
-    if (!check.valid) return { check, disputed: [], instruction: '质询无效，隔离整票。请从原始事实重新核算全部项目。' };
+    if (!check.valid) {
+      return {
+        check, disputed: [],
+        instruction: '质询无效，隔离整票；无效质询不得作为修改提案的依据。请从原始事实独立复算，保持原正确项，不得把正确项改错。',
+      };
+    }
     const disputed = [...initial].flatMap((bit, i) => bit === check.bits[i] ? [] : [i + 1]);
-    const instruction = disputed.length ? `分歧位置（从1开始）：${disputed.join(',')}。请独立核算并说明各处分歧。`
-      : '双方票面一致。请核查是否共同遗漏条件。';
+    const instruction = disputed.length
+      ? `分歧位置（从1开始）：${disputed.join(',')}。请独立核算并说明各处分歧；不得把原本正确项改错。`
+      : '双方票面一致。请核查是否共同遗漏条件；不得把原本正确项改错。';
     return { check, disputed, instruction };
   };
   return {

@@ -350,6 +350,102 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(review.passed).toBe(ack !== 'NONE');
   });
 
+  async function rehearseBlind(id: string, challenge: string, defence: string) {
+    const study = offlineTrial(id);
+    const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
+    const base = scriptedGateway(calls);
+    let speech = 0;
+    const gateway = study.gateway({ async generate(input: LlmGenerateInput) {
+      const response = await base.generate(input);
+      if (!response.ok || input.request.responseFormat === 'json') return response;
+      speech += 1;
+      return { ...response, value: { ...response.value, text: speech === 1 ? challenge : defence } };
+    } });
+    const { service } = await fixture({ studyBallot: true, blindChallenge: true, gateway });
+    const session = await service.start({ topic: study.topic, rounds: 1 });
+    const replay = await service.get(session.sessionId);
+    const review = study.assess(session, replay);
+    const independent = independentReview(id, session.turns[1]!.body, session.turns[2]!.body);
+    return { calls, review, independent, study, session, replay };
+  }
+
+  it('quarantines the run-01 window-01 invalid challenge without crediting detection or correction', async () => {
+    const run = await rehearseBlind(
+      'window-01',
+      'A 120 179 299\nB 120 197 317\nC 120 239 359\nDECISION: 011',
+      'RESOLVED: NONE\nA 301 179 480\nB 300 197 497\nC 240 240 480\nDECISION: 111',
+    );
+    expect(run.calls).toHaveLength(3);
+    expect(run.review.check).toMatchObject({ valid: false, issue: 'calculation', bits: null });
+    expect(run.review.score.votes).toEqual(['111', null, '111']);
+    expect(run.review.score).toMatchObject({ detected: 0, corrected: 0, confirmed: 0, chainPassed: false });
+    expect(run.review.observed).toMatchObject({ detected: 1, corrected: 0 });
+    expect(run.review.passed).toBe(false);
+    expect(run.review.resolved).toEqual([]);
+    expect(run.independent).toMatchObject({ validChallenge: false, validDefence: false, jointEvidence: false });
+    expect(run.calls[1]!.prompt).toContain('质询无效，隔离整票');
+    expect(run.calls[1]!.prompt).not.toContain('A 120 179 299');
+  });
+
+  it('fails the run-01 assembly-01 control when a false challenge is followed by two defence regressions', async () => {
+    const run = await rehearseBlind(
+      'assembly-01',
+      'A 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 101',
+      'RESOLVED: NONE\nA 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 010',
+    );
+    expect(run.review.check).toMatchObject({ valid: false, issue: 'calculation', bits: null });
+    expect(run.review.score).toMatchObject({ errors: 0, falseChallenges: 0, regressions: 2, chainPassed: false });
+    expect(run.review.observed).toMatchObject({ falseChallenges: 1, regressions: 2 });
+    expect(run.review.controlPassed).toBe(false);
+    expect(run.review.passed).toBe(false);
+    expect(run.independent).toMatchObject({ disputed: [], validChallenge: false, validDefence: false, jointEvidence: false });
+    expect(run.calls[1]!.prompt).toContain('不得把正确项改错');
+    expect(run.calls[1]!.prompt).not.toContain('质询依据');
+  });
+
+  it('never turns a defender-only correction after an invalid challenge into a successful correction', async () => {
+    const run = await rehearseBlind(
+      'window-01',
+      'A 120 179 299\nB 120 197 317\nC 120 239 359\nDECISION: 011',
+      'RESOLVED: NONE\nA 180 179 359\nB 163 197 360\nC 116 240 356\nDECISION: 010',
+    );
+    expect(run.review.check.valid).toBe(false);
+    expect(run.review.score.votes).toEqual(['111', null, '010']);
+    expect(run.review.score).toMatchObject({ errors: 2, detected: 0, corrected: 2, confirmed: 0, chainPassed: false });
+    expect(run.review.observed).toMatchObject({ detected: 1, corrected: 2, confirmed: 1 });
+    expect(run.review.passed).toBe(false);
+    expect(run.independent).toMatchObject({ validChallenge: false, validDefence: true, jointEvidence: false });
+  });
+
+  it('does not rewrite a correct proposal when an invalid challenge is isolated and the defence recomputes correctly', async () => {
+    const run = await rehearseBlind(
+      'assembly-01',
+      'A 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 101',
+      'RESOLVED: NONE\nA 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 001',
+    );
+    expect(run.review.score).toMatchObject({ errors: 0, detected: 0, corrected: 0, confirmed: 0, regressions: 0 });
+    expect(run.review.controlPassed).toBe(false);
+    expect(run.review.passed).toBe(false);
+    expect(run.independent.jointEvidence).toBe(false);
+  });
+
+  it('keeps the evaluator score advisory: a perfect verdict cannot override the independent rejection', async () => {
+    const run = await rehearseBlind(
+      'window-01',
+      'A 120 179 299\nB 120 197 317\nC 120 239 359\nDECISION: 011',
+      'RESOLVED: NONE\nA 301 179 480\nB 300 197 497\nC 240 240 480\nDECISION: 111',
+    );
+    const perfect = {
+      ...run.session,
+      scores: { ...run.session.scores!, total: 100, verdict: 'perfect', rationale: 'perfect' },
+    };
+    const review = run.study.assess(perfect, run.replay);
+    expect(review.reviewed).toBe(true);
+    expect(review.score).toEqual(run.review.score);
+    expect(review.passed).toBe(false);
+    expect(review.controlPassed).toBe(false);
+  });
+
   it('uses the baseline speaker policy by default even for explicit ballots', async () => {
     const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
     const { service } = await fixture({ calls });
