@@ -1,0 +1,86 @@
+{
+  "suites": [
+    {
+      "correct": 35,
+      "equal": 10,
+      "validVerdicts": 12,
+      "totalTokens": 27707,
+      "stages": [
+        {
+          "stage": "proposal",
+          "calls": 12,
+          "input": 3117,
+          "output": 1530
+        },
+        {
+          "stage": "challenge",
+          "calls": 12,
+          "input": 4653,
+          "output": 1401
+        },
+        {
+          "stage": "defence",
+          "calls": 12,
+          "input": 6022,
+          "output": 1436
+        },
+        {
+          "stage": "review",
+          "calls": 12,
+          "input": 8384,
+          "output": 1164
+        },
+        {
+          "stage": "retry",
+          "calls": 0,
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "ceiling": 31381,
+      "passed": false
+    },
+    {
+      "correct": 36,
+      "equal": 12,
+      "validVerdicts": 12,
+      "totalTokens": 28073,
+      "stages": [
+        {
+          "stage": "proposal",
+          "calls": 12,
+          "input": 3327,
+          "output": 1449
+        },
+        {
+          "stage": "challenge",
+          "calls": 12,
+          "input": 4788,
+          "output": 1367
+        },
+        {
+          "stage": "defence",
+          "calls": 12,
+          "input": 6126,
+          "output": 1409
+        },
+        {
+          "stage": "review",
+          "calls": 12,
+          "input": 8453,
+          "output": 1154
+        },
+        {
+          "stage": "retry",
+          "calls": 0,
+          "input": 0,
+          "output": 0
+        }
+      ],
+      "ceiling": 32357,
+      "passed": true
+    }
+  ],
+  "total": 55780,
+  "eligibleForBlindTest": false
+}
