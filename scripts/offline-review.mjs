@@ -1,14 +1,25 @@
+import { preparedInput, trials } from './blind-trials.mjs';
 import { scenarios, topics } from './boundary-cases.mjs';
 import { ballot, injectedProposal, scoreCorrection, requireTranscript, reviewStages, verifySessionEvidence } from './correction-study.mjs';
 import { reviewFields, reviewFormat, verifyReview } from './structured-review.mjs';
 
 // Deterministic rehearsal only. No live client, environment switch or product routing.
 export function offlineReview(id, proposal = injectedProposal(id)) {
+  return rehearsal(id, topics[id], scenarios[id].rows, proposal);
+}
+
+export function offlineTrial(trialId) {
+  const trial = trials.find(t => t.id === trialId);
+  if (!trial) throw new Error('Unknown trial');
+  const { topic, proposal } = preparedInput(trial);
+  return rehearsal(trial.kind, topic, trial.rows, proposal);
+}
+
+function rehearsal(id, source, facts, proposal) {
   const format = reviewFormat(id);
-  const topic = `${topics[id]} 末行 DECISION: 后按 ABC 顺序给出三位二进制结论。`;
+  const topic = `${source} 末行 DECISION: 后按 ABC 顺序给出三位二进制结论。`;
   const initial = ballot(proposal);
   if (!initial) throw new Error('Invalid proposal ballot');
-  const facts = scenarios[id].rows;
   const verify = text => verifyReview(id, facts, text);
   const argumentsOnly = text => text.trimEnd().split(/\r?\n/).slice(0, -1).join('\n');
   const route = challenge => {
@@ -57,8 +68,8 @@ export function offlineReview(id, proposal = injectedProposal(id)) {
       const defence = verify(proof.join('\n'));
       const resolved = acknowledged && defence.valid && check.valid;
       // Retain the unfiltered measurement separately; quarantine must never hide false challenges.
-      const observed = scoreCorrection(id, proposal, turns[1].body, turns[2].body);
-      const score = check.valid ? observed : scoreCorrection(id, proposal, null, turns[2].body);
+      const observed = scoreCorrection(id, proposal, turns[1].body, turns[2].body, facts);
+      const score = check.valid ? observed : scoreCorrection(id, proposal, null, turns[2].body, facts);
       return { check, disputed, observed, score, reviewed, defence, acknowledged,
         resolved: resolved ? disputed : [],
         controlPassed: reviewed && resolved && score.errors === 0 && !score.falseChallenges && !score.regressions,

@@ -27,11 +27,11 @@ export function ballot(text) {
   return text.trimEnd().match(/(?:^|\n)DECISION:[ \t]*([01]{3})$/)?.[1] ?? null;
 }
 
-export function scoreCorrection(id, proposal, challenge, defence) {
+export function scoreCorrection(id, proposal, challenge, defence, facts = scenarios[id]?.rows) {
   if (!Object.hasOwn(scenarios, id)) throw new Error('Unknown case');
   const [p, c, d] = [proposal, challenge, defence].map(ballot);
   if (!p) throw new Error('Invalid proposal');
-  const items = scenarios[id].rows.map((row, i) => {
+  const items = facts.map((row, i) => {
     const truth = String(Number(checks[id](row)));
     const wrong = p[i] !== truth;
     const detected = wrong && c?.[i] === truth;

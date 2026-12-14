@@ -1,4 +1,5 @@
-import { offlineReview } from '../../scripts/offline-review.mjs';
+import { independentReview } from '../../scripts/score-blind-trials.mjs';
+import { offlineReview, offlineTrial } from '../../scripts/offline-review.mjs';
 import { correctionGateway, assessSession, injectedProposal } from '../../scripts/correction-study.mjs';
 import { topics as correctionTopics } from '../../scripts/boundary-cases.mjs';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -256,7 +257,9 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     const study = offlineReview(id, proposal);
     const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
     const base = scriptedGateway(calls);
+    let blindSystem: string | undefined;
     const gateway = study.gateway({ async generate(input: LlmGenerateInput) {
+      if (!calls.length) blindSystem = input.request.system;
       const response = await base.generate(input);
       if (!response.ok || input.request.responseFormat === 'json') return response;
       const positions = input.request.prompt.match(/分歧位置（从1开始）：([1-3,]+)/)?.[1] ?? 'NONE';
@@ -270,7 +273,7 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(calls).toHaveLength(3);
     expect(calls[2]!.prompt).toContain(challenge);
     expect(replay?.turns[1]?.body).toBe(challenge);
-    return { blind: calls[0]!.prompt, defence: calls[1]!.prompt, result: study.assess(session, replay) };
+    return { blindSystem, blind: calls[0]!.prompt, defence: calls[1]!.prompt, result: study.assess(session, replay) };
   }
 
   const durationProof = 'A 150 210 360\nB 180 179 359\nC 119 240 359\nDECISION: 100';
@@ -278,6 +281,8 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
   it('routes verified evidence and positions while keeping the blind input invariant', async () => {
     const wrong = await rehearse('attendance', durationProof);
     const clean = await rehearse('attendance', durationProof, '已核实原始时段\nDECISION: 100');
+    expect(wrong.blindSystem).toBeTruthy();
+    expect(wrong.blindSystem).toBe(clean.blindSystem);
     expect(wrong.blind).toBe(clean.blind);
     expect(wrong.defence).toContain('分歧位置（从1开始）：2,3');
     expect(wrong.defence).toContain(durationProof.split('\nDECISION')[0]);
@@ -317,6 +322,32 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     const run = await rehearse('attendance', durationProof, undefined, '100', response);
     expect(run.result).toMatchObject({ reviewed: true, disputed: [2, 3], resolved: [], passed: false });
     expect(run.result.observed.corrected).toBe(2);
+  });
+
+  it.each([
+    ['window-01', 'A 180 179 359\nB 163 197 360\nC 116 240 356\nDECISION: 010', '1,3'],
+    ['assembly-01', 'A 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 001', 'NONE'],
+  ])('binds %s to frozen facts and the independent second opinion', async (id, proof, ack) => {
+    const study = offlineTrial(id);
+    const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
+    const base = scriptedGateway(calls);
+    const gateway = study.gateway({ async generate(input: LlmGenerateInput) {
+      const response = await base.generate(input);
+      if (!response.ok || input.request.responseFormat === 'json') return response;
+      const text = calls.length === 1 ? proof : `RESOLVED: ${ack}\n${proof}`;
+      return { ...response, value: { ...response.value, text } };
+    } });
+    const { service } = await fixture({ studyBallot: true, blindChallenge: true, gateway });
+    const session = await service.start({ topic: study.topic, rounds: 1 });
+    const review = study.assess(session, await service.get(session.sessionId));
+    const independent = independentReview(id, session.turns[1]!.body, session.turns[2]!.body);
+    expect(calls[0]!.prompt).toContain(study.topic);
+    expect(calls[0]!.prompt).not.toContain(session.turns[0]!.body.split('\n')[0]);
+    expect(calls[1]!.prompt).toContain(proof.split('\nDECISION')[0]);
+    expect(independent.jointEvidence).toBe(true);
+    expect(review.resolved).toEqual(independent.disputed);
+    expect(review.controlPassed).toBe(ack === 'NONE');
+    expect(review.passed).toBe(ack !== 'NONE');
   });
 
   it('uses the baseline speaker policy by default even for explicit ballots', async () => {
