@@ -457,11 +457,13 @@ Multi-Agent-Organizational-Emulation-Hub/
 - **协作剧场**（M3.2，Theater 页）：以 `seq` 为游标的真实 SSE 尾部——断线续传 + 重复保护；七阶段证据透镜（不强行归类）；员工舞台 / 协作现场 / 历史回放；只读，不产生任何事件。
 - **可观测性收尾**（M3.9）：`Document.RequirementAnalyzed/Confirmed`、`Document.PromotionGenerated/Confirmed` 的真实触发与幂等；Theater 归类正确；持久化回放验证。
 
-**验收（2026-11-15，DeepSeek `deepseek-flash` · live）**：七阶段 7/7 PASS；全量 **220 个测试文件 / 1481 条用例**通过；架构守卫 11 文件 / 62 条；dependency-cruiser 0 违规；typecheck / lint / build 全绿。详见 [`docs/competition/M3_END_TO_END_ACCEPTANCE.md`](docs/competition/M3_END_TO_END_ACCEPTANCE.md)。
+**历史验收（2026-11-15，DeepSeek `deepseek-flash` · live）**：七阶段 7/7 PASS；全量 **220 个测试文件 / 1481 条用例**通过；架构守卫 11 文件 / 62 条；dependency-cruiser 0 违规；typecheck / lint / build 全绿。详见 [`docs/competition/M3_END_TO_END_ACCEPTANCE.md`](docs/competition/M3_END_TO_END_ACCEPTANCE.md)。
 
 > 控制台还包含 **赛博沙盘**（Results 页内嵌：CTO 提案 / QA 质询 / Engineer 答辩 / CEO 评审的多角色对抗质询，评分带逐条消息引用）与**内容工作室**（一鱼多吃：一次素材 → 小红书 / 抖音 / B站 / 公众号四个平台的真实 LLM 生成，可编辑 / 审核 / 导出 JSON，provenance 标注 `mock` 或真实模型）。
 
 ---
+
+国赛答辩引用不同版本的测试计数和演示实例数字时，参见[国赛材料数字口径](docs/competition/NATIONAL_FINAL_METRICS.md)。
 
 ## 快速开始
 
