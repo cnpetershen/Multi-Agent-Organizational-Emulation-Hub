@@ -41,6 +41,20 @@ function buildRequest(overrides: Partial<CognitionRequest> = {}): CognitionReque
 }
 
 describe('agent-cognition: 执行管线（Context → Gateway → Schema → Reasoning → Plan）', () => {
+  it.each([[6, 6, true], [6, 7, false], [7, 7, true], [7, 8, false], [8, 8, true]] as const)(
+    'applies the configured %s-step cap to a %s-step plan',
+    async (maxPlanSteps, stepCount, accepted) => {
+      const { executor, provider } = executorFor(validOutput({
+        steps: Array.from({ length: stepCount }, () => ({ action: 'Reflect', args: {}, reasonRef: 0 })),
+      }));
+      const result = await executor.execute(buildRequest({ profile: { ...TEST_PROFILE, maxPlanSteps } }));
+      expect(result.ok).toBe(accepted);
+      if (result.ok) expect(result.value.plan.steps).toHaveLength(stepCount);
+      else expect(result.error.code).toBe('invalid_plan');
+      expect(provider.requests[0]?.system).toContain(`Use at most ${maxPlanSteps} plan steps`);
+    },
+  );
+
   it('does not log model output or prompt during successful and malformed calls', async () => {
     const spies = (['log', 'info', 'warn', 'error', 'debug'] as const).map((level) =>
       vi.spyOn(console, level).mockImplementation(() => {}),

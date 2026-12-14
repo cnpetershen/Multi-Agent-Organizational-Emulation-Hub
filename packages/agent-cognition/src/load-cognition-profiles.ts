@@ -55,6 +55,7 @@ function toCognitionProfile(source: CognitionProfileSource): CognitionProfile {
     planningStyle: source.planning_style,
     decisionFramework: source.decision_framework,
     reflectionPolicy: source.reflection_policy,
+    ...(source.max_plan_steps === undefined ? {} : { maxPlanSteps: source.max_plan_steps }),
   };
 }
 

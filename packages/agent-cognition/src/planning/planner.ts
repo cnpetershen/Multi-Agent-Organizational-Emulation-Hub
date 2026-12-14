@@ -14,6 +14,7 @@ export interface BuildPlanInput {
   readonly draft: CognitionPlanDraft;
   readonly considerationsCount: number;
   readonly idempotencySeed: string;
+  readonly maxPlanSteps?: number;
 }
 
 export function buildPlan(input: BuildPlanInput): Result<Plan, CognitionError> {
@@ -24,6 +25,13 @@ export function buildPlan(input: BuildPlanInput): Result<Plan, CognitionError> {
     return {
       ok: false,
       error: cognitionIssue('invalid_plan', 'plan.steps', 'a plan must contain at least one step'),
+    };
+  }
+
+  if (input.maxPlanSteps !== undefined && draft.steps.length > input.maxPlanSteps) {
+    return {
+      ok: false,
+      error: cognitionIssue('invalid_plan', 'plan.steps', `profile allows at most ${input.maxPlanSteps} steps`),
     };
   }
 

@@ -32,6 +32,7 @@ export function buildSystemPrompt(
     '',
     `Reasoning style: ${profile.reasoningStyle}.`,
     `Planning style: ${profile.planningStyle}.`,
+    ...(profile.maxPlanSteps === undefined ? [] : [`Use at most ${profile.maxPlanSteps} plan steps in this turn.`]),
     `Decision framework: ${profile.decisionFramework}.`,
     `Reflection policy: ${profile.reflectionPolicy}.`,
     '',

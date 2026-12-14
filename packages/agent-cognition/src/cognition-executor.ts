@@ -263,6 +263,7 @@ export function createCognitionExecutor(options: CognitionExecutorOptions): Cogn
         draft: draft.plan,
         considerationsCount: reasoning.considerations.length,
         idempotencySeed: requestId,
+        ...(profile.maxPlanSteps === undefined ? {} : { maxPlanSteps: profile.maxPlanSteps }),
       });
       if (!planResult.ok) return { ok: false, error: planResult.error };
 

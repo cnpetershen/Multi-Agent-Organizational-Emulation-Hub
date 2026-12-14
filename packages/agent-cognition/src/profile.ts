@@ -6,6 +6,7 @@ export interface CognitionProfile {
   readonly planningStyle: string;
   readonly decisionFramework: string;
   readonly reflectionPolicy: string;
+  readonly maxPlanSteps?: number;
 }
 
 export const cognitionProfileSourceSchema = z.strictObject({
@@ -14,6 +15,7 @@ export const cognitionProfileSourceSchema = z.strictObject({
   planning_style: z.string().min(1),
   decision_framework: z.string().min(1),
   reflection_policy: z.string().min(1),
+  max_plan_steps: z.number().int().min(1).max(8).optional(),
 });
 
 export type CognitionProfileSource = z.infer<typeof cognitionProfileSourceSchema>;
