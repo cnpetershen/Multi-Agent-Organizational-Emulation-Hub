@@ -5,6 +5,7 @@ import { topics as permanent } from '../../scripts/generalization-cases.mjs';
 import { topics as transfer } from '../../scripts/transfer-cases.mjs';
 import { topics as review } from '../../scripts/review-cost-cases.mjs';
 import { grade } from '../../scripts/score-generalization.mjs';
+import { evaluateBoundaryStudy } from '../../scripts/score-boundary-study.mjs';
 
 describe('held-out compound boundaries', () => {
   it('preserves the three-item evaluation design and uses distinct topics', () => {
@@ -37,5 +38,37 @@ describe('held-out compound boundaries', () => {
     expect(checks.attendance(['10:00', '18:00'])).toBe(true);
     expect(checks.attendance(['10:01', '18:00'])).toBe(false);
     expect(checks.attendance(['12:00', '13:00'])).toBe(false);
+  });
+
+  it('scores frozen design slots while retaining timeouts and missing token usage', () => {
+    const runs = Object.keys(scenarios).flatMap(caseId =>
+      [1, 2, 3].flatMap(repeat => ['single', 'multi', 'maoeh'].map(arm => {
+        const timeout = caseId === 'charter' && repeat === 1 && arm === 'single';
+        const calls = timeout
+          ? [{ inputTokens: 10, outputTokens: 2, reportedModel: 'deepseek-flash' },
+              { inputTokens: 11, outputTokens: 3, reportedModel: 'deepseek-flash' }, { error: 'timeout' }]
+          : Array.from({ length: 3 }, () => ({ inputTokens: 10, outputTokens: 2, reportedModel: 'deepseek-flash' }));
+        return {
+          caseId, arm, repeat, mode: 'live', provider: 'deepseek', model: 'deepseek-flash',
+          rubricId: 'decision-v1', budgetTokens: 2560, budgetMs: 100000,
+          evidenceRef: `${caseId}-${arm}-${repeat}`, calls, status: timeout ? 'timeout' : 'completed',
+          bits: timeout ? null : '111', passedCriteria: null, totalCriteria: null,
+          messageIds: [], interventions: 0, durationMs: 100,
+          inputTokens: timeout ? null : 30, outputTokens: timeout ? null : 6,
+        };
+      })),
+    );
+    const report = evaluateBoundaryStudy({ schemaVersion: 1, runs });
+    expect(report.arms.single).toMatchObject({
+      runs: 12, completed: 11, timeouts: 1, correctItems: 17, designItems: 36,
+      calls: 36, inputTokens: 351, outputTokens: 71, missingUsageCalls: 1,
+    });
+    expect(report.consistency.single.charter).toMatchObject({
+      validDecisions: 2, designSlots: 3, pairs: 1, equal: 1, unanimous: false,
+    });
+    expect(report.scores.find(score => score.evidenceRef === 'charter-single-1'))
+      .toMatchObject({ status: 'timeout', passedCriteria: 0, totalCriteria: 3 });
+    expect(() => evaluateBoundaryStudy({ schemaVersion: 1, runs: runs.slice(1) }))
+      .toThrow('Incomplete design slots');
   });
 });

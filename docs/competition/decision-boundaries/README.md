@@ -48,6 +48,8 @@
 
 新题 MAOEH 总量上升 981 Token（3.13%），正确项由 36/36 降为 34/36，一致由 12/12 降为 10/12，未达到新场景质量不退、总成本下降的目标。前三阶段由 23473 增至 25155，评审由 10417 增至 11312，不能归因于单一阶段，也不能将变化视为稳定趋势。单员工和普通多员工调用总量分别为 34、34、48 次（旧版超时场调用较少），新版为36、36、48次。独立评审引用检查两版均有24条有效引用，覆盖12场并指向该场三条发言之一；引用有效不保证评审语义正确。
 
+旧版单员工和普通多员工各有一场未完成，故设计槽位准确率按36项计分别为32/36和31/36，完成场准确率为32/33和31/33。总 Token 只累加有模型回报用量的调用。各自缺一条超时调用的 Token 用量，不能视为完整成本。完整的旧、新原始记录保留每个失败场。
+
 无固定随机种子，小样本不足以证明普遍等价或因果改善。Token 为模型报告输入加输出，未假定人民币单价或缓存折扣。
 
 可在仓库根目录离线复算。
@@ -56,4 +58,6 @@
 node scripts/score-review-cost.mjs docs/competition/decision-boundaries/verified/runs.json
 node scripts/score-generalization.mjs docs/competition/decision-boundaries/verified-regression/runs.json
 node scripts/review-usage.mjs docs/competition/decision-boundaries/verified docs/competition/decision-boundaries/verified-regression
+node scripts/score-boundary-study.mjs docs/competition/decision-boundaries/before/runs.json
+node scripts/score-boundary-study.mjs docs/competition/decision-boundaries/after/runs.json
 ```

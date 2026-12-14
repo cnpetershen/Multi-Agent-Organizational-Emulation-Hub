@@ -1,46 +1,55 @@
 {
   "schemaVersion": 1,
-  "note": "Decision-v1, three items per run. Timeout slots are retained, unavailable and scored zero in complete-design accuracy. Token sums include recorded model usage; timeout responses without usage are excluded from token totals.",
+  "note": "Decision-v1, three items per design slot. Incomplete runs score zero in full-design accuracy. Token totals sum reported call usage and omit calls with missing usage, which are counted explicitly.",
   "inputRuns": 36,
   "arms": {
     "single": {
       "runs": 12,
       "completed": 12,
       "timeouts": 0,
+      "failed": 0,
       "correctItems": 36,
       "designItems": 36,
-      "completedAccuracy": 1.0,
+      "completedAccuracy": 1,
       "meanMs": 3698.75,
+      "durationReportedRuns": 12,
       "inputTokens": 9941,
       "outputTokens": 3615,
       "totalTokens": 13556,
-      "calls": 36
+      "calls": 36,
+      "missingUsageCalls": 0
     },
     "multi": {
       "runs": 12,
       "completed": 12,
       "timeouts": 0,
+      "failed": 0,
       "correctItems": 35,
       "designItems": 36,
       "completedAccuracy": 0.9722222222222222,
       "meanMs": 3689,
+      "durationReportedRuns": 12,
       "inputTokens": 10120,
       "outputTokens": 3622,
       "totalTokens": 13742,
-      "calls": 36
+      "calls": 36,
+      "missingUsageCalls": 0
     },
     "maoeh": {
       "runs": 12,
       "completed": 12,
       "timeouts": 0,
+      "failed": 0,
       "correctItems": 34,
       "designItems": 36,
       "completedAccuracy": 0.9444444444444444,
       "meanMs": 4863.83,
+      "durationReportedRuns": 12,
       "inputTokens": 25067,
       "outputTokens": 7295,
       "totalTokens": 32362,
-      "calls": 48
+      "calls": 48,
+      "missingUsageCalls": 0
     }
   },
   "consistency": {
