@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "schemaVersion": 1,
+    "note": "Self-reported records; evidence and scoring must be independently reviewed. No code was executed by this report.",
+    "inputRuns": 36,
+    "cohorts": [
+      {
+        "mode": "live",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "matchedTrials": 12,
+        "arms": {
+          "single": {
+            "runs": 12,
+            "completed": 12,
+            "failed": 0,
+            "timedOut": 0,
+            "criteria": {
+              "assessedRuns": 12,
+              "passed": 35,
+              "total": 36,
+              "recordedRuns": 12
+            },
+            "durationMs": {
+              "mean": 2963.92,
+              "reportedRuns": 12
+            },
+            "inputTokens": {
+              "total": 10234,
+              "reportedRuns": 12
+            },
+            "outputTokens": {
+              "total": 3956,
+              "reportedRuns": 12
+            }
+          },
+          "multi": {
+            "runs": 12,
+            "completed": 12,
+            "failed": 0,
+            "timedOut": 0,
+            "criteria": {
+              "assessedRuns": 12,
+              "passed": 32,
+              "total": 36,
+              "recordedRuns": 12
+            },
+            "durationMs": {
+              "mean": 2936.42,
+              "reportedRuns": 12
+            },
+            "inputTokens": {
+              "total": 9758,
+              "reportedRuns": 12
+            },
+            "outputTokens": {
+              "total": 3612,
+              "reportedRuns": 12
+            }
+          },
+          "maoeh": {
+            "runs": 12,
+            "completed": 12,
+            "failed": 0,
+            "timedOut": 0,
+            "criteria": {
+              "assessedRuns": 12,
+              "passed": 35,
+              "total": 36,
+              "recordedRuns": 12
+            },
+            "durationMs": {
+              "mean": 3608,
+              "reportedRuns": 12
+            },
+            "inputTokens": {
+              "total": 24425,
+              "reportedRuns": 12
+            },
+            "outputTokens": {
+              "total": 6050,
+              "reportedRuns": 12
+            }
+          }
+        }
+      }
+    ],
+    "excludedTrials": []
+  },
+  "consistency": {
+    "single": {
+      "library": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "election": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 1,
+        "unanimous": false
+      },
+      "printing": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "parking": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    },
+    "multi": {
+      "library": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "election": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 1,
+        "unanimous": false
+      },
+      "printing": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 1,
+        "unanimous": false
+      },
+      "parking": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    },
+    "maoeh": {
+      "library": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "election": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 1,
+        "unanimous": false
+      },
+      "printing": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "parking": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    }
+  },
+  "scores": [
+    {
+      "evidenceRef": "library-single-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "library-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "library-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "election-multi-1",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "election-maoeh-1",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "election-single-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "printing-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "printing-single-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "printing-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "parking-single-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "parking-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "parking-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "library-multi-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "library-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "library-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "election-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "election-single-2",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "election-multi-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "printing-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "printing-multi-2",
+      "passedCriteria": 1,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "printing-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "parking-multi-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "parking-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "parking-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "library-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "library-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "library-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "election-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "election-multi-3",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "election-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "printing-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "printing-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "printing-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "parking-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "parking-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "parking-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    }
+  ]
+}
