@@ -16,11 +16,11 @@ export const rules = {
   freight: ([l, w, h, weight]) => Math.ceil(Math.max(l * w * h / 6000, weight)) >= 6,
 };
 
-export function grade(caseId, bits) {
-  if (!Object.hasOwn(scenarios, caseId)) throw new Error('Unknown case');
+export function grade(caseId, bits, cases = scenarios, checks = rules) {
+  if (!Object.hasOwn(cases, caseId)) throw new Error('Unknown case');
   if (bits === null) return 0;
   if (typeof bits !== 'string' || !/^[01]{3}$/.test(bits)) throw new Error('Invalid decision');
-  return scenarios[caseId].rows.filter((row, i) => Number(rules[caseId](row)) === Number(bits[i])).length;
+  return cases[caseId].rows.filter((row, i) => Number(checks[caseId](row)) === Number(bits[i])).length;
 }
 
 export function stability(series) {
@@ -30,19 +30,19 @@ export function stability(series) {
     unanimous: valid.length === repetitions && new Set(valid.map(r => r.bits)).size === 1 };
 }
 
-export function evaluate(study) {
+export function evaluate(study, cases = scenarios, checks = rules) {
   const runs = validateStudy(study).map(r => {
     if (r.repeat < 1 || r.repeat > repetitions || r.mode !== 'live' || r.provider !== 'deepseek' || r.model !== 'deepseek-flash' ||
-        r.budgetTokens !== 2560 || r.budgetMs !== 100000 || r.rubricId !== 'decision-v1' || !Object.hasOwn(scenarios, r.caseId) ||
+        r.budgetTokens !== 2560 || r.budgetMs !== 100000 || r.rubricId !== 'decision-v1' || !Object.hasOwn(cases, r.caseId) ||
         r.calls.some(c => !c.error && c.reportedModel !== r.model)) throw new Error('Unexpected experimental conditions');
-    return { ...r, passedCriteria: r.status === 'completed' ? grade(r.caseId, r.bits) : null,
+    return { ...r, passedCriteria: r.status === 'completed' ? grade(r.caseId, r.bits, cases, checks) : null,
       totalCriteria: r.status === 'completed' ? 3 : null };
   });
   const summary = compareStudy({ schemaVersion: 1, runs });
-  if (summary.excludedTrials.length || summary.cohorts[0]?.matchedTrials !== Object.keys(scenarios).length * repetitions) throw new Error('Incomplete design');
+  if (summary.excludedTrials.length || summary.cohorts[0]?.matchedTrials !== Object.keys(cases).length * repetitions) throw new Error('Incomplete design');
   const consistency = {};
   for (const arm of ['single', 'multi', 'maoeh']) {
-    consistency[arm] = Object.fromEntries(Object.keys(scenarios).map(id => [id, stability(runs.filter(r => r.arm === arm && r.caseId === id))]));
+    consistency[arm] = Object.fromEntries(Object.keys(cases).map(id => [id, stability(runs.filter(r => r.arm === arm && r.caseId === id))]));
   }
   return { summary, consistency, scores: runs.map(({ evidenceRef, passedCriteria, totalCriteria }) => ({ evidenceRef, passedCriteria, totalCriteria })) };
 }

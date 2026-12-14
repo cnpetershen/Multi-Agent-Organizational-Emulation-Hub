@@ -9,8 +9,10 @@ import { createCallBudget, createLlmGatewayFromConfig, loadLlmGatewayConfig } fr
 import { topics, repetitions } from './generalization-cases.mjs';
 import { privateStudy } from './private-study.mjs';
 
-const generalize = process.argv[3] === '--generalize';
-const cases = generalize ? topics : {
+const transfer = process.argv[3] === '--transfer';
+const generalize = transfer || process.argv[3] === '--generalize';
+const activeTopics = transfer ? (await import('./transfer-cases.mjs')).topics : topics;
+const cases = generalize ? activeTopics : {
   release: '逐项决定能否上线。仅当测试全过且已得到负责人批准才能上线。A 测试全过但审批待定；B 测试全过且负责人已批准；C 负责人批准但一项测试失败。',
   capacity: '逐项决定能否本周承接。三个请求相互独立，分别由不同小组处理。每组可用 10 小时，先扣除 2 小时值班。A 需要 8 小时；B 需要 9 小时；C 需要 6 小时。',
   review: '逐项决定评审人是否合格。评审必须由本公司授权人员完成，且提交者不得自审。A 本公司授权的提交者本人；B 本公司已授权且未参与提交的经理；C 本公司已授权且未参与提交的测试员。',
