@@ -502,7 +502,8 @@ pnpm lint               # ESLint 全仓
 pnpm architecture:check # 架构守卫 + dependency-cruiser 全仓巡航
 pnpm test               # 全部测试（unit + integration + simulation + acceptance）
 pnpm test:unit          # 仅单元测试
-pnpm test:integration   # 仅集成测试
+pnpm test:integration   # 集成测试，最后单独运行预览 HTTP 测试
+pnpm test:integration:preview # 单独复查预览 HTTP 测试
 pnpm test:e2e           # E2E：控制台完整回路（console-loop）
 pnpm test:e2e:brief     # E2E：任务书 → 工作流链路（work-brief）
 pnpm test:e2e:create    # E2E：建司冒烟（create-company-smoke）
