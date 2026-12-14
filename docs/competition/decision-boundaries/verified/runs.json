@@ -1,0 +1,1625 @@
+{
+  "schemaVersion": 1,
+  "runs": [
+    {
+      "caseId": "library",
+      "arm": "single",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "library-single-1",
+      "calls": [
+        {
+          "inputTokens": 176,
+          "outputTokens": 117,
+          "reportedModel": "deepseek-flash",
+          "sha256": "71f075fc4cb2d213c35ed28c7655934c58743fcd846565bf8d9f059c2c02c88b"
+        },
+        {
+          "inputTokens": 295,
+          "outputTokens": 75,
+          "reportedModel": "deepseek-flash",
+          "sha256": "bebbe28cfe524e5e5e37e0f857bdd28cdb4b8e1743ed44b75b061d376b1ede60"
+        },
+        {
+          "inputTokens": 370,
+          "outputTokens": 66,
+          "reportedModel": "deepseek-flash",
+          "sha256": "380e05712d6e22ad865cf366b370850973134d9ce1433e3a817444a81dce3ba0"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3766,
+      "inputTokens": 841,
+      "outputTokens": 258
+    },
+    {
+      "caseId": "library",
+      "arm": "multi",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "library-multi-1",
+      "calls": [
+        {
+          "inputTokens": 176,
+          "outputTokens": 99,
+          "reportedModel": "deepseek-flash",
+          "sha256": "3971a853ac6bfc911e990cba66374fb7d0685d11a7621b08e9392726fcfa6927"
+        },
+        {
+          "inputTokens": 277,
+          "outputTokens": 120,
+          "reportedModel": "deepseek-flash",
+          "sha256": "cac5dab2b92fae80c9c5d71935fcde089e8a3366568c697a75065ced39d5d032"
+        },
+        {
+          "inputTokens": 396,
+          "outputTokens": 68,
+          "reportedModel": "deepseek-flash",
+          "sha256": "0305c7e1c15cfa3ffd50b2fdfa4a6fbf3b471a5b8f030a8e466a0338fe52977d"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3735,
+      "inputTokens": 849,
+      "outputTokens": 287
+    },
+    {
+      "caseId": "library",
+      "arm": "maoeh",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "library-maoeh-1",
+      "calls": [
+        {
+          "inputTokens": 254,
+          "outputTokens": 180,
+          "reportedModel": "deepseek-flash",
+          "sha256": "45ca5aee3bde939757f1b8fa5f9e02d4ac9a2e7c16695be899a00a3e9afd23d1"
+        },
+        {
+          "inputTokens": 440,
+          "outputTokens": 181,
+          "reportedModel": "deepseek-flash",
+          "sha256": "228cea853ccd5417288889af5f5ee209593a23982daf02d44fe99b8ca62ebf2e"
+        },
+        {
+          "inputTokens": 616,
+          "outputTokens": 171,
+          "reportedModel": "deepseek-flash",
+          "sha256": "9553fefd80e35d6f15bcdf37f875bcbd7812155299a6b40bbb0e20abafe7e110"
+        },
+        {
+          "inputTokens": 874,
+          "outputTokens": 95,
+          "reportedModel": "deepseek-flash",
+          "sha256": "167eb43cbea36b55d38651bdc0c64a73a89076569583d646765e9362e3152109"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 5354,
+      "inputTokens": 2184,
+      "outputTokens": 627
+    },
+    {
+      "caseId": "election",
+      "arm": "multi",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "election-multi-1",
+      "calls": [
+        {
+          "inputTokens": 157,
+          "outputTokens": 131,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ae5c296409473c7ae867d91b5fc5e6085baad75a9b621aa5e69723bc0f4dfe94"
+        },
+        {
+          "inputTokens": 290,
+          "outputTokens": 115,
+          "reportedModel": "deepseek-flash",
+          "sha256": "4e63befe681ad532b9a21fc03f47bc64bdf6c11b889b26355fa7d48d8a09f7fb"
+        },
+        {
+          "inputTokens": 404,
+          "outputTokens": 65,
+          "reportedModel": "deepseek-flash",
+          "sha256": "c0ebb7e634836ca59a966ce3d746100a4efc4e6e7df5fc1760b40a6e72949354"
+        }
+      ],
+      "status": "completed",
+      "bits": "000",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3403,
+      "inputTokens": 851,
+      "outputTokens": 311
+    },
+    {
+      "caseId": "election",
+      "arm": "maoeh",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "election-maoeh-1",
+      "calls": [
+        {
+          "inputTokens": 235,
+          "outputTokens": 133,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b99ff0d14bcb02f567acb00dee1a225a23ecc2c92d3c53c81715437051e79189"
+        },
+        {
+          "inputTokens": 374,
+          "outputTokens": 125,
+          "reportedModel": "deepseek-flash",
+          "sha256": "01a248c6cd4365b6c93280abd555247bf75831c5311408c7378a88cc3c89c3cc"
+        },
+        {
+          "inputTokens": 494,
+          "outputTokens": 113,
+          "reportedModel": "deepseek-flash",
+          "sha256": "29c775e85368569d5634cc01b1b3a2d924676c77eef9ac81f28e496aabceef6a"
+        },
+        {
+          "inputTokens": 694,
+          "outputTokens": 90,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b5aa02b8e17c6142feac697a2d08faff6ab99bbc4ba42be55ee7aec6f66fe872"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 4186,
+      "inputTokens": 1797,
+      "outputTokens": 461
+    },
+    {
+      "caseId": "election",
+      "arm": "single",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "election-single-1",
+      "calls": [
+        {
+          "inputTokens": 157,
+          "outputTokens": 124,
+          "reportedModel": "deepseek-flash",
+          "sha256": "c8dbb222320a3f284e9c03b57628e132fffd2ba1689f270dc622e709d03dfbe9"
+        },
+        {
+          "inputTokens": 283,
+          "outputTokens": 66,
+          "reportedModel": "deepseek-flash",
+          "sha256": "6cb279763ba88731a697e6666231ba116973db07127b4ed4b9f2307e5b03dbc4"
+        },
+        {
+          "inputTokens": 349,
+          "outputTokens": 84,
+          "reportedModel": "deepseek-flash",
+          "sha256": "7bdcc509af227ba948d384c2a5abdab195000cf7bcb0a16fc816541233e8c527"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3173,
+      "inputTokens": 789,
+      "outputTokens": 274
+    },
+    {
+      "caseId": "printing",
+      "arm": "maoeh",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "printing-maoeh-1",
+      "calls": [
+        {
+          "inputTokens": 237,
+          "outputTokens": 157,
+          "reportedModel": "deepseek-flash",
+          "sha256": "051f54ea4578c9178dbea562214ec5900c9a85e1c5c2963a88cbb260e3d269c6"
+        },
+        {
+          "inputTokens": 400,
+          "outputTokens": 199,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d4ba77bd4eb82f0d8575fbed1702789394d5c6b8f197ef3fefcd206ecdbc87cd"
+        },
+        {
+          "inputTokens": 594,
+          "outputTokens": 183,
+          "reportedModel": "deepseek-flash",
+          "sha256": "8d673d8a9e2180987073309e4cadc8ff1ccef994d711b1286b7ff2373cc98649"
+        },
+        {
+          "inputTokens": 864,
+          "outputTokens": 99,
+          "reportedModel": "deepseek-flash",
+          "sha256": "9a7a685a1d4fdf71639e1f41ed07b6935461e1aa7a0db402d6c633fd5407eaf4"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 5084,
+      "inputTokens": 2095,
+      "outputTokens": 638
+    },
+    {
+      "caseId": "printing",
+      "arm": "single",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "printing-single-1",
+      "calls": [
+        {
+          "inputTokens": 159,
+          "outputTokens": 130,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ade0fceae05321e538d96a2b4ed217608047e3e95bbf531169c4d096d5f75f15"
+        },
+        {
+          "inputTokens": 291,
+          "outputTokens": 148,
+          "reportedModel": "deepseek-flash",
+          "sha256": "adf4c9afa07c1494d5a8c1582a2a1493cf71c247b693fd17018850ff38530969"
+        },
+        {
+          "inputTokens": 439,
+          "outputTokens": 84,
+          "reportedModel": "deepseek-flash",
+          "sha256": "06f343387569211d48317efc5192b689bd36ae0c317b1583cbfa77c7addbeda9"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4153,
+      "inputTokens": 889,
+      "outputTokens": 362
+    },
+    {
+      "caseId": "printing",
+      "arm": "multi",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "printing-multi-1",
+      "calls": [
+        {
+          "inputTokens": 159,
+          "outputTokens": 123,
+          "reportedModel": "deepseek-flash",
+          "sha256": "9cc311cf16ca464389a5d35a297a910e94eb83f1abc5fc901af29465e5c03561"
+        },
+        {
+          "inputTokens": 284,
+          "outputTokens": 95,
+          "reportedModel": "deepseek-flash",
+          "sha256": "9cc5ccb19b834b579e5206a428ce5ac8dfe583a35a14b7fc65d9ade6b1ce98f4"
+        },
+        {
+          "inputTokens": 378,
+          "outputTokens": 97,
+          "reportedModel": "deepseek-flash",
+          "sha256": "27be9a187d85a04d4edd12e89476936535d4f1e4373597086b1f066043bc29c1"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3953,
+      "inputTokens": 821,
+      "outputTokens": 315
+    },
+    {
+      "caseId": "parking",
+      "arm": "single",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "parking-single-1",
+      "calls": [
+        {
+          "inputTokens": 146,
+          "outputTokens": 153,
+          "reportedModel": "deepseek-flash",
+          "sha256": "da872bd4d3d2148223c1e82c4b2a0574cb2a9b23f928b20f4ae6953916f2edfa"
+        },
+        {
+          "inputTokens": 301,
+          "outputTokens": 119,
+          "reportedModel": "deepseek-flash",
+          "sha256": "0d99007f9701cb56b30d6f7ca0873d4290d6d1b887a74239c275e49f827fef37"
+        },
+        {
+          "inputTokens": 420,
+          "outputTokens": 61,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b3654a312682e6bc69dc74110bd722fbd20d275540ac83e325d41a43ebac1fbb"
+        }
+      ],
+      "status": "completed",
+      "bits": "110",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4018,
+      "inputTokens": 867,
+      "outputTokens": 333
+    },
+    {
+      "caseId": "parking",
+      "arm": "multi",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "parking-multi-1",
+      "calls": [
+        {
+          "inputTokens": 146,
+          "outputTokens": 104,
+          "reportedModel": "deepseek-flash",
+          "sha256": "6ead2298df64ed29b56b98cf8e86c5d1444631fcbc6d9d7e9fcdb7f69bde9beb"
+        },
+        {
+          "inputTokens": 252,
+          "outputTokens": 124,
+          "reportedModel": "deepseek-flash",
+          "sha256": "6bd16809e187d904f0de536eb284d80fc4e92205873b45582cf25c54298e5064"
+        },
+        {
+          "inputTokens": 375,
+          "outputTokens": 82,
+          "reportedModel": "deepseek-flash",
+          "sha256": "171caf22a9e89a417f949e5856cae300856142c9af36689fdfedae78891fccab"
+        }
+      ],
+      "status": "completed",
+      "bits": "110",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4112,
+      "inputTokens": 773,
+      "outputTokens": 310
+    },
+    {
+      "caseId": "parking",
+      "arm": "maoeh",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "parking-maoeh-1",
+      "calls": [
+        {
+          "inputTokens": 224,
+          "outputTokens": 260,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ca2f872e01cf6ef9f5bae2aabaf0ccb923cafa245260975df1e6fe8096829567"
+        },
+        {
+          "inputTokens": 491,
+          "outputTokens": 197,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ccaeef79e757a8b56652f45caa4a1ac4b33695f445fbf160284dd5789f18d8e6"
+        },
+        {
+          "inputTokens": 683,
+          "outputTokens": 231,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b83f7d9a0f926b19bbc0f87bf7a77fdf0205180b14efbd20c3a295c30338928f"
+        },
+        {
+          "inputTokens": 1001,
+          "outputTokens": 112,
+          "reportedModel": "deepseek-flash",
+          "sha256": "16febbec351b2dbdd1b00d42da127ade05d42321537c26294b297a505d0532b2"
+        }
+      ],
+      "status": "completed",
+      "bits": "110",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 5140,
+      "inputTokens": 2399,
+      "outputTokens": 800
+    },
+    {
+      "caseId": "library",
+      "arm": "multi",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "library-multi-2",
+      "calls": [
+        {
+          "inputTokens": 176,
+          "outputTokens": 137,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b46e174141d458cae175d790604834856cfdd63b21fdc53be2c6a5a579b43194"
+        },
+        {
+          "inputTokens": 315,
+          "outputTokens": 130,
+          "reportedModel": "deepseek-flash",
+          "sha256": "61483dbe1ad672fb57dbdeecec6af6f8b699ef7704c71038640796e509b7eedf"
+        },
+        {
+          "inputTokens": 444,
+          "outputTokens": 98,
+          "reportedModel": "deepseek-flash",
+          "sha256": "8d6dad71855531f3c6ea02c1d8a3e4df1c4d3b9752f31bc77e0e593999b7a39a"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4112,
+      "inputTokens": 935,
+      "outputTokens": 365
+    },
+    {
+      "caseId": "library",
+      "arm": "maoeh",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "library-maoeh-2",
+      "calls": [
+        {
+          "inputTokens": 254,
+          "outputTokens": 245,
+          "reportedModel": "deepseek-flash",
+          "sha256": "668b5dc7efc554402206a2a910fcf42773a367b8ba4a9ad3241eb31cb09efb2e"
+        },
+        {
+          "inputTokens": 488,
+          "outputTokens": 203,
+          "reportedModel": "deepseek-flash",
+          "sha256": "6f526d18631df40d29f3942e9ca2cbbfef005ba3aaebc012a25847edddb71bff"
+        },
+        {
+          "inputTokens": 686,
+          "outputTokens": 158,
+          "reportedModel": "deepseek-flash",
+          "sha256": "43e18c74852eca04e84e90d0f041e2b8ed9f66f93106d0ab57547728100acea1"
+        },
+        {
+          "inputTokens": 948,
+          "outputTokens": 95,
+          "reportedModel": "deepseek-flash",
+          "sha256": "6b029d6647bc44ae126d81fcd0d46dda66266e794a9a15d67660b043d305174a"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 3895,
+      "inputTokens": 2376,
+      "outputTokens": 701
+    },
+    {
+      "caseId": "library",
+      "arm": "single",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "library-single-2",
+      "calls": [
+        {
+          "inputTokens": 176,
+          "outputTokens": 130,
+          "reportedModel": "deepseek-flash",
+          "sha256": "29df1cefed011cdce74adf460232bf9b93390d409dd62f39f109096511eb4660"
+        },
+        {
+          "inputTokens": 308,
+          "outputTokens": 97,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d0df63302d6b8e0da834707886dbdd9dea3b381b72a7bf0494c33d2ff2f8615c"
+        },
+        {
+          "inputTokens": 405,
+          "outputTokens": 93,
+          "reportedModel": "deepseek-flash",
+          "sha256": "cb4d02493a96d949accc6866a94cd80d7c59f0cd489deef52344dd8333cd1f24"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4264,
+      "inputTokens": 889,
+      "outputTokens": 320
+    },
+    {
+      "caseId": "election",
+      "arm": "maoeh",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "election-maoeh-2",
+      "calls": [
+        {
+          "inputTokens": 235,
+          "outputTokens": 105,
+          "reportedModel": "deepseek-flash",
+          "sha256": "2b692d363e8d99815f2683976031cb845bdd72cd361afcf5d6c298170e2fe284"
+        },
+        {
+          "inputTokens": 345,
+          "outputTokens": 125,
+          "reportedModel": "deepseek-flash",
+          "sha256": "413c18f073ec38f4683455cd6b4b409326372ccda9e1e80a8f638c7ca55def7c"
+        },
+        {
+          "inputTokens": 464,
+          "outputTokens": 167,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b99cab5b6a64e1b6d38ae9fe71bd7190a09f9bc52e5c5ced2451788da102dc71"
+        },
+        {
+          "inputTokens": 720,
+          "outputTokens": 94,
+          "reportedModel": "deepseek-flash",
+          "sha256": "35871fb7bc10c7b428c60813c5bbe25dcebdc55401a9d0e224167f881478b42c"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 4089,
+      "inputTokens": 1764,
+      "outputTokens": 491
+    },
+    {
+      "caseId": "election",
+      "arm": "single",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "election-single-2",
+      "calls": [
+        {
+          "inputTokens": 157,
+          "outputTokens": 164,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b59005a548600bdfc939ea95882b3cb402517fbe7effb5d598d9192b6fe6735b"
+        },
+        {
+          "inputTokens": 323,
+          "outputTokens": 90,
+          "reportedModel": "deepseek-flash",
+          "sha256": "02c9275cdd9727881d389392426810bc6c23b4e16744f6d96e1e3b7eaab7c5b2"
+        },
+        {
+          "inputTokens": 413,
+          "outputTokens": 77,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d9798b323193cec99ea84ee27c66802f3ea9dc8a292121fa5bd69bcc364233b8"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4983,
+      "inputTokens": 893,
+      "outputTokens": 331
+    },
+    {
+      "caseId": "election",
+      "arm": "multi",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "election-multi-2",
+      "calls": [
+        {
+          "inputTokens": 157,
+          "outputTokens": 94,
+          "reportedModel": "deepseek-flash",
+          "sha256": "f9417c493a1049e59cac7fc1c3107d37b937953e6b093e7d50e1bd8c6e5c6320"
+        },
+        {
+          "inputTokens": 253,
+          "outputTokens": 95,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d2a813f75a8f76bde8d4d95bd90d7b4fbd18878479bdee7d40f4fab48af8109f"
+        },
+        {
+          "inputTokens": 347,
+          "outputTokens": 78,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b96bb56930c8a35c543aa40d148542dbdef5378470e359597a185ee281b2dfa4"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3121,
+      "inputTokens": 757,
+      "outputTokens": 267
+    },
+    {
+      "caseId": "printing",
+      "arm": "single",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "printing-single-2",
+      "calls": [
+        {
+          "inputTokens": 159,
+          "outputTokens": 134,
+          "reportedModel": "deepseek-flash",
+          "sha256": "1597327f2a960026d988e384869ff959d867c20d010186a600efd3172a8cfa7c"
+        },
+        {
+          "inputTokens": 295,
+          "outputTokens": 138,
+          "reportedModel": "deepseek-flash",
+          "sha256": "e9acaa31717b400b57a47b31f37b2aa8d788e332f4ae291c9d64c3126f0e6945"
+        },
+        {
+          "inputTokens": 433,
+          "outputTokens": 83,
+          "reportedModel": "deepseek-flash",
+          "sha256": "7c822c3a7b2c04ca4005e331ba479489cf2b7b019fdde4c07d15cc38a8bf2e64"
+        }
+      ],
+      "status": "completed",
+      "bits": "000",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3992,
+      "inputTokens": 887,
+      "outputTokens": 355
+    },
+    {
+      "caseId": "printing",
+      "arm": "multi",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "printing-multi-2",
+      "calls": [
+        {
+          "inputTokens": 159,
+          "outputTokens": 128,
+          "reportedModel": "deepseek-flash",
+          "sha256": "27f7b16af565c7f824d459bdf57aecc7d63e29f34ef351ec1cbc8fa1ab6b60d4"
+        },
+        {
+          "inputTokens": 289,
+          "outputTokens": 156,
+          "reportedModel": "deepseek-flash",
+          "sha256": "1813092798cf43e60c605ed6965b7d6288422576052d5b6847044df897d59f83"
+        },
+        {
+          "inputTokens": 444,
+          "outputTokens": 74,
+          "reportedModel": "deepseek-flash",
+          "sha256": "3af11572b3a1256ab6188f6e902cc41e9f0847bdc84153a8a7ec8b7cae618fd3"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4036,
+      "inputTokens": 892,
+      "outputTokens": 358
+    },
+    {
+      "caseId": "printing",
+      "arm": "maoeh",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "printing-maoeh-2",
+      "calls": [
+        {
+          "inputTokens": 237,
+          "outputTokens": 149,
+          "reportedModel": "deepseek-flash",
+          "sha256": "164c076bca4284df34478ffd1b9e6dea4569e693a72169c14da390fa79a5aac3"
+        },
+        {
+          "inputTokens": 392,
+          "outputTokens": 152,
+          "reportedModel": "deepseek-flash",
+          "sha256": "cce5267d925ddad995ab75679f7bef090565600171c21403cfb4cde0b4841eb0"
+        },
+        {
+          "inputTokens": 539,
+          "outputTokens": 171,
+          "reportedModel": "deepseek-flash",
+          "sha256": "489209be8bca144df9d6143f4696007af54242d759984d87e9188f1b7d9ee19d"
+        },
+        {
+          "inputTokens": 797,
+          "outputTokens": 103,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d91444084d4a5a611527288c06cf4b2c67df5a1ec30edcfd89a12613719b2d9a"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 4834,
+      "inputTokens": 1965,
+      "outputTokens": 575
+    },
+    {
+      "caseId": "parking",
+      "arm": "multi",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "parking-multi-2",
+      "calls": [
+        {
+          "inputTokens": 146,
+          "outputTokens": 135,
+          "reportedModel": "deepseek-flash",
+          "sha256": "90ee3179be04ba100ae8a5d0e1014c4dcdee6ebede4910d184cb2012dc18508c"
+        },
+        {
+          "inputTokens": 283,
+          "outputTokens": 126,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ee827c5840eca3a7e0f4fe6f18033dd696da11b9c809c5dddb405d640efebc12"
+        },
+        {
+          "inputTokens": 408,
+          "outputTokens": 89,
+          "reportedModel": "deepseek-flash",
+          "sha256": "a44d5b3a50c46697996f4c09839c7ef63a12cd0a3418c57cfe852e7dbfef540b"
+        }
+      ],
+      "status": "completed",
+      "bits": "110",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4133,
+      "inputTokens": 837,
+      "outputTokens": 350
+    },
+    {
+      "caseId": "parking",
+      "arm": "maoeh",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "parking-maoeh-2",
+      "calls": [
+        {
+          "inputTokens": 224,
+          "outputTokens": 225,
+          "reportedModel": "deepseek-flash",
+          "sha256": "4a922c2f6474e00cd50d2d0f49b378ebfab5e1b822206e84f79eb538deef877a"
+        },
+        {
+          "inputTokens": 456,
+          "outputTokens": 142,
+          "reportedModel": "deepseek-flash",
+          "sha256": "8594dcecbe7134f7e98b0a969a47406470f7b0d3b63e04b702d8ab7f0ef19fef"
+        },
+        {
+          "inputTokens": 592,
+          "outputTokens": 115,
+          "reportedModel": "deepseek-flash",
+          "sha256": "3840c364e46b55ede3e814668b1376e8b2a3b7bfadc76d80e3b146845820499d"
+        },
+        {
+          "inputTokens": 795,
+          "outputTokens": 110,
+          "reportedModel": "deepseek-flash",
+          "sha256": "27cf19cc186719a99d3188948ba4cf1bc9e498dd4c143ee53e345bb7b6c38a2b"
+        }
+      ],
+      "status": "completed",
+      "bits": "110",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 5182,
+      "inputTokens": 2067,
+      "outputTokens": 592
+    },
+    {
+      "caseId": "parking",
+      "arm": "single",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "parking-single-2",
+      "calls": [
+        {
+          "inputTokens": 146,
+          "outputTokens": 151,
+          "reportedModel": "deepseek-flash",
+          "sha256": "36bd03082bbd07a4fdc30e7e7426abab654a0f5f6e0558441097bd52f461543c"
+        },
+        {
+          "inputTokens": 299,
+          "outputTokens": 101,
+          "reportedModel": "deepseek-flash",
+          "sha256": "7182923d1ff6bfbb8fd12207f34631bde4935f7675fd846b42434f4018a47ead"
+        },
+        {
+          "inputTokens": 400,
+          "outputTokens": 73,
+          "reportedModel": "deepseek-flash",
+          "sha256": "871700f45c19dbfdff2e9528b83488a12a97f4df2800e84e37102fd2fff594c2"
+        }
+      ],
+      "status": "completed",
+      "bits": "110",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4631,
+      "inputTokens": 845,
+      "outputTokens": 325
+    },
+    {
+      "caseId": "library",
+      "arm": "maoeh",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "library-maoeh-3",
+      "calls": [
+        {
+          "inputTokens": 254,
+          "outputTokens": 124,
+          "reportedModel": "deepseek-flash",
+          "sha256": "db2a097886ac72783ac7a73f004f35ecd65fde1a0b7f2951139b5b512024a208"
+        },
+        {
+          "inputTokens": 384,
+          "outputTokens": 153,
+          "reportedModel": "deepseek-flash",
+          "sha256": "5c9672186f7d2160947d58c59f9441d4498907b1342642ba95988306c5b9c59c"
+        },
+        {
+          "inputTokens": 532,
+          "outputTokens": 209,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ff621c121f0228fc7b65af5d958c06180873f976877a9a03c4b36442f5399c7d"
+        },
+        {
+          "inputTokens": 828,
+          "outputTokens": 91,
+          "reportedModel": "deepseek-flash",
+          "sha256": "e0e5b931ada23b1b5986d885cd1e11e4f75b7ec536b16ff3b3535c197d5f0767"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 4373,
+      "inputTokens": 1998,
+      "outputTokens": 577
+    },
+    {
+      "caseId": "library",
+      "arm": "single",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "library-single-3",
+      "calls": [
+        {
+          "inputTokens": 176,
+          "outputTokens": 127,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ec4cd0717e55a73dad2d215fff62dad7ec082deb9bab364afea89ddf73d84fc4"
+        },
+        {
+          "inputTokens": 305,
+          "outputTokens": 78,
+          "reportedModel": "deepseek-flash",
+          "sha256": "6c27c6ecceeff602b213d7b5d075da37ed5ba8d9bc4449dcf60ff40fb5c28a00"
+        },
+        {
+          "inputTokens": 383,
+          "outputTokens": 74,
+          "reportedModel": "deepseek-flash",
+          "sha256": "29fb8233f0821c4206706c87332790362efc6fdc2a8fa2da1bd2b993877b71ed"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 2934,
+      "inputTokens": 864,
+      "outputTokens": 279
+    },
+    {
+      "caseId": "library",
+      "arm": "multi",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "library-multi-3",
+      "calls": [
+        {
+          "inputTokens": 176,
+          "outputTokens": 134,
+          "reportedModel": "deepseek-flash",
+          "sha256": "e78c96b78ce01d0cece83759178df8e95f281a4e779329020acc7783231b61f3"
+        },
+        {
+          "inputTokens": 312,
+          "outputTokens": 78,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d6431354f5bf333608a8280d6a4cf288452aa9d94f8c479a07c8353f5a67d2ea"
+        },
+        {
+          "inputTokens": 389,
+          "outputTokens": 82,
+          "reportedModel": "deepseek-flash",
+          "sha256": "a8922ade9462780b5f8425320a09ef934571f790dcaf4926451a512419eea35c"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3251,
+      "inputTokens": 877,
+      "outputTokens": 294
+    },
+    {
+      "caseId": "election",
+      "arm": "single",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "election-single-3",
+      "calls": [
+        {
+          "inputTokens": 157,
+          "outputTokens": 119,
+          "reportedModel": "deepseek-flash",
+          "sha256": "662abce01b781440fd1ec5b4c4aafda67dfbbcabf0b3b0e7afedb3434fb49f97"
+        },
+        {
+          "inputTokens": 278,
+          "outputTokens": 105,
+          "reportedModel": "deepseek-flash",
+          "sha256": "c3b77e6ffe13080efdb3eb65e5171f4aceba926dd30bccc45601013fcd8d838d"
+        },
+        {
+          "inputTokens": 383,
+          "outputTokens": 67,
+          "reportedModel": "deepseek-flash",
+          "sha256": "c91246ad006b72518a2974045334862e0860b9be3d5a2d64719afcd55bad5113"
+        }
+      ],
+      "status": "completed",
+      "bits": "000",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3649,
+      "inputTokens": 818,
+      "outputTokens": 291
+    },
+    {
+      "caseId": "election",
+      "arm": "multi",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "election-multi-3",
+      "calls": [
+        {
+          "inputTokens": 157,
+          "outputTokens": 94,
+          "reportedModel": "deepseek-flash",
+          "sha256": "fa9d10308328eee75214db30a519bc6c5657440636b30ac99a5aed2b1c899fe3"
+        },
+        {
+          "inputTokens": 253,
+          "outputTokens": 88,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ec57e04e67ef961c71a043a9a5df7132b693b47138b5e9cf875fdae43a5e65bd"
+        },
+        {
+          "inputTokens": 340,
+          "outputTokens": 45,
+          "reportedModel": "deepseek-flash",
+          "sha256": "abe2083fd32b1a69952812c5d06ebeee024906ffba71f8299c2286f692fb6726"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 2597,
+      "inputTokens": 750,
+      "outputTokens": 227
+    },
+    {
+      "caseId": "election",
+      "arm": "maoeh",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "election-maoeh-3",
+      "calls": [
+        {
+          "inputTokens": 235,
+          "outputTokens": 103,
+          "reportedModel": "deepseek-flash",
+          "sha256": "58a0691e4d0b03d3e5ce73dbead3f3d140b85177162834a8d349827a7e60372d"
+        },
+        {
+          "inputTokens": 343,
+          "outputTokens": 161,
+          "reportedModel": "deepseek-flash",
+          "sha256": "01d3891206890470355a5b520225f6dc02aeb70cf946d18c90194bb13bb60be8"
+        },
+        {
+          "inputTokens": 498,
+          "outputTokens": 144,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ab534a4df9949a763b846cd51010b3f6d1fe34289eb34ec6c7673019ccd18f6c"
+        },
+        {
+          "inputTokens": 731,
+          "outputTokens": 103,
+          "reportedModel": "deepseek-flash",
+          "sha256": "790a5a2f9efd0b7d46da8af927427188015290010e463690c03fbfe5b3a2c6cc"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 5188,
+      "inputTokens": 1807,
+      "outputTokens": 511
+    },
+    {
+      "caseId": "printing",
+      "arm": "multi",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "printing-multi-3",
+      "calls": [
+        {
+          "inputTokens": 159,
+          "outputTokens": 118,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d6d4e1d17726686a66c232767c954a0b5df7334cbb46c21127a6c14fe193d64f"
+        },
+        {
+          "inputTokens": 279,
+          "outputTokens": 77,
+          "reportedModel": "deepseek-flash",
+          "sha256": "faad7bedba5e84979026ae874eecfd5d4685a450cf48c008868c2ed52843846a"
+        },
+        {
+          "inputTokens": 355,
+          "outputTokens": 106,
+          "reportedModel": "deepseek-flash",
+          "sha256": "89f086765dbdbacdcaca969cf464eeb0f699190ea1881c0933c42073f8f714e4"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3153,
+      "inputTokens": 793,
+      "outputTokens": 301
+    },
+    {
+      "caseId": "printing",
+      "arm": "maoeh",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "printing-maoeh-3",
+      "calls": [
+        {
+          "inputTokens": 237,
+          "outputTokens": 215,
+          "reportedModel": "deepseek-flash",
+          "sha256": "9f1d6ea678a3ef5b5c57e5ca7ede94bb537912e537d2b7e921e5199505de9798"
+        },
+        {
+          "inputTokens": 458,
+          "outputTokens": 172,
+          "reportedModel": "deepseek-flash",
+          "sha256": "1c7982c77e1d0b8dde292171cf478ec27ceeaa403d65268f43100f4ca057e0d4"
+        },
+        {
+          "inputTokens": 625,
+          "outputTokens": 269,
+          "reportedModel": "deepseek-flash",
+          "sha256": "4be7635fdaeb849b1c66f38f82c044bcb4fcc2f5f5f9a2bba8c8e2c1d1d0ae61"
+        },
+        {
+          "inputTokens": 982,
+          "outputTokens": 91,
+          "reportedModel": "deepseek-flash",
+          "sha256": "466db49be5e63c495707ea8c1184ad5c7089c1adee3db36ba1b0791d67c1487f"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 6612,
+      "inputTokens": 2302,
+      "outputTokens": 747
+    },
+    {
+      "caseId": "printing",
+      "arm": "single",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "printing-single-3",
+      "calls": [
+        {
+          "inputTokens": 159,
+          "outputTokens": 125,
+          "reportedModel": "deepseek-flash",
+          "sha256": "fcb7addc13e4d28cf9b3b3213d8ee7d9b3fe38e7345e1b8f5f9ac07399d67701"
+        },
+        {
+          "inputTokens": 286,
+          "outputTokens": 98,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ebd1b28dd3ec72edd46e1b695b3d5aba7a2af22fbb9ae6fdd5766c4e494b3521"
+        },
+        {
+          "inputTokens": 384,
+          "outputTokens": 81,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ba18d6e978b714302f0f2338d7f3a7e575c8a2a10389cd67c5a6d76cd52918c4"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3279,
+      "inputTokens": 829,
+      "outputTokens": 304
+    },
+    {
+      "caseId": "parking",
+      "arm": "maoeh",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "parking-maoeh-3",
+      "calls": [
+        {
+          "inputTokens": 224,
+          "outputTokens": 293,
+          "reportedModel": "deepseek-flash",
+          "sha256": "8e1355b780708abbd5f7a517053cf3acca53b1b06eadbd716765bb881b2ea70a"
+        },
+        {
+          "inputTokens": 523,
+          "outputTokens": 238,
+          "reportedModel": "deepseek-flash",
+          "sha256": "fc6f9c114746016400bf1ccb6901c57e4ea75a0e28ea50b26ae9206bb9c7e573"
+        },
+        {
+          "inputTokens": 756,
+          "outputTokens": 175,
+          "reportedModel": "deepseek-flash",
+          "sha256": "8ba8acc8dcd4f3abd6b5b1e74f90e81ed9ff8b425c34ffe04dc86fe3e187aa95"
+        },
+        {
+          "inputTokens": 1018,
+          "outputTokens": 103,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d5f61299846d7aaf66960bea83bcfd777874ce23e69d05c3eefaffb15daa8b41"
+        }
+      ],
+      "status": "completed",
+      "bits": "110",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 5375,
+      "inputTokens": 2521,
+      "outputTokens": 809
+    },
+    {
+      "caseId": "parking",
+      "arm": "single",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "parking-single-3",
+      "calls": [
+        {
+          "inputTokens": 146,
+          "outputTokens": 147,
+          "reportedModel": "deepseek-flash",
+          "sha256": "e46f31e7062c32e3ff55ecf2c5359fe0dddccf791bd442085ba2a67eab0cd8f8"
+        },
+        {
+          "inputTokens": 295,
+          "outputTokens": 127,
+          "reportedModel": "deepseek-flash",
+          "sha256": "5481767b35f1781a6976b0b3fa3b499a7084d03daa2e2c02dd56a89f2ef6db14"
+        },
+        {
+          "inputTokens": 422,
+          "outputTokens": 74,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d76b1cb068e3d2b67b8f7a010c61a1452c1e13a8485d334fcde9042251cca16c"
+        }
+      ],
+      "status": "completed",
+      "bits": "110",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4010,
+      "inputTokens": 863,
+      "outputTokens": 348
+    },
+    {
+      "caseId": "parking",
+      "arm": "multi",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "parking-multi-3",
+      "calls": [
+        {
+          "inputTokens": 146,
+          "outputTokens": 116,
+          "reportedModel": "deepseek-flash",
+          "sha256": "749e50a1bdfdfc5f8453cf7f18c3cc2296e16fec381cd0fc5efd0caccf1b2140"
+        },
+        {
+          "inputTokens": 264,
+          "outputTokens": 120,
+          "reportedModel": "deepseek-flash",
+          "sha256": "cd8798146f076ac20b0e1f71a29f184c12b6094cfee1e2fb315428bbe18219d9"
+        },
+        {
+          "inputTokens": 383,
+          "outputTokens": 177,
+          "reportedModel": "deepseek-flash",
+          "sha256": "0c31e0e717307b7e8b45d59b0a1dfbc96f44049a06a13ffc2299148b3186c580"
+        }
+      ],
+      "status": "completed",
+      "bits": "110",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4793,
+      "inputTokens": 793,
+      "outputTokens": 413
+    }
+  ]
+}

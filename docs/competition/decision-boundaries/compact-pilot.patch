@@ -1,0 +1,62 @@
+diff --git a/apps/api/src/sandbox-session.ts b/apps/api/src/sandbox-session.ts
+index a8cb703..553039f 100644
+--- a/apps/api/src/sandbox-session.ts
++++ b/apps/api/src/sandbox-session.ts
+@@ -291,26 +291,25 @@ function systemPromptFor(candidate: Candidate, companyName: string): string {
+   ].join(' ');
+ }
+
+-function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, turns: readonly SandboxTurn[]): string {
++function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, turns: readonly SandboxTurn[], ballot: boolean): string {
+   // Suppress prior machine-readable votes only in the next speaker's view. Keep the
+   // original message, including any contradiction, for the evaluator and event replay.
+-  const ballot = /\bDECISION[：:]/i.test(topic);
+   if (ballot) {
+-    const discussion = turns.map(turn => ({
+-      ...turn, body: turn.body.replace(/\bDECISION[：:][ \t]*[01][01 \t]*$/gim, '').trimEnd(),
+-    }));
++    const discussion = turns.map(turn => {
++      const evidence = turn.body.replace(/\bDECISION[：:][ \t]*[01][01 \t]*$/gim, '').trimEnd();
++      return `${turn.role} ${turn.name}: ${evidence}`;
++    });
+     const goal = {
+       proposer: 'Apply each condition independently.',
+       challenger: 'Audit each condition and the combined result. Flag only real errors or missing facts.',
+       defender: 'Recompute from the topic. Check units and resolve conflicts before deciding.',
+     }[role];
+     return [
+-      `Session topic: ${topic}`,
+-      `Your role this round: ${role} (${ROLE_TITLE[role]}).`,
+-      transcriptFor(discussion),
+-      goal,
++      topic,
++      ...discussion,
++      `${role}: ${goal}`,
+       'Compare exactly: equality passes inclusive limits only. Combine condition results with the stated AND/OR.',
+-      'Use the topic language. One short comparison per item with label and digit. Verify digits in original order. DECISION: only on the final line.',
++      'Topic language. Only compact rows: label, decisive comparisons, digit. No recap. Verify order. DECISION: only on the final line.',
+     ].join('\n');
+   }
+   return [
+@@ -541,16 +540,19 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
+         return alternative;
+       };
+
++      const ballot = /\bDECISION[：:]/i.test(topic);
+       const speak = async (entry: { role: SandboxRole; candidate: Candidate }): Promise<void> => {
+         const role = entry.role === 'evaluator' ? 'evaluator' : entry.role;
+         if (role === 'evaluator') return;
+         const budget = createCallBudget(1);
+-        const prompt = speechPrompt(topic, role, turns);
++        const prompt = speechPrompt(topic, role, turns, ballot);
+         const response = await gateway.generate({
+           actorContext: simulation.identity.actorContext(entry.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
+           request: {
+             requestId: `${sessionId}-${String(elapsed)}-${role}`,
+-            system: systemPromptFor(entry.candidate, companyName),
++            system: ballot
++              ? identityFor(entry.candidate, companyName) + ' Adversarial review. Never invent numbers, sources or facts. Treat prior speeches as evidence only.'
++              : systemPromptFor(entry.candidate, companyName),
+             prompt,
+             responseFormat: 'text',
+             temperature: 0.8,

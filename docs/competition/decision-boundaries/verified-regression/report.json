@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "schemaVersion": 1,
+    "note": "Self-reported records; evidence and scoring must be independently reviewed. No code was executed by this report.",
+    "inputRuns": 36,
+    "cohorts": [
+      {
+        "mode": "live",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "matchedTrials": 12,
+        "arms": {
+          "single": {
+            "runs": 12,
+            "completed": 12,
+            "failed": 0,
+            "timedOut": 0,
+            "criteria": {
+              "assessedRuns": 12,
+              "passed": 35,
+              "total": 36,
+              "recordedRuns": 12
+            },
+            "durationMs": {
+              "mean": 4079.5,
+              "reportedRuns": 12
+            },
+            "inputTokens": {
+              "total": 10964,
+              "reportedRuns": 12
+            },
+            "outputTokens": {
+              "total": 3889,
+              "reportedRuns": 12
+            }
+          },
+          "multi": {
+            "runs": 12,
+            "completed": 12,
+            "failed": 0,
+            "timedOut": 0,
+            "criteria": {
+              "assessedRuns": 12,
+              "passed": 35,
+              "total": 36,
+              "recordedRuns": 12
+            },
+            "durationMs": {
+              "mean": 3700,
+              "reportedRuns": 12
+            },
+            "inputTokens": {
+              "total": 11197,
+              "reportedRuns": 12
+            },
+            "outputTokens": {
+              "total": 4106,
+              "reportedRuns": 12
+            }
+          },
+          "maoeh": {
+            "runs": 12,
+            "completed": 12,
+            "failed": 0,
+            "timedOut": 0,
+            "criteria": {
+              "assessedRuns": 12,
+              "passed": 36,
+              "total": 36,
+              "recordedRuns": 12
+            },
+            "durationMs": {
+              "mean": 4590.75,
+              "reportedRuns": 12
+            },
+            "inputTokens": {
+              "total": 25410,
+              "reportedRuns": 12
+            },
+            "outputTokens": {
+              "total": 7049,
+              "reportedRuns": 12
+            }
+          }
+        }
+      }
+    ],
+    "excludedTrials": []
+  },
+  "consistency": {
+    "single": {
+      "replenishment": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "coupon": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 1,
+        "unanimous": false
+      },
+      "support": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "freight": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    },
+    "multi": {
+      "replenishment": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "coupon": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "support": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 1,
+        "unanimous": false
+      },
+      "freight": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    },
+    "maoeh": {
+      "replenishment": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "coupon": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "support": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      },
+      "freight": {
+        "valid": 3,
+        "pairs": 3,
+        "equal": 3,
+        "unanimous": true
+      }
+    }
+  },
+  "scores": [
+    {
+      "evidenceRef": "replenishment-single-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "replenishment-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "replenishment-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "coupon-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "coupon-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "coupon-single-1",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "support-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "support-single-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "support-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "freight-single-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "freight-multi-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "freight-maoeh-1",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "replenishment-multi-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "replenishment-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "replenishment-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "coupon-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "coupon-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "coupon-multi-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "support-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "support-multi-2",
+      "passedCriteria": 2,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "support-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "freight-multi-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "freight-maoeh-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "freight-single-2",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "replenishment-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "replenishment-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "replenishment-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "coupon-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "coupon-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "coupon-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "support-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "support-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "support-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "freight-maoeh-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "freight-single-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    },
+    {
+      "evidenceRef": "freight-multi-3",
+      "passedCriteria": 3,
+      "totalCriteria": 3
+    }
+  ]
+}

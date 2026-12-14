@@ -188,6 +188,30 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect((await service.get(session.sessionId))?.turns[0]?.body).toBe(proposal);
   });
 
+  it('retains speaker identity and ordered reasons while reserving message IDs for review', async () => {
+    const inputs: LlmGenerateInput[] = [];
+    const base = scriptedGateway([]);
+    const { service } = await fixture({ gateway: { async generate(input) {
+      inputs.push(input);
+      return base.generate(input);
+    } } });
+    const topic = '核验申请资格，末行 DECISION: 按原顺序填写。';
+    const { turns } = await service.start({ topic, rounds: 2 });
+    expect(inputs).toHaveLength(7);
+    for (const [i, { request }] of inputs.slice(0, 6).entries()) {
+      expect(request.system).toContain(turns[i]!.name);
+      expect(request.system).toContain(turns[i]!.title);
+      expect(request.prompt.split(topic)).toHaveLength(2);
+      expect(request.prompt).not.toContain('session has not started');
+      expect(request.prompt).not.toMatch(/msg-\d+/);
+      expect(request.prompt).toContain('comparisons with true/false');
+      expect(request.prompt).toContain('digit follows those truth values');
+      expect(request.prompt.match(/scripted speech \d+/g) ?? []).toEqual(turns.slice(0, i).map(t => t.body));
+      for (const t of turns.slice(0, i)) expect(request.prompt).toContain(`${t.role} ${t.name}: ${t.body}`);
+    }
+    for (const t of turns.slice(0, 6)) expect(inputs[6]!.request.prompt).toContain(t.messageId);
+  });
+
   it('keeps the decision exchange shorter than an open discussion with the same evidence', async () => {
     const topic = '校园社团活动的候选地点是否符合要求？';
     const open = await fixture();

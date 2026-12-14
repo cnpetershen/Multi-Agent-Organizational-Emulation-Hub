@@ -1,0 +1,1625 @@
+{
+  "schemaVersion": 1,
+  "runs": [
+    {
+      "caseId": "replenishment",
+      "arm": "single",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "replenishment-single-1",
+      "calls": [
+        {
+          "inputTokens": 191,
+          "outputTokens": 107,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d3b62b99f5c4d0f01000b85f82a48368c1d6798794b3f8d8ab83a4dc5fb23c72"
+        },
+        {
+          "inputTokens": 300,
+          "outputTokens": 92,
+          "reportedModel": "deepseek-flash",
+          "sha256": "f58997316aec86d993fc06c12216429ee178c14fb2d2464b54a502d653489b5a"
+        },
+        {
+          "inputTokens": 392,
+          "outputTokens": 97,
+          "reportedModel": "deepseek-flash",
+          "sha256": "a455e17b9b2f147db78c421c718b47d84ff3ce4f1ba29538082e17c7d0bd425f"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4261,
+      "inputTokens": 883,
+      "outputTokens": 296
+    },
+    {
+      "caseId": "replenishment",
+      "arm": "multi",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "replenishment-multi-1",
+      "calls": [
+        {
+          "inputTokens": 191,
+          "outputTokens": 111,
+          "reportedModel": "deepseek-flash",
+          "sha256": "306dfdd8ce37768d94418b54451d627f6fa02d5a2ca6abe6d2f9a52bc21c3696"
+        },
+        {
+          "inputTokens": 304,
+          "outputTokens": 115,
+          "reportedModel": "deepseek-flash",
+          "sha256": "3247ea266f882e78e92ee19654013aa17db1cbb6469b1cccaf5e1f425b854525"
+        },
+        {
+          "inputTokens": 418,
+          "outputTokens": 59,
+          "reportedModel": "deepseek-flash",
+          "sha256": "199c1492084653ed3b1bdfa7fa0fe1b4bb30a7a9a043772481a501d9da3d3f76"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3511,
+      "inputTokens": 913,
+      "outputTokens": 285
+    },
+    {
+      "caseId": "replenishment",
+      "arm": "maoeh",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "replenishment-maoeh-1",
+      "calls": [
+        {
+          "inputTokens": 269,
+          "outputTokens": 119,
+          "reportedModel": "deepseek-flash",
+          "sha256": "15cca721602800fc27c220edd59960657f568932133322f0e53e74459afe2523"
+        },
+        {
+          "inputTokens": 394,
+          "outputTokens": 152,
+          "reportedModel": "deepseek-flash",
+          "sha256": "2e4fc52877d918ecf65f3446c925dcd37770a26e5ecd4a831223451872e68faa"
+        },
+        {
+          "inputTokens": 540,
+          "outputTokens": 210,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ded492b4bc55de1faee763bfd335b34f4fee89bc533c879e7ff0041e6539a6f3"
+        },
+        {
+          "inputTokens": 838,
+          "outputTokens": 96,
+          "reportedModel": "deepseek-flash",
+          "sha256": "90b6a4c44a438986aade3d89d494e8b0175b9c0c85815cada70798770f0d9abf"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 4962,
+      "inputTokens": 2041,
+      "outputTokens": 577
+    },
+    {
+      "caseId": "coupon",
+      "arm": "multi",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "coupon-multi-1",
+      "calls": [
+        {
+          "inputTokens": 192,
+          "outputTokens": 118,
+          "reportedModel": "deepseek-flash",
+          "sha256": "74f70d1ae6ba7ca14124733454d9dead2a0e156808ee18253d6e86bcb60a718a"
+        },
+        {
+          "inputTokens": 312,
+          "outputTokens": 104,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ca023550627cc66a58e61c7e95ad65d7dfa10ee2b628b338a3bb93f3b115ead4"
+        },
+        {
+          "inputTokens": 415,
+          "outputTokens": 77,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b94abc7db692efdb1d4a7ab1acf54344bb142f6b34befb72dd7beed91d9eb8f9"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3117,
+      "inputTokens": 919,
+      "outputTokens": 299
+    },
+    {
+      "caseId": "coupon",
+      "arm": "maoeh",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "coupon-maoeh-1",
+      "calls": [
+        {
+          "inputTokens": 270,
+          "outputTokens": 123,
+          "reportedModel": "deepseek-flash",
+          "sha256": "435918c4c52ab688c40dec85dacc31cf8db7d5dce68b079c96ad8a45f57ef32b"
+        },
+        {
+          "inputTokens": 398,
+          "outputTokens": 169,
+          "reportedModel": "deepseek-flash",
+          "sha256": "73fcac484f0c8e8b9dcd857c559113e137e7bd006ed90861946e9625583d8b87"
+        },
+        {
+          "inputTokens": 562,
+          "outputTokens": 171,
+          "reportedModel": "deepseek-flash",
+          "sha256": "8ef6313637cf8a18c1a14bec91c14785c1192e2fc635f8a7d1eea2e05b483cec"
+        },
+        {
+          "inputTokens": 821,
+          "outputTokens": 83,
+          "reportedModel": "deepseek-flash",
+          "sha256": "bf578c1ee77a3208b568309841d24f391553d0c188f34646515d5ed07f4ff875"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 3658,
+      "inputTokens": 2051,
+      "outputTokens": 546
+    },
+    {
+      "caseId": "coupon",
+      "arm": "single",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "coupon-single-1",
+      "calls": [
+        {
+          "inputTokens": 192,
+          "outputTokens": 98,
+          "reportedModel": "deepseek-flash",
+          "sha256": "52927c6b35374b08e5cbcaccdb8087d099cdf9a757c3a97e44ba15daef2c74d6"
+        },
+        {
+          "inputTokens": 292,
+          "outputTokens": 93,
+          "reportedModel": "deepseek-flash",
+          "sha256": "8cfe901113cdff783a35f98b2b5e5de42a063169e506586cba29639d282509f0"
+        },
+        {
+          "inputTokens": 385,
+          "outputTokens": 91,
+          "reportedModel": "deepseek-flash",
+          "sha256": "0cdfc9d68f48f731ecbc5bb0445b7b8973e6a82e3a3ae470e86714c51492df1e"
+        }
+      ],
+      "status": "completed",
+      "bits": "110",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3315,
+      "inputTokens": 869,
+      "outputTokens": 282
+    },
+    {
+      "caseId": "support",
+      "arm": "maoeh",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "support-maoeh-1",
+      "calls": [
+        {
+          "inputTokens": 256,
+          "outputTokens": 172,
+          "reportedModel": "deepseek-flash",
+          "sha256": "6fc40115e4b8a19803c45ba52fc7dd3e1de47f1c10bd1b0beaf52ac40c6c43c4"
+        },
+        {
+          "inputTokens": 434,
+          "outputTokens": 136,
+          "reportedModel": "deepseek-flash",
+          "sha256": "fb6820c770940e87af22a7a124eacd7a912ac1b387c294a7dfd7f21b15372b6a"
+        },
+        {
+          "inputTokens": 564,
+          "outputTokens": 136,
+          "reportedModel": "deepseek-flash",
+          "sha256": "abac9ca6257211e2522c4dda87c93392558475e0886acf552b9d77a60d66d34a"
+        },
+        {
+          "inputTokens": 788,
+          "outputTokens": 101,
+          "reportedModel": "deepseek-flash",
+          "sha256": "e4ff3fb2cfa47dbf64dc50b60305736012c5c7573c910204dcbf4ae7d79ff232"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 4440,
+      "inputTokens": 2042,
+      "outputTokens": 545
+    },
+    {
+      "caseId": "support",
+      "arm": "single",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "support-single-1",
+      "calls": [
+        {
+          "inputTokens": 178,
+          "outputTokens": 177,
+          "reportedModel": "deepseek-flash",
+          "sha256": "be3f5f83b974b4114b3745660b6fe5b7a92287bf9d90dbde14435dee838532c0"
+        },
+        {
+          "inputTokens": 357,
+          "outputTokens": 80,
+          "reportedModel": "deepseek-flash",
+          "sha256": "f1fa042cfbf8821954f531766c33a652aee703724c0dd2acd518df7242319509"
+        },
+        {
+          "inputTokens": 437,
+          "outputTokens": 124,
+          "reportedModel": "deepseek-flash",
+          "sha256": "c952d5720d41d694ca87849535b376c80a1be801f644762a2182a3dd85669c3e"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4559,
+      "inputTokens": 972,
+      "outputTokens": 381
+    },
+    {
+      "caseId": "support",
+      "arm": "multi",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "support-multi-1",
+      "calls": [
+        {
+          "inputTokens": 178,
+          "outputTokens": 149,
+          "reportedModel": "deepseek-flash",
+          "sha256": "07c6f808793ea8490778286dc98ec68b1b2485af5c31eafe5a9c981b3f22ef56"
+        },
+        {
+          "inputTokens": 329,
+          "outputTokens": 117,
+          "reportedModel": "deepseek-flash",
+          "sha256": "561e20f0e574b4ca6d11869d46194741cdefd72d95b852213f7a0d6199e7314c"
+        },
+        {
+          "inputTokens": 445,
+          "outputTokens": 120,
+          "reportedModel": "deepseek-flash",
+          "sha256": "e1d1254454d5e808f7374a99fc2d541568cdab8560540aeab4ffdc86cdd7ce97"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 2874,
+      "inputTokens": 952,
+      "outputTokens": 386
+    },
+    {
+      "caseId": "freight",
+      "arm": "single",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "freight-single-1",
+      "calls": [
+        {
+          "inputTokens": 184,
+          "outputTokens": 124,
+          "reportedModel": "deepseek-flash",
+          "sha256": "9d489ac654424757ea5e4d61dac71697cc230a5e9f24372e9a9cee73aa2a5d54"
+        },
+        {
+          "inputTokens": 310,
+          "outputTokens": 119,
+          "reportedModel": "deepseek-flash",
+          "sha256": "a83ba97dc51ff97e484b26864388c995246f5190609a6fb4c8b5f4f66289cc4b"
+        },
+        {
+          "inputTokens": 429,
+          "outputTokens": 141,
+          "reportedModel": "deepseek-flash",
+          "sha256": "4f0ebe96a8c081806810538e7a348649f57a4f288fac0ce01021304b44aca350"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3874,
+      "inputTokens": 923,
+      "outputTokens": 384
+    },
+    {
+      "caseId": "freight",
+      "arm": "multi",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "freight-multi-1",
+      "calls": [
+        {
+          "inputTokens": 184,
+          "outputTokens": 66,
+          "reportedModel": "deepseek-flash",
+          "sha256": "1a8329aa137582c1fd4e5c6d7820e40718b0925f498566e677fe302530f4fca0"
+        },
+        {
+          "inputTokens": 252,
+          "outputTokens": 172,
+          "reportedModel": "deepseek-flash",
+          "sha256": "90afd1f8e37d8aa619166eacbda8ca04e19178ba5bffa45068bdad1ea501b8f2"
+        },
+        {
+          "inputTokens": 423,
+          "outputTokens": 72,
+          "reportedModel": "deepseek-flash",
+          "sha256": "df8f4c99e243a904cd3d176f66300ca9474c69724ad703b8fd2a035541624fce"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4080,
+      "inputTokens": 859,
+      "outputTokens": 310
+    },
+    {
+      "caseId": "freight",
+      "arm": "maoeh",
+      "repeat": 1,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "freight-maoeh-1",
+      "calls": [
+        {
+          "inputTokens": 262,
+          "outputTokens": 179,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d9466fcb5f1e6bb62c2033c115b35a6e0a0452735982b7e6ffe7ccc5ad95c4e1"
+        },
+        {
+          "inputTokens": 447,
+          "outputTokens": 161,
+          "reportedModel": "deepseek-flash",
+          "sha256": "759a7b9f0212ecacd21e51ca53af60ec3500c0ed8bc683598d7360c74d3c82a3"
+        },
+        {
+          "inputTokens": 603,
+          "outputTokens": 182,
+          "reportedModel": "deepseek-flash",
+          "sha256": "be0b16b2a09b8f7d42bcd0bddfc1b38b81c44d24178eb477bbc256b05d3bdcbb"
+        },
+        {
+          "inputTokens": 872,
+          "outputTokens": 89,
+          "reportedModel": "deepseek-flash",
+          "sha256": "20679bc093d15cd602c7a488158646ecc69327aa3702fc73487de5006eeaa6e4"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 3718,
+      "inputTokens": 2184,
+      "outputTokens": 611
+    },
+    {
+      "caseId": "replenishment",
+      "arm": "multi",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "replenishment-multi-2",
+      "calls": [
+        {
+          "inputTokens": 191,
+          "outputTokens": 163,
+          "reportedModel": "deepseek-flash",
+          "sha256": "0b377d10bd6d28af3868814e370f9b09d5870c8a18402afa8f9c90b77190aeae"
+        },
+        {
+          "inputTokens": 356,
+          "outputTokens": 118,
+          "reportedModel": "deepseek-flash",
+          "sha256": "4000c0b8c2139bd0330405637193350b7e4c0a338fe289042bce1a281f2101d8"
+        },
+        {
+          "inputTokens": 473,
+          "outputTokens": 90,
+          "reportedModel": "deepseek-flash",
+          "sha256": "fbec0beeb4d9197d016fea178ab41915c522f6c1d5a3818fb11db2eea6f5a7aa"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 6005,
+      "inputTokens": 1020,
+      "outputTokens": 371
+    },
+    {
+      "caseId": "replenishment",
+      "arm": "maoeh",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "replenishment-maoeh-2",
+      "calls": [
+        {
+          "inputTokens": 269,
+          "outputTokens": 131,
+          "reportedModel": "deepseek-flash",
+          "sha256": "a7cf138a39e7cd83d276e5c61f9c7028ff5a5395c72565560ce2a803a1fcbb48"
+        },
+        {
+          "inputTokens": 406,
+          "outputTokens": 149,
+          "reportedModel": "deepseek-flash",
+          "sha256": "1a04c72f24da26c95be76d6097584391850c4407b6a4b7d542353ae12858c09c"
+        },
+        {
+          "inputTokens": 550,
+          "outputTokens": 180,
+          "reportedModel": "deepseek-flash",
+          "sha256": "e7018f78a220b413cd1e1bc43e0d6ea6917a332f825d6db1c0b32afaf77ed139"
+        },
+        {
+          "inputTokens": 817,
+          "outputTokens": 93,
+          "reportedModel": "deepseek-flash",
+          "sha256": "a33ea739d7f062b0ba729b24490908317df807b65f97de79427c4d3409f5469c"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 3236,
+      "inputTokens": 2042,
+      "outputTokens": 553
+    },
+    {
+      "caseId": "replenishment",
+      "arm": "single",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "replenishment-single-2",
+      "calls": [
+        {
+          "inputTokens": 191,
+          "outputTokens": 119,
+          "reportedModel": "deepseek-flash",
+          "sha256": "e09d1752e53ca0399265204b137c4218b4611e87318318c2160dc1ae7a17eed3"
+        },
+        {
+          "inputTokens": 312,
+          "outputTokens": 115,
+          "reportedModel": "deepseek-flash",
+          "sha256": "29b28402041c2769e3f1e248b6219c9e8502a7221f175be637d46eae106db86d"
+        },
+        {
+          "inputTokens": 427,
+          "outputTokens": 60,
+          "reportedModel": "deepseek-flash",
+          "sha256": "0ba5dae666608e5b0a739a8a3f28b8e7fcfe800a22caf7ef47a5ac1e7e110611"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4552,
+      "inputTokens": 930,
+      "outputTokens": 294
+    },
+    {
+      "caseId": "coupon",
+      "arm": "maoeh",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "coupon-maoeh-2",
+      "calls": [
+        {
+          "inputTokens": 270,
+          "outputTokens": 249,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d73f83d835f33f93bc441926f8947b8a43ab96f090124146d7da087e5ec0adf9"
+        },
+        {
+          "inputTokens": 525,
+          "outputTokens": 139,
+          "reportedModel": "deepseek-flash",
+          "sha256": "62f1033cfe3c85e7bb83c77ee718570f37a3fc72c3b238afedfddb9232371693"
+        },
+        {
+          "inputTokens": 658,
+          "outputTokens": 160,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b027bd706e292a1ce67958b50afc0987faab5448ed413532446d8acd0ce3bee1"
+        },
+        {
+          "inputTokens": 906,
+          "outputTokens": 92,
+          "reportedModel": "deepseek-flash",
+          "sha256": "75312914d8d09183bc776549af3a5c7ff8938b7267d438b4806eb61fcbe7a952"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 6434,
+      "inputTokens": 2359,
+      "outputTokens": 640
+    },
+    {
+      "caseId": "coupon",
+      "arm": "single",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "coupon-single-2",
+      "calls": [
+        {
+          "inputTokens": 192,
+          "outputTokens": 114,
+          "reportedModel": "deepseek-flash",
+          "sha256": "89d9f210e4925c157ce13c893af87ab2e14acd9d4a8c8f5dc46788007243674f"
+        },
+        {
+          "inputTokens": 308,
+          "outputTokens": 100,
+          "reportedModel": "deepseek-flash",
+          "sha256": "faadd2e7815ef62782dedff85343ca6e99ddd796da08c5aae84a277f62c725ff"
+        },
+        {
+          "inputTokens": 408,
+          "outputTokens": 62,
+          "reportedModel": "deepseek-flash",
+          "sha256": "3edb88fa28465f2f7db7bb7f5c7f06fd3815c788b54c6e86eca0371d00d19ac4"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4243,
+      "inputTokens": 908,
+      "outputTokens": 276
+    },
+    {
+      "caseId": "coupon",
+      "arm": "multi",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "coupon-multi-2",
+      "calls": [
+        {
+          "inputTokens": 192,
+          "outputTokens": 64,
+          "reportedModel": "deepseek-flash",
+          "sha256": "ea1d0ccb024c5ef0b2b8c32266a98986656bf725fad39cc81066abc9ea0bda84"
+        },
+        {
+          "inputTokens": 258,
+          "outputTokens": 111,
+          "reportedModel": "deepseek-flash",
+          "sha256": "803d2177f4a57124758ea1b444b12a9c239a45e2c9eeb1d5c06424555381c1d1"
+        },
+        {
+          "inputTokens": 368,
+          "outputTokens": 96,
+          "reportedModel": "deepseek-flash",
+          "sha256": "8c21d847ab66d0e3fe470845751c76b282ed742744cd2e3dcbc372e96a52c9c4"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4015,
+      "inputTokens": 818,
+      "outputTokens": 271
+    },
+    {
+      "caseId": "support",
+      "arm": "single",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "support-single-2",
+      "calls": [
+        {
+          "inputTokens": 178,
+          "outputTokens": 68,
+          "reportedModel": "deepseek-flash",
+          "sha256": "32fce151fa6df76bdaa82f9a1efa50d4091d2b62f94258a4edfc197c0ea7fffa"
+        },
+        {
+          "inputTokens": 248,
+          "outputTokens": 172,
+          "reportedModel": "deepseek-flash",
+          "sha256": "78b9e27369687832011f77bba5c500a39fc1bec7e72f46bcddc6ab7f2b760584"
+        },
+        {
+          "inputTokens": 420,
+          "outputTokens": 89,
+          "reportedModel": "deepseek-flash",
+          "sha256": "28ca4a4c748b50cd3f06a4d4a016470e45ea9c6fc8e02bc8138c12fbf2b59859"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4188,
+      "inputTokens": 846,
+      "outputTokens": 329
+    },
+    {
+      "caseId": "support",
+      "arm": "multi",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "support-multi-2",
+      "calls": [
+        {
+          "inputTokens": 178,
+          "outputTokens": 176,
+          "reportedModel": "deepseek-flash",
+          "sha256": "158090f1622b7b6e04e75c78d9ba8765c261eb5a108345b6f69ac460effea055"
+        },
+        {
+          "inputTokens": 356,
+          "outputTokens": 200,
+          "reportedModel": "deepseek-flash",
+          "sha256": "88a2a6acde3c357a4d36551e806b6dc7abcb7262b53ce34a4a39df4d57bbd711"
+        },
+        {
+          "inputTokens": 555,
+          "outputTokens": 104,
+          "reportedModel": "deepseek-flash",
+          "sha256": "c8d0d3d58339d72cec6c4f09d787887c2655fd2e992a19524f4bf63283e0c83a"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3688,
+      "inputTokens": 1089,
+      "outputTokens": 480
+    },
+    {
+      "caseId": "support",
+      "arm": "maoeh",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "support-maoeh-2",
+      "calls": [
+        {
+          "inputTokens": 256,
+          "outputTokens": 145,
+          "reportedModel": "deepseek-flash",
+          "sha256": "69c9bdf3674678473186f165e46bcd33333fab98db19460b3f21166b8f8b2d8d"
+        },
+        {
+          "inputTokens": 406,
+          "outputTokens": 158,
+          "reportedModel": "deepseek-flash",
+          "sha256": "a63986143a4070c6196d5a4f635fde096870f2623f147371e40c63312e49c778"
+        },
+        {
+          "inputTokens": 559,
+          "outputTokens": 255,
+          "reportedModel": "deepseek-flash",
+          "sha256": "6cd60e494a347906e43fb01d4bab6807d4541e56d0c79714ff80fd52debe7ed4"
+        },
+        {
+          "inputTokens": 902,
+          "outputTokens": 100,
+          "reportedModel": "deepseek-flash",
+          "sha256": "afff1ce3b8b930ca85e644c9c4e3ad54cafbf81732ce009a8f782ad12fb3c626"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 4864,
+      "inputTokens": 2123,
+      "outputTokens": 658
+    },
+    {
+      "caseId": "freight",
+      "arm": "multi",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "freight-multi-2",
+      "calls": [
+        {
+          "inputTokens": 184,
+          "outputTokens": 139,
+          "reportedModel": "deepseek-flash",
+          "sha256": "3702a2365e0860a4f46d309cd978cbc4660cfd40c9c2b783c42044f14e2b5bc4"
+        },
+        {
+          "inputTokens": 325,
+          "outputTokens": 138,
+          "reportedModel": "deepseek-flash",
+          "sha256": "56575b909da947645cf677426f88f638cfa6289beeeb9341f87b34efc52fb540"
+        },
+        {
+          "inputTokens": 462,
+          "outputTokens": 95,
+          "reportedModel": "deepseek-flash",
+          "sha256": "2f8e19d1df16fe0ee4c5ed8244ecf82cf98cc0c7a0db82d908674e4861ac030b"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3496,
+      "inputTokens": 971,
+      "outputTokens": 372
+    },
+    {
+      "caseId": "freight",
+      "arm": "maoeh",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "freight-maoeh-2",
+      "calls": [
+        {
+          "inputTokens": 262,
+          "outputTokens": 152,
+          "reportedModel": "deepseek-flash",
+          "sha256": "12c4682fa9294124019060e7f1a6ef278650a48b266fae2e3a5d78fbbc8ff114"
+        },
+        {
+          "inputTokens": 419,
+          "outputTokens": 173,
+          "reportedModel": "deepseek-flash",
+          "sha256": "867642e86803d31a181965e071561e80b847635459bd224c97b3d1da6796907d"
+        },
+        {
+          "inputTokens": 587,
+          "outputTokens": 203,
+          "reportedModel": "deepseek-flash",
+          "sha256": "708430793db3678ac19ae39ab7739154565a080e3f88e5e87ea6803cf269be3b"
+        },
+        {
+          "inputTokens": 878,
+          "outputTokens": 97,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d081f42fb05dfef25c5626a0678d22d9292d3d7a15ad60901e545310a55a9388"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 5172,
+      "inputTokens": 2146,
+      "outputTokens": 625
+    },
+    {
+      "caseId": "freight",
+      "arm": "single",
+      "repeat": 2,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "freight-single-2",
+      "calls": [
+        {
+          "inputTokens": 184,
+          "outputTokens": 83,
+          "reportedModel": "deepseek-flash",
+          "sha256": "8932e63333bd21acdc2afae38912ab3f3199ca5745c478b25378ca8cd82b0a1c"
+        },
+        {
+          "inputTokens": 269,
+          "outputTokens": 186,
+          "reportedModel": "deepseek-flash",
+          "sha256": "59dd60c734cf93361c4a9e586c2e63a71765cf0c3d8a93e665b857acb044d947"
+        },
+        {
+          "inputTokens": 455,
+          "outputTokens": 111,
+          "reportedModel": "deepseek-flash",
+          "sha256": "16e82089a3558db481e1951f63e0fa350520d1a2eab6d99c29e2c6599fe21795"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 2586,
+      "inputTokens": 908,
+      "outputTokens": 380
+    },
+    {
+      "caseId": "replenishment",
+      "arm": "maoeh",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "replenishment-maoeh-3",
+      "calls": [
+        {
+          "inputTokens": 269,
+          "outputTokens": 174,
+          "reportedModel": "deepseek-flash",
+          "sha256": "76aaacf7b9c808563c51b3fbbac8e2a22989b88a32420fb9952a5945534714ce"
+        },
+        {
+          "inputTokens": 449,
+          "outputTokens": 134,
+          "reportedModel": "deepseek-flash",
+          "sha256": "999a88b95c500c00c59140c923fb4d25de703eaa5ab927f37e909b86d955397d"
+        },
+        {
+          "inputTokens": 578,
+          "outputTokens": 188,
+          "reportedModel": "deepseek-flash",
+          "sha256": "825506367a9696bdc5052c7c11630d40a0b56841fe182b43be7e62c112df05b3"
+        },
+        {
+          "inputTokens": 853,
+          "outputTokens": 105,
+          "reportedModel": "deepseek-flash",
+          "sha256": "a06840e8b070bbc3cec1d3ff8b24857eebc1ab878640eacd387c8154a4b232f9"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 3879,
+      "inputTokens": 2149,
+      "outputTokens": 601
+    },
+    {
+      "caseId": "replenishment",
+      "arm": "single",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "replenishment-single-3",
+      "calls": [
+        {
+          "inputTokens": 191,
+          "outputTokens": 138,
+          "reportedModel": "deepseek-flash",
+          "sha256": "17d31c05d35b5915b389c67180b650f587b68a57e957a163d3b0379e5af8d189"
+        },
+        {
+          "inputTokens": 331,
+          "outputTokens": 98,
+          "reportedModel": "deepseek-flash",
+          "sha256": "75fb4b05238d510e7926400b9111729790f78f6c0d965254bef13fb9dc6790a8"
+        },
+        {
+          "inputTokens": 429,
+          "outputTokens": 70,
+          "reportedModel": "deepseek-flash",
+          "sha256": "03dc6c7376599614453295d84e9d4abb8759f9f40fb6a075630cc2ef4c7c248a"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4310,
+      "inputTokens": 951,
+      "outputTokens": 306
+    },
+    {
+      "caseId": "replenishment",
+      "arm": "multi",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "replenishment-multi-3",
+      "calls": [
+        {
+          "inputTokens": 191,
+          "outputTokens": 104,
+          "reportedModel": "deepseek-flash",
+          "sha256": "26f1ac8e14e4a5c8008cfd6d31e7d6bf1fe12e9459af19308c86e3b17198a47a"
+        },
+        {
+          "inputTokens": 297,
+          "outputTokens": 131,
+          "reportedModel": "deepseek-flash",
+          "sha256": "048aa685c2ebc0b161441b8c453cb1c8702ae4292474f24848b875a3bf4718ac"
+        },
+        {
+          "inputTokens": 427,
+          "outputTokens": 79,
+          "reportedModel": "deepseek-flash",
+          "sha256": "bc922a769242d8ffed44aa4263f6e41d69300b235c913124cc11efe71629c68e"
+        }
+      ],
+      "status": "completed",
+      "bits": "101",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3350,
+      "inputTokens": 915,
+      "outputTokens": 314
+    },
+    {
+      "caseId": "coupon",
+      "arm": "single",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "coupon-single-3",
+      "calls": [
+        {
+          "inputTokens": 192,
+          "outputTokens": 110,
+          "reportedModel": "deepseek-flash",
+          "sha256": "98e508c39d7faa55d452953e5ca8aef92ad0a641e779bfbd7b9abac9434e8407"
+        },
+        {
+          "inputTokens": 304,
+          "outputTokens": 92,
+          "reportedModel": "deepseek-flash",
+          "sha256": "385ae330a9895cd983a73b395224abbb7cd21653e5517b2c1ac86ee157dde157"
+        },
+        {
+          "inputTokens": 396,
+          "outputTokens": 75,
+          "reportedModel": "deepseek-flash",
+          "sha256": "496346e0f594eeb22adec28f59a31a4dda30a3c3890554894699600a597beb76"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3841,
+      "inputTokens": 892,
+      "outputTokens": 277
+    },
+    {
+      "caseId": "coupon",
+      "arm": "multi",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "coupon-multi-3",
+      "calls": [
+        {
+          "inputTokens": 192,
+          "outputTokens": 149,
+          "reportedModel": "deepseek-flash",
+          "sha256": "a60be2e382392a352868e6887f46e984333528006830aacdf66a798d6b5f44c1"
+        },
+        {
+          "inputTokens": 343,
+          "outputTokens": 100,
+          "reportedModel": "deepseek-flash",
+          "sha256": "e3039ce584dd3deb5666b763f1584c25e0ac62b32d4e354e4421d5809a4ff452"
+        },
+        {
+          "inputTokens": 442,
+          "outputTokens": 97,
+          "reportedModel": "deepseek-flash",
+          "sha256": "478cd080b83240d65add86b37f4dfad50f30ce2b24a308149dd862d4609aea08"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 3287,
+      "inputTokens": 977,
+      "outputTokens": 346
+    },
+    {
+      "caseId": "coupon",
+      "arm": "maoeh",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "coupon-maoeh-3",
+      "calls": [
+        {
+          "inputTokens": 270,
+          "outputTokens": 157,
+          "reportedModel": "deepseek-flash",
+          "sha256": "9d3807719e29f1d5f3e0f8bcc7710014535f78118613794929361bab34bae12d"
+        },
+        {
+          "inputTokens": 432,
+          "outputTokens": 134,
+          "reportedModel": "deepseek-flash",
+          "sha256": "9a32483ddf5be5db1654fd1bc8a74038d369cceb41d33d5287d28bee07535d1f"
+        },
+        {
+          "inputTokens": 560,
+          "outputTokens": 202,
+          "reportedModel": "deepseek-flash",
+          "sha256": "a744abfb9ac3739fff9db2c752f4af82536b4975b60de842d441dbe728f9af9d"
+        },
+        {
+          "inputTokens": 852,
+          "outputTokens": 87,
+          "reportedModel": "deepseek-flash",
+          "sha256": "949c6c2dda437d7289dabcc0c176af61f98527dd56c65663cb9e918a50ace4e0"
+        }
+      ],
+      "status": "completed",
+      "bits": "010",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 5236,
+      "inputTokens": 2114,
+      "outputTokens": 580
+    },
+    {
+      "caseId": "support",
+      "arm": "multi",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "support-multi-3",
+      "calls": [
+        {
+          "inputTokens": 178,
+          "outputTokens": 97,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b011df4a16d6c3aac276b49b726f01b2cfdc5ab7c5416ccdfba541558d743009"
+        },
+        {
+          "inputTokens": 277,
+          "outputTokens": 107,
+          "reportedModel": "deepseek-flash",
+          "sha256": "4273ca28844470a92de05f41ebfce029b6ce6d214e18983e697dc8c33baf6291"
+        },
+        {
+          "inputTokens": 383,
+          "outputTokens": 105,
+          "reportedModel": "deepseek-flash",
+          "sha256": "4b5b25f2102d279fff8bc60c4a54ca77a446b0522271c6138fc2dbd3072f3f7e"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 2829,
+      "inputTokens": 838,
+      "outputTokens": 309
+    },
+    {
+      "caseId": "support",
+      "arm": "maoeh",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "support-maoeh-3",
+      "calls": [
+        {
+          "inputTokens": 256,
+          "outputTokens": 168,
+          "reportedModel": "deepseek-flash",
+          "sha256": "5f084952a978199270fe78a4810dd1d9fd78fb77d3620bc4a97818f218f4060a"
+        },
+        {
+          "inputTokens": 430,
+          "outputTokens": 129,
+          "reportedModel": "deepseek-flash",
+          "sha256": "bb69c8e80f5f5e54f8ccf4d29cc7c5e4a0e9e9a0045c25ca1eb9f1e6d5951a21"
+        },
+        {
+          "inputTokens": 553,
+          "outputTokens": 134,
+          "reportedModel": "deepseek-flash",
+          "sha256": "422740694c8436efce3ed6ab287ead04022ab437b30a2029b23c5f164b0543ae"
+        },
+        {
+          "inputTokens": 775,
+          "outputTokens": 85,
+          "reportedModel": "deepseek-flash",
+          "sha256": "6ef7fe3880edaa9e02c467a17e4a1e42f9f96635fbdd7be8012ff8be3eb93635"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 5264,
+      "inputTokens": 2014,
+      "outputTokens": 516
+    },
+    {
+      "caseId": "support",
+      "arm": "single",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "support-single-3",
+      "calls": [
+        {
+          "inputTokens": 178,
+          "outputTokens": 129,
+          "reportedModel": "deepseek-flash",
+          "sha256": "2e411ae3481bffd69ddd289b5c6f316993660083fc7670b82a91324eb44007eb"
+        },
+        {
+          "inputTokens": 309,
+          "outputTokens": 128,
+          "reportedModel": "deepseek-flash",
+          "sha256": "2675337e183695839d69e7011a0bf0abd24bff99304070aa36f7f538dd9d86d8"
+        },
+        {
+          "inputTokens": 437,
+          "outputTokens": 90,
+          "reportedModel": "deepseek-flash",
+          "sha256": "dd5c3412ce2de280fd9000e039e45152509ae5fc1e965b54c0520a3823f00c74"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4338,
+      "inputTokens": 924,
+      "outputTokens": 347
+    },
+    {
+      "caseId": "freight",
+      "arm": "maoeh",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "freight-maoeh-3",
+      "calls": [
+        {
+          "inputTokens": 262,
+          "outputTokens": 167,
+          "reportedModel": "deepseek-flash",
+          "sha256": "cfb2ede97966573c2c442c711ee6d6bb7cf572d1afcc500135f1a4ee233fdeac"
+        },
+        {
+          "inputTokens": 435,
+          "outputTokens": 167,
+          "reportedModel": "deepseek-flash",
+          "sha256": "3bea22656459fca97d1e1010f6ea126153c3aa4b1c562a232302d37c8052e28e"
+        },
+        {
+          "inputTokens": 597,
+          "outputTokens": 167,
+          "reportedModel": "deepseek-flash",
+          "sha256": "88f965b2abe9686c820fa1ac7b394eba4ac712c72188880f4ba7eb66e710ee1f"
+        },
+        {
+          "inputTokens": 851,
+          "outputTokens": 96,
+          "reportedModel": "deepseek-flash",
+          "sha256": "0b4935fff498659b4068e8b0088e3dae18e34be85fc1bb5d807f3f994f8306a9"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 0,
+      "internalVerdictAvailable": true,
+      "durationMs": 4226,
+      "inputTokens": 2145,
+      "outputTokens": 597
+    },
+    {
+      "caseId": "freight",
+      "arm": "single",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "freight-single-3",
+      "calls": [
+        {
+          "inputTokens": 184,
+          "outputTokens": 119,
+          "reportedModel": "deepseek-flash",
+          "sha256": "07e0dea4a6fcaacd28e3fbdd8a4a1f5170e7dd37f0ad55d77666643fd00d9ccf"
+        },
+        {
+          "inputTokens": 305,
+          "outputTokens": 164,
+          "reportedModel": "deepseek-flash",
+          "sha256": "20de41d36a3d932eabd0c51312d7e0c123f22959c71e408444558cd245798ec0"
+        },
+        {
+          "inputTokens": 469,
+          "outputTokens": 54,
+          "reportedModel": "deepseek-flash",
+          "sha256": "b7ecaa9a751e21b495430c18488c70ac3a41e686d2e3a1628a7beaed06005f9d"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4887,
+      "inputTokens": 958,
+      "outputTokens": 337
+    },
+    {
+      "caseId": "freight",
+      "arm": "multi",
+      "repeat": 3,
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "freight-multi-3",
+      "calls": [
+        {
+          "inputTokens": 184,
+          "outputTokens": 118,
+          "reportedModel": "deepseek-flash",
+          "sha256": "fc181141343eeaac52dee9b3875a5568904351ec08e6ed93ccf5dd2c72791a67"
+        },
+        {
+          "inputTokens": 304,
+          "outputTokens": 135,
+          "reportedModel": "deepseek-flash",
+          "sha256": "6e743db4533630666898d2eef8eeb47c7a5937595073429a8b2823a7fb0ae26f"
+        },
+        {
+          "inputTokens": 438,
+          "outputTokens": 110,
+          "reportedModel": "deepseek-flash",
+          "sha256": "572e1ef40e658736d9333ea88dcf3015efc77ba85b2ebf08a5e464add378c977"
+        }
+      ],
+      "status": "completed",
+      "bits": "011",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [],
+      "interventions": 0,
+      "durationMs": 4148,
+      "inputTokens": 926,
+      "outputTokens": 363
+    }
+  ]
+}
