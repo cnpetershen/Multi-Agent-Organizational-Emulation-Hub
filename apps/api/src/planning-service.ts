@@ -61,6 +61,7 @@ import {
   type ExecutionPlan,
   type ExecutionRecord,
   type ExecutionReviewView,
+  type ExecutionReplanView,
   type ExecutionStatus,
   type ExecutionTaskView,
   type ExecutionView,
@@ -170,6 +171,12 @@ export const ConfirmPlanInputSchema = z.object({
 
 export const StartExecutionInputSchema = z.object({
   baseVersion: z.number().int().min(1),
+});
+
+/** G2.2: turn a newer confirmed requirement into a new draft plan version for an execution. */
+export const ReplanExecutionInputSchema = z.object({
+  baseVersion: z.number().int().min(1),
+  requirementVersion: z.number().int().min(1).optional(),
 });
 
 export const DecideExecutionInputSchema = z.object({
@@ -303,6 +310,7 @@ export interface PlanningService {
   confirmPlan(planId: string, input: unknown): Promise<ExecutionPlan>;
   getConfirmedPlan(planId: string): Promise<ExecutionPlan | null>;
   startExecution(planId: string, input: unknown): Promise<ExecutionView>;
+  replanExecution(executionId: string, input: unknown): Promise<ExecutionReplanView>;
   listExecutions(): Promise<readonly ExecutionView[]>;
   getExecution(executionId: string): Promise<ExecutionView | null>;
   listExecutionApprovals(): Promise<{
@@ -876,35 +884,62 @@ export function createPlanningService(deps: PlanningServiceDeps): PlanningServic
     readonly confirmedAt?: string | null;
     readonly confirmedBy?: string | null;
     readonly confirmationNote?: string | null;
+    /**
+     * G2.2: a replan derives its version from a *new* requirement/orchestration; every other call
+     * keeps the base plan's lineage. Keeping this explicit avoids mutating the previous version.
+     */
+    readonly lineage?: {
+      readonly orchestrationId: string;
+      readonly orchestrationVersion: number;
+      readonly requirementId: string;
+      readonly requirementVersion: number;
+      readonly title: string;
+      readonly goal: string;
+      readonly workflowInstanceId: string | null;
+      readonly workflowId: string | null;
+    };
   }): ExecutionPlan => {
     const order = topologicalOrderOf(input.nodes);
     const orderValue =
       order.length === input.nodes.length ? [...order] : input.nodes.map((node) => node.nodeId);
-    const draft: ExecutionPlan = {
-      planId: input.planId,
-      companyId: input.companyId,
-      version: input.version,
-      status: input.status,
+    const lineage = input.lineage ?? {
       orchestrationId: input.base.orchestrationId,
       orchestrationVersion: input.base.orchestrationVersion,
       requirementId: input.base.requirementId,
       requirementVersion: input.base.requirementVersion,
       title: input.base.title,
       goal: input.base.goal,
+      workflowInstanceId: input.workflowInstanceId,
+      workflowId: input.workflowId,
+    };
+    const baseForChange: ExecutionPlan = {
+      ...input.base,
+      ...lineage,
+      nodes: input.nodes.map((node) => ({ ...node })),
+    };
+    const draft: ExecutionPlan = {
+      planId: input.planId,
+      companyId: input.companyId,
+      version: input.version,
+      status: input.status,
+      orchestrationId: lineage.orchestrationId,
+      orchestrationVersion: lineage.orchestrationVersion,
+      requirementId: lineage.requirementId,
+      requirementVersion: lineage.requirementVersion,
+      title: lineage.title,
+      goal: lineage.goal,
       nodes: input.nodes.map((node) => ({ ...node })),
       order: orderValue,
       validation: input.validation,
       summary: planSummary({
         ...input.base,
         nodes: [...input.nodes],
-        workflowInstanceId: input.workflowInstanceId,
+        workflowInstanceId: lineage.workflowInstanceId,
       }),
-      change: planChangeOf(input.base, {
-        ...input.base,
-        nodes: input.nodes.map((node) => ({ ...node })),
-      }),
-      workflowInstanceId: input.workflowInstanceId,
-      workflowId: input.workflowId,
+      // The diff is against the previous plan version, not the newly derived lineage.
+      change: planChangeOf(input.base, baseForChange),
+      workflowInstanceId: lineage.workflowInstanceId,
+      workflowId: lineage.workflowId,
       createdAt: input.base.createdAt,
       updatedAt: input.now,
       confirmedAt: input.confirmedAt ?? null,
@@ -1059,6 +1094,11 @@ export function createPlanningService(deps: PlanningServiceDeps): PlanningServic
     const artifacts = [
       ...new Set(taskViews.flatMap((task) => (task.result === null ? [] : [...task.result.artifacts]))),
     ];
+    const computedStatus = executionStatusOf(instance, tasks);
+    const status: ExecutionStatus =
+      record.supersededBy !== undefined && computedStatus !== 'completed'
+        ? 'cancelled'
+        : computedStatus;
     return {
       executionId: record.executionId,
       companyId: record.companyId,
@@ -1070,11 +1110,12 @@ export function createPlanningService(deps: PlanningServiceDeps): PlanningServic
       requirementVersion: plan?.requirementVersion ?? 1,
       workflowInstanceId: record.workflowInstanceId,
       workflowId: record.workflowId,
-      status: executionStatusOf(instance, tasks),
+      status,
       startedAt: record.startedAt,
       startedBy: record.startedBy,
       planConfirmedAt: plan?.confirmedAt ?? null,
       planConfirmedBy: plan?.confirmedBy ?? null,
+      supersededBy: record.supersededBy ?? null,
       tasks: taskViews,
       summary: {
         taskCount,
@@ -2162,7 +2203,175 @@ export function createPlanningService(deps: PlanningServiceDeps): PlanningServic
         startedBy: deps.operatorId(),
       });
       deps.store.saveExecution(record);
+
+      // G2.2: starting a newly confirmed plan version supersedes earlier active executions of the
+      // same plan. Old work is stopped through the engine (real task cancellation + workflow
+      // abort events) and the old execution record points at its replacement; its history remains.
+      const priorActive = deps.store
+        .listExecutions(runtime.companyId)
+        .filter((entry) => entry.planId === planId && entry.planVersion < version.version);
+      for (const prior of priorActive) {
+        const priorStatus = executionViewOf(prior).status;
+        if (
+          priorStatus !== 'running' &&
+          priorStatus !== 'awaiting_approval' &&
+          priorStatus !== 'paused'
+        ) {
+          continue;
+        }
+        const superseded = runtime.simulation.workflow.cancel({
+          instanceId: prior.workflowInstanceId,
+          actor: startActor(runtime, `m3.5-supersede-${planId}-v${String(version.version)}`),
+          simTime: runtime.simTime as never,
+          reason: `superseded by plan ${planId} v${String(version.version)}`,
+        });
+        if (!superseded.ok) {
+          throw new PlanningError(
+            'workflow_refused',
+            'the newer execution started but a prior active execution could not be superseded',
+            {
+              executionId: prior.executionId,
+              issues: superseded.error.issues,
+              code: superseded.error.code,
+            },
+          );
+        }
+        await runtime.simulation.inject(superseded.value.events);
+        deps.store.saveExecution({
+          ...prior,
+          supersededBy: executionId,
+          supersededAt: now(),
+        });
+      }
       return executionViewOf(record);
+    },
+
+    async replanExecution(executionId, input) {
+      const parsed = ReplanExecutionInputSchema.safeParse(input);
+      if (!parsed.success) {
+        throw new PlanningError(
+          'invalid_input',
+          parsed.error.issues.map((issue) => issue.message).join('; '),
+        );
+      }
+      const runtime = deps.runtime();
+      const record = executionRecordFor(executionId);
+      const { record: planRecord, version: currentPlanVersion } = currentPlan(
+        runtime.companyId,
+        record.planId,
+      );
+      // Only replan from the plan version the execution is actually running. If a human edited
+      // the plan in the meantime, coordinate through the plan canvas instead of silently
+      // deriving a version from a different base.
+      if (currentPlanVersion.version !== record.planVersion) {
+        throw new PlanningError(
+          'version_conflict',
+          `execution "${executionId}" runs plan v${String(record.planVersion)} but the plan is at v${String(currentPlanVersion.version)}`,
+        );
+      }
+      if (parsed.data.baseVersion !== currentPlanVersion.version) {
+        throw new PlanningError(
+          'version_conflict',
+          `plan "${record.planId}" is at v${String(currentPlanVersion.version)}, not v${String(parsed.data.baseVersion)}`,
+        );
+      }
+      const requirementRecord = currentRequirement(currentPlanVersion.requirementId);
+      const requestedVersion =
+        parsed.data.requirementVersion ?? requirementRecord.currentVersion;
+      const requirement = requirementRecord.versions.find(
+        (entry) => entry.version === requestedVersion,
+      );
+      if (requirement === undefined) {
+        throw new PlanningError(
+          'not_found',
+          `requirement version ${String(requestedVersion)} not found`,
+        );
+      }
+      if (requirement.status !== 'confirmed') {
+        throw new PlanningError(
+          'not_confirmed',
+          'only a confirmed requirement version can drive a replan',
+        );
+      }
+      if (requirement.version <= currentPlanVersion.requirementVersion) {
+        throw new PlanningError(
+          'invalid_input',
+          `requirement v${String(requirement.version)} is not newer than the executing plan's requirement v${String(currentPlanVersion.requirementVersion)}`,
+        );
+      }
+
+      const orchestrationId = deps.store.nextOrchestrationId(runtime.companyId);
+      const built = buildOrchestrationDraft({
+        orchestrationId,
+        version: 1,
+        requirement,
+        organization: runtime.organization,
+        now: now(),
+      });
+      if (built.status !== 'ready') {
+        throw new PlanningError(
+          'plan_invalid',
+          'the newer requirement cannot be orchestrated into executable work',
+          {
+            conflicts: built.conflicts,
+            missingCapabilities: built.missingCapabilities,
+            unassignedNodeIds: built.unassignedNodeIds,
+          },
+        );
+      }
+      const orchestration = await startCanvasDraft(requirement, built, runtime);
+      deps.store.saveOrchestration(orchestration);
+      if (orchestration.status !== 'ready' || orchestration.workflowInstanceId === null) {
+        throw new PlanningError(
+          'workflow_refused',
+          'the workflow engine could not materialize the replanned canvas draft',
+          { orchestration },
+        );
+      }
+      const nodes = planNodesFrom(orchestration, requirement);
+      const validation = validatePlan({
+        nodes,
+        organization: runtime.organization,
+        workflowInstanceId: orchestration.workflowInstanceId,
+      });
+      if (!validation.ok) {
+        throw new PlanningError(
+          'plan_invalid',
+          'the replanned nodes still have blocking issues',
+          { validation, orchestrationId: orchestration.orchestrationId },
+        );
+      }
+      const next = makePlanVersion({
+        planId: currentPlanVersion.planId,
+        companyId: runtime.companyId,
+        version: currentPlanVersion.version + 1,
+        status: 'draft',
+        base: currentPlanVersion,
+        nodes,
+        validation,
+        workflowInstanceId: orchestration.workflowInstanceId,
+        workflowId: orchestration.workflowId,
+        now: now(),
+        lineage: {
+          orchestrationId: orchestration.orchestrationId,
+          orchestrationVersion: orchestration.version,
+          requirementId: requirement.requirementId,
+          requirementVersion: requirement.version,
+          title: orchestration.title,
+          goal: requirement.source.goal,
+          workflowInstanceId: orchestration.workflowInstanceId,
+          workflowId: orchestration.workflowId,
+        },
+      });
+      const saved = appendPlanVersion(planRecord, next);
+      return {
+        executionId,
+        planId: saved.planId,
+        previousPlanVersion: currentPlanVersion.version,
+        previousRequirementVersion: currentPlanVersion.requirementVersion,
+        plan: saved,
+        orchestration,
+      };
     },
 
     async listExecutions() {

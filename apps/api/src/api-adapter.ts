@@ -782,6 +782,14 @@ async function planningRoute(
       return json({ executions: await planning.listExecutions() });
     }
     const executionId = segment(1);
+    if (
+      path.startsWith('/executions/') &&
+      executionId !== null &&
+      path === `/executions/${String(executionId)}/replan` &&
+      method === 'POST'
+    ) {
+      return json(await planning.replanExecution(executionId, await body()));
+    }
     if (path.startsWith('/executions/') && executionId !== null && method === 'GET') {
       const execution = await planning.getExecution(executionId);
       return execution === null

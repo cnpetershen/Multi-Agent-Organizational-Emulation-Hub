@@ -391,6 +391,9 @@ export const ExecutionRecordSchema = z.object({
   sourceWorkflowInstanceId: z.string().max(64).nullable(),
   startedAt: z.string().min(1),
   startedBy: z.string().min(1),
+  /** G2.2: set when a newer plan version's execution superseded this active run. */
+  supersededBy: z.string().min(1).max(64).optional(),
+  supersededAt: z.string().min(1).optional(),
 });
 
 export type ExecutionRecord = z.infer<typeof ExecutionRecordSchema>;
@@ -440,6 +443,8 @@ export interface ExecutionView {
   readonly startedBy: string;
   readonly planConfirmedAt: string | null;
   readonly planConfirmedBy: string | null;
+  /** The execution that replaced this one after a replan, or null while it is current. */
+  readonly supersededBy: string | null;
   readonly tasks: readonly ExecutionTaskView[];
   readonly summary: {
     readonly taskCount: number;
@@ -499,6 +504,16 @@ export interface ExecutionReviewView {
   readonly execution: ExecutionView;
   readonly plan: ExecutionPlan | null;
   readonly history: readonly ExecutionApprovalRecord[];
+}
+
+/** G2.2: the result of turning a newer confirmed requirement into a new plan version. */
+export interface ExecutionReplanView {
+  readonly executionId: string;
+  readonly planId: string;
+  readonly previousPlanVersion: number;
+  readonly previousRequirementVersion: number;
+  readonly plan: ExecutionPlan;
+  readonly orchestration: OrchestrationDraft;
 }
 
 export interface ExecutionApprovalSummary {
