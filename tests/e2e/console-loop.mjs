@@ -17,6 +17,7 @@ import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import net from 'node:net';
+import { assertPortAvailable } from './ports.mjs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
@@ -90,41 +91,6 @@ function findChrome() {
   const found = candidates.find((candidate) => existsSync(candidate));
   if (found === undefined) fail('Chrome not found —set CHROME_PATH to a Chrome binary');
   return found;
-}
-
-/**
- * Reclaim this script's own ports. A run that was killed before it could clean up leaves
- * an orphaned preview or Chrome behind, and the next run would silently talk to the stale
- * one —so the ports are taken back explicitly instead of being "already in use".
- */
-async function ensurePortFree(port) {
-  const { stdout } = await new Promise((resolve) => {
-    const child = spawn('netstat', ['-ano'], { stdio: ['ignore', 'pipe', 'ignore'] });
-    let buffer = '';
-    child.stdout.setEncoding('utf8');
-    child.stdout.on('data', (chunk) => {
-      buffer += chunk;
-    });
-    child.on('close', () => resolve({ stdout: buffer }));
-  });
-  const pids = new Set();
-  for (const line of stdout.split(/\r?\n/)) {
-    const columns = line.trim().split(/\s+/);
-    if (columns.length < 5) continue;
-    if (!columns[0].toUpperCase().includes('TCP')) continue;
-    if (columns[3].toUpperCase() !== 'LISTENING') continue;
-    if (!columns[1].endsWith(`:${String(port)}`)) continue;
-    const pid = Number(columns[4]);
-    if (Number.isInteger(pid) && pid !== process.pid) pids.add(pid);
-  }
-  for (const pid of pids) {
-    log(`[setup] reclaiming port ${String(port)} from PID ${String(pid)}`);
-    await new Promise((resolve) => {
-      const killer = spawn('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });
-      killer.on('close', resolve);
-    });
-  }
-  if (pids.size > 0) await sleep(500);
 }
 
 function stopTree(child) {
@@ -431,9 +397,9 @@ async function main() {
   await mkdir(ARTIFACTS, { recursive: true });
 
   log(`[setup] chrome: ${chromePath}`);
-  await ensurePortFree(API_PORT);
-  await ensurePortFree(WEB_PORT);
-  await ensurePortFree(CDP_PORT);
+  await assertPortAvailable(API_PORT);
+  await assertPortAvailable(WEB_PORT);
+  await assertPortAvailable(CDP_PORT);
 
   // A throwaway event log: the console is persistent by default, and this run must neither
   // replay a previous run's company nor leave one behind.

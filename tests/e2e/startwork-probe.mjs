@@ -21,8 +21,9 @@
  */
 import { spawn } from 'node:child_process';
 import { existsSync, openSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import net from 'node:net';
+import { assertPortAvailable } from './ports.mjs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
@@ -67,38 +68,6 @@ function findChrome() {
 function spawnToLog(command, args, options, logPath) {
   const fd = openSync(logPath, 'a');
   return spawn(command, args, { ...options, stdio: ['ignore', fd, fd] });
-}
-
-/** A stale listener from a killed run owns the port: find its PID through a netstat dump file. */
-async function ensurePortFree(port, logPath) {
-  const dump = path.join(tmpdir(), `maoeh-netstat-${String(Date.now())}.txt`);
-  await new Promise((resolve) => {
-    const child = spawn('netstat', ['-ano'], { stdio: ['ignore', openSync(dump, 'w'), 'ignore'] });
-    child.on('close', resolve);
-    child.on('error', resolve);
-  });
-  if (!existsSync(dump)) return;
-  const stdout = await readFile(dump, 'utf8');
-  const pids = new Set();
-  for (const line of stdout.split(/\r?\n/)) {
-    const columns = line.trim().split(/\s+/);
-    if (columns.length < 5) continue;
-    if (!columns[0].toUpperCase().includes('TCP')) continue;
-    if (columns[3].toUpperCase() !== 'LISTENING') continue;
-    if (!columns[1].endsWith(`:${String(port)}`)) continue;
-    const pid = Number(columns[4]);
-    if (Number.isInteger(pid) && pid !== process.pid) pids.add(pid);
-  }
-  for (const pid of pids) {
-    log(`[setup] reclaiming port ${String(port)} from PID ${String(pid)}`);
-    await new Promise((resolve) => {
-      const killer = spawn('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });
-      killer.on('close', resolve);
-      killer.on('error', resolve);
-    });
-  }
-  if (pids.size > 0) await sleep(500);
-  log(`[setup] netstat dump: ${logPath}`);
 }
 
 function stopTree(child) {
@@ -305,9 +274,9 @@ async function main() {
   await mkdir(ARTIFACTS, { recursive: true });
   await mkdir(runDir, { recursive: true });
 
-  await ensurePortFree(API_PORT, path.join(ARTIFACTS, 'probe-run.log'));
-  await ensurePortFree(WEB_PORT, path.join(ARTIFACTS, 'probe-run.log'));
-  await ensurePortFree(CDP_PORT, path.join(ARTIFACTS, 'probe-run.log'));
+  await assertPortAvailable(API_PORT);
+  await assertPortAvailable(WEB_PORT);
+  await assertPortAvailable(CDP_PORT);
 
   const apiEventLog = process.env['PROBE_EVENT_LOG'] ?? path.join(runDir, 'events.jsonl');
   const apiOwnership = process.env['PROBE_OWNERSHIP'] ?? 'memory';
