@@ -13,7 +13,11 @@ describe('environment doctor', () => {
   it('blocks unsupported Node or missing dependencies, and warns without terminating occupied services', () => {
     expect(reportFromFacts(facts).ok).toBe(true);
     expect(reportFromFacts({ ...facts, nodeVersion: '20.0.0' }).ok).toBe(false);
-    expect(reportFromFacts({ ...facts, dependenciesPresent: false }).ok).toBe(false);
+    const missingDependencies = reportFromFacts({ ...facts, dependenciesPresent: false });
+    expect(missingDependencies.ok).toBe(false);
+    expect(missingDependencies.checks.find((check: { id: string }) => check.id === 'dependencies')?.action)
+      .toContain('pnpm install --frozen-lockfile');
+    expect(reportFromFacts({ ...facts, workspacePresent: false }).ok).toBe(false);
     expect(reportFromFacts({ ...facts, pnpmVersion: '10.0.0' }).ok).toBe(false);
     const occupied = reportFromFacts({ ...facts, ports: { API: { number: 3001, state: 'occupied' } } });
     expect(occupied.ok).toBe(true);

@@ -1,19 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { createServer } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { probePort } from './ports.mjs';
+
+export { probePort } from './ports.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const requiredPnpm = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).packageManager.replace(/^pnpm@/, '');
-
-/** The doctor binds localhost only; it does not connect to or stop existing services. */
-export async function probePort(port) {
-  return new Promise((done) => {
-    const server = createServer();
-    server.once('error', (error) => done(error.code === 'EADDRINUSE' ? 'occupied' : 'unknown'));
-    server.listen({ host: '127.0.0.1', port, exclusive: true }, () => server.close(() => done('available')));
-  });
-}
 
 export function reportFromFacts(facts) {
   const checks = [];

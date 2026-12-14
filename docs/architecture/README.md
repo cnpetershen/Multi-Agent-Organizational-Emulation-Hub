@@ -46,6 +46,7 @@
 | `../review/M1.6-capability-collaboration-report.md` | M1.6 后半段验收报告：动手前自检（三处真实缺口）、能力词表新增 frontend/backend、员工级 `expertise` 双路线匹配、专长的命令/事件/回放链路、四条验收逐条对照 | M1.6 half-two 验证记录（从属 M1.6 契约） | M1.6、BASELINE | CURRENT |
 | `../review/startwork-visible-outcome-fix.md` | 「任务书 → 开始工作」无可见结果的可见性修复：结果块常驻按钮下方、命令失败显示真实原因、e2e probe 升级为验收门 | 前端交互验证记录（不含后端契约变更） | M1.4、M1.0 | CURRENT |
 | `../review/role-agents-cannot-complete-tasks.md` | 根因诊断：「大多数岗位 Agent 完不成任务」——任务书绕过能力路由派到空坑（A）、空坑任务无人唤醒的静默死锁（B）、自由文本验收键被当作内容契约（C）；含真实事件日志证据与三条候选路线 | 诊断证据与待决设计（A 已修，B/C 路线待用户裁定） | M1.4、M1.6、registry、ADR-014 | CURRENT |
+| `G6.1-local-acceptance.md` | G6.1 本地一键启动与完整验收：端口冲突根因、测试隔离、`pnpm verify` / `pnpm start:isolated` 契约、失败定位与未验证边界 | 本地验收入口实现契约（从属 BASELINE / package-registry / dependency-graph） | BASELINE、package-registry、dependency-graph、M1.7 | CURRENT |
 
 ---
 

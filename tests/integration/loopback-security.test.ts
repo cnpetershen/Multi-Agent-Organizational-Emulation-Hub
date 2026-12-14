@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { startApiServer } from '../../apps/api/src/composition';
+import { pickFreePort } from '../../scripts/ports.mjs';
 
 const webRequire = createRequire(new URL('../../apps/web/package.json', import.meta.url));
 
@@ -31,10 +32,13 @@ describe('local development listeners', () => {
     });
     try {
       vi.stubEnv('PORT', String(api.port));
+      // Vite treats port 0 as "unset" and falls back to 5173 even with strictPort. Pick a real
+      // free port first so an unrelated local Vite server can never break or join this test.
+      const webPort = await pickFreePort();
       const vite = await import(pathToFileURL(webRequire.resolve('vite')).href);
       const web = await vite.createServer({
         root: resolve('apps/web'), configFile: resolve('apps/web/vite.config.ts'),
-        server: { port: 0, strictPort: true }, logLevel: 'silent', clearScreen: false,
+        server: { port: webPort, strictPort: true }, logLevel: 'silent', clearScreen: false,
       });
       try {
         await web.listen();

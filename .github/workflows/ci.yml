@@ -7,7 +7,7 @@ on:
 
 jobs:
   architecture-enforcement:
-    name: typecheck -> lint -> architecture -> unit -> integration
+    name: typecheck -> lint -> architecture -> unit -> integration -> acceptance -> simulation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,3 +36,9 @@ jobs:
 
       - name: Integration tests
         run: pnpm test:integration
+
+      - name: Acceptance runtime tests
+        run: pnpm test:acceptance
+
+      - name: Simulation tests
+        run: pnpm test:simulation

@@ -483,8 +483,15 @@ pnpm install
 # 检查 Node、pnpm、依赖与默认端口（不读取或输出 API 密钥）
 pnpm run check:environment
 
+# 一键完整验收：preflight → typecheck → lint → architecture → unit → integration → build → 隔离启动冒烟
+# 报告和每步日志写入 .maoeh/acceptance/<run>/；缺少依赖时默认先执行 pnpm install --frozen-lockfile
+pnpm verify
+
 # 开发模式（watch build + dev server 并发）
 pnpm dev
+
+# 隔离启动：优先 3001/5173，端口被占用时自动改用空闲端口；强制 Mock，状态写入临时目录
+pnpm start:isolated
 
 # 分别启动
 pnpm build              # 先构建所有包
@@ -504,10 +511,13 @@ pnpm --filter @maoeh/web dev   # Web 控制台
 pnpm typecheck          # 全部 33 个项目的 tsc --noEmit
 pnpm lint               # ESLint 全仓
 pnpm architecture:check # 架构守卫 + dependency-cruiser 全仓巡航
-pnpm test               # 全部测试（unit + integration + simulation + acceptance）
+pnpm verify             # 一键完整验收（见上；强制 Mock，不调用真实模型）
+pnpm test               # 全部测试（预览 HTTP 测试仍单独运行）
 pnpm test:unit          # 仅单元测试
 pnpm test:integration   # 集成测试，最后单独运行预览 HTTP 测试
 pnpm test:integration:preview # 单独复查预览 HTTP 测试
+pnpm test:acceptance    # 验收端运行时测试
+pnpm test:simulation    # 仿真确定性 / 控制 / 恢复测试
 pnpm test:e2e           # E2E：控制台完整回路（console-loop）
 pnpm test:e2e:brief     # E2E：任务书 → 工作流链路（work-brief）
 pnpm test:e2e:create    # E2E：建司冒烟（create-company-smoke）
@@ -532,7 +542,7 @@ cp .env.example .env
 #   MAOEH_LLM_MODEL=deepseek-flash
 ```
 
-> `.env` 已在 `.gitignore` 中，不会被提交。Mock 模式是 CI 和仿真的默认配置。
+> `.env` 已在 `.gitignore` 中，不会被提交。Mock 模式是 CI 和仿真的默认配置。`pnpm verify` 和 `pnpm start:isolated` 会强制使用 Mock，不读取或发起真实模型调用；它们也不验证浏览器 E2E、公网部署或仍处于禁用状态的 G1.3 隔离验收执行器。
 
 ### 创建公司
 
@@ -551,7 +561,7 @@ cp .env.example .env
 | 导入边界 | **ESLint**（[`eslint.config.mjs`](eslint.config.mjs)）| provider SDK 单出口、`@maoeh/persistence` 白名单、`apps/web` 禁后端包 |
 | 结构守卫 | **Vitest**（[`tests/architecture/`](tests/architecture/)）| Registry↔目录双向一致、迁移冻结、A4 源码扫描、A5 结构启发式 |
 
-CI 顺序固定为 **typecheck → lint → architecture → unit → integration**，见 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)。
+CI 顺序固定为 **typecheck → lint → architecture → unit → integration → acceptance → simulation**，见 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)。本地 `pnpm verify` 在此之外还执行构建、隔离启动冒烟与报告落盘。
 
 ---
 
