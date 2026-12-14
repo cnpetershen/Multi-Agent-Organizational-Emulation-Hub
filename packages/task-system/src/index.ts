@@ -108,3 +108,23 @@ export type {
 export { createTaskService } from './task-service.js';
 export { taskSubmissionSchema } from './task-validation.js';
 export type { TaskSubmission } from './task-validation.js';
+export type {
+  FailureAnalysis,
+  FailureEvidence,
+  ReworkCoordinator,
+  ReworkCoordinatorOptions,
+  ReworkExecution,
+  ReworkFailureCategory,
+  ReworkRecord,
+  ReworkRisk,
+  ReworkStatus,
+  ReworkTaskInput,
+  TaskReworkCoordinatorOptions,
+} from './rework.js';
+export {
+  createTaskReworkCoordinator,
+  createReworkCoordinator,
+  REWORK_FAILURE_CATEGORIES,
+  REWORK_RISK_LEVELS,
+  REWORK_STATUSES,
+} from './rework.js';
