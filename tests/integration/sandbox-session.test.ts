@@ -128,6 +128,24 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(calls).toHaveLength(7);
   });
 
+  it('anchors each defence to the original independent decisions after the challenge', async () => {
+    const topic = '独立仓库各有 17 个货位，保留 4 个。按乙、甲顺序判断能否分别存入 14、13 件。';
+    const { service, calls } = await fixture();
+    await service.start({ topic, rounds: 2 });
+    const defences = calls.filter(({ prompt }) => prompt.includes('Your role this round: defender'));
+    expect(defences).toHaveLength(2);
+    for (const [i, { prompt }] of defences.entries()) {
+      expect(prompt).toContain(topic);
+      const challenge = prompt.indexOf(`scripted speech ${String(2 + 3 * i)}`);
+      expect(challenge).toBeGreaterThan(0);
+      const check = prompt.slice(challenge);
+      expect(check).toContain('equality');
+      expect(check).toContain('independent cases');
+      expect(check).toContain('original item order');
+    }
+    expect(calls).toHaveLength(7);
+  });
+
   it('scores with evidence that cites messages which exist in the transcript', async () => {
     const { service } = await fixture();
     const session = await service.start({ topic: 'topic', rounds: 1 });

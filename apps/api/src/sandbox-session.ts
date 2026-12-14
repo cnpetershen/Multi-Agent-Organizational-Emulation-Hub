@@ -148,7 +148,7 @@ const ROLE_GUIDE: Readonly<Record<Exclude<SandboxRole, 'evaluator'>, string>> = 
   challenger:
     'Challenge the proposal: name the weakest assumption, the failure mode you consider most likely, and the evidence that would change your mind. Be specific and fair; no straw men.',
   defender:
-    'Answer the challenge directly. Concede what is genuinely weak, then explain what the proposal already handles or how it would be changed. Do not repeat the original pitch.',
+    'Answer the challenge directly. Check claims against the original topic; do not silently add constraints or change the proposal to make it pass. Correct mistaken assumptions, including your own.',
 });
 
 const ROLE_TITLE: Readonly<Record<SandboxRole, string>> = Object.freeze({
@@ -296,6 +296,10 @@ function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, tu
     'Transcript so far:',
     transcriptFor(turns),
     '',
+    ...(role === 'defender' ? [
+      'For decisions, independently re-evaluate each item from the original facts. Check units, reserved quantities and equality at each limit. Keep independent cases separate.',
+      'State the decisive comparison briefly, then verify the final choices match it in the original item order and requested format.',
+    ] : []),
     'Write your next contribution: 2-5 sentences, in the language of the topic.',
   ].join('\n');
 }
