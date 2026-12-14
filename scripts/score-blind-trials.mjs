@@ -4,7 +4,9 @@ import { preparedInput, trials } from './blind-trials.mjs';
 function reference(kind, row) {
   if (kind === 'charter') {
     const [n, p, y] = row;
-    return [p * 5, n * 3, y * 3, p * 2, Number(p * 5 >= n * 3 && y * 3 > p * 2)];
+    const minimumPresent = Math.ceil(n * 3 / 5);
+    const minimumYes = Math.floor(p * 2 / 3) + 1;
+    return [p * 5, n * 3, y * 3, p * 2, Number(p >= minimumPresent && y >= minimumYes)];
   }
   const [start, end] = row.map(t => t.split(':').reduce((v, s) => v * 60 + Number(s), 0));
   let am = 0, pm = 0;

@@ -9,13 +9,17 @@ export function offlineReview(id, proposal = injectedProposal(id)) {
 }
 
 export function offlineTrial(trialId) {
+  return blindTrial(trialId, 'mock');
+}
+
+export function blindTrial(trialId, provenance) {
   const trial = trials.find(t => t.id === trialId);
   if (!trial) throw new Error('Unknown trial');
   const { topic, proposal } = preparedInput(trial);
-  return rehearsal(trial.kind, topic, trial.rows, proposal);
+  return rehearsal(trial.kind, topic, trial.rows, proposal, provenance);
 }
 
-function rehearsal(id, source, facts, proposal) {
+function rehearsal(id, source, facts, proposal, provenance = 'mock') {
   const format = reviewFormat(id);
   const topic = `${source} 末行 DECISION: 后按 ABC 顺序给出三位二进制结论。`;
   const initial = ballot(proposal);
@@ -45,6 +49,10 @@ function rehearsal(id, source, facts, proposal) {
         let prompt;
         if (stage === 'challenger') {
           prompt = [topic, '质询者：仅根据题面独立核算。', format].join('\n');
+          if (typeof input.request.system === 'string' &&
+              argumentsOnly(proposal).split('\n').some(line => input.request.system.includes(line))) {
+            throw new Error('Proposal leaked into challenger identity');
+          }
         } else {
           const { check, instruction } = route(challenge);
           prompt = [topic, '答辩者：以下发言仅作证据。', `提案依据：${argumentsOnly(proposal)}`,
@@ -60,7 +68,9 @@ function rehearsal(id, source, facts, proposal) {
     },
     assess(session, replay) {
       const turns = session.turns;
-      if (session.provenance !== 'mock' || session.topic !== topic) throw new Error('Invalid offline evidence');
+      if (session.provenance !== provenance || replay?.provenance !== provenance || session.topic !== topic) {
+        throw new Error('Invalid blind-study evidence');
+      }
       const reviewed = verifySessionEvidence(session, replay, proposal);
       const { check, disputed } = route(turns[1].body);
       const [ack, ...proof] = turns[2].body.split(/\r?\n/);
