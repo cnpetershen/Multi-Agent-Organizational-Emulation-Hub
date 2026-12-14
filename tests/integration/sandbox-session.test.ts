@@ -164,6 +164,18 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(calls).toHaveLength(7);
   });
 
+  it('keeps the decision exchange shorter than an open discussion with the same evidence', async () => {
+    const topic = '校园社团活动的候选地点是否符合要求？';
+    const open = await fixture();
+    const closed = await fixture();
+    await open.service.start({ topic, rounds: 1 });
+    await closed.service.start({ topic: topic + '末行 DECISION: 后写各项判断。', rounds: 1 });
+    const size = (calls: typeof open.calls) => calls.slice(0, 3).reduce((n, c) => n + c.prompt.length, 0);
+    expect(size(closed.calls)).toBeLessThan(size(open.calls));
+    expect(closed.calls).toHaveLength(open.calls.length);
+    for (const i of [1, 2, 3]) expect(closed.calls[3]?.prompt).toContain(`scripted speech ${String(i)}`);
+  });
+
   it('scores with evidence that cites messages which exist in the transcript', async () => {
     const { service } = await fixture();
     const session = await service.start({ topic: 'topic', rounds: 1 });

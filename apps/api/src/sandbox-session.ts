@@ -291,23 +291,34 @@ function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, tu
   // Suppress prior machine-readable votes only in the next speaker's view. Keep the
   // original message, including any contradiction, for the evaluator and event replay.
   const ballot = /\bDECISION[：:]/i.test(topic);
-  const discussion = ballot ? turns.map(turn => ({
-    ...turn, body: turn.body.replace(/(?:^|\n)[ \t]*DECISION[：:][ \t]*[01]+[ \t]*$/i, ''),
-  })) : turns;
+  if (ballot) {
+    const discussion = turns.map(turn => ({
+      ...turn, body: turn.body.replace(/(?:^|\n)[ \t]*DECISION[：:][ \t]*[01]+[ \t]*$/i, ''),
+    }));
+    const goal = {
+      proposer: 'Give the controlling rule and apply it to each item.',
+      challenger: 'Audit the comparisons. Flag only actual errors or missing facts; do not invent exceptions.',
+      defender: 'Recompute from the topic. Check units, equality and original item order. Resolve conflicts.',
+    }[role];
+    return [
+      `Session topic: ${topic}`,
+      `Your role this round: ${role} (${ROLE_TITLE[role]}).`,
+      transcriptFor(discussion),
+      goal,
+      'Use the topic language. One short comparison per item with label and decision digit. No recap. Copy your own digits in order to the requested final line.',
+    ].join('\n');
+  }
   return [
     `Session topic: ${topic}`,
     `Your role this round: ${role} (${ROLE_TITLE[role]}).`,
     ROLE_GUIDE[role],
     '',
     'Transcript so far:',
-    transcriptFor(discussion),
+    transcriptFor(turns),
     '',
     ...(role === 'defender' ? [
       'For decisions, independently re-evaluate each item from the original facts. Check units, reserved quantities and equality at each limit. Keep independent cases separate.',
       'State the decisive comparison briefly, then verify the final choices match it in the original item order and requested format.',
-    ] : []),
-    ...(ballot ? [
-      'Label each comparison with the item and its individual decision digit. Read those digits back in the requested order to produce your own final line.',
     ] : []),
     'Write your next contribution: 2-5 sentences, in the language of the topic.',
   ].join('\n');
