@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DeclarativeBrowserActionsSchema } from './acceptance-contract.js';
 
 /**
  * M3.3 · 需求沙盘与智能体编排的数据契约。
@@ -55,7 +56,20 @@ export const AcceptanceCheckSchema = z.object({
   procedure: z.string().trim().max(2000),
   expected: z.string().trim().max(2000),
   method: z.enum(['manual', 'browser']),
-}).strict();
+  /**
+   * G1.3a: optional declarative browser actions. Free-text checks stay valid without actions and
+   * must be reported `not_run` by any executor; a manual check must not carry browser actions.
+   */
+  actions: DeclarativeBrowserActionsSchema.optional(),
+}).strict().superRefine((check, ctx) => {
+  if (check.method === 'manual' && check.actions !== undefined) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['actions'],
+      message: 'manual checks must not carry declarative browser actions',
+    });
+  }
+});
 
 export const AcceptanceChecksSchema = z.array(AcceptanceCheckSchema).max(30).superRefine((checks, ctx) => {
   const ids = new Set<string>();

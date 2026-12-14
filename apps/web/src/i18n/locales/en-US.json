@@ -19,7 +19,7 @@
     "savedOnly": "Compares saved versions only. Unsaved edits and downstream task changes are not included.",
     "noChanges": "No requirement content changed; confirmation status may differ.",
     "before": "Earlier version", "after": "Selected version", "procedure": "Steps", "expected": "Expected", "method": "Method",
-    "manual": "Manual", "browser": "Browser (planned)", "blocking": "Blocking", "optional": "Optional", "answer": "Answer", "mitigation": "Mitigation",
+    "manual": "Manual", "browser": "Browser (planned)", "actions": "Declarative actions", "blocking": "Blocking", "optional": "Optional", "answer": "Answer", "mitigation": "Mitigation",
     "fields": { "title": "Title", "background": "Background", "audience": "Audience", "constraints": "Constraints", "inScope": "In scope", "outOfScope": "Out of scope", "deliverables": "Deliverables", "acceptance": "Acceptance checks", "capabilities": "Required capabilities", "risks": "Risks", "clarifications": "Clarifications", "gaps": "Gaps" }
   },
   "llmUsage": {

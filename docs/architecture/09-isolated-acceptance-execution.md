@@ -73,3 +73,16 @@ G1.1 的 `passed` 是 Agent 提交的自述，并非独立测试证据。独立�
 | 资源 | 首轮按 cgroup v2 路径读取失败。确认引擎使用 cgroup v1 后复查成功，CPU 配额 50000 微秒、内存和内存加交换空间均为 64 MiB、PID 上限 16。实际压力、超时强制回收及异常清理仍待验证。 |
 
 WSL 未找到 Podman。容器内浏览器沙箱、受限转发、独立证据通道、取消和重启回收仍待验收。生产交付物执行继续关闭，G1.4 的浏览器返工复验仍依赖这些能力。
+
+## G1.3a 已实现（仅契约，不执行）
+
+2026-12-14 完成 G1.3a 的纯契约层；**G1.3 整体仍为 BLOCKED**，没有启用任何浏览器/容器执行器。
+
+- 代码：`apps/api/src/acceptance-contract.ts`；
+- 声明式动作：仅 `open / fill / click / expectText / expectVisible` 五种，有限长度、必须相对路径、首个动作必须打开交付页面、至少一个断言动作；不承载脚本、shell、任意 URL 或选择器代码；
+- 规划字段：`AcceptanceCheckSchema.actions` 可选保存上述动作；人工检查不得携带浏览器动作；旧的自由文本检查仍合法，但执行器必须把它们报告为 `not_run`；
+- 结果：`AcceptanceRunResultSchema` 绑定需求/计划版本、任务、交付摘要、执行器版本、每动作结果与受限证据引用；总状态由 `summarizeAcceptanceResult` 派生（failed > timed_out > unavailable > not_run > passed），调用方不能在顶层自称 passed；
+- G1.4 桥接：`acceptanceFailureEvidence` 只在真实 failed/timed_out/unavailable 时生成现有 `FailureEvidence` 形状；`passed` 和 `not_run` 不产生返工证据；
+- 测试：`tests/unit/api/acceptance-contract.test.ts`、`tests/unit/web/planning.test.ts`、`tests/unit/web/requirement-diff.test.ts`、`tests/integration/acceptance-checks-http.test.ts`。
+
+仍未完成：G1.3b 的隔离浏览器执行器、G1.3c 的对抗/重启/回收验证、Podman 验证。本契约不改变生产预览保持关闭的事实。

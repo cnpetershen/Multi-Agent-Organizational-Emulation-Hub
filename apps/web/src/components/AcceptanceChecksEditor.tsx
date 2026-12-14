@@ -16,15 +16,26 @@ export function AcceptanceChecksEditor({ checks, editable, locale, onChange }: P
     description: '检查什么', procedure: '验证步骤', expected: '预期结果', method: '验证方式',
     descriptionHint: '例如：重复报名应被拦截', procedureHint: '描述具体操作步骤',
     expectedHint: '描述可观察的结果', manual: '人工检查', browser: '浏览器检查（待执行）',
+    actions: '声明式动作',
   } : {
     title: 'Acceptance criteria', hint: 'Record the steps and expected result; saving does not run a test.',
     empty: 'No criteria yet. Add one to get started.', add: 'Add criterion', remove: 'Remove',
     description: 'What to check', procedure: 'Verification steps', expected: 'Expected result', method: 'Verification method',
     descriptionHint: 'E.g. duplicate registrations are rejected', procedureHint: 'Describe the steps',
     expectedHint: 'Describe the observable result', manual: 'Manual review', browser: 'Browser check (not yet run)',
+    actions: 'Declarative actions',
   };
   const update = (id: string, patch: Partial<AcceptanceCheckView>): void =>
     onChange(checks.map((check) => check.id === id ? { ...check, ...patch } : check));
+  const actionText = (action: NonNullable<AcceptanceCheckView['actions']>[number]): string => {
+    switch (action.kind) {
+      case 'open': return `open ${action.path}`;
+      case 'fill': return `fill ${action.label}`;
+      case 'click': return `click ${action.label}`;
+      case 'expectText': return `expectText ${action.text}`;
+      case 'expectVisible': return `expectVisible ${action.label}`;
+    }
+  };
   return (
     <section className="acceptance-editor wide" aria-label={copy.title}>
       <div className="acceptance-editor-head">
@@ -54,13 +65,27 @@ export function AcceptanceChecksEditor({ checks, editable, locale, onChange }: P
                   onChange={(event) => update(check.id, { expected: event.target.value })} />
               </label>
               <label className="acceptance-description"><span>{copy.method}</span>
-                <select value={check.method} disabled={!editable} onChange={(event) => update(check.id, {
-                  method: event.target.value === 'browser' ? 'browser' : 'manual',
-                })}>
+                <select value={check.method} disabled={!editable} onChange={(event) => {
+                  if (event.target.value !== 'browser') {
+                    // Manual checks must not carry browser actions; switching back to manual drops
+                    // the action contract so saving cannot fail with a 400 from the API.
+                    onChange(checks.map((item) => item.id === check.id
+                      ? { id: item.id, description: item.description, procedure: item.procedure, expected: item.expected, method: 'manual' as const }
+                      : item));
+                    return;
+                  }
+                  update(check.id, { method: 'browser' });
+                }}>
                   <option value="manual">{copy.manual}</option><option value="browser">{copy.browser}</option>
                 </select>
               </label>
             </div>
+            {check.actions !== undefined && check.actions.length > 0 && (
+              <p className="acceptance-actions-note">
+                <span>{copy.actions}</span>
+                {check.actions.map(actionText).join(' → ')}
+              </p>
+            )}
           </div>
         ))}
       </div>

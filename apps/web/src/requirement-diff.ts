@@ -7,7 +7,7 @@ export interface RequirementChange {
   readonly after: readonly string[];
 }
 
-type Labels = { readonly procedure: string; readonly expected: string; readonly method: string; readonly manual: string; readonly browser: string; readonly blocking: string; readonly optional: string; readonly answer: string; readonly mitigation: string };
+type Labels = { readonly procedure: string; readonly expected: string; readonly method: string; readonly manual: string; readonly browser: string; readonly blocking: string; readonly optional: string; readonly answer: string; readonly mitigation: string; readonly actions?: string };
 
 export function previousRequirementVersion(versions: readonly RequirementPlanView[], selected: RequirementPlanView): RequirementPlanView | null {
   return versions.filter((entry) => entry.version < selected.version).reduce<RequirementPlanView | null>(
@@ -20,6 +20,9 @@ function checkText(check: AcceptanceCheckView, labels: Labels): string {
   if (check.procedure !== '') rows.push(`${labels.procedure}: ${check.procedure}`);
   if (check.expected !== '') rows.push(`${labels.expected}: ${check.expected}`);
   rows.push(`${labels.method}: ${check.method === 'browser' ? labels.browser : labels.manual}`);
+  if (check.actions !== undefined && check.actions.length > 0) {
+    rows.push(`${labels.actions ?? 'Actions'}: ${JSON.stringify(check.actions)}`);
+  }
   return rows.join('\n');
 }
 

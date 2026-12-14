@@ -9,6 +9,8 @@
 .acceptance-card-head button { border: 0; background: transparent; color: var(--muted, #74808c); cursor: pointer; font: inherit; font-size: 12px; }
 .acceptance-card-head button:hover { color: #c55555; }
 .acceptance-card-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.acceptance-actions-note { margin: 0; color: var(--muted, #74808c); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.acceptance-actions-note span { margin-right: 6px; font-weight: 600; color: var(--ink-soft, #425466); }
 .acceptance-description { grid-column: 1 / -1; }
 .planning-fields .acceptance-card input, .planning-fields .acceptance-card textarea { box-sizing: border-box; background: var(--surface-subtle, #fafbfc); color: var(--ink, #17202a); }
 .planning-fields .acceptance-card input:disabled, .planning-fields .acceptance-card textarea:disabled { background: var(--surface-subtle, #f7f8fa); color: var(--muted, #5c6a78); }

@@ -25,6 +25,18 @@ describe('requirement version comparison', () => {
     expect(changes.find((change) => change.field === 'capabilities')?.after).toEqual([]);
   });
 
+  it('reports a declarative browser action change as an acceptance change', () => {
+    const before = { ...base, acceptanceChecks: [{ ...base.acceptanceChecks[0]!, method: 'browser' as const,
+      actions: [{ kind: 'open' as const, path: 'index.html' }, { kind: 'expectText' as const, text: 'Saved' }] }] };
+    const after = { ...before, version: 2, acceptanceChecks: [{ ...before.acceptanceChecks[0]!,
+      actions: [{ kind: 'open' as const, path: 'index.html' }, { kind: 'expectText' as const, text: 'Rejected' }] }] };
+    const changes = requirementChanges(before, after, labels);
+    expect(changes.map((change) => change.field)).toEqual(['acceptance']);
+    expect(changes[0]?.after[0]).toContain('Actions:');
+    expect(changes[0]?.after[0]).toContain('Rejected');
+    expect(changes[0]?.before[0]).toContain('Saved');
+  });
+
   it('does not claim a content change when only the status or check identifier changes', () => {
     const after = { ...base, version: 2, status: 'confirmed' as const,
       acceptanceChecks: [{ ...base.acceptanceChecks[0]!, id: 'different-id' }] };

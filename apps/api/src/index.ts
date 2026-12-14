@@ -8,6 +8,7 @@ export * from './composition.js';
 // that embed the API instead of talking to it.
 export * from './planning-types.js';
 export * from './plan-validator.js';
+export * from './acceptance-contract.js';
 
 /**
  * Self-start only when this file is the process entry point. The comparison is done on

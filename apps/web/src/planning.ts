@@ -10,12 +10,21 @@ import { readNumber, readString, type Row } from './api';
 
 export type RequirementStatus = 'draft' | 'needs_clarification' | 'confirmed';
 
+/** G1.3a: the reviewed browser actions a future isolated executor may run. */
+export type DeclarativeBrowserActionView =
+  | { readonly kind: 'open'; readonly path: string }
+  | { readonly kind: 'fill'; readonly label: string; readonly value: string }
+  | { readonly kind: 'click'; readonly label: string }
+  | { readonly kind: 'expectText'; readonly text: string }
+  | { readonly kind: 'expectVisible'; readonly label: string };
+
 export interface AcceptanceCheckView {
   readonly id: string;
   readonly description: string;
   readonly procedure: string;
   readonly expected: string;
   readonly method: 'manual' | 'browser';
+  readonly actions?: readonly DeclarativeBrowserActionView[];
 }
 
 export interface ClarificationView {
@@ -136,6 +145,36 @@ function objectOf(value: unknown): Row {
   return typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Row) : {};
 }
 
+function parseDeclarativeActions(value: unknown): readonly DeclarativeBrowserActionView[] | undefined {
+  if (!Array.isArray(value) || value.length === 0 || value.length > 20) return undefined;
+  const actions: DeclarativeBrowserActionView[] = [];
+  for (const entry of value) {
+    const row = objectOf(entry);
+    const kind = readString(row['kind'], '');
+    if (kind === 'open') {
+      const target = readString(row['path'], '');
+      if (target === '') return undefined;
+      actions.push({ kind, path: target });
+    } else if (kind === 'fill') {
+      const label = readString(row['label'], '');
+      const text = readString(row['value'], '');
+      if (label === '') return undefined;
+      actions.push({ kind, label, value: text });
+    } else if (kind === 'click' || kind === 'expectVisible') {
+      const label = readString(row['label'], '');
+      if (label === '') return undefined;
+      actions.push({ kind, label });
+    } else if (kind === 'expectText') {
+      const text = readString(row['text'], '');
+      if (text === '') return undefined;
+      actions.push({ kind, text });
+    } else {
+      return undefined;
+    }
+  }
+  return actions;
+}
+
 function statusOf(value: unknown): RequirementStatus {
   const status = readString(value, 'draft');
   return status === 'confirmed' || status === 'needs_clarification' ? status : 'draft';
@@ -165,12 +204,14 @@ export function parseRequirementPlan(value: unknown): RequirementPlanView {
   const checks = Array.isArray(row['acceptanceChecks'])
     ? (row['acceptanceChecks'] as readonly unknown[]).map((entry) => {
         const check = objectOf(entry);
+        const actions = parseDeclarativeActions(check['actions']);
         return {
           id: readString(check['id'], ''),
           description: readString(check['description'], ''),
           procedure: readString(check['procedure'], ''),
           expected: readString(check['expected'], ''),
           method: check['method'] === 'browser' ? 'browser' as const : 'manual' as const,
+          ...(actions === undefined ? {} : { actions }),
         };
       })
     : criteria.map((description, index) => ({

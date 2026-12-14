@@ -19,7 +19,19 @@ describe('structured acceptance checks', () => {
     try {
       const created = await request('/requirements/analyze', 'POST', { goal: 'Build a registration page' });
       const path = `/requirements/${encodeURIComponent(String(created.body['requirementId']))}`;
-      const check = { id: 'check-1', description: 'Reject duplicates', procedure: 'Submit the same name twice', expected: 'Second submission is rejected', method: 'browser' };
+      const check = {
+        id: 'check-1',
+        description: 'Reject duplicates',
+        procedure: 'Submit the same name twice',
+        expected: 'Second submission is rejected',
+        method: 'browser',
+        actions: [
+          { kind: 'open', path: 'index.html' },
+          { kind: 'fill', label: 'Name', value: 'Ada' },
+          { kind: 'click', label: 'Submit' },
+          { kind: 'expectText', text: 'Second submission is rejected' },
+        ],
+      };
       const saved = await request(path, 'PUT', { baseVersion: 1, patch: { acceptanceChecks: [check] } });
       expect(saved.status).toBe(200);
       expect(saved.body['acceptanceCriteria']).toEqual([check.description]);
@@ -30,6 +42,21 @@ describe('structured acceptance checks', () => {
       expect(conflict.status).toBe(400);
       const blank = await request(path, 'PUT', { baseVersion: 2, patch: { acceptanceChecks: [{ ...check, description: ' ' }] } });
       expect(blank.status).toBe(400);
+      const unsafe = await request(path, 'PUT', {
+        baseVersion: 2,
+        patch: { acceptanceChecks: [{ ...check, actions: [{ kind: 'open', path: '../secret.html' }] }] },
+      });
+      expect(unsafe.status).toBe(400);
+      const noAssertion = await request(path, 'PUT', {
+        baseVersion: 2,
+        patch: { acceptanceChecks: [{ ...check, actions: [{ kind: 'open', path: 'index.html' }, { kind: 'click', label: 'Submit' }] }] },
+      });
+      expect(noAssertion.status).toBe(400);
+      const manualActions = await request(path, 'PUT', {
+        baseVersion: 2,
+        patch: { acceptanceChecks: [{ ...check, method: 'manual' }] },
+      });
+      expect(manualActions.status).toBe(400);
       const legacy = await request(path, 'PUT', { baseVersion: 2, patch: { acceptanceCriteria: [check.description, 'Export CSV'] } });
       expect(legacy.status).toBe(200);
       expect((legacy.body['acceptanceChecks'] as unknown[])[0]).toEqual(check);

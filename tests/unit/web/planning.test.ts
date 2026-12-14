@@ -3,6 +3,7 @@ import {
   joinCapabilities,
   parseOrchestration,
   parseRequirementList,
+  parseRequirementPlan,
   parseRequirementRecord,
   splitCapabilities,
   splitLines,
@@ -97,6 +98,37 @@ describe('M3.3 planning view', () => {
     expect(draft.status).toBe('blocked');
     expect(draft.missingCapabilities).toEqual(['quantum_chip_design']);
     expect(draft.workflowInstanceId).toBeNull();
+  });
+
+  it('preserves declarative browser actions when parsing requirement checks', () => {
+    const parsed = parseRequirementPlan({
+      ...PLAN,
+      acceptanceChecks: [
+        {
+          id: 'check-1',
+          description: 'Reject duplicates',
+          procedure: 'Submit twice',
+          expected: 'Second is rejected',
+          method: 'browser',
+          actions: [
+            { kind: 'open', path: 'index.html' },
+            { kind: 'fill', label: 'Name', value: 'Ada' },
+            { kind: 'click', label: 'Submit' },
+            { kind: 'expectText', text: 'Second submission is rejected' },
+          ],
+        },
+      ],
+    });
+    expect(parsed.acceptanceChecks[0]).toMatchObject({
+      id: 'check-1',
+      method: 'browser',
+      actions: [
+        { kind: 'open', path: 'index.html' },
+        { kind: 'fill', label: 'Name', value: 'Ada' },
+        { kind: 'click', label: 'Submit' },
+        { kind: 'expectText', text: 'Second submission is rejected' },
+      ],
+    });
   });
 
   it('converts between the line editor and lists deterministically', () => {

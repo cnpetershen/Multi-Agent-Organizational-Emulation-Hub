@@ -9,6 +9,7 @@ export function RequirementVersionDiff({ before, after }: { readonly before: Req
     procedure: t('requirementDiff.procedure'), expected: t('requirementDiff.expected'), method: t('requirementDiff.method'),
     manual: t('requirementDiff.manual'), browser: t('requirementDiff.browser'), blocking: t('requirementDiff.blocking'),
     optional: t('requirementDiff.optional'), answer: t('requirementDiff.answer'), mitigation: t('requirementDiff.mitigation'),
+    actions: t('requirementDiff.actions'),
   };
   const changes = requirementChanges(before, after, labels);
   return <details className="requirement-diff">
