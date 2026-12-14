@@ -1,10 +1,14 @@
-import type { Action, Plan, Result, Step } from '@maoeh/shared-types';
-import { ACTIONS } from '@maoeh/shared-types';
+import type { Plan, PlanSupportedAction, Result, Step } from '@maoeh/shared-types';
+import { PLAN_SUPPORTED_ACTIONS } from '@maoeh/shared-types';
 import type { CognitionError } from '../cognition-errors.js';
 import { cognitionError, cognitionIssue } from '../cognition-errors.js';
 import type { CognitionPlanDraft } from '../schemas/cognition-output.js';
 
-const ACTION_SPACE: ReadonlySet<string> = new Set<string>(ACTIONS);
+const ACTION_SPACE: ReadonlySet<string> = new Set<string>(PLAN_SUPPORTED_ACTIONS);
+
+function isSupportedAction(action: string): action is PlanSupportedAction {
+  return ACTION_SPACE.has(action);
+}
 
 export interface BuildPlanInput {
   readonly draft: CognitionPlanDraft;
@@ -26,10 +30,10 @@ export function buildPlan(input: BuildPlanInput): Result<Plan, CognitionError> {
   const steps: Step[] = [];
   draft.steps.forEach((step, index) => {
     const field = `plan.steps[${index}]`;
-    if (!ACTION_SPACE.has(step.action)) {
+    if (!isSupportedAction(step.action)) {
       issues.push({
         field: `${field}.action`,
-        reason: `"${step.action}" is not part of the closed Action Space`,
+        reason: 'action is outside the executor-bound Action Space',
       });
       return;
     }
@@ -42,7 +46,7 @@ export function buildPlan(input: BuildPlanInput): Result<Plan, CognitionError> {
     }
     steps.push({
       index,
-      action: step.action as Action,
+      action: step.action,
       args: Object.freeze({ ...step.args }),
       reasonRef: step.reasonRef,
       idempotencyKey: `${idempotencySeed}:${index}`,

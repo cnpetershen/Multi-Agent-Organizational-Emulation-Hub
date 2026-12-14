@@ -157,7 +157,7 @@ describe('agent-cognition: 执行管线（Context → Gateway → Schema → Rea
 
   it('reasonRef 越界 → invalid_plan', async () => {
     const { executor } = executorFor(
-      validOutput({ steps: [{ action: 'Speak', args: {}, reasonRef: 9 }] }),
+      validOutput({ steps: [{ action: 'Reflect', args: {}, reasonRef: 9 }] }),
     );
     const result = await executor.execute(buildRequest());
     expect(result.ok).toBe(false);

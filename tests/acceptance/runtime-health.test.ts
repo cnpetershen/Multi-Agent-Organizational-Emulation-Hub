@@ -192,7 +192,7 @@ describe('M1.0 runtime acceptance: error propagation', () => {
     expect(traces[1]?.status).toBe('idle');
   });
 
-  it('turns an unsupported action into a failed cycle rather than a crash', async () => {
+  it('rejects a plan using an unbound action before execution', async () => {
     const harness = await createAcceptanceHarness({
       llmText: () =>
         JSON.stringify({
@@ -218,7 +218,7 @@ describe('M1.0 runtime acceptance: error propagation', () => {
     const trace = await observer.observe(await harness.control.simulation.tick());
     log(renderTickTrace(trace));
     expect(trace.status).toBe('partial_failure');
-    expect(trace.turns[0]?.failureCode).toBe('unsupported_action');
+    expect(trace.turns[0]?.failureCode).toBe('invalid_plan');
   });
 
   it('aborts the workflow, not the simulation, when the work is rejected', async () => {
