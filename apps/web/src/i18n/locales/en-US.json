@@ -1921,11 +1921,13 @@
   "sandboxReview": {
     "panel": "Independent challenge and correction",
     "openWorkbench": "Open sandbox workbench",
-    "scopeNote": "Sessions below come from the sandbox runtime's own event log and follow proposal → independent challenge → defence → correction → final verdict. They are not mixed into the company's main event stream.",
+    "scopeNote": "Sessions below come from the sandbox runtime's own event log. Completed single-round four-role sessions are shown as proposal → independent challenge → defence → derived correction comparison → final verdict; other sessions show only their original messages.",
     "loading": "Loading independent review sessions…",
     "loadFailed": "Independent review sessions are unavailable.",
     "empty": "No independent review sessions yet.",
     "emptyHint": "Create a multi-role adversarial session in the sandbox workbench and its real messages will appear here.",
+    "notCanonical": "This session is not a completed single-round four-role review. The five-stage view and stage replay are not applied; only its original messages are shown.",
+    "derived": "derived comparison",
     "sessionCount": "{count} sessions",
     "sessionMeta": "{rounds} rounds · {turns} messages",
     "provenance": { "live": "live model", "mock": "deterministic mock", "unknown": "unknown provenance" },
@@ -1944,8 +1946,8 @@
       "proposal": "The proposer's original judgement.",
       "challenge": "The independent challenge recalculates from the topic only and does not read the proposer's preceding vote.",
       "defence": "The defender recalculates and responds to each disputed position.",
-      "correction": "Compares vote strings and message references; it does not decide truth.",
-      "verdict": "The evaluator's score with the messages it cites."
+      "correction": "Derived comparison of actual ballots from the proposal, challenge and final-vote messages; it is not a separate event and does not decide truth.",
+      "verdict": "The evaluator's score with the messages it cites; advisory, not the independent truth."
     },
     "ballot": {
       "none": "no comparable ballot",
@@ -1958,7 +1960,8 @@
       "unprompted": "of which not raised by the challenge",
       "proposerSelf": "later proposer self-change (not raised by challenge)",
       "noProposerRevision": "no later proposer message",
-      "comparisonNote": "This view compares ballots and message references only. Whether a change fixes a real error is decided by the independent scorer or frozen truth, not here."
+      "sources": "source messages: {before}, {challenge}, {final}",
+      "comparisonNote": "This view compares ballots and message references only. It does not decide whether the challenge was valid or whether a change fixes a real error; the independent protocol/scorer does."
     },
     "replay": { "play": "Replay", "pause": "Pause", "step": "Step", "reset": "Show all", "progress": "{current} / {total}" },
     "verdict": { "noScores": "No evaluator score was parsed.", "uncited": "uncited" },

@@ -11,6 +11,7 @@ import { createComposedRuntime } from '../../apps/api/src/composition';
 import type { SandboxRuntime } from '../../apps/api/src/sandbox-session';
 import { SandboxError, createSandboxService } from '../../apps/api/src/sandbox-session';
 import { handleApiRequest } from '../../apps/api/src/api-adapter';
+import { buildSandboxReviewTrace, parseSandboxSessions } from '../../apps/web/src/sandbox-review';
 
 /**
  * 赛博沙盘, tested against a real composed runtime and a scripted model.
@@ -116,6 +117,29 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
 
     // Delivery is real too: each recipient has a delivery record.
     expect(runtime.simulation.communication.getDeliveries().length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('projects the real session list and event log into a canonical five-stage trace without duplication', async () => {
+    const { service, runtime } = await fixture();
+    const session = await service.start({ topic: 'real event trace topic', rounds: 1 });
+    const projected = parseSandboxSessions({ sessions: await service.list() });
+    const view = projected.find((entry) => entry.sessionId === session.sessionId);
+    expect(view).toBeDefined();
+    const trace = buildSandboxReviewTrace(view!);
+    expect(trace.canonicalReview).toBe(true);
+    expect(trace.stages.map((stage) => stage.id)).toEqual(['proposal', 'challenge', 'defence', 'correction', 'verdict']);
+    expect(trace.allTurns.map((turn) => turn.messageId)).toEqual(session.turns.map((turn) => turn.messageId));
+    expect(trace.allTurns.map((turn) => turn.eventId)).toEqual(session.turns.map((turn) => turn.eventId));
+    expect(trace.stages.flatMap((stage) => stage.messages.map((message) => message.messageId)))
+      .toEqual(session.turns.map((turn) => turn.messageId));
+    const events = await runtime.api.query.getRecentEvents({ eventTypePrefix: 'Communication.', limit: 50 });
+    for (const turn of trace.allTurns) {
+      const event = events.find((entry) => entry.eventId === turn.eventId);
+      expect(event?.type).toBe('Communication.MessageSent');
+      const payload = event?.payload as Record<string, unknown>;
+      expect(payload['messageId']).toBe(turn.messageId);
+      expect(payload['body']).toBe(turn.body);
+    }
   });
 
   it('is driven by the rounds asked for', async () => {

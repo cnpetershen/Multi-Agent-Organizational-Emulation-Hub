@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { offlineReview, offlineTrial } from '../../scripts/offline-review.mjs';
 import { scenarios } from '../../scripts/boundary-cases.mjs';
 import { checks } from '../../scripts/score-boundary.mjs';
+import { reviewFormat } from '../../scripts/structured-review.mjs';
 
 const ballots = Array.from({ length: 8 }, (_, n) => n.toString(2).padStart(3, '0'));
 const proof = {
@@ -24,6 +25,8 @@ it.each(['attendance', 'charter'] as const)('checks every proposal/challenge pai
         await gateway.generate({ actorContext: { employeeId: stage, correlationId: 'test' }, request: { requestId: `offline-${stage}` } });
       }
       expect(prompts).toHaveLength(2);
+      expect(prompts[0]).toContain(reviewFormat(id));
+      expect(prompts[1]).toContain(reviewFormat(id));
       seen.add(prompts[0]!);
       const defence = prompts[1]!;
       if (challenge !== truth) {

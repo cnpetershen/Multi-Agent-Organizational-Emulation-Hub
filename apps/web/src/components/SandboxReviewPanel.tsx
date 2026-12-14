@@ -43,12 +43,19 @@ function TurnBlock({ turn, t }: { turn: SandboxTurnView; t: I18n['t'] }) {
       <div className="sandbox-turn-head">
         <b>{roleLabel(t, turn.role)} · {turn.name}</b>
         <span>{turn.title}</span>
+        <span>#{turn.seq} · t{turn.atSim}</span>
         <code>{turn.messageId}</code>
         <code>{turn.eventId}</code>
       </div>
       <pre className="sandbox-turn-body">{turn.body}</pre>
     </div>
   );
+}
+
+function AllTurns({ turns, t }: { turns: readonly SandboxTurnView[]; t: I18n['t'] }) {
+  return turns.length === 0
+    ? <p className="sandbox-note">{t('sandboxReview.messages.empty')}</p>
+    : <>{turns.map((message) => <TurnBlock key={message.messageId} turn={message} t={t} />)}</>;
 }
 
 function ScoresBlock({ session, t }: { session: SandboxSessionView; t: I18n['t'] }) {
@@ -108,6 +115,13 @@ function CorrectionSummary({ trace, t }: { trace: SandboxReviewTrace; t: I18n['t
           </dd>
         </div>
       </dl>
+      <p className="sandbox-note">
+        {t('sandboxReview.ballot.sources', {
+          before: trace.initialProposal?.messageId ?? '—',
+          challenge: trace.challengeTurn?.messageId ?? '—',
+          final: trace.finalVoteTurn?.messageId ?? '—',
+        })}
+      </p>
       <p className="sandbox-note">{t('sandboxReview.ballot.comparisonNote')}</p>
     </div>
   );
@@ -130,6 +144,7 @@ function StageCard({
         <span className="sandbox-stage-index">{String(index + 1)}</span>
         <b>{stageLabel(t, stage.id)}</b>
         <span className="sandbox-stage-note">{stageNote(t, stage.id)}</span>
+        {stage.derived && <span className="sandbox-stage-derived">{t('sandboxReview.derived')}</span>}
       </div>
       {stage.turn !== null && (
         <div className="sandbox-stage-meta">
@@ -146,11 +161,7 @@ function StageCard({
             <TurnBlock turn={trace.verdictTurn} t={t} />
           )}
         </>
-      ) : stage.id === 'correction' ? (
-        stage.messages.length === 0
-          ? <p className="sandbox-note">{t('sandboxReview.detail.noContent')}</p>
-          : stage.messages.map((message) => <TurnBlock key={message.messageId} turn={message} t={t} />)
-      ) : stage.messages.length === 0 ? (
+      ) : stage.id === 'correction' ? null : stage.messages.length === 0 ? (
         <p className="sandbox-note">{t('sandboxReview.detail.noContent')}</p>
       ) : (
         stage.messages.map((message) => <TurnBlock key={message.messageId} turn={message} t={t} />)
@@ -174,25 +185,26 @@ export function SandboxReviewPanel({ control }: { control: ConsoleControl }) {
   const selected = list.find((entry) => entry.sessionId === selectedId) ?? list[0] ?? null;
   const trace = useMemo(() => selected === null ? null : buildSandboxReviewTrace(selected), [selected]);
   const selectedSessionId = selected?.sessionId ?? '';
+  const canonical = trace?.canonicalReview === true;
   const activeReplay = replay !== null && replay.sessionId === selectedSessionId ? replay : null;
   const visibleStages = activeReplay === null
     ? STAGES.length
     : Math.min(STAGES.length, Math.max(1, activeReplay.visible));
 
   useEffect(() => {
-    if (activeReplay === null || !activeReplay.playing || activeReplay.visible >= STAGES.length) return;
+    if (!canonical || activeReplay === null || !activeReplay.playing || activeReplay.visible >= STAGES.length) return;
     const timer = window.setTimeout(() => {
       setReplay((current) => current === null || current.sessionId !== selectedSessionId
         ? current
         : { ...current, visible: Math.min(STAGES.length, current.visible + 1) });
     }, 850);
     return () => window.clearTimeout(timer);
-  }, [activeReplay, selectedSessionId]);
+  }, [activeReplay, canonical, selectedSessionId]);
 
   useEffect(() => {
-    if (activeReplay === null || !activeReplay.playing || activeReplay.visible < STAGES.length) return;
+    if (!canonical || activeReplay === null || !activeReplay.playing || activeReplay.visible < STAGES.length) return;
     setReplay({ ...activeReplay, playing: false });
-  }, [activeReplay]);
+  }, [activeReplay, canonical]);
 
   const choose = (sessionId: string): void => {
     setSelectedId(sessionId);
@@ -278,16 +290,18 @@ export function SandboxReviewPanel({ control }: { control: ConsoleControl }) {
                   {t('sandboxReview.detail.session')}: <code>{selected.sessionId}</code> · {provenanceLabel(t, selected.provenance)}
                 </span>
               </div>
-              <div className="sandbox-review-toolbar">
-                <button type="button" onClick={togglePlay}>
-                  {activeReplay?.playing ? t('sandboxReview.replay.pause') : t('sandboxReview.replay.play')}
-                </button>
-                <button type="button" onClick={step}>{t('sandboxReview.replay.step')}</button>
-                {activeReplay !== null && (
-                  <button type="button" onClick={() => setReplay(null)}>{t('sandboxReview.replay.reset')}</button>
-                )}
-                <span>{t('sandboxReview.replay.progress', { current: visibleStages, total: STAGES.length })}</span>
-              </div>
+              {canonical && (
+                <div className="sandbox-review-toolbar">
+                  <button type="button" onClick={togglePlay}>
+                    {activeReplay?.playing ? t('sandboxReview.replay.pause') : t('sandboxReview.replay.play')}
+                  </button>
+                  <button type="button" onClick={step}>{t('sandboxReview.replay.step')}</button>
+                  {activeReplay !== null && (
+                    <button type="button" onClick={() => setReplay(null)}>{t('sandboxReview.replay.reset')}</button>
+                  )}
+                  <span>{t('sandboxReview.replay.progress', { current: visibleStages, total: STAGES.length })}</span>
+                </div>
+              )}
             </div>
             <div className="sandbox-review-meta">
               <span>{t('sandboxReview.detail.channel')}: <code>{selected.channelId}</code></span>
@@ -298,17 +312,28 @@ export function SandboxReviewPanel({ control }: { control: ConsoleControl }) {
               </a>
               {selected.error !== null && <span className="sandbox-error">{selected.error}</span>}
             </div>
-            <div className="sandbox-review-stages">
-              {trace.stages.slice(0, visibleStages).map((stage, index) => (
-                <StageCard key={stage.id} stage={stage} index={index} trace={trace} t={t} />
-              ))}
-            </div>
-            <details className="sandbox-review-all">
-              <summary>{t('sandboxReview.messages.all')} ({trace.allTurns.length})</summary>
-              {trace.allTurns.length === 0
-                ? <p className="sandbox-note">{t('sandboxReview.messages.empty')}</p>
-                : trace.allTurns.map((message) => <TurnBlock key={message.messageId} turn={message} t={t} />)}
-            </details>
+            {canonical ? (
+              <div className="sandbox-review-stages">
+                {trace.stages.slice(0, visibleStages).map((stage, index) => (
+                  <StageCard key={stage.id} stage={stage} index={index} trace={trace} t={t} />
+                ))}
+              </div>
+            ) : (
+              <div className="sandbox-review-stages">
+                <p className="sandbox-note">{t('sandboxReview.notCanonical')}</p>
+              </div>
+            )}
+            {canonical ? (
+              <details className="sandbox-review-all">
+                <summary>{t('sandboxReview.messages.all')} ({trace.allTurns.length})</summary>
+                <AllTurns turns={trace.allTurns} t={t} />
+              </details>
+            ) : (
+              <div className="sandbox-review-all">
+                <p className="sandbox-note">{t('sandboxReview.messages.all')} ({trace.allTurns.length})</p>
+                <AllTurns turns={trace.allTurns} t={t} />
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -87,7 +87,11 @@ describe('G2.1 sandbox review projection', () => {
       turn(3, 'defender', 'RESOLVED: 2,3\nDECISION: 100'),
       turn(4, 'evaluator', '{"dimensions":[]}'),
     ]));
+    expect(trace.canonicalReview).toBe(true);
     expect(trace.stages.map((stage) => stage.id)).toEqual(['proposal', 'challenge', 'defence', 'correction', 'verdict']);
+    expect(trace.stages[3]).toMatchObject({ id: 'correction', turn: null, messages: [], derived: true });
+    expect(trace.stages.flatMap((stage) => stage.messages.map((message) => message.messageId)))
+      .toEqual(['msg-1', 'msg-2', 'msg-3', 'msg-4']);
     expect(trace.challengedPositions).toEqual([2, 3]);
     expect(trace.finalChangedPositions).toEqual([2, 3]);
     expect(trace.challengeDrivenPositions).toEqual([2, 3]);
@@ -109,6 +113,8 @@ describe('G2.1 sandbox review projection', () => {
       turn(6, 'defender', 'same vote\nDECISION: 111'),
       turn(7, 'evaluator', '{}'),
     ], 2));
+    expect(trace.canonicalReview).toBe(false);
+    expect(trace.stages).toEqual([]);
     expect(trace.challengedPositions).toEqual([]);
     expect(trace.proposerSelfCorrectedPositions).toEqual([3]);
     expect(trace.challengeDrivenPositions).toEqual([]);
@@ -155,7 +161,53 @@ describe('G2.1 sandbox review projection', () => {
     expect(trace.challengedPositions).toEqual([]);
     expect(trace.finalChangedPositions).toEqual([]);
     expect(trace.allTurns).toHaveLength(4);
+    expect(trace.canonicalReview).toBe(true);
     expect(trace.stages.every((stage) => stage.messages.length <= 1)).toBe(true);
+  });
+
+  it('replays the original messages in event sequence order even if the payload is out of order', () => {
+    const trace = buildSandboxReviewTrace(session([
+      turn(4, 'evaluator', '{}'),
+      turn(2, 'challenger', 'challenge\nDECISION: 010'),
+      turn(1, 'proposer', 'proposal\nDECISION: 111'),
+      turn(3, 'defender', 'RESOLVED: 1\nDECISION: 010'),
+    ]));
+    expect(trace.canonicalReview).toBe(true);
+    expect(trace.allTurns.map((entry) => entry.seq)).toEqual([1, 2, 3, 4]);
+    expect(trace.stages.map((stage) => stage.messages.map((message) => message.seq))).toEqual([
+      [1], [2], [3], [], [4],
+    ]);
+  });
+
+  it('does not fabricate five stages when the session is not the completed one-round four-role protocol', () => {
+    const wrongOrder = buildSandboxReviewTrace(session([
+      turn(1, 'proposer', 'proposal'),
+      turn(2, 'defender', 'defence'),
+      turn(3, 'challenger', 'challenge'),
+      turn(4, 'evaluator', '{}'),
+    ]));
+    expect(wrongOrder.canonicalReview).toBe(false);
+    expect(wrongOrder.stages).toEqual([]);
+    expect(wrongOrder.allTurns).toHaveLength(4);
+    const running = buildSandboxReviewTrace({
+      ...session([
+        turn(1, 'proposer', 'proposal'),
+        turn(2, 'challenger', 'challenge'),
+        turn(3, 'defender', 'defence'),
+        turn(4, 'evaluator', '{}'),
+      ]),
+      status: 'running',
+    });
+    expect(running.canonicalReview).toBe(false);
+    expect(running.stages).toEqual([]);
+    const repeated = buildSandboxReviewTrace(session([
+      turn(1, 'proposer', 'proposal'),
+      { ...turn(2, 'challenger', 'challenge'), employeeId: 'employee-proposer' },
+      turn(3, 'defender', 'defence'),
+      turn(4, 'evaluator', '{}'),
+    ]));
+    expect(repeated.canonicalReview).toBe(false);
+    expect(repeated.stages).toEqual([]);
   });
 
   it('only accepts one final DECISION line', () => {
@@ -174,5 +226,12 @@ describe('G2.1 sandbox review projection', () => {
       expect(source).toContain('<SandboxReviewPanel control={control} />');
     }
     expect(existsSync(new URL('../../../apps/web/src/pages/SandboxReview.tsx', import.meta.url))).toBe(false);
+    const panel = readFileSync(
+      new URL('../../../apps/web/src/components/SandboxReviewPanel.tsx', import.meta.url),
+      'utf8',
+    );
+    expect(panel).toContain('trace?.canonicalReview');
+    expect(panel).toContain('sandboxReview.notCanonical');
+    expect(panel).toContain('stage.derived');
   });
 });

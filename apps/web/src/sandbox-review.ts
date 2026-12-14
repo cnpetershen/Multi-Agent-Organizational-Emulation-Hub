@@ -192,10 +192,14 @@ export interface SandboxReviewStageView {
   readonly turn: SandboxTurnView | null;
   readonly messages: readonly SandboxTurnView[];
   readonly ballot: string | null;
+  /** True only for a comparison derived from actual ballots, never for a synthetic message. */
+  readonly derived: boolean;
 }
 
 export interface SandboxReviewTrace {
   readonly session: SandboxSessionView;
+  /** True only for one completed round with the four actual protocol messages in order. */
+  readonly canonicalReview: boolean;
   /** Every original message, sorted by sequence; the transcript is not rewritten. */
   readonly allTurns: readonly SandboxTurnView[];
   readonly initialProposal: SandboxTurnView | null;
@@ -218,19 +222,16 @@ export interface SandboxReviewTrace {
   readonly stages: readonly SandboxReviewStageView[];
 }
 
-function uniqueTurns(turns: readonly (SandboxTurnView | null)[]): readonly SandboxTurnView[] {
-  const seen = new Set<string>();
-  const out: SandboxTurnView[] = [];
-  for (const turn of turns) {
-    if (turn === null || seen.has(turn.messageId)) continue;
-    seen.add(turn.messageId);
-    out.push(turn);
-  }
-  return out;
-}
-
 export function buildSandboxReviewTrace(session: SandboxSessionView): SandboxReviewTrace {
   const allTurns = [...session.turns].sort((left, right) => left.seq - right.seq);
+  const canonicalReview = session.rounds === 1
+    && session.status === 'completed'
+    && allTurns.length === SANDBOX_ROLES.length
+    && allTurns.every((turn, index) => turn.role === SANDBOX_ROLES[index] && turn.channelId === session.channelId)
+    && new Set(allTurns.map((turn) => turn.employeeId)).size === allTurns.length
+    && new Set(allTurns.map((turn) => turn.messageId)).size === allTurns.length
+    && new Set(allTurns.map((turn) => turn.eventId)).size === allTurns.length
+    && new Set(allTurns.map((turn) => turn.seq)).size === allTurns.length;
   const proposerTurns = allTurns.filter((turn) => turn.role === 'proposer');
   const challengerTurns = allTurns.filter((turn) => turn.role === 'challenger');
   const defenderTurns = allTurns.filter((turn) => turn.role === 'defender');
@@ -273,17 +274,17 @@ export function buildSandboxReviewTrace(session: SandboxSessionView): SandboxRev
     }
   }
 
-  const correctionMessages = uniqueTurns([finalVoteTurn, ...proposerRevisions]);
-  const stages: readonly SandboxReviewStageView[] = [
-    { id: 'proposal', turn: initialProposal, messages: initialProposal === null ? [] : [initialProposal], ballot: initialBallot },
-    { id: 'challenge', turn: challengeTurn, messages: challengeTurn === null ? [] : [challengeTurn], ballot: challengeBallot },
-    { id: 'defence', turn: defenceTurn, messages: defenceTurn === null ? [] : [defenceTurn], ballot: defenceBallot },
-    { id: 'correction', turn: finalVoteTurn, messages: correctionMessages, ballot: finalBallot },
-    { id: 'verdict', turn: verdictTurn, messages: verdictTurn === null ? [] : [verdictTurn], ballot: null },
-  ];
+  const stages: readonly SandboxReviewStageView[] = canonicalReview ? [
+    { id: 'proposal', turn: initialProposal, messages: initialProposal === null ? [] : [initialProposal], ballot: initialBallot, derived: false },
+    { id: 'challenge', turn: challengeTurn, messages: challengeTurn === null ? [] : [challengeTurn], ballot: challengeBallot, derived: false },
+    { id: 'defence', turn: defenceTurn, messages: defenceTurn === null ? [] : [defenceTurn], ballot: defenceBallot, derived: false },
+    { id: 'correction', turn: null, messages: [], ballot: finalBallot, derived: true },
+    { id: 'verdict', turn: verdictTurn, messages: verdictTurn === null ? [] : [verdictTurn], ballot: null, derived: false },
+  ] : [];
 
   return {
     session,
+    canonicalReview,
     allTurns,
     initialProposal,
     challengeTurn,

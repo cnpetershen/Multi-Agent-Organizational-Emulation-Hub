@@ -191,6 +191,14 @@
   font-size: 11px;
 }
 
+.sandbox-stage-derived {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
 .sandbox-stage-meta {
   display: flex;
   align-items: center;
