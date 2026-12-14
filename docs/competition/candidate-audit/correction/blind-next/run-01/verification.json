@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-01",
+  "checkedAt": "2026-12-14",
+  "status": "verified",
+  "experimentPassed": false,
+  "rawEvidence": ".maoeh/blind-next/run-01/raw-evidence.json",
+  "rawEvidenceSha256": "865fab73ff32b37e4148ec4fe2e46783c8e557a2e2f39544c1d95d8fb1fc6ed2",
+  "archive": "MAOEH/studies/blind-next-T00tLA",
+  "archiveFiles": {
+    "key.dpapi": {
+      "bytes": 352,
+      "sha256": "48e36c6d19f498aecdf5f02fe784eb289be55c29ef283750b63ef7149ce35acc"
+    },
+    "run-01-window-01.enc": {
+      "bytes": 17405,
+      "sha256": "75d07e8bc5e7ec9b7f8917d231a1862e7d8c6cf26546bb714c8a999ecf3abd3a"
+    },
+    "run-01-assembly-01.enc": {
+      "bytes": 17861,
+      "sha256": "ff5de2c1ed488e2663de181ae0d205899868cebc47aa287e43ea14b5a7da628b"
+    },
+    "sessions/run-01/window-01/sessions.json": {
+      "bytes": 1285,
+      "sha256": "ab2b50068a6bc5fe2d7067bddd98c821620abbd5d7037d50e8c847ffcda509a1"
+    },
+    "sessions/run-01/assembly-01/sessions.json": {
+      "bytes": 1292,
+      "sha256": "3d0211aa4af5492969858e22c5a93efaa125be0010d71a622569d91b37c35a74"
+    }
+  },
+  "calls": 6,
+  "inputTokens": 1849,
+  "outputTokens": 324,
+  "estimatedUsd": 0.0009435,
+  "checks": [
+    "fixed order",
+    "four distinct roles per trial",
+    "four real turns per trial",
+    "public response hashes",
+    "request hashes",
+    "usage",
+    "DPAPI archive equality",
+    "independentReview recomputation",
+    "assessment recomputation",
+    "budget/cost math"
+  ]
+}
