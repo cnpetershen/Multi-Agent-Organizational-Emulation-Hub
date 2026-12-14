@@ -10,14 +10,20 @@ const DEFAULT_ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_SCRIPT = path.join(DEFAULT_ROOT, 'tests', 'e2e', 'console-loop.mjs');
 const DEFAULT_REPORT_ROOT = path.join(DEFAULT_ROOT, '.maoeh', 'audit', 'browser');
 
-/** Remove credentials, prompts, model responses and request bodies before persistence. */
-export function redactSensitive(value) {
-  return String(value)
-    .replace(/(authorization\s*[:=]\s*bearer\s+)[^\s,;]+/gi, '$1[REDACTED]')
-    .replace(/((?:api[_-]?key|token|secret|password|cookie)\s*[:=]\s*)[^\s,;]+/gi, '$1[REDACTED]')
-    .replace(/("(?:prompt|modelResponse|response|requestBody|payload)"\s*:\s*")[^"\\]*(")/gi, '$1[REDACTED]$2')
-    .replace(/(prompt|model response|modelResponse|request body|requestBody)\s*[:=]\s*[^\r\n]+/gi, '$1: [REDACTED]');
-}
+const CONSOLE_PHASES = new Map([
+  ['[setup] waiting for API and console', 'startup'],
+  ['[1] loading the console', 'load_console'],
+  ['[2] Start Work with the runtime held for the operator', 'start_work'],
+  ['[3] the brief is submitted and decomposed into work items', 'submit_brief'],
+  ['[4] the Chief Officer is instructed from inside its own record (§5.7)', 'instruct_officer'],
+  ['[5] the held runtime is stepped until the approval gate opens', 'open_approval'],
+  ['[6] the operator approves', 'approve_work'],
+  ['[7] the company finishes the work', 'complete_work'],
+  ['[6c] M1.3 agent management: create an agent, read its record, archive it', 'manage_agent'],
+  ['[6g] M1.5 delivery centre: the CEO workspace opens a task delivery page', 'view_delivery'],
+  ['[6i] the delivery centre switches to Chinese', 'switch_language'],
+  ['[7] every one of the eleven pages renders from the real snapshot', 'verify_pages'],
+]);
 
 function stopTree(child) {
   if (child.exitCode !== null || child.signalCode !== null) return;
@@ -78,11 +84,24 @@ export async function runBrowserE2e({
   } catch (cause) {
     spawnError = cause instanceof Error ? cause : new Error(String(cause));
   }
-  const chunks = [];
+  // Retain at most a small tail per stream in memory for classification. Child text never
+  // becomes a report field, even if it contains valid JSON or mimics a diagnostic message.
+  const tails = ['', ''];
+  let lastPhase = null;
   if (child) {
-    for (const stream of [child.stdout, child.stderr]) {
+    for (const [index, stream] of [child.stdout, child.stderr].entries()) {
       stream?.setEncoding('utf8');
-      stream?.on('data', (chunk) => { chunks.push(String(chunk)); });
+      let pending = '';
+      stream?.on('data', (chunk) => {
+        tails[index] = `${tails[index]}${chunk}`.slice(-16_384);
+        if (index !== 0) return;
+        const lines = `${pending}${chunk}`.split(/\r?\n/);
+        pending = lines.pop().slice(-256);
+        for (const line of lines) {
+          const phase = CONSOLE_PHASES.get(line);
+          if (phase !== undefined) lastPhase = phase;
+        }
+      });
     }
   }
   const exit = child
@@ -98,10 +117,11 @@ export async function runBrowserE2e({
         });
       })
     : { code: null, signal: null };
-  const output = redactSensitive(chunks.join(''));
-  await writeFile(logPath, output, 'utf8');
-  const classification = classifyFailure({ timedOut, spawnError, exitCode: exit.code, output });
-  const failedStep = output.match(/\[fail\]\s*(.+)/i)?.[1]?.trim() ?? null;
+  const classification = classifyFailure({
+    timedOut, spawnError, exitCode: exit.code, output: tails.join('\n'),
+  });
+  const failedStep = classification.status === 'passed' ? null : lastPhase;
+  await writeFile(logPath, `status=${classification.status}\ncategory=${classification.errorCategory ?? 'none'}\nphase=${lastPhase ?? 'unknown'}\n`, 'utf8');
   const endedAt = new Date().toISOString();
   const report = {
     schemaVersion: 1,
@@ -115,10 +135,10 @@ export async function runBrowserE2e({
     durationMs: Date.now() - started,
     exitCode: exit.code,
     signal: exit.signal,
-    browserExecutable: childEnv.CHROME_PATH ?? null,
+    customBrowserExecutable: Boolean(childEnv.CHROME_PATH),
     runner: { command: 'node tests/e2e/console-loop.mjs', node: process.version },
     evidence: { directory: artifactDir, log: logPath },
-    security: { trustedConsoleOnly: true, generatedProgramExecution: 'disabled', logRedaction: 'enabled' },
+    security: { trustedConsoleOnly: true, generatedProgramExecution: 'disabled', logRedaction: 'allowlist' },
   };
   await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
   return { ...report, reportPath, logPath, artifactDir };

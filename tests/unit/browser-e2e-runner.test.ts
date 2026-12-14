@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { runBrowserE2e, redactSensitive } from '../../scripts/run-browser-e2e.mjs';
+import { runBrowserE2e } from '../../scripts/run-browser-e2e.mjs';
 
 async function fixture(contents) {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'maoeh-browser-runner-'));
@@ -17,7 +17,7 @@ describe('browser e2e execution reports', () => {
     const result = await runBrowserE2e({ script, root: dir, reportRoot: path.join(dir, 'reports') });
     expect(result.status).toBe('passed');
     expect(JSON.parse(await readFile(result.reportPath, 'utf8')).status).toBe('passed');
-    expect(await readFile(result.logPath, 'utf8')).toContain('browser passed');
+    expect(await readFile(result.logPath, 'utf8')).toContain('status=passed');
   });
 
   it('classifies failed, timed out, unavailable and exception runs', async () => {
@@ -32,10 +32,21 @@ describe('browser e2e execution reports', () => {
     expect((await runBrowserE2e({ script: exception.script, root: exception.dir, reportRoot: path.join(exception.dir, 'reports') })).status).toBe('exception');
   });
 
-  it('redacts sensitive prompt, response and credential content before writing logs', () => {
-    const safe = redactSensitive('prompt: private instruction modelResponse: private answer token=abc123');
-    expect(safe).not.toContain('private instruction');
-    expect(safe).not.toContain('private answer');
-    expect(safe).not.toContain('abc123');
+  it('keeps only a known phase and fixed failure metadata in the report and log', async () => {
+    const { dir, script } = await fixture(`
+      console.log('[1] loading the console');
+      console.log(JSON.stringify({ prompt: 'private "instruction"', modelResponse: 'private answer\\nsecond line' }));
+      console.error('[fail] Authorization: Bearer secret-fixture-token');
+      process.exitCode = 2;
+    `);
+    const result = await runBrowserE2e({ script, root: dir, reportRoot: path.join(dir, 'reports') });
+    expect(result).toMatchObject({ status: 'failed', failedStep: 'load_console' });
+    const report = await readFile(result.reportPath, 'utf8');
+    const log = await readFile(result.logPath, 'utf8');
+    for (const marker of ['instruction', 'private answer', 'second line', 'secret-fixture-token']) {
+      expect(report).not.toContain(marker);
+      expect(log).not.toContain(marker);
+    }
+    expect(log).toContain('phase=load_console');
   });
 });

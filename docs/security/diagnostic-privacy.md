@@ -6,6 +6,9 @@ prompts and model responses are discarded. Add events deliberately and do not pa
 to `console` or other log sinks. The browser's fixed React error handler exists separately to
 preserve the frontend/backend dependency boundary. Error messages and stacks are not rendered.
 
+The browser regression runner records fixed status, error category and phase identifiers.
+Child stdout and stderr are discarded after classification. Screenshots remain separate test artifacts.
+
 The application event store is business state used for replay, not a diagnostic log. It can
 contain task, communication and model-derived content. Likewise, explicit delivery exports,
 browser downloads and screenshots may contain sensitive data; protect and share them accordingly.
