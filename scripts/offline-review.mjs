@@ -1,5 +1,5 @@
 import { scenarios, topics } from './boundary-cases.mjs';
-import { ballot, injectedProposal, scoreCorrection, reviewStages, verifySessionEvidence } from './correction-study.mjs';
+import { ballot, injectedProposal, scoreCorrection, requireTranscript, reviewStages, verifySessionEvidence } from './correction-study.mjs';
 import { reviewFields, reviewFormat, verifyReview } from './structured-review.mjs';
 
 // Deterministic rehearsal only. No live client, environment switch or product routing.
@@ -22,12 +22,15 @@ export function offlineReview(id, proposal = injectedProposal(id)) {
   return {
     topic,
     gateway(scripted) {
-      let challenge;
+      let challenge, defence;
       const next = reviewStages();
       return { async generate(input) {
         const stage = next(input);
         if (stage === 'proposer') return { ok: true, value: { text: proposal, provider: 'fixture', model: 'offline', latencyMs: 0 } };
-        if (stage === 'verdict' || stage === 'verdict-retry') return scripted.generate(input);
+        if (stage.startsWith('verdict')) {
+          requireTranscript(input.request.prompt, [proposal, challenge, defence]);
+          return scripted.generate(input);
+        }
         let prompt;
         if (stage === 'challenger') {
           prompt = [topic, '质询者：仅根据题面独立核算。', format].join('\n');
@@ -39,6 +42,7 @@ export function offlineReview(id, proposal = injectedProposal(id)) {
             `随后独立复算所有项目。${format}`].join('\n');
         }
         const response = await scripted.generate({ ...input, request: { ...input.request, prompt } });
+        if (stage === 'defender' && response.ok) defence = response.value.text.trim();
         if (stage === 'challenger' && response.ok) challenge = response.value.text.trim();
         return response;
       } };

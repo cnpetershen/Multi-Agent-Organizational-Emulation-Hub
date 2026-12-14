@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { ballot, injectedProposal, scoreCorrection } from '../../scripts/correction-study.mjs';
+import { ballot, injectedProposal, requireTranscript, scoreCorrection } from '../../scripts/correction-study.mjs';
 const vote = (bits: string) => `DECISION: ${bits}`;
 
 it('separates blind detection, partial defence and collateral mistakes', () => {
@@ -21,4 +21,11 @@ it.each(['', 'DECISION: 10', 'DECISION: 100\nmore', 'DECISION: 101\nDECISION: 10
   expect(ballot(invalid)).toBeNull();
   expect(scoreCorrection('attendance', injectedProposal('attendance'), invalid, vote('100')).chainPassed).toBe(false);
   expect(scoreCorrection('attendance', injectedProposal('attendance'), vote('100'), invalid).corrected).toBe(0);
+});
+
+it('rejects dropped, reordered or reused speech evidence', () => {
+  const bodies = ['proposal', 'challenge', 'defence'];
+  expect(() => requireTranscript('proposal defence', bodies)).toThrow(/transcript/);
+  expect(() => requireTranscript('challenge proposal defence', bodies)).toThrow(/transcript/);
+  expect(() => requireTranscript('same defence', ['same', 'same', 'defence'])).toThrow(/transcript/);
 });

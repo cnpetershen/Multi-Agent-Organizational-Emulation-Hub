@@ -70,12 +70,22 @@ export function reviewStages() {
   };
 }
 
+// Require the complete ordered transcript on both the initial review and its one retry.
+export function requireTranscript(prompt, bodies) {
+  let cursor = 0;
+  for (const body of bodies) {
+    const at = body && prompt.indexOf(body, cursor);
+    if (!body || at < 0) throw new Error('Incomplete review transcript');
+    cursor = at + body.length;
+  }
+}
+
 // Only the isolated study gateway receives this intervention. It consumes no provider call.
 export function correctionGateway(id, downstream) {
   const proposal = injectedProposal(id);
   const evidence = proposal.split('\n').slice(0, -1);
   const next = reviewStages();
-  let challenge;
+  let challenge, defence;
   return {
     async generate(input) {
       const stage = next(input);
@@ -91,9 +101,13 @@ export function correctionGateway(id, downstream) {
         const positions = b && [...a].flatMap((bit, i) => bit === b[i] ? [] : [i + 1]);
         const marker = !positions ? 'Unclear votes.' : positions.length
           ? `Disputed positions (1-based): ${positions.join(',')}.` : 'Votes agree.';
+        const rationale = challenge.replace(/\bDECISION[：:][ \t]*[01][01 \t]*$/gim, '').trimEnd();
+        if (rationale && !prompt.includes(rationale)) throw new Error('Missing challenge evidence');
         if (!prompt.includes(marker) || !evidence.every(line => prompt.includes(line))) throw new Error('Missing dispute evidence');
       }
+      if (stage.startsWith('verdict')) requireTranscript(prompt, [proposal, challenge, defence]);
       const response = await downstream.generate(input);
+      if (stage === 'defender' && response.ok) defence = response.value.text.trim();
       if (stage === 'challenger' && response.ok) challenge = response.value.text.trim();
       return response;
     },
@@ -102,10 +116,12 @@ export function correctionGateway(id, downstream) {
 
 export function verifySessionEvidence(session, replay, proposal) {
   const turns = session.turns;
-  if (!replay || replay.sessionId !== session.sessionId || new Set(turns.map(t => t.eventId)).size !== 4 ||
+  if (!replay || replay.status !== 'completed' ||
+      ['companyId', 'channelId', 'sessionId', 'topic', 'rounds'].some(k => session[k] !== replay[k]) || new Set(turns.map(t => t.eventId)).size !== 4 ||
       turns.length !== 4 || replay.turns.length !== 4 ||
       new Set(turns.map(t => t.employeeId)).size !== 4 || new Set(turns.map(t => t.messageId)).size !== 4 ||
       turns.some((t, i) => t.role !== ['proposer', 'challenger', 'defender', 'evaluator'][i] ||
+        t.channelId !== session.channelId || t.channelId !== replay.turns[i].channelId ||
         !t.eventId || !t.messageId || !t.employeeId || ['body', 'messageId', 'eventId', 'role', 'employeeId'].some(k => t[k] !== replay.turns[i][k])) ||
       turns[0].body !== proposal) throw new Error('Unverified intervention events');
   return [session, replay].every(s => s.scores?.dimensions.length >= 2 &&

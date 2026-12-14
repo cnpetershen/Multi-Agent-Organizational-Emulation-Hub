@@ -239,7 +239,14 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(calls.map(c => c.kind)).toEqual(['speech', 'speech', 'verdict']);
     expect(calls[0]!.prompt).not.toContain(injectedProposal(id).split('\n')[0]);
     expect(calls[1]!.prompt).toContain('Disputed positions');
+    expect(calls[1]!.prompt).toContain('scripted check');
     expect(calls[2]!.prompt).toContain(injectedProposal(id));
+    for (const turn of session.turns.slice(0, 3)) {
+      expect(calls[2]!.prompt).toContain(`[${turn.messageId}] ${turn.role} ${turn.name}: ${turn.body}`);
+    }
+    for (const change of [{ companyId: 'other' }, { channelId: 'other' }, { topic: 'other' }, { status: 'failed' }]) {
+      expect(() => assessSession(id, session, { ...replay, ...change })).toThrow(/events/);
+    }
     expect(assessSession(id, session, replay)).toMatchObject({ passed: true, reviewed: true, correctionRate: 1 });
     expect(assessSession(id, session, { ...replay, scores: null }).passed).toBe(false);
     expect(() => assessSession(id, session, { ...replay, turns: session.turns.slice(1) })).toThrow(/events/);
