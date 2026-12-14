@@ -1918,6 +1918,52 @@
       "last": "最近活动 t{sim}"
     }
   },
+  "sandboxReview": {
+    "panel": "独立质询与纠错",
+    "openWorkbench": "打开沙盘工作台",
+    "scopeNote": "以下会话来自沙盘独立运行时的事件日志，按「提案→独立质询→答辩→方案修正→最终裁决」展示；不混入公司主事件流。",
+    "loading": "正在读取独立复核会话…",
+    "loadFailed": "独立复核会话暂时不可用。",
+    "empty": "还没有独立复核会话。",
+    "emptyHint": "在沙盘工作台创建一个多角色对抗会话后，这里会显示其真实消息。",
+    "sessionCount": "{count} 场会话",
+    "sessionMeta": "{rounds} 轮 · {turns} 条消息",
+    "provenance": { "live": "真实模型", "mock": "确定性 Mock", "unknown": "来源未知" },
+    "status": { "running": "进行中", "completed": "已完成", "failed": "失败" },
+    "detail": {
+      "session": "会话",
+      "channel": "频道",
+      "started": "开始时间",
+      "roles": "参与角色",
+      "raw": "原始会话记录",
+      "noContent": "缺少原始消息。",
+      "role": { "proposer": "提案方", "challenger": "质询方", "defender": "答辩方", "evaluator": "评审" }
+    },
+    "stages": { "proposal": "提案", "challenge": "独立质询", "defence": "答辩", "correction": "方案修正", "verdict": "最终裁决" },
+    "stageNote": {
+      "proposal": "提案方的原始判断。",
+      "challenge": "独立质询只依据题面独立核算，不读取提案前文。",
+      "defence": "答辩方逐项重算并回应分歧。",
+      "correction": "仅按票面与消息引用标记修正来源，不自动判定真值。",
+      "verdict": "评审引用具体消息的评分。"
+    },
+    "ballot": {
+      "none": "未形成可比较票决",
+      "before": "提案票面",
+      "challenge": "质询票面",
+      "final": "最终票面",
+      "challenged": "独立质询提出的分歧位置",
+      "finalChanged": "最终表决相对提案的修正位置",
+      "challengeDriven": "其中：质询已提出",
+      "unprompted": "其中：未经质询提出",
+      "proposerSelf": "提案方后续自行修改（未经质询提出）",
+      "noProposerRevision": "没有后续提案发言",
+      "comparisonNote": "本视图只比较票面与消息引用；是否真的纠正了错误由独立评分或冻结真值决定。"
+    },
+    "replay": { "play": "回放", "pause": "暂停", "step": "单步", "reset": "显示全部", "progress": "{current} / {total}" },
+    "verdict": { "noScores": "没有可解析的评审评分。", "uncited": "未引用" },
+    "messages": { "all": "全部原始消息", "empty": "没有消息。" }
+  },
   "communications": {
     "channelOpened": "频道已开启",
     "channelMembers": "{count} 名频道成员",

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { readString, requestJson, type Row } from '../api';
 import { simulationCommand } from '../commands';
 import { AgentAvatar, PageIntro } from '../components';
+import { SandboxReviewPanel } from '../components/SandboxReviewPanel';
 import type { ConsoleControl } from '../control';
 import { useI18n, type MessageKey } from '../i18n';
 import {
@@ -245,6 +246,8 @@ export function TheaterPage({ control }: { control: ConsoleControl }) {
           </div>
         }
       />
+
+      <SandboxReviewPanel control={control} />
 
       <div className="theater-page">
         {/* The canvas family (Network, Assignment canvas, Theater) keeps its metrics on the dark

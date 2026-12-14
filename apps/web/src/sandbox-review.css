@@ -1,0 +1,375 @@
+.sandbox-review-panel .panel-head {
+  align-items: center;
+}
+
+.sandbox-review-panel .panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sandbox-review-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sandbox-review-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.sandbox-review-list {
+  display: grid;
+  gap: 6px;
+}
+
+.sandbox-review-session {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-subtle);
+  padding: 9px 10px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+}
+
+.sandbox-review-session:hover {
+  border-color: var(--border-strong);
+}
+
+.sandbox-review-session.active {
+  border-color: #2c8b5b;
+  box-shadow: inset 2px 0 0 #2c8b5b;
+  background: #eef7f1;
+}
+
+.sandbox-review-session b {
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sandbox-review-session-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.sandbox-review-session small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.sandbox-review-detail {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sandbox-review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sandbox-review-head h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.sandbox-review-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sandbox-review-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sandbox-review-toolbar button {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.sandbox-review-toolbar button:hover {
+  border-color: var(--border-strong);
+}
+
+.sandbox-review-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sandbox-review-meta code,
+.sandbox-stage code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px;
+  color: #5f6f7f;
+  background: #eef1f4;
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+.sandbox-error {
+  color: var(--red);
+}
+
+.sandbox-review-stages {
+  display: grid;
+  gap: 10px;
+}
+
+.sandbox-stage {
+  border: 1px solid var(--border);
+  border-left: 3px solid #9fb0c0;
+  border-radius: 7px;
+  background: var(--surface);
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.sandbox-stage-proposal { border-left-color: #4d7ea8; }
+.sandbox-stage-challenge { border-left-color: #b42318; }
+.sandbox-stage-defence { border-left-color: #a36b12; }
+.sandbox-stage-correction { border-left-color: #3b5ccc; }
+.sandbox-stage-verdict { border-left-color: #25855a; }
+
+.sandbox-stage-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sandbox-stage-index {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #edf1f4;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.sandbox-stage-head b {
+  font-size: 12.5px;
+}
+
+.sandbox-stage-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sandbox-stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sandbox-turn {
+  display: grid;
+  gap: 4px;
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+}
+
+.sandbox-turn-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sandbox-turn-head b {
+  color: var(--ink);
+  font-size: 11.5px;
+}
+
+.sandbox-turn-body {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12.5px/1.55 ui-monospace, Consolas, "Microsoft YaHei", monospace;
+  color: var(--ink-soft);
+  background: #f7f9fa;
+  border: 1px solid #eef1f3;
+  border-radius: 5px;
+  padding: 8px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.sandbox-ballots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sandbox-ballots span {
+  display: grid;
+  gap: 3px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.sandbox-ballots small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.sandbox-ballots code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+}
+
+.sandbox-diff {
+  margin: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.sandbox-diff > div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.sandbox-diff dt {
+  min-width: 190px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sandbox-diff dd {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.sandbox-note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.sandbox-scores {
+  display: grid;
+  gap: 5px;
+}
+
+.sandbox-score-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sandbox-score-head b {
+  font-size: 22px;
+  color: var(--green);
+}
+
+.sandbox-score-head span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sandbox-score-row {
+  display: grid;
+  grid-template-columns: 110px 34px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 11.5px;
+  border-top: 1px solid #eef1f3;
+  padding-top: 5px;
+}
+
+.sandbox-score-row code {
+  justify-self: end;
+}
+
+.sandbox-review-all {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.sandbox-review-all summary {
+  cursor: pointer;
+}
+
+.sandbox-review-all .sandbox-turn {
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .sandbox-review-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sandbox-review-list {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  .sandbox-diff > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sandbox-diff dt {
+    min-width: 0;
+  }
+
+  .sandbox-score-row {
+    grid-template-columns: 90px 30px minmax(0, 1fr);
+  }
+
+  .sandbox-score-row code {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .sandbox-ballots {
+    grid-template-columns: 1fr;
+  }
+}

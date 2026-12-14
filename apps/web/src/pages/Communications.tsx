@@ -1,6 +1,7 @@
 import { parseRows, readNumber, readString, type Row } from '../api';
 import type { ConsoleControl } from '../control';
 import { Empty, Panel, Table, eventDetail, payloadOf } from '../components';
+import { SandboxReviewPanel } from '../components/SandboxReviewPanel';
 import { collaborationRequest, employeeLabel } from '../derive';
 import { useJson } from '../hooks';
 import { useI18n, type I18n } from '../i18n';
@@ -62,6 +63,7 @@ export function CommunicationsPage({ control }: { control: ConsoleControl }) {
 
   return (
     <div className="stack">
+      <SandboxReviewPanel control={control} />
       <Panel
         title={t('communications.messages.panel')}
         actions={<span className="muted">{t('communications.messages.count', { count: messages.length })}</span>}

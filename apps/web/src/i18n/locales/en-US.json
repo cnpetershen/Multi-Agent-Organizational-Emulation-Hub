@@ -1918,6 +1918,52 @@
       "last": "last activity t{sim}"
     }
   },
+  "sandboxReview": {
+    "panel": "Independent challenge and correction",
+    "openWorkbench": "Open sandbox workbench",
+    "scopeNote": "Sessions below come from the sandbox runtime's own event log and follow proposal → independent challenge → defence → correction → final verdict. They are not mixed into the company's main event stream.",
+    "loading": "Loading independent review sessions…",
+    "loadFailed": "Independent review sessions are unavailable.",
+    "empty": "No independent review sessions yet.",
+    "emptyHint": "Create a multi-role adversarial session in the sandbox workbench and its real messages will appear here.",
+    "sessionCount": "{count} sessions",
+    "sessionMeta": "{rounds} rounds · {turns} messages",
+    "provenance": { "live": "live model", "mock": "deterministic mock", "unknown": "unknown provenance" },
+    "status": { "running": "running", "completed": "completed", "failed": "failed" },
+    "detail": {
+      "session": "session",
+      "channel": "channel",
+      "started": "started",
+      "roles": "roles",
+      "raw": "raw session record",
+      "noContent": "The original message is missing.",
+      "role": { "proposer": "proposer", "challenger": "challenger", "defender": "defender", "evaluator": "evaluator" }
+    },
+    "stages": { "proposal": "Proposal", "challenge": "Independent challenge", "defence": "Defence", "correction": "Correction", "verdict": "Final verdict" },
+    "stageNote": {
+      "proposal": "The proposer's original judgement.",
+      "challenge": "The independent challenge recalculates from the topic only and does not read the proposer's preceding vote.",
+      "defence": "The defender recalculates and responds to each disputed position.",
+      "correction": "Compares vote strings and message references; it does not decide truth.",
+      "verdict": "The evaluator's score with the messages it cites."
+    },
+    "ballot": {
+      "none": "no comparable ballot",
+      "before": "proposal ballot",
+      "challenge": "challenge ballot",
+      "final": "final ballot",
+      "challenged": "positions raised by the independent challenge",
+      "finalChanged": "positions changed in the final vote",
+      "challengeDriven": "of which raised by the challenge",
+      "unprompted": "of which not raised by the challenge",
+      "proposerSelf": "later proposer self-change (not raised by challenge)",
+      "noProposerRevision": "no later proposer message",
+      "comparisonNote": "This view compares ballots and message references only. Whether a change fixes a real error is decided by the independent scorer or frozen truth, not here."
+    },
+    "replay": { "play": "Replay", "pause": "Pause", "step": "Step", "reset": "Show all", "progress": "{current} / {total}" },
+    "verdict": { "noScores": "No evaluator score was parsed.", "uncited": "uncited" },
+    "messages": { "all": "All original messages", "empty": "No messages." }
+  },
   "communications": {
     "channelOpened": "channel opened",
     "channelMembers": "{count} channel members",
