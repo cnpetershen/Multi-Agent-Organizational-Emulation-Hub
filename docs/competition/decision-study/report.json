@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "note": "Self-reported records; evidence and scoring must be independently reviewed. No code was executed by this report.",
+  "inputRuns": 9,
+  "cohorts": [
+    {
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "matchedTrials": 3,
+      "arms": {
+        "single": {
+          "runs": 3,
+          "completed": 3,
+          "failed": 0,
+          "timedOut": 0,
+          "criteria": {
+            "assessedRuns": 3,
+            "passed": 9,
+            "total": 9,
+            "recordedRuns": 3
+          },
+          "durationMs": {
+            "mean": 2027,
+            "reportedRuns": 3
+          },
+          "inputTokens": {
+            "total": 2004,
+            "reportedRuns": 3
+          },
+          "outputTokens": {
+            "total": 762,
+            "reportedRuns": 3
+          }
+        },
+        "multi": {
+          "runs": 3,
+          "completed": 3,
+          "failed": 0,
+          "timedOut": 0,
+          "criteria": {
+            "assessedRuns": 3,
+            "passed": 9,
+            "total": 9,
+            "recordedRuns": 3
+          },
+          "durationMs": {
+            "mean": 2327.67,
+            "reportedRuns": 3
+          },
+          "inputTokens": {
+            "total": 1998,
+            "reportedRuns": 3
+          },
+          "outputTokens": {
+            "total": 764,
+            "reportedRuns": 3
+          }
+        },
+        "maoeh": {
+          "runs": 3,
+          "completed": 3,
+          "failed": 0,
+          "timedOut": 0,
+          "criteria": {
+            "assessedRuns": 3,
+            "passed": 7,
+            "total": 9,
+            "recordedRuns": 3
+          },
+          "durationMs": {
+            "mean": 8040,
+            "reportedRuns": 3
+          },
+          "inputTokens": {
+            "total": 8194,
+            "reportedRuns": 3
+          },
+          "outputTokens": {
+            "total": 3999,
+            "reportedRuns": 3
+          }
+        }
+      }
+    }
+  ],
+  "excludedTrials": []
+}
