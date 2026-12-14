@@ -17,10 +17,10 @@ describe('planner and kernel action contract', () => {
     expect(advertised).not.toContain('Speak');
   });
 
-  it('explains that a bound action may require authorization and Reflect is a no-op', () => {
+  it('explains the authorization boundary for Reflect', () => {
     const prompt = buildCognitionPrompt(testContext());
     expect(prompt).toContain('subject to permission and runtime availability');
-    expect(PLAN_ACTION_BINDINGS['Reflect']).toBe('noop');
-    expect(prompt).toContain('`Reflect` is currently a no-op; it does not write memory');
+    expect(PLAN_ACTION_BINDINGS['Reflect']).toBe('memory.record');
+    expect(prompt).toContain('`Reflect` with only `taskId` records your own completed task');
   });
 });

@@ -24,6 +24,7 @@ import { isExecutableEmployment, type Organization } from '@maoeh/organization-m
 import type { TaskService } from '@maoeh/task-system';
 import { HIRING_WORKFLOW_ID } from '@maoeh/workflow-engine';
 import type { WorkflowEngine, WorkflowInstanceStore } from '@maoeh/workflow-engine';
+import { isOwnedCompletion, MEMORY_RECORDED, memoryRecordedSchema, TASK_MEMORY_RESOURCE } from './task-memory.js';
 
 export const PLAN_ACTION_BINDINGS: Readonly<Record<string, string>> = Object.freeze({
   CreateProposal: 'workflow.start',
@@ -46,7 +47,7 @@ export const PLAN_ACTION_BINDINGS: Readonly<Record<string, string>> = Object.fre
   DeclineHandoff: 'tasks.handoffDecline',
   UpdatePresence: 'runtime.presenceChanged',
   RecommendHire: 'agents.create',
-  Reflect: 'noop',
+  Reflect: 'memory.record',
 } satisfies Record<PlanSupportedAction, string>);
 
 export interface KernelPlanExecutorDeps {
@@ -70,6 +71,7 @@ export interface KernelPlanExecutorDeps {
   readonly authz: AuthzService;
   readonly organization: Organization;
   readonly instances: WorkflowInstanceStore;
+  readonly hasTaskMemory?: (employeeId: EmployeeId, taskId: string) => boolean;
 }
 
 interface OperationError {
@@ -196,6 +198,7 @@ function isFailure(
 export function createKernelPlanExecutor(
   deps: KernelPlanExecutorDeps,
 ): PlanExecutor {
+  const pendingMemories = new Set<string>();
   const execute = async (
     step: Step,
     context: PlanExecutionContext,
@@ -252,8 +255,38 @@ export function createKernelPlanExecutor(
     };
 
     switch (binding) {
-      case 'noop':
-        return { ok: true, value: Object.freeze([]) as readonly OrgEvent[] };
+      case 'memory.record': {
+        if (Object.keys(args).length === 0) return { ok: true, value: [] };
+        const payload = memoryRecordedSchema.safeParse(args);
+        const employeeId = context.actorContext.employeeId;
+        if (!payload.success) {
+          return { ok: false, error: planFailure('invalid_args', 'args.taskId', 'Reflect accepts only a taskId') };
+        }
+        const { taskId } = payload.data;
+        if (deps.hasTaskMemory === undefined || context.companyId !== deps.organization.company.id ||
+            !deps.authz.can(context.actorContext, 'Reflect', resourceRef(TASK_MEMORY_RESOURCE)).allow ||
+            !isOwnedCompletion(deps.tasks.get(taskId), context.companyId, employeeId)) {
+          return { ok: false, error: planFailure('permission_denied', 'args.taskId', 'Reflect requires your own completed task') };
+        }
+        const key = `${employeeId}:${taskId}`;
+        if (deps.hasTaskMemory(employeeId, taskId) || pendingMemories.has(key)) return { ok: true, value: [] };
+        const created = createOrgEvent(context.registry, {
+          companyId: context.companyId,
+          type: MEMORY_RECORDED,
+          occurredAtSim: simTime,
+          actorKind: 'employee',
+          actorId: employeeId,
+          subjectType: 'employee',
+          subjectId: employeeId,
+          correlationId: context.correlationId,
+          causationId: context.causationId,
+          ...(context.traceId === null ? {} : { traceId: context.traceId }),
+          payload: payload.data,
+        }, { eventIdGenerator: () => context.nextEventId() });
+        if (!created.ok) return { ok: false, error: toPlanFailure({ code: 'event_contract_violation', issues: created.error.issues }) };
+        pendingMemories.add(key);
+        return { ok: true, value: [created.value] };
+      }
 
       case 'runtime.presenceChanged': {
         const presence = readString(args, 'presence');

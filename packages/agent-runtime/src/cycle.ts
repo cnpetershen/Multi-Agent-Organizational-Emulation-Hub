@@ -138,6 +138,7 @@ export interface RunAgentCycleInput {
   readonly communication?: CommunicationView;
   /** When set, the agent sees its own open tasks in the cognition prompt. */
   readonly assignedTasks?: readonly AssignedTaskView[];
+  readonly memoryContext?: Readonly<Record<string, unknown>>;
   readonly planExecutor: PlanExecutor;
   readonly maxLlmCalls: number;
   readonly maxEmittedEvents?: number;
@@ -254,6 +255,7 @@ export async function runAgentCycle(
     ...(input.workCatalog === undefined ? {} : { workCatalog: input.workCatalog }),
     ...(input.communication === undefined ? {} : { communication: input.communication }),
     ...(input.assignedTasks === undefined ? {} : { assignedTasks: input.assignedTasks }),
+    ...(input.memoryContext === undefined ? {} : { memoryContext: input.memoryContext }),
     inputEvent: event,
     simTime,
     maxLlmCalls: input.maxLlmCalls,

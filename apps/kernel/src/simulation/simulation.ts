@@ -71,6 +71,7 @@ import {
 import type { EligibilityDeps } from './eligibility.js';
 import { registerSystemEvents, SYSTEM_SIM_CLOCK_TICKED } from './events.js';
 import { createKernelPlanExecutor } from './plan-executor.js';
+import { createTaskMemory, MEMORY_RECORDED, memoryRecordedSchema, TASK_MEMORY_RESOURCE } from './task-memory.js';
 import type { AgentBundle, SimulationCore } from './run-tick.js';
 import { runSimulationTick } from './run-tick.js';
 import type {
@@ -111,6 +112,7 @@ export const DEFAULT_AGENT_POLICY: PermissionPolicy = {
     // this grant is only the right to use the primitive at all, like every other task action.
     { subject: { kind: 'any' }, action: 'HandoffTask', resource: 'task:*' },
     { subject: { kind: 'any' }, action: 'UpdatePresence', resource: 'runtime:*' },
+    { subject: { kind: 'any' }, action: 'Reflect', resource: TASK_MEMORY_RESOURCE },
   ],
   denies: [],
 };
@@ -246,6 +248,7 @@ export async function createSimulation(
     registerRuntimeEvents(registry),
     registerSystemEvents(registry),
     registerControlEvents(registry),
+    registry.register(MEMORY_RECORDED, memoryRecordedSchema),
   ]) {
     if (!outcome.ok) {
       throw new Error(
@@ -816,6 +819,7 @@ export async function createSimulation(
     }
   };
 
+  const taskMemory = createTaskMemory(config.companyId, tasks);
   const core: SimulationCore = {
     config,
     scheduler,
@@ -832,6 +836,7 @@ export async function createSimulation(
     communication,
     collaboration,
     cognition: options.cognition,
+    taskMemory,
     planExecutorFactory: (budget: BudgetTracker): PlanExecutor =>
       createKernelPlanExecutor({
         tasks,
@@ -842,6 +847,7 @@ export async function createSimulation(
         authz,
         organization,
         instances: instanceStore,
+        hasTaskMemory: taskMemory.has,
         ...(options.requirePlanConfirmation === undefined
           ? {}
           : { requirePlanConfirmation: options.requirePlanConfirmation }),
@@ -1026,6 +1032,7 @@ export async function createSimulation(
   const recover = async (): Promise<RecoveryReport> => {
     const events = await allStoredEvents();
     seedCounters(events);
+    taskMemory.project(events);
 
     const taskGroups = new Map<string, readonly OrgEvent[]>();
     const instanceGroups = new Map<string, readonly OrgEvent[]>();

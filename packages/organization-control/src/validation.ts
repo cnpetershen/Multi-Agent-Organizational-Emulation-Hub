@@ -291,6 +291,9 @@ export function validateCommand(command: ControlCommand): ControlFailure | null 
     if (!isNonEmptyString(command.eventType)) {
       return controlFailure('INVALID_COMMAND', 'eventType', 'eventType must be non-empty');
     }
+    if (command.eventType === 'Runtime.MemoryRecorded') {
+      return controlFailure('INVALID_COMMAND', 'eventType', 'memory events must come from the runtime');
+    }
     if (!isNonEmptyString(command.subjectId)) {
       return controlFailure('INVALID_COMMAND', 'subjectId', 'subjectId must be non-empty');
     }

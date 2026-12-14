@@ -32,6 +32,7 @@ const RESOURCE_FOR_BINDING: Readonly<Record<string, string>> = Object.freeze({
   'communication.sendMessage': 'channel:chan-1',
   'collaboration.request': 'channel:collaboration',
   'runtime.presenceChanged': 'runtime:runtime',
+  'memory.record': 'runtime:task-memory',
   'agents.create': 'position:engineer',
 });
 
@@ -86,6 +87,6 @@ const ACTION_FOR_BINDING: Readonly<Record<string, string>> = Object.freeze({
   SendMessage: 'SendMessage',
   RequestCollaboration: 'SendMessage',
   UpdatePresence: 'UpdatePresence',
-  Reflect: 'UpdatePresence',
+  Reflect: 'Reflect',
   RecommendHire: 'ControlAgent',
 });

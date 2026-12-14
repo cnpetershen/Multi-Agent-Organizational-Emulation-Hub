@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import type { CorrelationId, OrgEvent } from '@maoeh/shared-types';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createFileEventStore } from '@maoeh/event-store';
+import type { CorrelationId, EmployeeId, OrgEvent } from '@maoeh/shared-types';
 import type { LlmRequest } from '@maoeh/llm-gateway';
 import type { ControlHarness } from '../helpers/control-fixtures';
 import { collectEvents, createControlHarness } from '../helpers/control-fixtures';
 import { validOutput } from '../helpers/cognition-fixtures';
+import { createTaskMemory } from '../../apps/kernel/src/simulation/task-memory';
 
 /**
  * M3.1 · one real collaboration chain, end to end, on the real kernel.
@@ -202,6 +207,77 @@ function eventOfType(events: readonly OrgEvent[], type: string): OrgEvent | unde
 }
 
 describe('M3.1 collaboration chain · message + task handoff + result', () => {
+  it('records a completed delivery through Reflect and reads it only for its author after restart', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'maoeh-task-memory-'));
+    try {
+      const path = join(dir, 'events.jsonl');
+      let taskId: string | null = null;
+      let reflect = false;
+      let observations: string[] = [];
+      const plan = (request: LlmRequest): string => {
+        const prompt = request.prompt;
+        if (!reflect || inputEventOf(prompt)['type'] !== 'Control.AgentInstructed') return collaborationScript(request);
+        observations.push(prompt);
+        const step = { action: 'Reflect', args: { taskId }, reasonRef: 0 } as const;
+        return validOutput({ steps: [step, step] });
+      };
+      const h = await createControlHarness({ eventStore: createFileEventStore({ path }), llmText: plan });
+      taskId = await injectEngineerTask(h);
+      const instruct = async (harness: ControlHarness, employeeId: string) => {
+        const result = await harness.plane.control.execute(harness.command('Agent.Instruct', {
+          targetType: 'agent',
+          targetId: employeeId,
+          extra: { instruction: 'Review completed work' },
+        }));
+        expect(result.status).toBe('accepted');
+      };
+
+      await h.harness.run(1);
+      await instruct(h, 'engineer-mike');
+      await h.harness.run(8);
+      expect(h.simulation.tasks.get(taskId)).toMatchObject({ status: 'completed', result: { producedBy: 'qa-peter' } });
+      reflect = true;
+      await instruct(h, 'engineer-mike');
+      await h.harness.run(2);
+      expect((await collectEvents(h.simulation.eventStore)).filter((event) => event.type === 'Runtime.MemoryRecorded')).toEqual([]);
+
+      await instruct(h, 'qa-peter');
+      await h.harness.run(2);
+      const records = (await collectEvents(h.simulation.eventStore)).filter((event) => event.type === 'Runtime.MemoryRecorded');
+      expect(records).toHaveLength(1);
+      expect(records[0]).toMatchObject({
+        actorId: 'qa-peter', subjectId: 'qa-peter', companyId: 'future-ai-lab', payload: { taskId },
+      });
+      expect(records[0]?.causationId).toBeTruthy();
+      expect(observations.at(-1)).toContain(`Your completed tasks eligible for Reflect: ${taskId}`);
+      const injected = await h.plane.control.execute(h.command('Organization.InjectEvent', {
+        targetType: 'organization',
+        targetId: 'future-ai-lab',
+        extra: { eventType: 'Runtime.MemoryRecorded', subjectType: 'employee', subjectId: 'qa-peter', payload: { taskId } },
+      }));
+      expect(injected).toMatchObject({ status: 'rejected', failure: { code: 'INVALID_COMMAND' } });
+
+      const record = records[0]!;
+      const projection = createTaskMemory(record.companyId, h.simulation.tasks);
+      projection.project([{ ...record, companyId: 'other-company' as OrgEvent['companyId'] }]);
+      expect(projection.context('qa-peter' as EmployeeId, taskId))
+        .toEqual({ completedTaskMemory: [], reflectionCandidates: [taskId] });
+
+      observations = [];
+      const restarted = await createControlHarness({ eventStore: createFileEventStore({ path }), llmText: plan });
+      await instruct(restarted, 'qa-peter');
+      await restarted.harness.run(2);
+      expect(observations.at(-1)).toContain(`## Your remembered completions\n- ${taskId}: completed`);
+      expect(observations.at(-1)).not.toContain('Release checklist delivered by QA');
+      await instruct(restarted, 'engineer-mike');
+      await restarted.harness.run(2);
+      expect(observations.at(-1)).not.toContain('## Your remembered completions');
+      expect((await collectEvents(restarted.simulation.eventStore)).filter((event) => event.type === 'Runtime.MemoryRecorded')).toHaveLength(1);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
   it('[intent:trace] runs a task handoff and traces the chain through completion', async () => {
     const h = await createControlHarness({ llmText: collaborationScript });
     const taskId = await injectEngineerTask(h);

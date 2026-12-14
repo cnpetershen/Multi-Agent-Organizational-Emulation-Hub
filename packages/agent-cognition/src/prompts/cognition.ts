@@ -179,6 +179,11 @@ export function buildCognitionPrompt(context: CognitionContext): string {
   const workCatalog = renderWorkCatalog(context);
   const communication = renderCommunication(context);
   const openTasks = state.assignedTasks ?? [];
+  const taskIds = (value: unknown): string[] => Array.isArray(value)
+    ? value.filter((id): id is string => typeof id === 'string' && /^task-[1-9][0-9]*$/.test(id)).slice(0, 3)
+    : [];
+  const memories = taskIds(context.memoryContext?.['completedTaskMemory']);
+  const candidates = taskIds(context.memoryContext?.['reflectionCandidates']);
   const openTaskLines =
     openTasks.length === 0
       ? []
@@ -207,6 +212,8 @@ export function buildCognitionPrompt(context: CognitionContext): string {
     `Current cycle: ${state.currentCycleId ?? '(none)'}`,
     `State version: ${state.version}`,
     ...openTaskLines,
+    ...(memories.length === 0 ? [] : ['## Your remembered completions', ...memories.map((id) => `- ${id}: completed`)]),
+    ...(candidates.length === 0 ? [] : [`Your completed tasks eligible for Reflect: ${candidates.join(', ')}`]),
     '## Task execution protocol (tasks are a state machine)',
     '- A task you own moves: `assigned` → `AcceptTask` → `accepted` → `StartTask` → `started` → `SubmitReport` or `ProduceArtifact`.',
     '- Every open task below carries `next=<ACTION>` — that is the move your plan should emit unless the situation clearly requires otherwise.',
@@ -268,7 +275,7 @@ export function buildCognitionPrompt(context: CognitionContext): string {
     '- `reasonRef` is an integer index into `considerations` (0-based) and is MANDATORY for every step.',
     '- `steps[].action` must be one of these executor-bound action codes (subject to permission and runtime availability):',
     `[${ACTION_SPACE}]`,
-    '- `Reflect` is currently a no-op; it does not write memory or perform reflection.',
+    '- `Reflect` with only `taskId` records your own completed task as private memory. Choose from the listed candidates. Empty args acknowledge the event without recording memory.',
     '- `confidence` is a number between 0 and 1 (e.g. 0.72), not a string, not a percentage.',
     '- `steps[].args` must be an object matching the action you picked.',
     JSON.stringify(

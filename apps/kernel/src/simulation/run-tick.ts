@@ -18,7 +18,7 @@ import type { Organization } from '@maoeh/organization-model';
 import type { AgentLifecycleResult, CreateAgentRequest } from '@maoeh/organization-control';
 import { CONTROL_AGENT_CREATED } from '@maoeh/organization-control';
 import type { AuthzService, CommandActor } from '@maoeh/permission-system';
-import { employeeActor, systemActor } from '@maoeh/permission-system';
+import { employeeActor, resourceRef, systemActor } from '@maoeh/permission-system';
 import type {
   AgentWakeup,
   BudgetTracker,
@@ -51,6 +51,8 @@ import type { EligibilityDeps } from './eligibility.js';
 import { eligibleAgentsFor, refersToDeletedWork } from './eligibility.js';
 import { organizationSnapshotView } from './snapshot.js';
 import { workCatalogView } from './work-catalog.js';
+import type { createTaskMemory } from './task-memory.js';
+import { TASK_MEMORY_RESOURCE } from './task-memory.js';
 import type {
   AgentTurnRecord,
   SimulationConfig,
@@ -80,6 +82,7 @@ export interface SimulationCore {
   readonly communication: CommunicationService;
   readonly collaboration: CollaborationService;
   readonly cognition: CognitionExecutor;
+  readonly taskMemory: ReturnType<typeof createTaskMemory>;
   readonly planExecutorFactory: (budget: BudgetTracker) => PlanExecutor;
   /**
    * A4 (`role-agents-cannot-complete-tasks.md` §9): the Runtime's own roster operation, used by
@@ -834,9 +837,11 @@ export async function runSimulationTick(
   }
 
   const inputEvents = await readEventsAfter(core.eventStore, cursorBefore);
+  core.taskMemory.project(inputEvents);
   const inputById = new Map<string, OrgEvent>(inputEvents.map((event) => [event.eventId, event]));
 
   const budget = createBudgetTracker(config.budget);
+  const basePlanExecutor = core.planExecutorFactory(budget);
 
   const scheduledWakeups = scheduler.resolveDueScheduled(windowStart);
 
@@ -1023,7 +1028,6 @@ export async function runSimulationTick(
       // Explicit heartbeat: a live model can spend a long turn reasoning before it emits its
       // first Task.* event. That turn is real work, not a stall.
       noteTaskHeartbeat(core.stallHeartbeats, openTaskIds, simTime, 'inference');
-      const basePlanExecutor = core.planExecutorFactory(budget);
       const planExecutor: PlanExecutor = {
         async execute(step, context) {
           noteTaskHeartbeat(core.stallHeartbeats, openTaskIds, simTime, 'tool');
@@ -1035,6 +1039,9 @@ export async function runSimulationTick(
       // Read once per cycle: the prompt must describe the conversation the agent can act on, and
       // an agent in no channel gets no `communication` at all (the prompt then renders nothing).
       const communicationView = communicationViewOf(core.communication, employeeId);
+      const memoryContext = core.authz.can(actorContext, 'Reflect', resourceRef(TASK_MEMORY_RESOURCE)).allow
+        ? core.taskMemory.context(employeeId, readString(payloadOf(sourceEvent), 'taskId'))
+        : undefined;
       const outcome = await runAgentCycle({
         agent: { ...bundle.instance, state: stateBefore },
         state: stateBefore,
@@ -1051,6 +1058,7 @@ export async function runSimulationTick(
         profile: bundle.profile,
         organization: organizationSnapshotView(core.organization, employeeId),
         assignedTasks,
+        ...(memoryContext === undefined ? {} : { memoryContext }),
         ...(communicationView === undefined ? {} : { communication: communicationView }),
         workCatalog: workCatalogView(
           {
