@@ -7,12 +7,14 @@ import { castSession, createSandboxService } from '../apps/api/dist/sandbox-sess
 import { createCallBudget, createLlmGatewayFromConfig, loadLlmGatewayConfig } from '../packages/llm-gateway/dist/index.js';
 
 import { topics, repetitions } from './generalization-cases.mjs';
+import { studyBudget } from './study-budget.mjs';
 import { privateStudy } from './private-study.mjs';
 
-const candidate = process.argv[4] === '--study-ballot';
+const probe = process.argv[3] === '--blind-probe';
+const candidate = probe || process.argv[4] === '--study-ballot';
 const transfer = process.argv[3] === '--transfer';
 const reviewCost = process.argv[3] === '--review-cost';
-const boundary = process.argv[3] === '--boundary';
+const boundary = probe || process.argv[3] === '--boundary';
 const generalize = boundary || reviewCost || transfer || process.argv[3] === '--generalize';
 const activeTopics = boundary ? (await import('./boundary-cases.mjs')).topics
   : reviewCost ? (await import('./review-cost-cases.mjs')).topics
@@ -39,6 +41,7 @@ const dir = archive?.dir ?? mkdtempSync(join(tmpdir(), 'maoeh-study-'));
 const study = { schemaVersion: 1, runs: [] };
 const output = join(dir, 'runs.json');
 console.log(output);
+const ledger = studyBudget(snapshot => writeFileSync(join(dir, 'budget.json'), JSON.stringify(snapshot, null, 2), { mode: 0o600 }));
 async function run(caseId, arm, repeat) {
   const runtime = await createComposedRuntime({ eventLogPath: null, requirePlanConfirmation: false });
   const sim = runtime.simulation;
@@ -53,20 +56,23 @@ async function run(caseId, arm, repeat) {
     passedCriteria: null, totalCriteria: null, messageIds: [], interventions: 0 };
   const gateway = { async generate(input) {
     if (calls.length >= 5 || Date.now() - start > budgetMs - 20000) throw new Error('budget');
-    const response = await client.value.generate({ ...input, request: { ...input.request, maxTokens: perCall } });
-    if (!response.ok) {
-      calls.push({ error: response.error.code });
-      throw new Error('provider');
-    }
-    const { text, inputTokens, outputTokens, model: reportedModel } = response.value;
-    calls.push({ inputTokens: inputTokens ?? null, outputTokens: outputTokens ?? null, reportedModel,
-      sha256: createHash('sha256').update(text).digest('hex') });
-    texts.push(text);
+    const request = { ...input.request, maxTokens: perCall };
+    const response = await ledger.generate(request, async () => {
+      const result = await client.value.generate({ ...input, request });
+      if (!result.ok) calls.push({ error: result.error.code });
+      else {
+        const { text, inputTokens, outputTokens, model: reportedModel } = result.value;
+        calls.push({ inputTokens: inputTokens ?? null, outputTokens: outputTokens ?? null, reportedModel,
+          sha256: createHash('sha256').update(text).digest('hex') });
+        texts.push(text);
+      }
+      return result;
+    });
     return response;
   } };
   try {
     if (arm === 'maoeh') {
-      const service = createSandboxService({ studyBallot: candidate, runtime: async () => runtime, gateway: () => gateway,
+      const service = createSandboxService({ studyBallot: candidate, blindChallenge: probe, runtime: async () => runtime, gateway: () => gateway,
         companyId: () => String(sim.organization.company.id), provenance: () => 'live',
         provider: () => run.provider, model: () => model, sessionsDir: join(dir, generalize ? evidenceRef : caseId) });
       const session = await service.start({ topic, rounds: 1 });
@@ -88,7 +94,7 @@ async function run(caseId, arm, repeat) {
     run.bits = matches.length === 1 && texts[2].trimEnd().endsWith(matches[0][1]) ? matches[0][1] : null;
     run.status = 'completed';
   } catch (err) {
-    run.failure = ['budget', 'events', 'provider'].includes(err.message) ? err.message : 'runtime';
+    run.failure = ledger.stopped ? 'budget' : ['budget', 'events', 'provider'].includes(err.message) ? err.message : 'runtime';
     if (run.failure === 'budget' || calls.some(c => c.error?.includes('timeout'))) run.status = 'timeout';
   }
   run.durationMs = Date.now() - start;
@@ -101,8 +107,16 @@ async function run(caseId, arm, repeat) {
   writeFileSync(output, JSON.stringify(study, null, 2), { mode: 0o600 });
   console.log(caseId, arm, run.status, calls.length, run.failure ?? '', calls.at(-1)?.error ?? '');
 }
-for (let repeat = 1; repeat <= (generalize ? repetitions : 1); repeat++) {
+if (probe) {
+  for (const id of ['attendance', 'charter']) {
+    await run(id, 'maoeh', 1);
+    if (ledger.stopped || study.runs.at(-1).status !== 'completed') { process.exitCode = 1; break; }
+  }
+} else for (let repeat = 1; repeat <= (generalize ? repetitions : 1); repeat++) {
   for (const [index, caseId] of Object.keys(cases).entries()) {
-    for (let i = 0; i < arms.length; i++) await run(caseId, arms[(index + repeat - 1 + i) % arms.length], repeat);
+    for (let i = 0; i < arms.length; i++) {
+      await run(caseId, arms[(index + repeat - 1 + i) % arms.length], repeat);
+      if (ledger.stopped) throw new Error('Study budget stopped; partial evidence retained');
+    }
   }
 }
