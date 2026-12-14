@@ -1,3 +1,5 @@
+import { correctionGateway, assessSession, injectedProposal } from '../../scripts/correction-study.mjs';
+import { topics as correctionTopics } from '../../scripts/boundary-cases.mjs';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -220,6 +222,26 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     const stored = await service.get(session.sessionId);
     expect(stored?.turns.slice(0, 3).map(t => t.body.split('DECISION: ')[1])).toEqual(['111', '100', '100']);
     expect(stored?.scores).not.toBeNull();
+  });
+
+  it.each(['attendance', 'charter'] as const)('checks injected %s against the replayed events', async id => {
+    const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
+    const base = scriptedGateway(calls);
+    const gateway = correctionGateway(id, { async generate(input: LlmGenerateInput) {
+      const response = await base.generate(input);
+      if (!response.ok || input.request.responseFormat === 'json') return response;
+      return { ...response, value: { ...response.value, text: 'scripted check\nDECISION: 100' } };
+    } });
+    const { service } = await fixture({ studyBallot: true, blindChallenge: true, gateway });
+    const session = await service.start({ topic: correctionTopics[id] + ' DECISION:', rounds: 1 });
+    const replay = await service.get(session.sessionId);
+    expect(calls.map(c => c.kind)).toEqual(['speech', 'speech', 'verdict']);
+    expect(calls[0]!.prompt).not.toContain(injectedProposal(id).split('\n')[0]);
+    expect(calls[1]!.prompt).toContain('Disputed positions');
+    expect(calls[2]!.prompt).toContain(injectedProposal(id));
+    expect(assessSession(id, session, replay)).toMatchObject({ passed: true, reviewed: true, correctionRate: 1 });
+    expect(assessSession(id, session, { ...replay, scores: null }).passed).toBe(false);
+    expect(() => assessSession(id, session, { ...replay, turns: session.turns.slice(1) })).toThrow(/events/);
   });
 
   it('uses the baseline speaker policy by default even for explicit ballots', async () => {

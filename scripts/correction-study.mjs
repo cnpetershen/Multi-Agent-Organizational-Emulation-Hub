@@ -49,3 +49,49 @@ export function scoreCorrection(id, proposal, challenge, defence) {
     correctionRate: errors ? confirmed / errors : null,
     chainPassed: errors > 0 && confirmed === errors && !count('falseChallenge') && !count('regressed') };
 }
+
+// Only the isolated study gateway receives this intervention. It consumes no provider call.
+export function correctionGateway(id, downstream) {
+  const proposal = injectedProposal(id);
+  const evidence = proposal.split('\n').slice(0, -1);
+  const stages = ['proposer', 'challenger', 'defender', 'verdict', 'verdict-retry'];
+  let step = 0;
+  let challenge;
+  return {
+    async generate(input) {
+      const stage = stages[step++];
+      const { requestId, prompt, system } = input.request;
+      if (!stage || !requestId.endsWith(`-${stage}`)) throw new Error('Unexpected correction stage');
+      if (stage === 'proposer') {
+        return { ok: true, value: { text: proposal, provider: 'fixture', model: 'injected-rule', latencyMs: 0 } };
+      }
+      if (stage === 'challenger' && (evidence.some(line => prompt.includes(line) || system.includes(line)) ||
+          !prompt.includes('Solve independently from source facts.'))) throw new Error('Blind input failed');
+      if (stage === 'defender') {
+        const a = ballot(proposal);
+        const b = ballot(challenge);
+        const positions = b && [...a].flatMap((bit, i) => bit === b[i] ? [] : [i + 1]);
+        const marker = !positions ? 'Unclear votes.' : positions.length
+          ? `Disputed positions (1-based): ${positions.join(',')}.` : 'Votes agree.';
+        if (!prompt.includes(marker) || !evidence.every(line => prompt.includes(line))) throw new Error('Missing dispute evidence');
+      }
+      const response = await downstream.generate(input);
+      if (stage === 'challenger' && response.ok) challenge = response.value.text.trim();
+      return response;
+    },
+  };
+}
+
+export function assessSession(id, session, replay) {
+  const turns = session.turns;
+  if (!replay || replay.sessionId !== session.sessionId || new Set(turns.map(t => t.eventId)).size !== 4 ||
+      turns.length !== 4 || replay.turns.length !== 4 ||
+      new Set(turns.map(t => t.employeeId)).size !== 4 || new Set(turns.map(t => t.messageId)).size !== 4 ||
+      turns.some((t, i) => t.role !== ['proposer', 'challenger', 'defender', 'evaluator'][i] ||
+        !t.eventId || !t.messageId || ['body', 'messageId', 'eventId', 'role', 'employeeId'].some(k => t[k] !== replay.turns[i][k])) ||
+      turns[0].body !== injectedProposal(id)) throw new Error('Unverified intervention events');
+  const score = scoreCorrection(id, ...turns.slice(0, 3).map(t => t.body));
+  const reviewed = [session, replay].every(s => s.scores?.dimensions.length >= 2 &&
+    s.scores.dimensions.every(d => turns.slice(0, 3).some(t => t.messageId === d.citedMessageId)));
+  return { ...score, reviewed, passed: reviewed && score.chainPassed, eventIds: turns.map(t => t.eventId) };
+}
