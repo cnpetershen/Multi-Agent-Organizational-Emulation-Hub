@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "experiment": "controlled-correction",
+  "runs": [
+    {
+      "caseId": "attendance",
+      "arm": "maoeh",
+      "repeat": 1,
+      "mode": "controlled",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "attendance-maoeh-1",
+      "calls": [
+        {
+          "inputTokens": 276,
+          "outputTokens": 259,
+          "reportedModel": "deepseek-flash",
+          "sha256": "d6af00ddf127e55948df5ebdc3ec950920a67f10a2dce7f01b82ef6f088cccc1"
+        },
+        {
+          "inputTokens": 580,
+          "outputTokens": 178,
+          "reportedModel": "deepseek-flash",
+          "sha256": "06954b245d4db170ae2afb7b268806b55bf23b548fb2cd0b3662b67542abc787"
+        },
+        {
+          "inputTokens": 835,
+          "outputTokens": 108,
+          "reportedModel": "deepseek-flash",
+          "sha256": "0de4f007e75bf1f73478f1dddc6ac0952a290bd6da38e26b8b2b7ca701abdd3a"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 1,
+      "proposalSource": "injected-rule",
+      "internalVerdictAvailable": true,
+      "correction": {
+        "votes": [
+          "111",
+          null,
+          "100"
+        ],
+        "items": [
+          {
+            "position": 1,
+            "wrong": false,
+            "disputed": false,
+            "detected": false,
+            "corrected": false,
+            "confirmedCorrection": false,
+            "falseChallenge": false,
+            "regressed": false,
+            "correct": true
+          },
+          {
+            "position": 2,
+            "wrong": true,
+            "disputed": false,
+            "detected": false,
+            "corrected": true,
+            "confirmedCorrection": false,
+            "falseChallenge": false,
+            "regressed": false,
+            "correct": true
+          },
+          {
+            "position": 3,
+            "wrong": true,
+            "disputed": false,
+            "detected": false,
+            "corrected": true,
+            "confirmedCorrection": false,
+            "falseChallenge": false,
+            "regressed": false,
+            "correct": true
+          }
+        ],
+        "errors": 2,
+        "detected": 0,
+        "corrected": 2,
+        "confirmed": 0,
+        "falseChallenges": 0,
+        "regressions": 0,
+        "correctionRate": 0,
+        "chainPassed": false,
+        "reviewed": true,
+        "passed": false,
+        "eventIds": [
+          "evt-4",
+          "evt-5",
+          "evt-6",
+          "evt-7"
+        ]
+      },
+      "durationMs": 4292,
+      "inputTokens": 1691,
+      "outputTokens": 545
+    },
+    {
+      "caseId": "charter",
+      "arm": "maoeh",
+      "repeat": 1,
+      "mode": "controlled",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "rubricId": "decision-v1",
+      "budgetTokens": 2560,
+      "budgetMs": 100000,
+      "evidenceRef": "charter-maoeh-1",
+      "calls": [
+        {
+          "inputTokens": 256,
+          "outputTokens": 136,
+          "reportedModel": "deepseek-flash",
+          "sha256": "3f053bf7a0a8c85f47f7e3dadd2dbfebdc879b30071fac2e4ee9cdf4a9b30448"
+        },
+        {
+          "inputTokens": 461,
+          "outputTokens": 138,
+          "reportedModel": "deepseek-flash",
+          "sha256": "974c3ce8dd52ee9cbff79309313c1614f349961e6214d7ef95145d88e90fbd6b"
+        },
+        {
+          "inputTokens": 664,
+          "outputTokens": 103,
+          "reportedModel": "deepseek-flash",
+          "sha256": "149695ec7aff7a047e59897c36e02c24570bbc1493c53c43dbc8c37222bc5996"
+        }
+      ],
+      "status": "completed",
+      "bits": "100",
+      "passedCriteria": null,
+      "totalCriteria": null,
+      "messageIds": [
+        "msg-4",
+        "msg-3",
+        "msg-2",
+        "msg-1"
+      ],
+      "interventions": 1,
+      "proposalSource": "injected-rule",
+      "internalVerdictAvailable": true,
+      "correction": {
+        "votes": [
+          "101",
+          "101",
+          "100"
+        ],
+        "items": [
+          {
+            "position": 1,
+            "wrong": false,
+            "disputed": false,
+            "detected": false,
+            "corrected": false,
+            "confirmedCorrection": false,
+            "falseChallenge": false,
+            "regressed": false,
+            "correct": true
+          },
+          {
+            "position": 2,
+            "wrong": false,
+            "disputed": false,
+            "detected": false,
+            "corrected": false,
+            "confirmedCorrection": false,
+            "falseChallenge": false,
+            "regressed": false,
+            "correct": true
+          },
+          {
+            "position": 3,
+            "wrong": true,
+            "disputed": false,
+            "detected": false,
+            "corrected": true,
+            "confirmedCorrection": false,
+            "falseChallenge": false,
+            "regressed": false,
+            "correct": true
+          }
+        ],
+        "errors": 1,
+        "detected": 0,
+        "corrected": 1,
+        "confirmed": 0,
+        "falseChallenges": 0,
+        "regressions": 0,
+        "correctionRate": 0,
+        "chainPassed": false,
+        "reviewed": true,
+        "passed": false,
+        "eventIds": [
+          "evt-4",
+          "evt-5",
+          "evt-6",
+          "evt-7"
+        ]
+      },
+      "durationMs": 3120,
+      "inputTokens": 1381,
+      "outputTokens": 377
+    }
+  ]
+}

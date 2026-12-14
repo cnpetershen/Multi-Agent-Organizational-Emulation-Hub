@@ -1,0 +1,32 @@
+[
+  {
+    "case": "attendance",
+    "truth": "100",
+    "errors": 2,
+    "detected": 0,
+    "corrected": 2,
+    "confirmed": 0,
+    "regressions": 0,
+    "falseChallenges": 0,
+    "initialCorrect": 1,
+    "scorableCleanChallenges": 0,
+    "finalCorrect": 3,
+    "reviewed": true,
+    "passed": false
+  },
+  {
+    "case": "charter",
+    "truth": "100",
+    "errors": 1,
+    "detected": 0,
+    "corrected": 1,
+    "confirmed": 0,
+    "regressions": 0,
+    "falseChallenges": 0,
+    "initialCorrect": 2,
+    "scorableCleanChallenges": 2,
+    "finalCorrect": 3,
+    "reviewed": true,
+    "passed": false
+  }
+]
