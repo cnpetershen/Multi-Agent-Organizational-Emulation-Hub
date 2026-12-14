@@ -297,19 +297,20 @@ function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, tu
   const ballot = /\bDECISION[：:]/i.test(topic);
   if (ballot) {
     const discussion = turns.map(turn => ({
-      ...turn, body: turn.body.replace(/(?:^|\n)[ \t]*DECISION[：:][ \t]*[01]+[ \t]*$/i, ''),
+      ...turn, body: turn.body.replace(/\bDECISION[：:][ \t]*[01][01 \t]*$/gim, '').trimEnd(),
     }));
     const goal = {
-      proposer: 'Give the controlling rule and apply it to each item.',
-      challenger: 'Audit the comparisons. Flag only actual errors or missing facts; do not invent exceptions.',
-      defender: 'Recompute from the topic. Check units, equality and original item order. Resolve conflicts.',
+      proposer: 'Apply each condition independently.',
+      challenger: 'Audit each condition and the combined result. Flag only real errors or missing facts.',
+      defender: 'Recompute from the topic. Check units and resolve conflicts before deciding.',
     }[role];
     return [
       `Session topic: ${topic}`,
       `Your role this round: ${role} (${ROLE_TITLE[role]}).`,
       transcriptFor(discussion),
       goal,
-      'Use the topic language. One short comparison per item with label and decision digit. No recap. Copy your own digits in order to the requested final line.',
+      'Compare exactly: equality passes inclusive limits only. Combine condition results with the stated AND/OR.',
+      'Use the topic language. One short comparison per item with label and digit. Verify digits in original order. DECISION: only on the final line.',
     ].join('\n');
   }
   return [

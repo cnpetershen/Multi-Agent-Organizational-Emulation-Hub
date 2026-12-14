@@ -164,6 +164,30 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(calls).toHaveLength(7);
   });
 
+  it('isolates repeated ballot tags without losing comparisons, contrary evidence or the original event', async () => {
+    const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
+    const base = scriptedGateway(calls);
+    const proposal = '甲 15≥15 且 8>7 DECISION: 0\r\n乙 7=7 decision：1\n记录 DECISION: 1 有争议\nDECISION: 0 1';
+    const { service } = await fixture({ gateway: { async generate(input) {
+      const response = await base.generate(input);
+      return response.ok && calls.length === 1 ? { ...response, value: { ...response.value, text: proposal } } : response;
+    } } });
+    const topic = '两项需同时满足；末行 DECISION: 后写判断。';
+    const session = await service.start({ topic, rounds: 1 });
+    expect(calls).toHaveLength(4);
+    for (const { prompt } of calls.slice(1, 3)) {
+      expect(prompt).toContain(topic);
+      expect(prompt).toContain('甲 15≥15 且 8>7');
+      expect(prompt).toContain('乙 7=7');
+      expect(prompt).toContain('记录 DECISION: 1 有争议');
+      expect(prompt).not.toMatch(/decision[：:]\s*[01][01 \t]*$/im);
+      expect(prompt).toContain('inclusive');
+      expect(prompt).toContain('AND/OR');
+    }
+    expect(calls[3]?.prompt).toContain(proposal);
+    expect((await service.get(session.sessionId))?.turns[0]?.body).toBe(proposal);
+  });
+
   it('keeps the decision exchange shorter than an open discussion with the same evidence', async () => {
     const topic = '校园社团活动的候选地点是否符合要求？';
     const open = await fixture();
