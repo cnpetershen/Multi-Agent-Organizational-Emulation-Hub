@@ -21,10 +21,19 @@ describe('comparison report', () => {
     expect(actual.matchedTrials).toBe(1);
     expect(actual.arms.multi).toMatchObject({ runs: 1, failed: 1,
       inputTokens: { total: null, reportedRuns: 0 }, criteria: { assessedRuns: 0, passed: null, total: null } });
-    expect(actual.arms.single).toMatchObject({ completed: 1, criteria: { assessedRuns: 1, passed: 2, total: 3 },
+    expect(actual.arms.single).toMatchObject({ completed: 1, criteria: { assessedRuns: 0, recordedRuns: 1, passed: null, total: null },
       outputTokens: { total: null, reportedRuns: 0 } });
   });
 
+  it('uses the same scored trials for all arms even if a partial trial has higher scores', () => {
+    const partial = paired().map((run) => ({ ...run, repeat: 2, passedCriteria: 3 }));
+    partial[1] = { ...partial[1]!, passedCriteria: null, totalCriteria: null };
+    const [cohort] = compareStudy({ schemaVersion: 1, runs: [...paired(), ...partial] }).cohorts;
+    expect(cohort.matchedTrials).toBe(2);
+    expect(cohort.arms.single.criteria).toEqual({ assessedRuns: 1, recordedRuns: 2, passed: 2, total: 3 });
+    expect(cohort.arms.multi.criteria).toEqual({ assessedRuns: 1, recordedRuns: 1, passed: 2, total: 3 });
+    expect(cohort.arms.maoeh.criteria).toEqual(cohort.arms.single.criteria);
+  });
   it('excludes missing arms and mismatched budgets or scoring rules', () => {
     const missing = paired().slice(0, 2);
     const budget = paired().map((run) => ({ ...run, caseId: 'budget', budgetMs: run.arm === 'single' ? 10 : 20 }));

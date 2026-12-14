@@ -12,7 +12,7 @@ function armRow(label, data) {
   const width = score === null ? 0 : Math.min(100, Math.max(0, score));
   return `<tr><th scope="row">${escape(label)}</th>
     <td><b>${data.completed} / ${data.runs}</b><small>失败 ${data.failed} · 超时 ${data.timedOut}</small></td>
-    <td><b>${score === null ? '—' : `${score}%`}</b><div class="bar" aria-hidden="true"><i style="width:${width}%"></i></div><small>${coverage(data.criteria.assessedRuns, data.runs)}${score === null ? '' : ` · ${data.criteria.passed}/${data.criteria.total} 条`}</small></td>
+    <td><b>${score === null ? '—' : `${score}%`}</b><div class="bar" aria-hidden="true"><i style="width:${width}%"></i></div><small>共同评分 ${data.criteria.assessedRuns} / ${data.runs} 次${score === null ? '' : ` · ${data.criteria.passed}/${data.criteria.total} 条`}<br>本组评分 ${data.criteria.recordedRuns} / ${data.runs} 次</small></td>
     <td><b>${number(data.durationMs.mean)}${data.durationMs.mean === null ? '' : ' ms'}</b><small>${coverage(data.durationMs.reportedRuns, data.runs)}</small></td>
     <td><b>${number(data.inputTokens.total)} / ${number(data.outputTokens.total)}</b><small>输入 ${coverage(data.inputTokens.reportedRuns, data.runs)}<br>输出 ${coverage(data.outputTokens.reportedRuns, data.runs)}</small></td></tr>`;
 }

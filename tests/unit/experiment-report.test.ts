@@ -28,4 +28,11 @@ describe('static experiment report', () => {
     expect(html).toContain('missing_arm');
     expect(html).not.toContain('50%');
   });
+  it('shows partial scoring coverage without drawing a comparison from unmatched scores', () => {
+    const runs = study.runs.map((run) => run.arm === 'multi' ? { ...run, passedCriteria: null, totalCriteria: null } : run);
+    const html = renderExperimentReport({ ...study, runs });
+    expect(html).toContain('共同评分 0 / 1 次');
+    expect(html).toContain('本组评分 1 / 1 次');
+    expect(html).not.toContain('50%');
+  });
 });

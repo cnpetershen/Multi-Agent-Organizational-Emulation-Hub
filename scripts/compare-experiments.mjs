@@ -41,11 +41,11 @@ const sumKnown = (runs, field) => {
   return { value: values.length === 0 ? null : safeSum(values), reported: values.length };
 };
 
-function summarize(runs) {
+function summarize(runs, commonlyScored) {
   const duration = sumKnown(runs, 'durationMs');
   const input = sumKnown(runs, 'inputTokens');
   const output = sumKnown(runs, 'outputTokens');
-  const scored = runs.filter((run) => run.totalCriteria !== null);
+  const scored = commonlyScored;
   return {
     runs: runs.length,
     completed: runs.filter((run) => run.status === 'completed').length,
@@ -53,7 +53,8 @@ function summarize(runs) {
     timedOut: runs.filter((run) => run.status === 'timeout').length,
     criteria: { assessedRuns: scored.length,
       passed: scored.length === 0 ? null : safeSum(scored.map((run) => run.passedCriteria)),
-      total: scored.length === 0 ? null : safeSum(scored.map((run) => run.totalCriteria)) },
+      total: scored.length === 0 ? null : safeSum(scored.map((run) => run.totalCriteria)),
+      recordedRuns: runs.filter((run) => run.totalCriteria !== null).length },
     durationMs: { mean: duration.reported === 0 ? null : Math.round(duration.value / duration.reported * 100) / 100, reportedRuns: duration.reported },
     inputTokens: { total: input.value, reportedRuns: input.reported },
     outputTokens: { total: output.value, reportedRuns: output.reported },
@@ -83,9 +84,13 @@ export function compareStudy(study) {
         : !same('rubricId') || assessedTotals.size > 1 ? 'rubric_mismatch' : null;
     if (reason !== null) { excluded.push({ ...identity, reason }); continue; }
     const cohortKey = key([first.mode, first.provider, first.model]);
-    const cohort = cohorts.get(cohortKey) ?? { mode: first.mode, provider: first.provider, model: first.model, matchedTrials: 0, runs: [] };
+    const cohort = cohorts.get(cohortKey) ?? {
+      mode: first.mode, provider: first.provider, model: first.model,
+      matchedTrials: 0, runs: [], commonlyScored: [],
+    };
     cohort.matchedTrials += 1;
     cohort.runs.push(...trial);
+    if (trial.every((run) => run.totalCriteria !== null)) cohort.commonlyScored.push(...trial);
     cohorts.set(cohortKey, cohort);
   }
   return {
@@ -93,7 +98,13 @@ export function compareStudy(study) {
     note: 'Self-reported records; evidence and scoring must be independently reviewed. No code was executed by this report.',
     inputRuns: runs.length,
     cohorts: [...cohorts.values()].map((cohort) => ({ mode: cohort.mode, provider: cohort.provider, model: cohort.model,
-      matchedTrials: cohort.matchedTrials, arms: Object.fromEntries(ARMS.map((arm) => [arm, summarize(cohort.runs.filter((run) => run.arm === arm))])) })),
+      matchedTrials: cohort.matchedTrials,
+      arms: Object.fromEntries(ARMS.map((arm) => [
+        arm, summarize(
+          cohort.runs.filter((run) => run.arm === arm),
+          cohort.commonlyScored.filter((run) => run.arm === arm),
+        ),
+      ])) })),
     excludedTrials: excluded,
   };
 }
