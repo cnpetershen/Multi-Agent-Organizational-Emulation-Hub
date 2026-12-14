@@ -15,7 +15,7 @@
 | [devlog-05](excerpts/devlog-05.png) | 10:30:06 | 1176 × 18191 | M3.8 发布与七阶段顺序。[发布验收](../competition/M3_8_PUBLICATION_REPORT.md) | 发布要求可见。本地发布结果由验收报告核对。 |
 | [devlog-06](excerpts/devlog-06.png) | 10:30:39 | 1166 × 15317 | M3 总验收指令、初次有条件通过与阶段结果。[总验收](../competition/M3_END_TO_END_ACCEPTANCE.md) · [可观测性补验](../competition/M3_OBSERVABILITY_CLOSEOUT.md) | 首轮结果可见。后续补验和外部发布边界见报告。 |
 
-公开裁切均从原图左上角起取全宽。01–05 的高度为 200 像素，06 的高度为 1800 像素。完整性核验覆盖全图解码与哈希，内容核对覆盖六张图的阶段标题、关键段落及公开裁切边界。视频 `05:40–06:00` 为路线图的候选定位，尚缺可核对的视频文件和实测时间码。
+公开裁切均从原图左上角起取全宽。01–05 的高度为 200 像素，06 的高度为 1800 像素。完整性核验覆盖全图解码与哈希，内容核对覆盖六张图的阶段标题、关键段落及公开裁切边界。[公开版视频](https://github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub/releases/tag/v1.0-national-evidence.1) `05:40–06:00` 展示 AGENTS.md 与开发约束，`06:09–06:49` 展示通信事件的影响面分析。这是另一个协作例子，不能代替上述截图或 M3 运行记录。
 
 ## C 线 · M3 七阶段总验收
 

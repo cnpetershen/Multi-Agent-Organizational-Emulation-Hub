@@ -1,5 +1,7 @@
 # MAOEH · Multi-Agent Organizational Emulation Hub
 
+[国赛公开证据包](https://github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub/releases/tag/v1.0-national-evidence.1) · [数字与版本说明](docs/competition/NATIONAL_FINAL_METRICS.md) · [开发过程索引](docs/prompt-history/README.md)
+
 > **不是 Chatbot，不是单 Agent 助手，不是 Multi-Agent Task Pipeline，不是 Prompt Chain，不是自动化工作流工具。**
 >
 > 这是一个 **AI 组织仿真平台**，探索 **HAI（Human-Artificial Intelligence）的组织级应用**：
