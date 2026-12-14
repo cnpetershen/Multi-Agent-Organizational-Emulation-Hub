@@ -158,6 +158,36 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(session.scores?.dimensions.every((dimension) => dimension.citedMessageId !== null)).toBe(true);
   });
 
+  it.each(['truncated', 'unknown citation', 'missing citation'])('repairs %s without replaying rejected text', async (failure) => {
+    const scripted = scriptedGateway([]);
+    const prompts: string[] = [];
+    const { service } = await fixture({ gateway: {
+      async generate(input) {
+        if (input.request.responseFormat === 'json') {
+          prompts.push(input.request.prompt);
+          if (prompts.length === 1) {
+            const text = failure === 'truncated' ? '{"dimensions":[{"evidence":"private fragment' : JSON.stringify({
+              ...VERDICT, rationale: 'private fragment',
+              dimensions: VERDICT.dimensions.map(d => ({ ...d, messageId: failure === 'missing citation' ? undefined : 'msg-999' })),
+            });
+            return { ok: true, value: { text, provider: 'scripted', model: 'scripted-model', latencyMs: 1 } };
+          }
+        }
+        return scripted.generate(input);
+      },
+    } });
+    const session = await service.start({ topic: '讨论交接方案', rounds: 1 });
+    expect(prompts).toHaveLength(2);
+    expect(prompts[1]).toContain(failure === 'truncated' ? 'incomplete or invalid' : 'missing or unknown');
+    expect(prompts[1]).toContain('Retry compactly');
+    expect(prompts[1]).not.toContain('private fragment');
+    expect(prompts[1]).not.toContain('msg-999');
+    const ids = session.turns.slice(0, 3).map(turn => turn.messageId);
+    expect(prompts[1]).toContain(`Allowed messageId values: ${ids.join(', ')}`);
+    expect(session.scores?.dimensions.map(d => d.citedMessageId)).toEqual(ids);
+    expect((await service.get(session.sessionId))?.scores).toEqual(session.scores);
+  });
+
   it.each([false, true])('runs three rounds and bounds retries for invalid scores (recover: %s)', async (recover) => {
     const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
     const scripted = scriptedGateway(calls);
