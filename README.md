@@ -512,6 +512,10 @@ pnpm test:e2e:create    # E2E：建司冒烟（create-company-smoke）
 
 项目默认运行在 **Mock 模式**（确定性 in-process provider，无需 API key）。
 
+没有配置模型时，直接运行 `pnpm dev` 并打开控制台。顶栏显示「确定性演示」。如果已有 `.env`，可将 `MAOEH_LLM_MODE` 设为 `mock` 后重启。
+
+使用 `pnpm exec vitest run tests/integration/workflow-closed-loop-http.test.ts` 可复查无密钥闭环。测试从默认模型配置启动本机 API，在临时目录完成沙盘、任务书、工作流草稿、人工确认、任务执行、人工审批和交付，并核对交付关联。
+
 如需启用真实 LLM 调用：
 
 ```bash

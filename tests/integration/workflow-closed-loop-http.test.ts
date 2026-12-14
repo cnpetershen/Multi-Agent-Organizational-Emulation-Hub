@@ -1,7 +1,8 @@
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { LLM_ENV } from '@maoeh/llm-gateway';
 import { startApiServer } from '../../apps/api/src/composition';
 
 /**
@@ -45,14 +46,19 @@ interface WorkflowRow {
   readonly transitions?: readonly unknown[];
 }
 
-describe('M2 workflow closed loop over HTTP', () => {
+afterEach(() => vi.unstubAllEnvs());
+
+describe('M2 workflow closed loop over HTTP without model credentials', () => {
   it(
     'runs sandbox → brief → draft → confirm → execution → approval → delivery',
     async () => {
+      for (const variable of Object.values(LLM_ENV)) vi.stubEnv(variable, undefined);
       const dir = await mkdtemp(join(tmpdir(), 'maoeh-m2-e2e-'));
       const server = await startApiServer(0, {
         eventLogPath: join(dir, 'events.jsonl'),
         sandboxStateDir: join(dir, 'sandbox'),
+        planningDir: join(dir, 'planning'),
+        contentStudioPath: null,
         requirePlanConfirmation: true,
         // Effectively disable the autonomous driver so the test owns the clock.
         tick: { activeIntervalMs: 600_000, idleIntervalMs: 600_000 },

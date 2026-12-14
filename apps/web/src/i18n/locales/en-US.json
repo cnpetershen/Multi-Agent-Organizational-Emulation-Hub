@@ -32,7 +32,7 @@
     "scopeNote": "Since this company runtime started; retries count separately. Sandbox sessions and document translation are excluded. Restart or company switch resets these counters."
   },
   "modelMode": {
-    "mock": { "label": "Simulated reasoning", "detail": "The current runtime uses a mock model. Historical results may have a different origin." },
+    "mock": { "label": "Deterministic demo", "detail": "The current runtime uses fixed rules and requires no API key. Historical results may have a different origin." },
     "live": { "label": "Live model configured", "detail": "This is the current configuration, not proof of a successful call or the origin of historical results." },
     "unknown": { "label": "Model mode unknown", "detail": "The current model configuration could not be confirmed." }
   },
