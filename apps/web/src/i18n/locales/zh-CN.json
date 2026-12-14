@@ -1885,6 +1885,7 @@
       "step-completed": "步骤已完成",
       "step-rejected": "步骤被驳回",
       "draft-confirmed": "画布方案已确认",
+      "draft-replanned": "画布方案已重编排",
       "overridden": "已改派"
     },
     "brief": {

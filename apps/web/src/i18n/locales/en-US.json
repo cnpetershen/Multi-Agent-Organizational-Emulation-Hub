@@ -1885,6 +1885,7 @@
       "step-completed": "Step completed",
       "step-rejected": "Step rejected",
       "draft-confirmed": "Plan canvas confirmed",
+      "draft-replanned": "Plan canvas replanned",
       "overridden": "Assignment overridden"
     },
     "brief": {

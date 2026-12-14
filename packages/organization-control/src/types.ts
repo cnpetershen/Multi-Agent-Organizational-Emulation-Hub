@@ -66,6 +66,7 @@ export const CONTROL_COMMAND_TYPES = [
   'Work.SubmitBrief',
   'Workflow.InstanceAssignmentOverride',
   'Workflow.ConfirmStart',
+  'Workflow.ReplanDraft',
 ] as const;
 
 export type ControlCommandType = (typeof CONTROL_COMMAND_TYPES)[number];
@@ -261,6 +262,18 @@ export interface WorkflowConfirmStartCommand extends ControlCommandBase {
   readonly commandType: 'Workflow.ConfirmStart';
 }
 
+/**
+ * G2.2 — replace the ordered capability plan of an unconfirmed capability draft. Assignment
+ * remains the separate `Workflow.InstanceAssignmentOverride` command; this one changes which
+ * kinds of work the draft asks for and in which order.
+ */
+export interface WorkflowReplanDraftCommand extends ControlCommandBase {
+  readonly commandType: 'Workflow.ReplanDraft';
+  readonly plan: readonly {
+    readonly capability: string;
+  }[];
+}
+
 export interface TaskRequestReviewCommand extends ControlCommandBase {
   readonly commandType: 'Task.RequestReview';
   /** When present, this is the human review decision for an existing request. */
@@ -344,6 +357,7 @@ export type ControlCommand =
   | WorkflowDeleteCommand
   | WorkflowInstanceAssignmentOverrideCommand
   | WorkflowConfirmStartCommand
+  | WorkflowReplanDraftCommand
   | TaskCancelCommand
   | TaskReassignCommand
   | TaskAssignToAgentCommand
@@ -375,6 +389,7 @@ export const CONTROL_ACTION_BY_COMMAND: Readonly<Record<ControlCommandType, stri
     'Workflow.Delete': 'ControlWorkflow',
     'Workflow.InstanceAssignmentOverride': 'ControlWorkflow',
     'Workflow.ConfirmStart': 'ControlWorkflow',
+    'Workflow.ReplanDraft': 'ControlWorkflow',
     'Task.Cancel': 'ControlTask',
     'Task.Reassign': 'ControlTask',
     'Task.AssignToAgent': 'ControlTask',
@@ -411,6 +426,7 @@ export const CONTROL_DOMAIN_BY_COMMAND: Readonly<Record<ControlCommandType, Deci
     'Workflow.Delete': 'ops',
     'Workflow.InstanceAssignmentOverride': 'ops',
     'Workflow.ConfirmStart': 'ops',
+    'Workflow.ReplanDraft': 'ops',
     'Task.Cancel': 'ops',
     'Task.Reassign': 'ops',
     'Task.AssignToAgent': 'ops',

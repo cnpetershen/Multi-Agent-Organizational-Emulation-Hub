@@ -10,6 +10,7 @@ import type {
   InstanceResumedPayload,
   InstanceStartedPayload,
   DraftConfirmedPayload,
+  DraftReplannedPayload,
   StepCompletedPayload,
   StepAssignmentOverriddenPayload,
   StepEnteredPayload,
@@ -26,6 +27,7 @@ import {
   WORKFLOW_INSTANCE_COMPLETED,
   WORKFLOW_INSTANCE_DELETED,
   WORKFLOW_DRAFT_CONFIRMED,
+  WORKFLOW_DRAFT_REPLANNED,
   WORKFLOW_INSTANCE_RESUMED,
   WORKFLOW_INSTANCE_STARTED,
   WORKFLOW_STEP_ASSIGNMENT_OVERRIDDEN,
@@ -39,6 +41,7 @@ import type {
   WorkflowBlockedReason,
   WorkflowInstance,
 } from './workflow-types.js';
+import { capabilityPlanContext } from './workflow-generation.js';
 
 function payloadInstanceId(payload: unknown): string | null {
   if (typeof payload !== 'object' || payload === null) return null;
@@ -219,6 +222,26 @@ function applyDraftConfirmed(
   });
 }
 
+function applyDraftReplanned(
+  current: WorkflowInstance,
+  event: OrgEvent,
+): WorkflowInstance {
+  const payload = event.payload as DraftReplannedPayload;
+  const nextContext = {
+    ...current.context,
+    ...capabilityPlanContext(payload.plan),
+  };
+  // Step ids are ordinal (`step-1`, `step-2`, ...): after a replan an old per-step override would
+  // point at a different capability. Drop them instead of silently misrouting the new plan; the
+  // previous overrides remain on the event log for audit.
+  delete nextContext[ASSIGNMENT_OVERRIDES_CONTEXT_KEY];
+  return freezeInstance({
+    ...current,
+    version: payload.toVersion,
+    context: Object.freeze(nextContext),
+  });
+}
+
 function applyStepAssignmentOverridden(
   current: WorkflowInstance,
   event: OrgEvent,
@@ -330,6 +353,8 @@ export function applyWorkflowEvent(
       return applyStepEntered(current, event);
     case WORKFLOW_DRAFT_CONFIRMED:
       return applyDraftConfirmed(current, event);
+    case WORKFLOW_DRAFT_REPLANNED:
+      return applyDraftReplanned(current, event);
     case WORKFLOW_STEP_ASSIGNMENT_OVERRIDDEN:
       return applyStepAssignmentOverridden(current, event);
     case WORKFLOW_STEP_COMPLETED:

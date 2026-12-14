@@ -454,6 +454,36 @@ export function validateCommand(command: ControlCommand): ControlFailure | null 
     }
   }
 
+  if (command.commandType === 'Workflow.ReplanDraft') {
+    const plan = command.plan;
+    if (!Array.isArray(plan) || plan.length === 0) {
+      return controlFailure('INVALID_COMMAND', 'plan', 'plan must be a non-empty capability list');
+    }
+    if (plan.length > 24) {
+      return controlFailure('INVALID_COMMAND', 'plan', 'plan may contain at most 24 capabilities');
+    }
+    const seen = new Set<string>();
+    for (let index = 0; index < plan.length; index += 1) {
+      const entry = plan[index];
+      const field = `plan.${String(index)}.capability`;
+      if (typeof entry !== 'object' || entry === null) {
+        return controlFailure('INVALID_COMMAND', field, 'each plan entry must be an object');
+      }
+      if (!isNonEmptyString(entry.capability) || entry.capability.length > 64) {
+        return controlFailure(
+          'INVALID_COMMAND',
+          field,
+          'capability must be a non-empty string of at most 64 characters',
+        );
+      }
+      const normalized = entry.capability.trim().toLowerCase();
+      if (seen.has(normalized)) {
+        return controlFailure('INVALID_COMMAND', field, `duplicate capability "${normalized}"`);
+      }
+      seen.add(normalized);
+    }
+  }
+
   const expectedTarget: Record<string, string> = {
     'Agent.Create': 'organization',
     'Agent.Archive': 'agent',
@@ -470,6 +500,7 @@ export function validateCommand(command: ControlCommand): ControlFailure | null 
     'Workflow.Delete': 'workflow',
     'Workflow.InstanceAssignmentOverride': 'workflow',
     'Workflow.ConfirmStart': 'workflow',
+    'Workflow.ReplanDraft': 'workflow',
     'Task.Cancel': 'task',
     'Task.Reassign': 'task',
     'Task.AssignToAgent': 'task',

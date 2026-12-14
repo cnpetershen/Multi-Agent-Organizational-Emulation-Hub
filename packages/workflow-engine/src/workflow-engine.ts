@@ -52,6 +52,7 @@ import {
   WORKFLOW_INSTANCE_DELETED,
   WORKFLOW_INSTANCE_RESUMED,
   WORKFLOW_DRAFT_CONFIRMED,
+  WORKFLOW_DRAFT_REPLANNED,
   WORKFLOW_INSTANCE_STARTED,
   WORKFLOW_STEP_ASSIGNMENT_OVERRIDDEN,
   WORKFLOW_STEP_COMPLETED,
@@ -85,10 +86,13 @@ import { selectTransitions } from './workflow-transition.js';
 import { evaluateVerification } from './workflow-verification.js';
 import { validateWorkflowDefinition } from './workflow-validation.js';
 import {
+  CAPABILITY_PLAN_CONTEXT_KEY,
   buildCapabilityPlan,
   capabilityPlanContext,
   generateWorkflowDefinition,
+  parseCapabilityPlan,
 } from './workflow-generation.js';
+import type { CapabilityPlan } from './workflow-generation.js';
 
 export interface WorkflowEngineOptions {
   readonly organization: Organization;
@@ -178,6 +182,20 @@ export interface WorkflowOverrideAssignmentsInput extends WorkflowInstanceComman
   readonly overrides: readonly WorkflowOverrideAssignmentEntry[];
 }
 
+/** G2.2: one ordered capability entry in a draft replan request. */
+export interface WorkflowDraftReplanEntry {
+  readonly capability: string;
+}
+
+/**
+ * G2.2: replace an unconfirmed capability-generated draft's plan. Only `draft` instances qualify;
+ * the new plan is resolved against the live organization and materializes a new definition
+ * version. The command never enters a step or creates a task.
+ */
+export interface WorkflowReplanDraftInput extends WorkflowInstanceCommandInput {
+  readonly plan: readonly WorkflowDraftReplanEntry[];
+}
+
 export interface WorkflowGateInput {
   readonly instanceId: string;
   readonly stepId: string;
@@ -228,6 +246,12 @@ export interface WorkflowEngine {
   overrideAssignments(
     input: WorkflowOverrideAssignmentsInput,
   ): Result<WorkflowOperation, WorkflowFailure>;
+  /**
+   * G2.2: replace the capability plan of an unconfirmed draft, bump the definition version and
+   * record `Workflow.DraftReplanned`. Refused for non-drafts and for planning/execution drafts,
+   * which have their own plan-version endpoints; one bad entry rejects the whole command.
+   */
+  replanDraft(input: WorkflowReplanDraftInput): Result<WorkflowOperation, WorkflowFailure>;
   /**
    * M1.9: confirm a draft instance created with `awaitConfirmation` — drops the draft marker
    * and enters the entry stage. Refused with `instance_not_draft` for any other instance.
@@ -2457,6 +2481,248 @@ export function createWorkflowEngine(options: WorkflowEngineOptions): WorkflowEn
   };
 
   /**
+   * G2.2: replan an unconfirmed capability-generated draft.
+   *
+   * Validation happens before any event or definition write, so an empty/duplicate/unknown plan
+   * or a capability with no executable seat is a zero-event refusal. A successful command saves
+   * the new generated definition at `version + 1` and appends one `Workflow.DraftReplanned`
+   * event; the fold carries the new plan on the instance so a restart rebuilds the latest graph.
+   * Planning and execution drafts are intentionally excluded — their versioned plans live in the
+   * planning store and are edited through the M3.4/M3.5 APIs.
+   */
+  const replanDraft = (
+    input: WorkflowReplanDraftInput,
+  ): Result<WorkflowOperation, WorkflowFailure> => {
+    const actorFailure = validateActor(input.actor);
+    if (actorFailure !== null) return { ok: false, error: actorFailure };
+    const instance = loadInstance(input.instanceId);
+    if (instance === null) {
+      return {
+        ok: false,
+        error: workflowError(
+          'unknown_instance',
+          'instanceId',
+          `instance "${input.instanceId}" does not exist`,
+        ),
+      };
+    }
+    if (instance.status === 'completed' || instance.status === 'aborted') {
+      return {
+        ok: false,
+        error: workflowError(
+          'instance_terminal',
+          'status',
+          `instance is already ${instance.status}`,
+        ),
+      };
+    }
+    if (instance.context[DRAFT_CONTEXT_KEY] !== true) {
+      return {
+        ok: false,
+        error: workflowError(
+          'instance_not_draft',
+          'status',
+          `instance "${instance.instanceId}" is not a draft awaiting confirmation`,
+        ),
+      };
+    }
+    if (instance.context['planning'] !== undefined || instance.context['executionPlan'] !== undefined) {
+      return {
+        ok: false,
+        error: workflowError(
+          'invalid_input',
+          'context',
+          'draft replanning only applies to capability-generated drafts; planning and execution drafts use their versioned plan endpoints',
+        ),
+      };
+    }
+    const definition = loadDefinition(instance.workflowId);
+    if (definition === null) {
+      return {
+        ok: false,
+        error: workflowError(
+          'unknown_workflow',
+          'workflowId',
+          `workflow "${instance.workflowId}" is not registered`,
+        ),
+      };
+    }
+    const previous = parseCapabilityPlan(instance.context[CAPABILITY_PLAN_CONTEXT_KEY]);
+    if (previous === null) {
+      return {
+        ok: false,
+        error: workflowError(
+          'invalid_input',
+          'context',
+          'this draft carries no capability plan to replan',
+        ),
+      };
+    }
+
+    const MAX_REPLAN_CAPABILITIES = 24;
+    const rawPlan: readonly unknown[] = Array.isArray(input.plan) ? input.plan : [];
+    if (rawPlan.length === 0) {
+      return {
+        ok: false,
+        error: workflowError('invalid_input', 'plan', 'plan must contain at least one capability'),
+      };
+    }
+    if (rawPlan.length > MAX_REPLAN_CAPABILITIES) {
+      return {
+        ok: false,
+        error: workflowError(
+          'invalid_input',
+          'plan',
+          `plan may contain at most ${String(MAX_REPLAN_CAPABILITIES)} capabilities`,
+        ),
+      };
+    }
+    const issues: WorkflowIssue[] = [];
+    const requested: string[] = [];
+    const fieldByCapability = new Map<string, string>();
+    for (let index = 0; index < rawPlan.length; index += 1) {
+      const field = `plan.${String(index)}.capability`;
+      const entry = rawPlan[index];
+      const raw =
+        typeof entry === 'object' && entry !== null
+          ? (entry as { readonly capability?: unknown }).capability
+          : undefined;
+      const capability = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+      if (capability === '') {
+        issues.push(workflowIssue(field, 'capability must not be empty'));
+        continue;
+      }
+      if (capability.length > 64) {
+        issues.push(workflowIssue(field, 'capability must be at most 64 characters'));
+        continue;
+      }
+      if (requested.includes(capability)) {
+        issues.push(workflowIssue(field, `duplicate capability "${capability}"`));
+        continue;
+      }
+      requested.push(capability);
+      fieldByCapability.set(capability, field);
+    }
+    if (issues.length > 0) {
+      return { ok: false, error: workflowFailure('invalid_input', issues) };
+    }
+
+    // Keep the same dispatcher rule as `startCapabilities`: the seat that started the plan does
+    // not route work back to itself. The initiating actor is durable on the started event.
+    const initiator = graph.getEmployee(instance.initiatedBy as EmployeeId);
+    const excludeSeatIds = initiator === null ? [] : [String(initiator.positionId)];
+    const built = buildCapabilityPlan(organization, requested, { excludeSeatIds });
+    if (built.plan === null) {
+      return { ok: false, error: workflowFailure('invalid_input', built.issues) };
+    }
+    const plan: CapabilityPlan = built.plan;
+    const unresolved: WorkflowIssue[] = [];
+    const resolvedCapabilities = new Set(plan.assignments.map((entry) => entry.capability));
+    for (const capability of requested) {
+      if (!resolvedCapabilities.has(capability)) {
+        unresolved.push(
+          workflowIssue(
+            fieldByCapability.get(capability) ?? 'plan',
+            `no seat in this organization provides capability "${capability}"`,
+          ),
+        );
+      }
+    }
+    for (const assignment of plan.assignments) {
+      const position = graph.getPosition(assignment.positionId as PositionId);
+      const holder = position === null ? null : graph.resolveByPosition(position.id);
+      if (position === null || holder === null) {
+        unresolved.push(
+          workflowIssue(
+            fieldByCapability.get(assignment.capability) ?? 'plan',
+            `capability "${assignment.capability}" resolves to a seat with no executable employee`,
+          ),
+        );
+        continue;
+      }
+      if (isBlockedEmployment(holder.status)) {
+        unresolved.push(
+          workflowIssue(
+            fieldByCapability.get(assignment.capability) ?? 'plan',
+            `employee "${holder.id}" for capability "${assignment.capability}" has employment status "${holder.status}"`,
+          ),
+        );
+      }
+    }
+    if (unresolved.length > 0) {
+      return { ok: false, error: workflowFailure('invalid_input', unresolved) };
+    }
+
+    const nextVersion = Math.max(definition.version, instance.version) + 1;
+    const nextDefinition = generateWorkflowDefinition({
+      instanceId: instance.instanceId,
+      title: instance.title,
+      goal: instance.goal,
+      plan,
+      approvalRoles: organization.positions
+        .filter((position) => position.reportsToPositionId === null)
+        .map((position) => String(position.id)),
+      version: nextVersion,
+    });
+    const definitionIssues = validateWorkflowDefinition(nextDefinition);
+    if (definitionIssues.length > 0) {
+      return {
+        ok: false,
+        error: workflowFailure('invalid_definition', definitionIssues),
+      };
+    }
+
+    const previousPositions = new Map(
+      previous.assignments.map((assignment) => [assignment.capability, assignment.positionId]),
+    );
+    const commonPrevious = previous.capabilities.filter((capability) =>
+      plan.capabilities.includes(capability),
+    );
+    const commonNext = plan.capabilities.filter((capability) =>
+      previous.capabilities.includes(capability),
+    );
+    const diff = {
+      addedCapabilities: plan.capabilities.filter(
+        (capability) => !previous.capabilities.includes(capability),
+      ),
+      removedCapabilities: previous.capabilities.filter(
+        (capability) => !plan.capabilities.includes(capability),
+      ),
+      reordered: commonPrevious.join('\u0000') !== commonNext.join('\u0000'),
+      reassignedCapabilities: plan.assignments
+        .filter((assignment) => {
+          const before = previousPositions.get(assignment.capability);
+          return before !== undefined && before !== assignment.positionId;
+        })
+        .map((assignment) => assignment.capability),
+    };
+
+    const emitted = emitWorkflow(
+      WORKFLOW_DRAFT_REPLANNED,
+      {
+        instanceId: instance.instanceId,
+        workflowId: instance.workflowId,
+        fromVersion: instance.version,
+        toVersion: nextVersion,
+        previous,
+        plan,
+        diff,
+      },
+      input.actor,
+      instance.instanceId,
+      instance.correlationId,
+      input.simTime,
+    );
+    if (!emitted.ok) return emitted;
+    const finalized = finalize(instance, [emitted.value], [], null);
+    if (!finalized.ok) return finalized;
+    // The definition is derived state: save it only after the event folded successfully. Recovery
+    // rebuilds this same version from the latest `DraftReplanned` plan on the instance context.
+    definitions.save(nextDefinition);
+    return finalized;
+  };
+
+  /**
    * M1.9: promote a draft instance (`context.draft === true`, created with
    * `awaitConfirmation`) to a running workflow. Drops the marker via
    * `Workflow.DraftConfirmed`, then enters the entry stage — with the same per-instance
@@ -2668,7 +2934,7 @@ export function createWorkflowEngine(options: WorkflowEngineOptions): WorkflowEn
     };
   };
 
-  return { start, advance, approve, wait, resume, complete: (i) => manualCommand(i, 'complete'), fail: (i) => manualCommand(i, 'fail'), cancel: (i) => manualCommand(i, 'cancel'), delete: removeInstance, overrideAssignments, confirm, gate };
+  return { start, advance, approve, wait, resume, complete: (i) => manualCommand(i, 'complete'), fail: (i) => manualCommand(i, 'fail'), cancel: (i) => manualCommand(i, 'cancel'), delete: removeInstance, overrideAssignments, replanDraft, confirm, gate };
 }
 
 

@@ -126,6 +126,8 @@ export interface GenerateWorkflowInput {
   readonly plan: CapabilityPlan;
   /** Role ids the closing approval accepts — the organization's root position ids. */
   readonly approvalRoles: readonly string[];
+  /** Definition version; a draft replan emits `version + 1`. Defaults to 1. */
+  readonly version?: number;
 }
 
 const APPROVE_STAGE_ID = 'stage-approve';
@@ -302,7 +304,7 @@ export function generateWorkflowDefinition(
 
   return {
     workflowId,
-    version: 1,
+    version: input.version ?? 1,
     name: `Generated: ${input.title}`.slice(0, 200),
     description: input.goal.slice(0, 500),
     cyclePolicy: 'forbid',
@@ -322,7 +324,7 @@ export function capabilityPlanContext(plan: CapabilityPlan): Readonly<Record<str
   };
 }
 
-function parseCapabilityPlan(raw: unknown): CapabilityPlan | null {
+export function parseCapabilityPlan(raw: unknown): CapabilityPlan | null {
   if (typeof raw !== 'object' || raw === null) return null;
   const capabilities = (raw as { readonly capabilities?: unknown }).capabilities;
   const assignments = (raw as { readonly assignments?: unknown }).assignments;
@@ -364,7 +366,9 @@ function parseCapabilityPlan(raw: unknown): CapabilityPlan | null {
  * definitions come from disk) or a malformed plan.
  */
 export function regenerateWorkflowDefinition(
-  instance: Pick<WorkflowInstance, 'instanceId' | 'title' | 'goal' | 'context'>,
+  instance: Pick<WorkflowInstance, 'instanceId' | 'title' | 'goal' | 'context'> & {
+    readonly version?: number;
+  },
   approvalRoles: readonly string[],
 ): WorkflowDefinition | null {
   // M3.5 execution instances carry the human-confirmed plan snapshot in their started event.
@@ -388,5 +392,6 @@ export function regenerateWorkflowDefinition(
     goal: instance.goal,
     plan,
     approvalRoles,
+    ...(instance.version === undefined ? {} : { version: instance.version }),
   });
 }

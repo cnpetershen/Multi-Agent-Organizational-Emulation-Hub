@@ -29,6 +29,14 @@ export const WORKFLOW_INSTANCE_RESUMED = 'Workflow.InstanceResumed';
 export const WORKFLOW_DRAFT_CONFIRMED = 'Workflow.DraftConfirmed';
 export const DRAFT_CONTEXT_KEY = 'draft';
 
+/**
+ * G2.2: a human re-ordered / added / removed capabilities on an unconfirmed draft. The durable
+ * fact is the new capability plan in the payload; the generated definition is derived state and
+ * is rebuilt from the latest replanned plan after a restart. Diffs and the previous plan are
+ * carried on the event so the change is explainable from the log alone.
+ */
+export const WORKFLOW_DRAFT_REPLANNED = 'Workflow.DraftReplanned';
+
 export const WORKFLOW_STEP_ASSIGNMENT_OVERRIDDEN = 'Workflow.StepAssignmentOverridden';
 /** `context` key carrying the per-instance `{ [stepId]: employeeId }` executor overrides. */
 export const ASSIGNMENT_OVERRIDES_CONTEXT_KEY = 'assignmentOverrides';
@@ -53,6 +61,7 @@ export const WORKFLOW_EVENT_TYPES = [
   WORKFLOW_INSTANCE_RESUMED,
   WORKFLOW_INSTANCE_DELETED,
   WORKFLOW_DRAFT_CONFIRMED,
+  WORKFLOW_DRAFT_REPLANNED,
   WORKFLOW_STEP_ASSIGNMENT_OVERRIDDEN,
 ] as const;
 
@@ -166,6 +175,36 @@ export const draftConfirmedPayloadSchema = z.object({
   reason: z.string().min(1).max(500).nullable(),
 });
 
+const capabilityPlanPayloadSchema = z.object({
+  capabilities: z.array(z.string().min(1).max(64)).min(1).max(24),
+  assignments: z
+    .array(
+      z.object({
+        capability: z.string().min(1).max(64),
+        matchedPositionId: idSchema,
+        positionId: idSchema,
+        escalated: z.boolean(),
+      }),
+    )
+    .min(1)
+    .max(24),
+});
+
+export const draftReplannedPayloadSchema = z.object({
+  instanceId: idSchema,
+  workflowId: idSchema,
+  fromVersion: z.number().int().min(1),
+  toVersion: z.number().int().min(2),
+  previous: capabilityPlanPayloadSchema,
+  plan: capabilityPlanPayloadSchema,
+  diff: z.object({
+    addedCapabilities: z.array(z.string().min(1).max(64)).max(24),
+    removedCapabilities: z.array(z.string().min(1).max(64)).max(24),
+    reordered: z.boolean(),
+    reassignedCapabilities: z.array(z.string().min(1).max(64)).max(24),
+  }),
+});
+
 /**
  * Which tasks went with the instance, recorded on the deletion itself: without them "what did
  * this removal take out of the organization" would only be answerable by re-reading every
@@ -191,6 +230,7 @@ export type InstanceResumedPayload = z.infer<typeof instanceResumedPayloadSchema
 export type InstanceDeletedPayload = z.infer<typeof instanceDeletedPayloadSchema>;
 export type StepAssignmentOverriddenPayload = z.infer<typeof stepAssignmentOverriddenPayloadSchema>;
 export type DraftConfirmedPayload = z.infer<typeof draftConfirmedPayloadSchema>;
+export type DraftReplannedPayload = z.infer<typeof draftReplannedPayloadSchema>;
 
 function registerOnce(
   registry: EventRegistry,
@@ -219,6 +259,7 @@ export function registerWorkflowEvents(
     [WORKFLOW_INSTANCE_DELETED, instanceDeletedPayloadSchema],
     [WORKFLOW_STEP_ASSIGNMENT_OVERRIDDEN, stepAssignmentOverriddenPayloadSchema],
     [WORKFLOW_DRAFT_CONFIRMED, draftConfirmedPayloadSchema],
+    [WORKFLOW_DRAFT_REPLANNED, draftReplannedPayloadSchema],
   ];
   for (const [type, schema] of registrations) {
     const result = registerOnce(registry, type, schema);

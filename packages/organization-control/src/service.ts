@@ -988,6 +988,20 @@ export function createControlService(options: ControlServiceOptions): ControlPla
         if (!created.ok) return bad(created.failure, result.value.events);
         return ok([...result.value.events, created.event], { instanceId });
       }
+      case 'Workflow.ReplanDraft': {
+        const result = workflow.replanDraft({
+          instanceId,
+          actor,
+          simTime: command.createdAtSim,
+          reason: command.reason,
+          plan: command.plan,
+        });
+        if (!result.ok) return bad(fromWorkflowFailure(result.error));
+        return ok(result.value.events, {
+          instanceId,
+          workflowVersion: result.value.instance.version,
+        });
+      }
       default:
         return bad(failure('INVALID_COMMAND', 'commandType', 'not a workflow command'));
     }

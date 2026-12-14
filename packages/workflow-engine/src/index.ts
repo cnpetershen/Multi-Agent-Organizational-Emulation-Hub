@@ -57,6 +57,7 @@ export type {
   StepRejectedPayload,
   StepAssignmentOverriddenPayload,
   DraftConfirmedPayload,
+  DraftReplannedPayload,
 } from './workflow-events.js';
 export {
   WORKFLOW_APPROVAL_DENIED,
@@ -70,6 +71,7 @@ export {
   WORKFLOW_INSTANCE_RESUMED,
   WORKFLOW_INSTANCE_STARTED,
   WORKFLOW_DRAFT_CONFIRMED,
+  WORKFLOW_DRAFT_REPLANNED,
   WORKFLOW_STEP_ASSIGNMENT_OVERRIDDEN,
   WORKFLOW_STEP_COMPLETED,
   WORKFLOW_STEP_ENTERED,
@@ -84,6 +86,7 @@ export {
   instanceResumedPayloadSchema,
   instanceStartedPayloadSchema,
   draftConfirmedPayloadSchema,
+  draftReplannedPayloadSchema,
   isWorkflowEvent,
   registerWorkflowEvents,
   stepAssignmentOverriddenPayloadSchema,
@@ -127,6 +130,7 @@ export {
   generateWorkflowDefinition,
   generatedWorkflowId,
   isGeneratedWorkflowId,
+  parseCapabilityPlan,
   regenerateWorkflowDefinition,
 } from './workflow-generation.js';
 export type {
@@ -145,6 +149,7 @@ export type {
   WorkflowAdvanceInput,
   WorkflowApproveInput,
   WorkflowConfirmInput,
+  WorkflowDraftReplanEntry,
   WorkflowEngine,
   WorkflowEngineOptions,
   WorkflowGateCheck,
@@ -153,6 +158,7 @@ export type {
   WorkflowInstanceCommandInput,
   WorkflowOverrideAssignmentEntry,
   WorkflowOverrideAssignmentsInput,
+  WorkflowReplanDraftInput,
   WorkflowStartInput,
 } from './workflow-engine.js';
 export { createWorkflowEngine } from './workflow-engine.js';

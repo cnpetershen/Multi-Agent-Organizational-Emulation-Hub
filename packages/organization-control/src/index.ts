@@ -59,6 +59,7 @@ export type {
   WorkSubmitBriefCommand,
   WorkflowConfirmStartCommand,
   WorkflowInstanceAssignmentOverrideCommand,
+  WorkflowReplanDraftCommand,
   WorkflowCanvasStepView,
   WorkflowSummary,
   WorkflowView,

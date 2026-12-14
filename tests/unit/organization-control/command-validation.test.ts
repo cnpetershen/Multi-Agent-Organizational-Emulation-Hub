@@ -43,6 +43,10 @@ const VALID_PAYLOAD: Readonly<Record<string, Readonly<Record<string, unknown>>>>
       Object.freeze({ stepId: 'requirements', employeeId: 'cpo-maria' }),
     ]),
   }),
+  // G2.2: a structurally valid draft replan is a non-empty ordered capability plan.
+  'Workflow.ReplanDraft': Object.freeze({
+    plan: Object.freeze([Object.freeze({ capability: 'implementation' })]),
+  }),
   'Organization.InjectEvent': Object.freeze({
     eventType: 'Operation.Note',
     subjectId: 'future-ai-lab',
@@ -283,6 +287,16 @@ describe('M1.0 control plane: command validation', () => {
           newPosition: { departmentId: 'engineering', title: 'Game Developer', reportsToPositionId: '' },
         },
         field: 'newPosition.reportsToPositionId',
+      },
+      {
+        commandType: 'Workflow.ReplanDraft',
+        payload: { plan: [] },
+        field: 'plan',
+      },
+      {
+        commandType: 'Workflow.ReplanDraft',
+        payload: { plan: [{ capability: 'implementation' }, { capability: 'implementation' }] },
+        field: 'plan.1.capability',
       },
     ];
 

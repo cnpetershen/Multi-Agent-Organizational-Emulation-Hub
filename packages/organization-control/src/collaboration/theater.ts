@@ -97,6 +97,7 @@ const STAGE_BY_EVENT_TYPE: Readonly<Record<string, TheaterStageId>> = Object.fre
 
   // 调整画布 — the plan draft, its confirmation, and assignment overrides.
   'Workflow.DraftConfirmed': 'canvas',
+  'Workflow.DraftReplanned': 'canvas',
   'Workflow.StepAssignmentOverridden': 'canvas',
   'Control.WorkflowInstanceConfirmed': 'canvas',
   'Control.TaskReassigned': 'canvas',

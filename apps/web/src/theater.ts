@@ -342,6 +342,7 @@ const WORKFLOW_TYPES: Readonly<Record<string, string>> = {
   'Workflow.StepCompleted': 'step-completed',
   'Workflow.StepRejected': 'step-rejected',
   'Workflow.DraftConfirmed': 'draft-confirmed',
+  'Workflow.DraftReplanned': 'draft-replanned',
   'Workflow.StepAssignmentOverridden': 'overridden',
 };
 
