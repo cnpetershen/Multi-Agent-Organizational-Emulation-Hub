@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-03",
+  "checkedAt": "2026-12-14",
+  "status": "verified",
+  "experimentPassed": false,
+  "reviewContract": {
+    "version": "v3",
+    "attendanceSha256": "4e16c74e7ef214a77ef23c300d74d66985ae38976af25d55dea6a4771c1e7f4d",
+    "charterSha256": "99ca5699c0d20de1f768df21d26312237ceb0b6edb7344130eddb0cc6d1a3b49",
+    "transmittedToChallengerAndDefender": true
+  },
+  "rawEvidence": ".maoeh/blind-next/run-03/raw-evidence.json",
+  "rawEvidenceSha256": "464688fe694337141f7065a43301a003ac2c823e59b07543cfb762751cb6b177",
+  "archive": "MAOEH/studies/blind-next-T1yfdC",
+  "archiveFiles": {
+    "key.dpapi": {
+      "bytes": 352,
+      "sha256": "bcc80e2aa8a9c56a4bd3de7f90ed42d586adf26867f38c50eb41f04033cb2ce7"
+    },
+    "run-03-assembly-01.enc": {
+      "bytes": 18666,
+      "sha256": "b224350b4259cd091ad0bae2cc97d49b93f3fbace11742d50ea43538c57d9066"
+    },
+    "run-03-window-01.enc": {
+      "bytes": 18103,
+      "sha256": "710c4646794859bd6513e480911148d1cb2346f9e0451e6add711a35393a4828"
+    },
+    "sessions/run-03/assembly-01/sessions.json": {
+      "bytes": 1292,
+      "sha256": "afdff0879d9ff23e27afdc2abeb8ffd8724dd81bdca13912e73dbebf86892de7"
+    },
+    "sessions/run-03/window-01/sessions.json": {
+      "bytes": 1285,
+      "sha256": "ea917e94b6c2782a9557868dbe8da9a97061bd6c410399b70c58708ad74267b7"
+    }
+  },
+  "calls": 6,
+  "inputTokens": 2297,
+  "outputTokens": 344,
+  "estimatedUsd": 0.0011019,
+  "checks": [
+    "v3 contract",
+    "v3 final-bit self-check present in all challenger and defender prompts",
+    "fixed order",
+    "four distinct roles per trial",
+    "four real turns per trial",
+    "public response hashes",
+    "request hashes",
+    "usage",
+    "DPAPI archive equality",
+    "independentReview recomputation",
+    "assessment recomputation",
+    "budget/cost math"
+  ]
+}
