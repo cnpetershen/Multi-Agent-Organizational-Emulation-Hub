@@ -11,8 +11,10 @@ import { privateStudy } from './private-study.mjs';
 
 const transfer = process.argv[3] === '--transfer';
 const reviewCost = process.argv[3] === '--review-cost';
-const generalize = reviewCost || transfer || process.argv[3] === '--generalize';
-const activeTopics = reviewCost ? (await import('./review-cost-cases.mjs')).topics
+const boundary = process.argv[3] === '--boundary';
+const generalize = boundary || reviewCost || transfer || process.argv[3] === '--generalize';
+const activeTopics = boundary ? (await import('./boundary-cases.mjs')).topics
+  : reviewCost ? (await import('./review-cost-cases.mjs')).topics
   : transfer ? (await import('./transfer-cases.mjs')).topics : topics;
 const cases = generalize ? activeTopics : {
   release: '逐项决定能否上线。仅当测试全过且已得到负责人批准才能上线。A 测试全过但审批待定；B 测试全过且负责人已批准；C 负责人批准但一项测试失败。',
