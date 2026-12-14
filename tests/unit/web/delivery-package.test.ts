@@ -150,7 +150,7 @@ describe('delivery package', () => {
   });
 
 
-  it('keeps one project block per title, choosing the richer run', () => {
+  it('keeps one project block per title, choosing the actionable run', () => {
     const projects = deliveryProjects([
       { taskId: 'old-a', title: 'Old', status: 'completed', workflowInstanceId: 'old', assigneeEmployeeId: 'bea' },
       { taskId: 'old-b', title: 'Old', status: 'created', workflowInstanceId: 'old', assigneeEmployeeId: 'ada' },
@@ -161,8 +161,36 @@ describe('delivery package', () => {
       { ...workflow, instanceId: 'new', title: 'Fish', steps: [{ stepId: 'a', name: 'Requirement' }, { stepId: 'b', name: 'Implementation' }], stepStates: [{ stepId: 'a', status: 'done', taskId: 'new-a' }, { stepId: 'b', status: 'done', taskId: 'new-b' }] },
     ]);
     expect(projects).toHaveLength(1);
-    expect(projects[0]?.completed).toBe(2);
-    expect(projects[0]?.anchorTaskId).toBe('new-b');
+    expect(projects[0]?.completed).toBe(1);
+    expect(projects[0]?.anchorTaskId).toBe('old-a');
+  });
+
+  it('keeps an actionable same-title project visible ahead of a completed duplicate', () => {
+    const projects = deliveryProjects(
+      [
+        { taskId: 'done-task', title: 'Same project', status: 'completed', workflowInstanceId: 'done', assigneeEmployeeId: 'bea' },
+        { taskId: 'pending-task', title: 'Same project', status: 'created', workflowInstanceId: 'pending', assigneeEmployeeId: null },
+      ],
+      [
+        {
+          ...workflow,
+          instanceId: 'done',
+          title: 'Same project',
+          status: 'completed',
+          stepStates: [{ stepId: 'step-1', status: 'done', taskId: 'done-task' }],
+        },
+        {
+          ...workflow,
+          instanceId: 'pending',
+          title: 'Same project',
+          status: 'running',
+          stepStates: [{ stepId: 'step-1', status: 'pending', taskId: 'pending-task' }],
+        },
+      ],
+    );
+    expect(projects).toHaveLength(1);
+    expect(projects[0]?.instanceId).toBe('pending');
+    expect(projects[0]?.state).toBe('running');
   });
 
   it('keeps unassigned work visible in an unassigned contributor row', () => {

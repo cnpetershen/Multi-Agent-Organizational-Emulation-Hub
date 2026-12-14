@@ -459,9 +459,21 @@ export function deliveryProjects(
       byTitle.set(key, project);
       continue;
     }
-    const richer = (project.completed * 1000 + project.total * 10 + project.stepsTotal)
-      > (existing.completed * 1000 + existing.total * 10 + existing.stepsTotal);
-    if (richer) byTitle.set(key, project);
+    const stateRank: Record<DeliveryProjectState, number> = {
+      needAction: 0,
+      running: 1,
+      completed: 2,
+    };
+    const projectStateRank = stateRank[project.state];
+    const existingStateRank = stateRank[existing.state];
+    const projectScore = project.completed * 1000 + project.total * 10 + project.stepsTotal;
+    const existingScore = existing.completed * 1000 + existing.total * 10 + existing.stepsTotal;
+    if (
+      projectStateRank < existingStateRank
+      || (projectStateRank === existingStateRank && projectScore > existingScore)
+    ) {
+      byTitle.set(key, project);
+    }
   }
 
   const rank: Record<DeliveryProjectState, number> = { needAction: 0, running: 1, completed: 2 };
