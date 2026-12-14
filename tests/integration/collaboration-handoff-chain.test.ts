@@ -202,7 +202,7 @@ function eventOfType(events: readonly OrgEvent[], type: string): OrgEvent | unde
 }
 
 describe('M3.1 collaboration chain · message + task handoff + result', () => {
-  it('runs the chain on the real kernel and keeps every link traceable', async () => {
+  it('[intent:trace] runs a task handoff and traces the chain through completion', async () => {
     const h = await createControlHarness({ llmText: collaborationScript });
     const taskId = await injectEngineerTask(h);
 
@@ -360,7 +360,7 @@ describe('M3.1 collaboration chain · message + task handoff + result', () => {
     expect(afterResend).toHaveLength(2);
   });
 
-  it('rebuilds the same chain, message state and trace after a restart', async () => {
+  it('[intent:trace] rebuilds the same chain, message state and trace after a restart', async () => {
     const h = await createControlHarness({ llmText: collaborationScript });
     const taskId = await injectEngineerTask(h);
     await h.harness.run(1);

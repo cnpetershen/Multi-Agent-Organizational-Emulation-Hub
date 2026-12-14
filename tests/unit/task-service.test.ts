@@ -170,7 +170,7 @@ describe('M0.8 任务生命周期（task-system）', () => {
     expect(failure.error.code).toBe('self_verification_forbidden');
   });
 
-  it('非执行人不能接受任务 → not_assignee；非法状态命令 → invalid_transition', () => {
+  it('非执行人不能接受任务 → not_assignee', () => {
     const fx = createWorkflowFixture({ definitions: [] });
     const taskId = createTask(fx, {
       assignment: { kind: 'employee', employeeId: eid('cto-john') },
@@ -178,7 +178,10 @@ describe('M0.8 任务生命周期（task-system）', () => {
     const wrongActor = fx.tasks.accept({ taskId, actor: fx.ceoActor, simTime: sim(2) });
     expect(wrongActor.ok).toBe(false);
     if (!wrongActor.ok) expect(wrongActor.error.code).toBe('not_assignee');
+  });
 
+  it('[intent:transition] rejects accepting an unassigned task', () => {
+    const fx = createWorkflowFixture({ definitions: [] });
     const createdOnly = must(
       fx.tasks.create({
         actor: fx.ceoActor,
@@ -196,6 +199,7 @@ describe('M0.8 任务生命周期（task-system）', () => {
     });
     expect(earlyAccept.ok).toBe(false);
     if (!earlyAccept.ok) expect(earlyAccept.error.code).toBe('invalid_transition');
+    expect(fx.tasks.get(createdOnly.task.taskId)?.status).toBe('created');
   });
 
   it('非所有者不能改派任务 → not_task_owner', () => {

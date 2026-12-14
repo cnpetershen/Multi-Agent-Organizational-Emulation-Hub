@@ -301,17 +301,18 @@ describe('M1.0 control plane: intervention — workflow', () => {
     expect(h.plane.control.query.getWorkflow(instanceId)?.status).toBe('running');
   });
 
-  it('refuses Approve/Reject when no approval is open as INVALID_STATE', async () => {
-    const h = await createControlHarness({ workflowDefinitions: humanDecidableSeedWorkflows() });
-    const instanceId = await h.harness.startProductAnalysis();
-    expect(approvalGateOpen(h.simulation, instanceId)).toBe(false);
+  it.each(['Workflow.Approve', 'Workflow.Reject'] as const)(
+    '[intent:approval] %s is rejected when no approval is open',
+    async (commandType) => {
+      const h = await createControlHarness({ workflowDefinitions: humanDecidableSeedWorkflows() });
+      const instanceId = await h.harness.startProductAnalysis();
+      expect(approvalGateOpen(h.simulation, instanceId)).toBe(false);
 
-    for (const commandType of ['Workflow.Approve', 'Workflow.Reject'] as const) {
       const outcome = await h.plane.control.execute(h.command(commandType, { targetId: instanceId }));
       expect(outcome.status, `${commandType} ${JSON.stringify(outcome.failure)}`).toBe('rejected');
       expect(outcome.failure?.code, commandType).toBe('INVALID_STATE');
-    }
-  });
+    },
+  );
 
   it('lets the human operator grant an open approval and advance the workflow', async () => {
     const h = await createControlHarness({ workflowDefinitions: humanDecidableSeedWorkflows() });

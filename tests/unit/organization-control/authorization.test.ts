@@ -86,22 +86,12 @@ const danaActor = Object.freeze({
 });
 
 describe('M1.0 control plane: authorization', () => {
-  it('fails closed for every command type when the operator holds no grant', async () => {
+  it.each(CONTROL_COMMAND_TYPES)('[intent:authorization] %s fails closed with no grant', async (commandType) => {
     const denied = await createControlHarness({ policy: NO_CONTROL_POLICY });
-    // 20 M1.0/M1.2 commands + `Agent.Create` / `Agent.Archive` (M1.3 lifecycle) +
-    // `Task.AssignToAgent` (M1.6 capability delegation) +
-    // `Workflow.Delete` / `Task.Delete` (removal) + `Work.SubmitBrief` (M1.4 briefs) +
-    // `Workflow.InstanceAssignmentOverride` (M1.8 per-instance override) + `Workflow.ConfirmStart`
-    // (M1.9 draft confirmation): the surface grows, the fail-closed rule does not.
-    expect(CONTROL_COMMAND_TYPES).toHaveLength(28);
-
-    for (const commandType of CONTROL_COMMAND_TYPES) {
-      const outcome = await denied.plane.control.execute(commandFor(denied, commandType));
-      expect(outcome.status, `${commandType}: ${JSON.stringify(outcome.failure)}`).toBe('rejected');
-      expect(outcome.failure?.code, commandType).toBe('UNAUTHORIZED');
-      expect(outcome.failure?.issues[0]?.field, commandType).toBe('permission');
-    }
-
+    const outcome = await denied.plane.control.execute(commandFor(denied, commandType));
+    expect(outcome.status, `${commandType}: ${JSON.stringify(outcome.failure)}`).toBe('rejected');
+    expect(outcome.failure?.code, commandType).toBe('UNAUTHORIZED');
+    expect(outcome.failure?.issues[0]?.field, commandType).toBe('permission');
     expect(denied.simulation.scheduler.paused).toBe(false);
     expect(denied.simulation.scheduler.clock.currentTick).toBe(0);
   });

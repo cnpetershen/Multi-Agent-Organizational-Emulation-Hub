@@ -192,7 +192,7 @@ describe('M1.0 runtime acceptance: error propagation', () => {
     expect(traces[1]?.status).toBe('idle');
   });
 
-  it('rejects a plan using an unbound action before execution', async () => {
+  it('[intent:binding] rejects a plan using an unbound action before execution', async () => {
     const harness = await createAcceptanceHarness({
       llmText: () =>
         JSON.stringify({
