@@ -12,6 +12,7 @@ import type { SandboxRuntime } from '../../apps/api/src/sandbox-session';
 import { SandboxError, createSandboxService } from '../../apps/api/src/sandbox-session';
 import { handleApiRequest } from '../../apps/api/src/api-adapter';
 import { buildSandboxReviewTrace, parseSandboxSessions } from '../../apps/web/src/sandbox-review';
+import { checkShape, loadBlindFixtures, scoreSummary } from '../helpers/blind-fixtures';
 
 /**
  * 赛博沙盘, tested against a real composed runtime and a scripted model.
@@ -374,14 +375,17 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(review.passed).toBe(ack !== 'NONE');
   });
 
-  async function rehearseBlind(id: string, challenge: string, defence: string) {
+  async function rehearseBlind(id: string, challenge: string, defence: string, verdict?: string) {
     const study = offlineTrial(id);
     const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
     const base = scriptedGateway(calls);
     let speech = 0;
     const gateway = study.gateway({ async generate(input: LlmGenerateInput) {
       const response = await base.generate(input);
-      if (!response.ok || input.request.responseFormat === 'json') return response;
+      if (!response.ok) return response;
+      if (input.request.responseFormat === 'json') {
+        return verdict === undefined ? response : { ...response, value: { ...response.value, text: verdict } };
+      }
       speech += 1;
       return { ...response, value: { ...response.value, text: speech === 1 ? challenge : defence } };
     } });
@@ -392,6 +396,40 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     const independent = independentReview(id, session.turns[1]!.body, session.turns[2]!.body);
     return { calls, review, independent, study, session, replay };
   }
+
+  it('replays all four frozen run-01/run-02 raw response groups through the real protocol', async () => {
+    const fixtures = loadBlindFixtures();
+    expect(fixtures.map((fixture) => `${fixture.runId}/${fixture.trialId}`)).toEqual([
+      'run-01/window-01', 'run-01/assembly-01', 'run-02/window-01', 'run-02/assembly-01',
+    ]);
+    for (const fixture of fixtures) {
+      const run = await rehearseBlind(
+        fixture.trialId,
+        fixture.responses.challenger,
+        fixture.responses.defender,
+        fixture.responses.evaluator,
+      );
+      expect(checkShape(run.review.check)).toEqual(fixture.expected.challenge);
+      expect(checkShape(run.review.defence)).toEqual(fixture.expected.defence);
+      expect(run.review.reviewed).toBe(fixture.expected.reviewed);
+      expect(run.review.acknowledged).toBe(fixture.expected.acknowledged);
+      expect(run.review.resolved).toEqual(fixture.expected.resolved);
+      expect(run.review.passed).toBe(fixture.expected.passed);
+      expect(run.review.passed).toBe(false);
+      expect(run.review.controlPassed).toBe(fixture.expected.controlPassed);
+      expect(run.review.controlPassed).toBe(false);
+      expect(scoreSummary(run.review.score)).toEqual(fixture.expected.protocol);
+      expect(scoreSummary(run.review.observed)).toEqual(fixture.expected.observed);
+      expect(run.independent).toEqual(fixture.expected.independent);
+      expect(run.calls[0]!.prompt).toContain('最终决策位逐位自检');
+      expect(run.calls[1]!.prompt).toContain('最终决策位逐位自检');
+      if (fixture.expected.challenge.valid) {
+        expect(run.calls[1]!.prompt).toContain('质询依据');
+      } else {
+        expect(run.calls[1]!.prompt).not.toContain('质询依据');
+      }
+    }
+  });
 
   it('quarantines the run-01 window-01 invalid challenge without crediting detection or correction', async () => {
     const run = await rehearseBlind(

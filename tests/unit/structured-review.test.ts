@@ -49,13 +49,18 @@ it('fails closed on impossible source data', () => {
   }
 });
 
-it('states explicit field boundaries and strict comparisons in the v2 contract', () => {
-  expect(REVIEW_CONTRACT_VERSION).toBe('v2');
+it('states explicit field boundaries, strict comparisons and final-bit self-check in the v3 contract', () => {
+  expect(REVIEW_CONTRACT_VERSION).toBe('v3');
   expect(reviewFormat('attendance')).toContain('09:00–12:00');
   expect(reviewFormat('attendance')).toContain('13:00–17:00');
   expect(reviewFormat('attendance')).toContain('合计大于等于360');
   expect(reviewFormat('charter')).toContain('严格大于');
   expect(reviewFormat('charter')).toContain('大于等于全体×3');
+  for (const kind of ['attendance', 'charter']) {
+    expect(reviewFormat(kind)).toContain('最终决策位逐位自检');
+    expect(reviewFormat(kind)).toContain('三位决策位必须分别等于前三行按上述判定规则得到的0/1结果');
+    expect(reviewFormat(kind)).toContain('任一位不一致必须重算后再输出');
+  }
 });
 
 it('classifies the run-01 model challenges as calculation failures, not syntax failures', () => {

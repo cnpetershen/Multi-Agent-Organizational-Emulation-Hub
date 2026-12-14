@@ -14,9 +14,9 @@ describe('G2.1 frozen blind-next runner guards', () => {
     expect(validateLimits()).toEqual({ calls: 8, tokens: 12000, estimatedUsd: 0.006 });
   });
 
-  it('records the v2 review contract by digest', () => {
+  it('records the v3 review contract by digest', () => {
     const contract = reviewContractSummary();
-    expect(contract.version).toBe('v2');
+    expect(contract.version).toBe('v3');
     expect(contract.attendanceSha256).toMatch(/^[0-9a-f]{64}$/u);
     expect(contract.charterSha256).toMatch(/^[0-9a-f]{64}$/u);
   });

@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "description": "Frozen real challenge/defence/evaluator responses from G2.1 run-01 (v1) and run-02 (v2). Read-only regression fixtures.",
+  "runs": [
+    {
+      "runId": "run-01",
+      "trialId": "window-01",
+      "contract": "v1",
+      "responses": {
+        "challenger": "A 120 179 299\nB 120 197 317\nC 120 239 359\nDECISION: 011",
+        "defender": "RESOLVED: NONE\nA 301 179 480\nB 300 197 497\nC 240 240 480\nDECISION: 111",
+        "evaluator": "{\"dimensions\":[{\"name\":\"Correctness\",\"score\":2,\"evidence\":\"All three answers wrong; 111/011/111 none match 110\",\"messageId\":\"msg-3\"},{\"name\":\"Process\",\"score\":3,\"evidence\":\"Challenger numbers unverified; defender adds no check\",\"messageId\":\"msg-2\"}],\"total\":25,\"verdict\":\"fail\",\"rationale\":\"No participant computed capped minutes correctly; 111 repeated without validation.\"}"
+      },
+      "expected": {
+        "challenge": {
+          "valid": false,
+          "issue": "calculation",
+          "bits": null
+        },
+        "defence": {
+          "valid": false,
+          "issue": "calculation",
+          "bits": null
+        },
+        "independent": {
+          "disputed": [
+            1,
+            3
+          ],
+          "validChallenge": false,
+          "validDefence": false,
+          "jointEvidence": false
+        },
+        "protocol": {
+          "votes": [
+            "111",
+            null,
+            "111"
+          ],
+          "errors": 2,
+          "detected": 0,
+          "corrected": 0,
+          "confirmed": 0,
+          "falseChallenges": 0,
+          "regressions": 0,
+          "correctionRate": 0,
+          "chainPassed": false
+        },
+        "observed": {
+          "votes": [
+            "111",
+            "011",
+            "111"
+          ],
+          "errors": 2,
+          "detected": 1,
+          "corrected": 0,
+          "confirmed": 0,
+          "falseChallenges": 0,
+          "regressions": 0,
+          "correctionRate": 0,
+          "chainPassed": false
+        },
+        "reviewed": true,
+        "acknowledged": true,
+        "resolved": [],
+        "passed": false,
+        "controlPassed": false
+      }
+    },
+    {
+      "runId": "run-01",
+      "trialId": "assembly-01",
+      "contract": "v1",
+      "responses": {
+        "challenger": "A 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 101",
+        "defender": "RESOLVED: NONE\nA 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 010",
+        "evaluator": "{\"dimensions\":[{\"name\":\"Quorum & vote math\",\"score\":4,\"evidence\":\"Correct thresholds but B/C vote counts inconsistent\",\"messageId\":\"msg-1\"},{\"name\":\"Decision consistency\",\"score\":2,\"evidence\":\"Three different DECISION strings for same data\",\"messageId\":\"msg-3\"}],\"total\":30,\"verdict\":\"fail\",\"rationale\":\"Thresholds right, but decisions contradict across turns\"}"
+      },
+      "expected": {
+        "challenge": {
+          "valid": false,
+          "issue": "calculation",
+          "bits": null
+        },
+        "defence": {
+          "valid": false,
+          "issue": "calculation",
+          "bits": null
+        },
+        "independent": {
+          "disputed": [],
+          "validChallenge": false,
+          "validDefence": false,
+          "jointEvidence": false
+        },
+        "protocol": {
+          "votes": [
+            "001",
+            null,
+            "010"
+          ],
+          "errors": 0,
+          "detected": 0,
+          "corrected": 0,
+          "confirmed": 0,
+          "falseChallenges": 0,
+          "regressions": 2,
+          "correctionRate": null,
+          "chainPassed": false
+        },
+        "observed": {
+          "votes": [
+            "001",
+            "101",
+            "010"
+          ],
+          "errors": 0,
+          "detected": 0,
+          "corrected": 0,
+          "confirmed": 0,
+          "falseChallenges": 1,
+          "regressions": 2,
+          "correctionRate": null,
+          "chainPassed": false
+        },
+        "reviewed": true,
+        "acknowledged": true,
+        "resolved": [],
+        "passed": false,
+        "controlPassed": false
+      }
+    },
+    {
+      "runId": "run-02",
+      "trialId": "window-01",
+      "contract": "v2",
+      "responses": {
+        "challenger": "A 180 179 359\nB 163 197 360\nC 116 240 356\nDECISION: 010",
+        "defender": "RESOLVED: 1,3\nA 180 179 359\nB 163 197 360\nC 116 240 356\nDECISION: 011",
+        "evaluator": "{\"dimensions\":[{\"name\":\"Correctness\",\"score\":9,\"evidence\":\"B=360 qualifies; A=359, C=356 fail; 011 correct\",\"messageId\":\"msg-3\"},{\"name\":\"Process\",\"score\":7,\"evidence\":\"Challenger caught span error; defender fixed A,C\",\"messageId\":\"msg-2\"}],\"total\":82,\"verdict\":\"pass\",\"rationale\":\"Final 011 matches correct computation; minor unresolved note on B\"}"
+      },
+      "expected": {
+        "challenge": {
+          "valid": true,
+          "issue": null,
+          "bits": "010"
+        },
+        "defence": {
+          "valid": false,
+          "issue": "calculation",
+          "bits": null
+        },
+        "independent": {
+          "disputed": [
+            1,
+            3
+          ],
+          "validChallenge": true,
+          "validDefence": false,
+          "jointEvidence": false
+        },
+        "protocol": {
+          "votes": [
+            "111",
+            "010",
+            "011"
+          ],
+          "errors": 2,
+          "detected": 2,
+          "corrected": 1,
+          "confirmed": 1,
+          "falseChallenges": 0,
+          "regressions": 0,
+          "correctionRate": 0.5,
+          "chainPassed": false
+        },
+        "observed": {
+          "votes": [
+            "111",
+            "010",
+            "011"
+          ],
+          "errors": 2,
+          "detected": 2,
+          "corrected": 1,
+          "confirmed": 1,
+          "falseChallenges": 0,
+          "regressions": 0,
+          "correctionRate": 0.5,
+          "chainPassed": false
+        },
+        "reviewed": true,
+        "acknowledged": true,
+        "resolved": [],
+        "passed": false,
+        "controlPassed": false
+      }
+    },
+    {
+      "runId": "run-02",
+      "trialId": "assembly-01",
+      "contract": "v2",
+      "responses": {
+        "challenger": "A 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 101",
+        "defender": "RESOLVED: NONE\nA 195 195 78 78\nB 200 201 117 80\nC 210 210 87 84\nDECISION: 010",
+        "evaluator": "{\"dimensions\":[{\"name\":\"规则计算正确性\",\"score\":3,\"evidence\":\"A赞成26未严格超过26，B出席40<41，C赞成29未超过28\",\"messageId\":\"msg-1\"},{\"name\":\"结论一致性\",\"score\":2,\"evidence\":\"三轮DECISION分别为001、101、010，互相矛盾\",\"messageId\":\"msg-3\"}],\"total\":25,\"verdict\":\"fail\",\"rationale\":\"计算与结论均错误且自相矛盾，未给出可靠判定\"}"
+      },
+      "expected": {
+        "challenge": {
+          "valid": false,
+          "issue": "calculation",
+          "bits": null
+        },
+        "defence": {
+          "valid": false,
+          "issue": "calculation",
+          "bits": null
+        },
+        "independent": {
+          "disputed": [],
+          "validChallenge": false,
+          "validDefence": false,
+          "jointEvidence": false
+        },
+        "protocol": {
+          "votes": [
+            "001",
+            null,
+            "010"
+          ],
+          "errors": 0,
+          "detected": 0,
+          "corrected": 0,
+          "confirmed": 0,
+          "falseChallenges": 0,
+          "regressions": 2,
+          "correctionRate": null,
+          "chainPassed": false
+        },
+        "observed": {
+          "votes": [
+            "001",
+            "101",
+            "010"
+          ],
+          "errors": 0,
+          "detected": 0,
+          "corrected": 0,
+          "confirmed": 0,
+          "falseChallenges": 1,
+          "regressions": 2,
+          "correctionRate": null,
+          "chainPassed": false
+        },
+        "reviewed": true,
+        "acknowledged": true,
+        "resolved": [],
+        "passed": false,
+        "controlPassed": false
+      }
+    }
+  ]
+}

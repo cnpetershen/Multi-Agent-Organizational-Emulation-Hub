@@ -1,5 +1,5 @@
 // Offline study contract. A single terminal vote is mandatory; no salvage or retries.
-export const REVIEW_CONTRACT_VERSION = 'v2';
+export const REVIEW_CONTRACT_VERSION = 'v3';
 const labels = ['A', 'B', 'C'];
 const integer = /^(?:0|[1-9][0-9]{0,8})$/;
 
@@ -42,6 +42,8 @@ function reviewRule(kind) {
 export function reviewFormat(kind) {
   return `严格四行。前三行按 A B C 顺序，每行一个字母及以下非负整数，单空格分隔：${reviewFields(kind)}。` +
     `${reviewRule(kind)}` +
+    '输出第四行前进行最终决策位逐位自检：三位决策位必须分别等于前三行按上述判定规则得到的0/1结果；' +
+    '任一位不一致必须重算后再输出，不得保留不一致的决策位。' +
     '第四行仅写 DECISION: 加一个空格和三位二进制结论。禁止其他文字、标签和代码块。';
 }
 

@@ -27,6 +27,8 @@ it.each(['attendance', 'charter'] as const)('checks every proposal/challenge pai
       expect(prompts).toHaveLength(2);
       expect(prompts[0]).toContain(reviewFormat(id));
       expect(prompts[1]).toContain(reviewFormat(id));
+      expect(prompts[0]).toContain('最终决策位逐位自检');
+      expect(prompts[1]).toContain('最终决策位逐位自检');
       seen.add(prompts[0]!);
       const defence = prompts[1]!;
       if (challenge !== truth) {
@@ -43,7 +45,7 @@ it.each(['attendance', 'charter'] as const)('checks every proposal/challenge pai
   expect(seen.size).toBe(1);
 });
 
-it('delivers the v2 field contract and isolates the run-01 invalid challenge before defence', async () => {
+it('delivers the v3 field contract and isolates the run-01 invalid challenge before defence', async () => {
   const study = offlineTrial('window-01');
   const prompts: string[] = [];
   const gateway = study.gateway({ async generate({ request }: { request: { prompt: string } }) {
