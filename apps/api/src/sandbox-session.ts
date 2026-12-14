@@ -575,31 +575,41 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
       }
 
       // The verdict is a real message on the channel: the page can read the score, and so can the log.
-      const verdictBudget = createCallBudget(1);
-      const verdict = await gateway.generate({
-        actorContext: simulation.identity.actorContext(evaluator.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
-        request: {
-          requestId: `${sessionId}-verdict`,
-          system: systemPromptFor(evaluator.candidate, companyName),
-          prompt: evaluationPrompt(topic, turns),
-          responseFormat: 'json',
-          temperature: 0.2,
-        },
-        budget: verdictBudget,
-      });
-      elapsed += 1;
-      if (!verdict.ok) {
-        throw new SandboxError('provider', `evaluator generation failed: ${verdict.error.code}`);
+      let scores: SandboxScores | null = null;
+      const prompt = evaluationPrompt(topic, turns);
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        const verdict = await gateway.generate({
+          actorContext: simulation.identity.actorContext(evaluator.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
+          request: {
+            requestId: attempt === 0 ? `${sessionId}-verdict` : `${sessionId}-verdict-retry`,
+            system: systemPromptFor(evaluator.candidate, companyName),
+            prompt: attempt === 0 ? prompt : `${prompt}\nCheck the JSON shape and use only message IDs from the transcript.`,
+            responseFormat: 'json',
+            temperature: 0.2,
+          },
+          budget: createCallBudget(1),
+        });
+        elapsed += 1;
+        if (!verdict.ok) {
+          throw new SandboxError('provider', `evaluator generation failed: ${verdict.error.code}`);
+        }
+        const parsed = parseScores(verdict.value.text, turns);
+        if (parsed !== null && parsed.dimensions.every((dimension) => dimension.citedMessageId !== null)) {
+          scores = parsed;
+          break;
+        }
       }
-      const rawVerdict = verdict.value.text.trim();
-      const scores = parseScores(rawVerdict, turns);
+      const verdictBody = scores === null ? '未生成有效评分。' : JSON.stringify({
+        ...scores,
+        dimensions: scores.dimensions.map(({ citedMessageId, ...dimension }) => ({ ...dimension, messageId: citedMessageId })),
+      });
       const sentVerdict = simulation.communication.sendMessage({
         actor: simulation.identity.actorContext(evaluator.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
         senderEmployeeId: evaluator.candidate.employeeId,
         channelId,
         recipientIds: [recipientFor(evaluator.candidate.employeeId, proposer.candidate.employeeId)],
         subject: `[评审] ${topic.slice(0, 40)}`,
-        body: rawVerdict,
+        body: verdictBody,
         messageType: 'response',
         simTime: (baseSim + elapsed) as SimTime,
       });
@@ -618,14 +628,14 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
         employeeId: evaluator.candidate.employeeId,
         name: evaluator.candidate.name,
         title: evaluator.candidate.title,
-        body: rawVerdict,
+        body: verdictBody,
       });
 
       const finishedAt = new Date();
       writeIndex({ ...entry, status: 'completed' });
       return {
         sessionId, companyId, channelId, topic, rounds, roles, turns, scores,
-        scoringRaw: scores === null ? rawVerdict : null,
+        scoringRaw: null,
         ...modelInfo,
         startedAt: entry.startedAt,
         finishedAt: finishedAt.toISOString(),
@@ -667,7 +677,7 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
       })),
       turns,
       scores: verdictTurn === undefined ? null : parseScores(verdictTurn.body, turns),
-      scoringRaw: verdictTurn === undefined ? null : verdictTurn.body,
+      scoringRaw: null,
       ...(entry.modelInfo ?? { provenance: 'mock', provider: null, model: null }),
       startedAt: entry.startedAt,
       finishedAt: entry.startedAt,

@@ -68,13 +68,13 @@ function scriptedGateway(calls: { kind: 'speech' | 'verdict'; prompt: string }[]
   };
 }
 
-async function fixture(overrides: { calls?: { kind: 'speech' | 'verdict'; prompt: string }[]; runtime?: SandboxRuntime } = {}) {
+async function fixture(overrides: { calls?: { kind: 'speech' | 'verdict'; prompt: string }[]; runtime?: SandboxRuntime; gateway?: LlmGateway } = {}) {
   const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = overrides.calls ?? [];
   const runtime =
     overrides.runtime
     ?? ((await createComposedRuntime({ eventLogPath: null, requirePlanConfirmation: false })) as SandboxRuntime);
   const sessionsDir = mkdtempSync(join(tmpdir(), 'maoeh-sandbox-'));
-  const gateway = scriptedGateway(calls);
+  const gateway = overrides.gateway ?? scriptedGateway(calls);
   const service = createSandboxService({
     companyId: () => String(runtime.simulation.organization.company.id),
     runtime: async () => runtime,
@@ -138,6 +138,39 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
       expect(dimension.citedMessageId === null || ids.has(dimension.citedMessageId)).toBe(true);
     }
     expect(session.scores?.dimensions.every((dimension) => dimension.citedMessageId !== null)).toBe(true);
+  });
+
+  it.each([false, true])('runs three rounds and bounds retries for invalid scores (recover: %s)', async (recover) => {
+    const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
+    const scripted = scriptedGateway(calls);
+    let verdictCalls = 0;
+    const invalidOutput = 'private malformed verdict';
+    const { service, runtime } = await fixture({
+      gateway: {
+        async generate(input) {
+          if (input.request.prompt.includes('You are the evaluator of this adversarial review')) {
+            verdictCalls += 1;
+            if (verdictCalls === 1 || !recover) {
+              return { ok: true, value: { text: invalidOutput, provider: 'scripted', model: 'scripted-model', latencyMs: 1 } };
+            }
+          }
+          return scripted.generate(input);
+        },
+      },
+    });
+    const session = await service.start({ topic: '评估高校课程实验平台', rounds: 3 });
+    expect(session.turns.map((turn) => turn.role)).toEqual([
+      'proposer', 'challenger', 'defender',
+      'proposer', 'challenger', 'defender',
+      'proposer', 'challenger', 'defender', 'evaluator',
+    ]);
+    expect(verdictCalls).toBe(2);
+    expect(calls.filter((call) => call.kind === 'speech')).toHaveLength(9);
+    expect(session.scores?.total ?? null).toBe(recover ? 72 : null);
+    expect((await service.get(session.sessionId))?.scores).toEqual(session.scores);
+    const messages = runtime.simulation.communication.getMessages().filter((message) => message.channelId === session.channelId);
+    expect(messages).toHaveLength(10);
+    expect(messages.every((message) => message.body !== invalidOutput)).toBe(true);
   });
 
   it('rebuilds a finished session from the event log and the index, not from memory', async () => {
