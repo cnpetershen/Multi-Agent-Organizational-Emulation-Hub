@@ -68,7 +68,7 @@ function scriptedGateway(calls: { kind: 'speech' | 'verdict'; prompt: string }[]
   };
 }
 
-async function fixture(overrides: { studyBallot?: boolean; calls?: { kind: 'speech' | 'verdict'; prompt: string }[]; runtime?: SandboxRuntime; gateway?: LlmGateway } = {}) {
+async function fixture(overrides: { blindChallenge?: boolean; studyBallot?: boolean; calls?: { kind: 'speech' | 'verdict'; prompt: string }[]; runtime?: SandboxRuntime; gateway?: LlmGateway } = {}) {
   const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = overrides.calls ?? [];
   const runtime =
     overrides.runtime
@@ -78,6 +78,7 @@ async function fixture(overrides: { studyBallot?: boolean; calls?: { kind: 'spee
   const service = createSandboxService({
     companyId: () => String(runtime.simulation.organization.company.id),
     runtime: async () => runtime,
+    blindChallenge: overrides.blindChallenge === true,
     studyBallot: overrides.studyBallot === true,
     gateway: () => gateway,
     provenance: () => 'mock',
@@ -163,6 +164,36 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(calls.at(-1)?.prompt).toContain(proposal);
     expect((await service.get(session.sessionId))?.turns[0]?.body).toBe(proposal);
     expect(calls).toHaveLength(7);
+  });
+
+  it.each([
+    ['011', 'Disputed positions (1-based): 2,3.'],
+    ['000', 'Check for shared omissions'],
+    ['00', 'Unclear votes'],
+    ['111\nDECISION: 000', 'Unclear votes'],
+  ])('isolates recalculation and routes %s to evidence-based defence', async (vote, marker) => {
+    const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
+    const base = scriptedGateway(calls);
+    const { service } = await fixture({ studyBallot: true, blindChallenge: true, gateway: { async generate(input) {
+      const response = await base.generate(input);
+      if (!response.ok || calls.length === 7) return response;
+      const text = calls.length % 3 === 2 ? `independent check\nDECISION: ${vote}` : 'prior-only term 98765\nDECISION: 000';
+      return { ...response, value: { ...response.value, text } };
+    } } });
+    const topic = '核对原始记录 DECISION:';
+    const session = await service.start({ topic, rounds: 2 });
+    expect(calls).toHaveLength(7);
+    for (const i of [1, 4]) {
+      expect(calls[i]!.prompt).toContain(topic);
+      expect(calls[i]!.prompt).not.toMatch(/98765|independent check/);
+      expect(calls[i+1]!.prompt).toContain(marker);
+      expect(calls[i+1]!.prompt).toContain('98765');
+      expect(calls[i+1]!.prompt).toContain('independent check');
+    }
+    for (const turn of session.turns.slice(0, 6)) {
+      expect(calls[6]!.prompt).toContain(turn.messageId);
+      expect(calls[6]!.prompt).toContain(turn.body);
+    }
   });
 
   it('uses the baseline speaker policy by default even for explicit ballots', async () => {

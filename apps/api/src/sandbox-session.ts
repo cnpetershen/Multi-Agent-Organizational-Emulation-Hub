@@ -121,6 +121,7 @@ export interface SandboxRuntime {
 export interface SandboxDeps {
   /** Offline research harness only. No HTTP or environment switch. */
   readonly studyBallot?: boolean;
+  readonly blindChallenge?: boolean;
   /** Lazily created runtime whose event log belongs to the sandbox, not to the demo company. */
   readonly runtime: () => Promise<SandboxRuntime>;
   /** Borrowed from the serving runtime so `/api/llm` counts these calls. */
@@ -293,22 +294,39 @@ function systemPromptFor(candidate: Candidate, companyName: string): string {
   ].join(' ');
 }
 
-function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, turns: readonly SandboxTurn[], studyBallot: boolean): string {
+function compareBallots(turns: readonly SandboxTurn[]): string {
+  const [proposal, challenge] = turns.slice(-2);
+  const vote = (turn?: SandboxTurn) => {
+    const tags = [...(turn?.body ?? '').matchAll(/\bDECISION[：:]/gi)];
+    return tags.length === 1 ? turn?.body.match(/(?:^|\n)DECISION:[ \t]*([01]+)\s*$/)?.[1] : undefined;
+  };
+  const a = vote(proposal);
+  const b = vote(challenge);
+  if (!a || !b || a.length !== b.length) return 'Unclear votes. Recheck all items from source.';
+  const conflicts = [...a].flatMap((bit, i) => bit === b[i] ? [] : [i + 1]);
+  return conflicts.length
+    ? `Disputed positions (1-based): ${conflicts.join(',')}. Resolve from source facts; show the decisive calculation.`
+    : 'Votes agree. Check for shared omissions from source facts.';
+}
+
+function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, turns: readonly SandboxTurn[], studyBallot: boolean, blind: boolean): string {
   // Suppress prior machine-readable votes only in the next speaker's view. Keep the
   // original message, including any contradiction, for the evaluator and event replay.
   if (studyBallot) {
-    const discussion = turns.map(turn => {
+    // A blind calculation must not inherit intermediate values, even in later rounds.
+    const discussion = (blind && role === 'challenger' ? [] : turns).map(turn => {
       const evidence = turn.body.replace(/\bDECISION[：:][ \t]*[01][01 \t]*$/gim, '').trimEnd();
       return `${turn.role} ${turn.name}: ${evidence}`;
     });
     const goal = {
       proposer: 'Account for each exclusion once. Round per specified unit.',
-      challenger: 'Audit every exclusion from source facts. Flag omissions or duplicate deductions.',
+      challenger: blind ? 'Solve independently from source facts. Show the decisive checks including exclusions.' : 'Audit every exclusion from source facts. Flag omissions or duplicate deductions.',
       defender: 'Recalculate independently from the topic. Verify exclusions and units.',
     }[role];
     return [
       topic,
       ...discussion,
+      ...(blind && role === 'defender' ? [compareBallots(turns)] : []),
       `${role}: ${goal}`,
       'Check inclusive vs strict bounds and AND/OR. For time windows, first split at every excluded interval. Show the sum of disjoint eligible overlaps, never just the outer span.',
       'Check comparisons with true/false internally; ensure each digit follows those truth values. Output one short labelled equation per item in topic language. No recap. DECISION: once at end in order.',
@@ -565,7 +583,7 @@ export function createSandboxService(deps: SandboxDeps): SandboxService {
         const role = entry.role === 'evaluator' ? 'evaluator' : entry.role;
         if (role === 'evaluator') return;
         const budget = createCallBudget(1);
-        const prompt = speechPrompt(topic, role, turns, ballot);
+        const prompt = speechPrompt(topic, role, turns, ballot, deps.blindChallenge === true);
         const response = await gateway.generate({
           actorContext: simulation.identity.actorContext(entry.candidate.employeeId, `corr-${sessionId}` as CorrelationId),
           request: {
