@@ -146,6 +146,24 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(calls).toHaveLength(7);
   });
 
+  it.each([true, false])('preserves evidence while isolating prior votes only for explicit ballots (%s)', async (ballot) => {
+    const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
+    const base = scriptedGateway(calls);
+    const proposal = '课程实验室需要预约，依据为开放时段。\nDECISION: 1101';
+    const { service } = await fixture({ gateway: { async generate(input) {
+      const response = await base.generate(input);
+      return response.ok && calls.length === 1 ? { ...response, value: { ...response.value, text: proposal } } : response;
+    } } });
+    const session = await service.start({ topic: '评估高校课程实验平台' + (ballot ? '，末行写 DECISION: 和各项判断。' : ''), rounds: 2 });
+    for (const { prompt } of calls.slice(1, -1)) {
+      expect(prompt).toContain('依据为开放时段');
+      expect(prompt.includes('DECISION: 1101')).toBe(!ballot);
+    }
+    expect(calls.at(-1)?.prompt).toContain(proposal);
+    expect((await service.get(session.sessionId))?.turns[0]?.body).toBe(proposal);
+    expect(calls).toHaveLength(7);
+  });
+
   it('scores with evidence that cites messages which exist in the transcript', async () => {
     const { service } = await fixture();
     const session = await service.start({ topic: 'topic', rounds: 1 });

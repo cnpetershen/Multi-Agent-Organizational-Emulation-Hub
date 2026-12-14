@@ -288,17 +288,26 @@ function systemPromptFor(candidate: Candidate, companyName: string): string {
 }
 
 function speechPrompt(topic: string, role: Exclude<SandboxRole, 'evaluator'>, turns: readonly SandboxTurn[]): string {
+  // Suppress prior machine-readable votes only in the next speaker's view. Keep the
+  // original message, including any contradiction, for the evaluator and event replay.
+  const ballot = /\bDECISION[：:]/i.test(topic);
+  const discussion = ballot ? turns.map(turn => ({
+    ...turn, body: turn.body.replace(/(?:^|\n)[ \t]*DECISION[：:][ \t]*[01]+[ \t]*$/i, ''),
+  })) : turns;
   return [
     `Session topic: ${topic}`,
     `Your role this round: ${role} (${ROLE_TITLE[role]}).`,
     ROLE_GUIDE[role],
     '',
     'Transcript so far:',
-    transcriptFor(turns),
+    transcriptFor(discussion),
     '',
     ...(role === 'defender' ? [
       'For decisions, independently re-evaluate each item from the original facts. Check units, reserved quantities and equality at each limit. Keep independent cases separate.',
       'State the decisive comparison briefly, then verify the final choices match it in the original item order and requested format.',
+    ] : []),
+    ...(ballot ? [
+      'Label each comparison with the item and its individual decision digit. Read those digits back in the requested order to produce your own final line.',
     ] : []),
     'Write your next contribution: 2-5 sentences, in the language of the topic.',
   ].join('\n');
