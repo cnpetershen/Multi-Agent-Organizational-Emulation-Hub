@@ -1,0 +1,13 @@
+{
+  "limits": {
+    "calls": 8,
+    "tokens": 12000,
+    "nanoUsd": 6000000
+  },
+  "calls": 8,
+  "input": 3760,
+  "output": 1027,
+  "estimatedNanoUsd": 2360400,
+  "pending": null,
+  "stopped": false
+}

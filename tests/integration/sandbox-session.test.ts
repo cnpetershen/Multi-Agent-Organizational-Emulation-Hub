@@ -196,6 +196,32 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     }
   });
 
+  it('routes a wrong proposal through a blind arithmetic check without overwriting the event', async () => {
+    const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
+    const base = scriptedGateway(calls);
+    const topic = 'capacity=18 reserved=5 orders=12,14,16 DECISION:';
+    const { service } = await fixture({ studyBallot: true, blindChallenge: true, gateway: { async generate(input) {
+      const response = await base.generate(input);
+      if (!response.ok || calls.length === 4) return response;
+      const prompt = input.request.prompt;
+      const [, stock, reserved, orders] = /capacity=(\d+) reserved=(\d+) orders=([0-9,]+)/.exec(prompt)!;
+      // Deliberately omit the reservation in the proposer only. Test doubles never call a model.
+      const available = Number(stock) - (calls.length === 1 ? 0 : Number(reserved));
+      const bits = orders!.split(',').map(q => Number(Number(q) <= available)).join('');
+      if (calls.length === 2) expect(prompt).not.toContain('available=');
+      if (calls.length === 3) {
+        expect(prompt).toContain('Disputed positions (1-based): 2,3.');
+        expect(prompt).toContain('available=18');
+        expect(prompt).toContain('available=13');
+      }
+      return { ...response, value: { ...response.value, text: `available=${available}\nDECISION: ${bits}` } };
+    } } });
+    const session = await service.start({ topic, rounds: 1 });
+    const stored = await service.get(session.sessionId);
+    expect(stored?.turns.slice(0, 3).map(t => t.body.split('DECISION: ')[1])).toEqual(['111', '100', '100']);
+    expect(stored?.scores).not.toBeNull();
+  });
+
   it('uses the baseline speaker policy by default even for explicit ballots', async () => {
     const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
     const { service } = await fixture({ calls });
