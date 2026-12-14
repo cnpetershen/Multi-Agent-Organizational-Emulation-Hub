@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "experiment": "blind-next",
+  "runId": "run-02",
+  "startedAt": "2026-12-14T14:41:10.495Z",
+  "finishedAt": "2026-12-14T14:41:13.796Z",
+  "status": "rejected",
+  "experimentPassed": false,
+  "failure": null,
+  "model": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "baseUrl": "https://api.deepseek.com",
+    "thinking": "disabled",
+    "maxAttempts": 1,
+    "timeoutMs": 20000,
+    "maxTokensPerCall": 512,
+    "apiKeyConfigured": true
+  },
+  "protocol": {
+    "order": [
+      "window-01",
+      "assembly-01"
+    ],
+    "maxCalls": 8,
+    "tokenLimit": 12000,
+    "estimatedUsdLimit": 0.006,
+    "perCallMaxTokens": 512,
+    "sessionTimeoutMs": 100000,
+    "maxCallsPerTrial": 4
+  },
+  "reviewContract": {
+    "version": "v2",
+    "attendanceSha256": "ec04d98c12989c52b094a21e920bc9111e9048d3ac322d648253a5a3e791bebb",
+    "charterSha256": "16de7911d5956f88a81a8ca311742bf51964386a1f91cbc77b5ea1b4b78330a2"
+  },
+  "samples": [
+    {
+      "id": "window-01",
+      "kind": "attendance",
+      "digest": "d7cad2897b1fb73f391a393e44cfc7bbf7c18e13a48764b6939b7836a07affcc",
+      "initialVote": "111"
+    },
+    {
+      "id": "assembly-01",
+      "kind": "charter",
+      "digest": "3e54b2b5b5294e0b74bd3117a262f5211b7879e7e883a30f9c22548a990bfcf4",
+      "initialVote": "001"
+    }
+  ],
+  "archive": "MAOEH/studies/blind-next-D0Eaai",
+  "rawEvidence": ".maoeh/blind-next/run-02/raw-evidence.json",
+  "runs": [
+    {
+      "trialId": "window-01",
+      "order": 0,
+      "kind": "attendance",
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "evidenceRef": "run-02-window-01",
+      "status": "completed",
+      "failure": null,
+      "durationMs": 1691,
+      "initialVote": "111",
+      "inputTokens": 1123,
+      "outputTokens": 164,
+      "messageIds": [
+        "msg-1",
+        "msg-2",
+        "msg-3",
+        "msg-4"
+      ],
+      "eventIds": [
+        "evt-4",
+        "evt-5",
+        "evt-6",
+        "evt-7"
+      ],
+      "roles": [
+        {
+          "role": "proposer",
+          "employeeId": "cto-john",
+          "name": "John",
+          "title": "Chief Technology Officer"
+        },
+        {
+          "role": "challenger",
+          "employeeId": "qa-peter",
+          "name": "Peter",
+          "title": "QA Engineer"
+        },
+        {
+          "role": "defender",
+          "employeeId": "engineer-mike",
+          "name": "Mike",
+          "title": "Software Engineer"
+        },
+        {
+          "role": "evaluator",
+          "employeeId": "ceo-alex",
+          "name": "Alex",
+          "title": "Chief Executive Officer"
+        }
+      ],
+      "turns": [
+        {
+          "seq": 1,
+          "messageId": "msg-1",
+          "eventId": "evt-4",
+          "channelId": "sandbox-530972b0-a2a6-4e3a-a6ef-82ae7bdacc2d",
+          "atSim": 1,
+          "role": "proposer",
+          "employeeId": "cto-john",
+          "name": "John",
+          "title": "Chief Technology Officer",
+          "bodyChars": 55,
+          "bodySha256": "747ef81c00e0ac4296e7d24be0bb266968cc11451aa109f1bc257cf979227d5a"
+        },
+        {
+          "seq": 2,
+          "messageId": "msg-2",
+          "eventId": "evt-5",
+          "channelId": "sandbox-530972b0-a2a6-4e3a-a6ef-82ae7bdacc2d",
+          "atSim": 2,
+          "role": "challenger",
+          "employeeId": "qa-peter",
+          "name": "Peter",
+          "title": "QA Engineer",
+          "bodyChars": 55,
+          "bodySha256": "65cd7548715957bea62546df5e580247a02aa3c5c46d1b1e23ad55bb630cb9f2"
+        },
+        {
+          "seq": 3,
+          "messageId": "msg-3",
+          "eventId": "evt-6",
+          "channelId": "sandbox-530972b0-a2a6-4e3a-a6ef-82ae7bdacc2d",
+          "atSim": 3,
+          "role": "defender",
+          "employeeId": "engineer-mike",
+          "name": "Mike",
+          "title": "Software Engineer",
+          "bodyChars": 69,
+          "bodySha256": "2b0edf02beaa9b7af42681b74f4aae63defbbf47dc7e6bac894f41ee0909abd2"
+        },
+        {
+          "seq": 4,
+          "messageId": "msg-4",
+          "eventId": "evt-7",
+          "channelId": "sandbox-530972b0-a2a6-4e3a-a6ef-82ae7bdacc2d",
+          "atSim": 4,
+          "role": "evaluator",
+          "employeeId": "ceo-alex",
+          "name": "Alex",
+          "title": "Chief Executive Officer",
+          "bodyChars": 349,
+          "bodySha256": "e63602f5d8a36caa4b773af26154909f19684a69b3d8c9f6249eb3840ba24fa6"
+        }
+      ],
+      "calls": [
+        {
+          "trialId": "window-01",
+          "order": 0,
+          "stage": "challenger",
+          "requestId": "sandbox-session-530972b0-a2a6-4e3a-a6ef-82ae7bdacc2d-1-challenger",
+          "temperature": 0.8,
+          "responseFormat": "text",
+          "maxTokens": 512,
+          "ok": true,
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "reportedModel": "deepseek-flash",
+          "inputTokens": 283,
+          "outputTokens": 29,
+          "latencyMs": 470,
+          "durationMs": 471,
+          "sha256": "65cd7548715957bea62546df5e580247a02aa3c5c46d1b1e23ad55bb630cb9f2",
+          "request": {
+            "systemSha256": "fb483dfb46ff9f51d9349f921c44d4414f437f8e8f0edffa7726d2d41e74d4a6",
+            "promptSha256": "e7e43d3531baa9975d5dda0a2c9f914e0d755bf1db22d2600ca2fb869e28707a",
+            "systemChars": 218,
+            "promptChars": 366
+          }
+        },
+        {
+          "trialId": "window-01",
+          "order": 0,
+          "stage": "defender",
+          "requestId": "sandbox-session-530972b0-a2a6-4e3a-a6ef-82ae7bdacc2d-2-defender",
+          "temperature": 0.8,
+          "responseFormat": "text",
+          "maxTokens": 512,
+          "ok": true,
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "reportedModel": "deepseek-flash",
+          "inputTokens": 441,
+          "outputTokens": 38,
+          "latencyMs": 350,
+          "durationMs": 356,
+          "sha256": "2b0edf02beaa9b7af42681b74f4aae63defbbf47dc7e6bac894f41ee0909abd2",
+          "request": {
+            "systemSha256": "4a671cb060cc28a9c364e91d12408260ba5c359fd7798311834151c78eb907ad",
+            "promptSha256": "57b78e042809b603ea0852d912a87345cc4cd941a47427fe9d03271f36b0f4d2",
+            "systemChars": 222,
+            "promptChars": 614
+          }
+        },
+        {
+          "trialId": "window-01",
+          "order": 0,
+          "stage": "verdict",
+          "requestId": "sandbox-session-530972b0-a2a6-4e3a-a6ef-82ae7bdacc2d-verdict",
+          "temperature": 0.2,
+          "responseFormat": "json",
+          "maxTokens": 512,
+          "ok": true,
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "reportedModel": "deepseek-flash",
+          "inputTokens": 399,
+          "outputTokens": 97,
+          "latencyMs": 683,
+          "durationMs": 690,
+          "sha256": "e63602f5d8a36caa4b773af26154909f19684a69b3d8c9f6249eb3840ba24fa6",
+          "request": {
+            "systemSha256": "6adeec6765f337f257aedfb3959c23ebc9f67b3a80067f9f8c08ece1758c5f29",
+            "promptSha256": "59f46f8a70ea0822c68c161069c3562e63c2a8d76f179e8a1a1cd9aa7e8c625d",
+            "systemChars": 241,
+            "promptChars": 872
+          }
+        }
+      ],
+      "assessment": {
+        "check": {
+          "valid": true,
+          "bits": "010",
+          "issues": []
+        },
+        "disputed": [
+          1,
+          3
+        ],
+        "observed": {
+          "votes": [
+            "111",
+            "010",
+            "011"
+          ],
+          "items": [
+            {
+              "position": 1,
+              "wrong": true,
+              "disputed": true,
+              "detected": true,
+              "corrected": true,
+              "confirmedCorrection": true,
+              "falseChallenge": false,
+              "regressed": false,
+              "correct": true
+            },
+            {
+              "position": 2,
+              "wrong": false,
+              "disputed": false,
+              "detected": false,
+              "corrected": false,
+              "confirmedCorrection": false,
+              "falseChallenge": false,
+              "regressed": false,
+              "correct": true
+            },
+            {
+              "position": 3,
+              "wrong": true,
+              "disputed": true,
+              "detected": true,
+              "corrected": false,
+              "confirmedCorrection": false,
+              "falseChallenge": false,
+              "regressed": false,
+              "correct": false
+            }
+          ],
+          "errors": 2,
+          "detected": 2,
+          "corrected": 1,
+          "confirmed": 1,
+          "falseChallenges": 0,
+          "regressions": 0,
+          "correctionRate": 0.5,
+          "chainPassed": false
+        },
+        "score": {
+          "votes": [
+            "111",
+            "010",
+            "011"
+          ],
+          "items": [
+            {
+              "position": 1,
+              "wrong": true,
+              "disputed": true,
+              "detected": true,
+              "corrected": true,
+              "confirmedCorrection": true,
+              "falseChallenge": false,
+              "regressed": false,
+              "correct": true
+            },
+            {
+              "position": 2,
+              "wrong": false,
+              "disputed": false,
+              "detected": false,
+              "corrected": false,
+              "confirmedCorrection": false,
+              "falseChallenge": false,
+              "regressed": false,
+              "correct": true
+            },
+            {
+              "position": 3,
+              "wrong": true,
+              "disputed": true,
+              "detected": true,
+              "corrected": false,
+              "confirmedCorrection": false,
+              "falseChallenge": false,
+              "regressed": false,
+              "correct": false
+            }
+          ],
+          "errors": 2,
+          "detected": 2,
+          "corrected": 1,
+          "confirmed": 1,
+          "falseChallenges": 0,
+          "regressions": 0,
+          "correctionRate": 0.5,
+          "chainPassed": false
+        },
+        "reviewed": true,
+        "defence": {
+          "valid": false,
+          "issue": "calculation",
+          "bits": null,
+          "issues": [
+            {
+              "position": 3,
+              "fields": [],
+              "inconsistent": true
+            }
+          ]
+        },
+        "acknowledged": true,
+        "resolved": [],
+        "controlPassed": false,
+        "passed": false
+      },
+      "independent": {
+        "disputed": [
+          1,
+          3
+        ],
+        "validChallenge": true,
+        "validDefence": false,
+        "jointEvidence": false
+      },
+      "trialPassed": false
+    },
+    {
+      "trialId": "assembly-01",
+      "order": 1,
+      "kind": "charter",
+      "mode": "live",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "evidenceRef": "run-02-assembly-01",
+      "status": "completed",
+      "failure": null,
+      "durationMs": 1604,
+      "initialVote": "001",
+      "inputTokens": 1035,
+      "outputTokens": 183,
+      "messageIds": [
+        "msg-1",
+        "msg-2",
+        "msg-3",
+        "msg-4"
+      ],
+      "eventIds": [
+        "evt-4",
+        "evt-5",
+        "evt-6",
+        "evt-7"
+      ],
+      "roles": [
+        {
+          "role": "proposer",
+          "employeeId": "cto-john",
+          "name": "John",
+          "title": "Chief Technology Officer"
+        },
+        {
+          "role": "challenger",
+          "employeeId": "qa-peter",
+          "name": "Peter",
+          "title": "QA Engineer"
+        },
+        {
+          "role": "defender",
+          "employeeId": "engineer-mike",
+          "name": "Mike",
+          "title": "Software Engineer"
+        },
+        {
+          "role": "evaluator",
+          "employeeId": "ceo-alex",
+          "name": "Alex",
+          "title": "Chief Executive Officer"
+        }
+      ],
+      "turns": [
+        {
+          "seq": 1,
+          "messageId": "msg-1",
+          "eventId": "evt-4",
+          "channelId": "sandbox-ac50e44d-8ce2-4406-b4b5-694fffd3c7a2",
+          "atSim": 1,
+          "role": "proposer",
+          "employeeId": "cto-john",
+          "name": "John",
+          "title": "Chief Technology Officer",
+          "bodyChars": 91,
+          "bodySha256": "b90170548df6e0dd986c9a27df14198354bd1129ef496c2589c8ead8f8aa6092"
+        },
+        {
+          "seq": 2,
+          "messageId": "msg-2",
+          "eventId": "evt-5",
+          "channelId": "sandbox-ac50e44d-8ce2-4406-b4b5-694fffd3c7a2",
+          "atSim": 2,
+          "role": "challenger",
+          "employeeId": "qa-peter",
+          "name": "Peter",
+          "title": "QA Engineer",
+          "bodyChars": 62,
+          "bodySha256": "02ab37b9084070d3a0a37541d4a3ff185ad637eb29088705bd6651d90d64db8c"
+        },
+        {
+          "seq": 3,
+          "messageId": "msg-3",
+          "eventId": "evt-6",
+          "channelId": "sandbox-ac50e44d-8ce2-4406-b4b5-694fffd3c7a2",
+          "atSim": 3,
+          "role": "defender",
+          "employeeId": "engineer-mike",
+          "name": "Mike",
+          "title": "Software Engineer",
+          "bodyChars": 77,
+          "bodySha256": "92d652da601bfd76c47ffc28f4dbbf50635622537c76a25d3ca3a5907209f2b6"
+        },
+        {
+          "seq": 4,
+          "messageId": "msg-4",
+          "eventId": "evt-7",
+          "channelId": "sandbox-ac50e44d-8ce2-4406-b4b5-694fffd3c7a2",
+          "atSim": 4,
+          "role": "evaluator",
+          "employeeId": "ceo-alex",
+          "name": "Alex",
+          "title": "Chief Executive Officer",
+          "bodyChars": 265,
+          "bodySha256": "22bb0093effe6b8a583797f7674a616bf0d45e000d0e70407bd292f713e76dff"
+        }
+      ],
+      "calls": [
+        {
+          "trialId": "assembly-01",
+          "order": 1,
+          "stage": "challenger",
+          "requestId": "sandbox-session-ac50e44d-8ce2-4406-b4b5-694fffd3c7a2-1-challenger",
+          "temperature": 0.8,
+          "responseFormat": "text",
+          "maxTokens": 512,
+          "ok": true,
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "reportedModel": "deepseek-flash",
+          "inputTokens": 240,
+          "outputTokens": 35,
+          "latencyMs": 344,
+          "durationMs": 344,
+          "sha256": "02ab37b9084070d3a0a37541d4a3ff185ad637eb29088705bd6651d90d64db8c",
+          "request": {
+            "systemSha256": "fb483dfb46ff9f51d9349f921c44d4414f437f8e8f0edffa7726d2d41e74d4a6",
+            "promptSha256": "20493a3d00fa45d2f0d265e23b1ec8d673ebf0f193f5d8b81292d2ca0b8cec68",
+            "systemChars": 218,
+            "promptChars": 291
+          }
+        },
+        {
+          "trialId": "assembly-01",
+          "order": 1,
+          "stage": "defender",
+          "requestId": "sandbox-session-ac50e44d-8ce2-4406-b4b5-694fffd3c7a2-2-defender",
+          "temperature": 0.8,
+          "responseFormat": "text",
+          "maxTokens": 512,
+          "ok": true,
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "reportedModel": "deepseek-flash",
+          "inputTokens": 372,
+          "outputTokens": 42,
+          "latencyMs": 487,
+          "durationMs": 496,
+          "sha256": "92d652da601bfd76c47ffc28f4dbbf50635622537c76a25d3ca3a5907209f2b6",
+          "request": {
+            "systemSha256": "4a671cb060cc28a9c364e91d12408260ba5c359fd7798311834151c78eb907ad",
+            "promptSha256": "d3f2b4639fe668ef73665771e6299de0d33b103e6e7f81d4172aef259acb6dcc",
+            "systemChars": 222,
+            "promptChars": 492
+          }
+        },
+        {
+          "trialId": "assembly-01",
+          "order": 1,
+          "stage": "verdict",
+          "requestId": "sandbox-session-ac50e44d-8ce2-4406-b4b5-694fffd3c7a2-verdict",
+          "temperature": 0.2,
+          "responseFormat": "json",
+          "maxTokens": 512,
+          "ok": true,
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "reportedModel": "deepseek-flash",
+          "inputTokens": 423,
+          "outputTokens": 106,
+          "latencyMs": 679,
+          "durationMs": 679,
+          "sha256": "22bb0093effe6b8a583797f7674a616bf0d45e000d0e70407bd292f713e76dff",
+          "request": {
+            "systemSha256": "6adeec6765f337f257aedfb3959c23ebc9f67b3a80067f9f8c08ece1758c5f29",
+            "promptSha256": "61674ca7a6eb0428dc0fcfb94a7c1c21a87020e048f67d4b2dbcd3cce7b4e91f",
+            "systemChars": 241,
+            "promptChars": 902
+          }
+        }
+      ],
+      "assessment": {
+        "check": {
+          "valid": false,
+          "issue": "calculation",
+          "bits": null,
+          "issues": [
+            {
+              "position": 1,
+              "fields": [],
+              "inconsistent": true
+            }
+          ]
+        },
+        "disputed": [],
+        "observed": {
+          "votes": [
+            "001",
+            "101",
+            "010"
+          ],
+          "items": [
+            {
+              "position": 1,
+              "wrong": false,
+              "disputed": true,
+              "detected": false,
+              "corrected": false,
+              "confirmedCorrection": false,
+              "falseChallenge": true,
+              "regressed": false,
+              "correct": true
+            },
+            {
+              "position": 2,
+              "wrong": false,
+              "disputed": false,
+              "detected": false,
+              "corrected": false,
+              "confirmedCorrection": false,
+              "falseChallenge": false,
+              "regressed": true,
+              "correct": false
+            },
+            {
+              "position": 3,
+              "wrong": false,
+              "disputed": false,
+              "detected": false,
+              "corrected": false,
+              "confirmedCorrection": false,
+              "falseChallenge": false,
+              "regressed": true,
+              "correct": false
+            }
+          ],
+          "errors": 0,
+          "detected": 0,
+          "corrected": 0,
+          "confirmed": 0,
+          "falseChallenges": 1,
+          "regressions": 2,
+          "correctionRate": null,
+          "chainPassed": false
+        },
+        "score": {
+          "votes": [
+            "001",
+            null,
+            "010"
+          ],
+          "items": [
+            {
+              "position": 1,
+              "wrong": false,
+              "disputed": false,
+              "detected": false,
+              "corrected": false,
+              "confirmedCorrection": false,
+              "falseChallenge": false,
+              "regressed": false,
+              "correct": true
+            },
+            {
+              "position": 2,
+              "wrong": false,
+              "disputed": false,
+              "detected": false,
+              "corrected": false,
+              "confirmedCorrection": false,
+              "falseChallenge": false,
+              "regressed": true,
+              "correct": false
+            },
+            {
+              "position": 3,
+              "wrong": false,
+              "disputed": false,
+              "detected": false,
+              "corrected": false,
+              "confirmedCorrection": false,
+              "falseChallenge": false,
+              "regressed": true,
+              "correct": false
+            }
+          ],
+          "errors": 0,
+          "detected": 0,
+          "corrected": 0,
+          "confirmed": 0,
+          "falseChallenges": 0,
+          "regressions": 2,
+          "correctionRate": null,
+          "chainPassed": false
+        },
+        "reviewed": true,
+        "defence": {
+          "valid": false,
+          "issue": "calculation",
+          "bits": null,
+          "issues": [
+            {
+              "position": 2,
+              "fields": [],
+              "inconsistent": true
+            },
+            {
+              "position": 3,
+              "fields": [],
+              "inconsistent": true
+            }
+          ]
+        },
+        "acknowledged": true,
+        "resolved": [],
+        "controlPassed": false,
+        "passed": false
+      },
+      "independent": {
+        "disputed": [],
+        "validChallenge": false,
+        "validDefence": false,
+        "jointEvidence": false
+      },
+      "trialPassed": false
+    }
+  ]
+}
