@@ -1,3 +1,4 @@
+import { offlineReview } from '../../scripts/offline-review.mjs';
 import { correctionGateway, assessSession, injectedProposal } from '../../scripts/correction-study.mjs';
 import { topics as correctionTopics } from '../../scripts/boundary-cases.mjs';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -242,6 +243,58 @@ describe('赛博沙盘: a real adversarial session on the real communication ser
     expect(assessSession(id, session, replay)).toMatchObject({ passed: true, reviewed: true, correctionRate: 1 });
     expect(assessSession(id, session, { ...replay, scores: null }).passed).toBe(false);
     expect(() => assessSession(id, session, { ...replay, turns: session.turns.slice(1) })).toThrow(/events/);
+  });
+
+  async function rehearse(id: string, challenge: string, proposal?: string, defence = '100') {
+    const study = offlineReview(id, proposal);
+    const calls: { kind: 'speech' | 'verdict'; prompt: string }[] = [];
+    const base = scriptedGateway(calls);
+    const gateway = study.gateway({ async generate(input: LlmGenerateInput) {
+      const response = await base.generate(input);
+      if (!response.ok || input.request.responseFormat === 'json') return response;
+      const text = calls.length === 1 ? challenge : `离线答辩\nDECISION: ${defence}`;
+      return { ...response, value: { ...response.value, text } };
+    } });
+    const { service } = await fixture({ studyBallot: true, blindChallenge: true, gateway });
+    const session = await service.start({ topic: study.topic, rounds: 1 });
+    const replay = await service.get(session.sessionId);
+    expect(calls).toHaveLength(3);
+    expect(calls[2]!.prompt).toContain(challenge);
+    expect(replay?.turns[1]?.body).toBe(challenge);
+    return { blind: calls[0]!.prompt, defence: calls[1]!.prompt, result: study.assess(session, replay) };
+  }
+
+  const durationProof = 'A 150 210 360\nB 180 179 359\nC 119 240 359\nDECISION: 100';
+  const quorumProof = 'A 105 105 45 42\nB 120 120 48 48\nC 105 108 60 42\nDECISION: 100';
+  it('routes verified evidence and positions while keeping the blind input invariant', async () => {
+    const wrong = await rehearse('attendance', durationProof);
+    const clean = await rehearse('attendance', durationProof, '已核实原始时段\nDECISION: 100');
+    expect(wrong.blind).toBe(clean.blind);
+    expect(wrong.defence).toContain('分歧位置（从1开始）：2,3');
+    expect(wrong.defence).toContain('B 180 179 359');
+    expect(wrong.defence).not.toContain('DECISION: 100');
+    expect(wrong.result).toMatchObject({ passed: true, disputed: [2, 3], score: { confirmed: 2 } });
+    expect(clean.defence).toContain('双方票面一致');
+    expect(clean.result).toMatchObject({ passed: false, disputed: [], score: { correctionRate: null, regressions: 0 } });
+    const missed = await rehearse('charter', quorumProof, undefined, '101');
+    expect(missed.result).toMatchObject({ passed: false, disputed: [3], score: { detected: 1, corrected: 0 } });
+    const changed = await rehearse('charter', quorumProof, '正确提案\nDECISION: 100', '101');
+    expect(changed.result.score.regressions).toBe(1);
+    const falseAlarm = await rehearse('charter', quorumProof.replace('100', '101'), '正确提案\nDECISION: 100');
+    expect(falseAlarm.result).toMatchObject({ observed: { falseChallenges: 1 }, disputed: [],
+      check: { valid: false }, score: { regressions: 0 }, passed: false });
+  });
+
+  it.each([
+    ['attendance', durationProof + '\nDECISION: 100', 'format'],
+    ['charter', quorumProof.replace('108', '105'), 'calculation'],
+    ['charter', quorumProof.replace('100', '101'), 'calculation'],
+  ])('quarantines invalid %s evidence without losing the review event %#', async (id, proof, issue) => {
+    const run = await rehearse(id, proof);
+    expect(run.defence).toContain('隔离整票');
+    expect(run.defence).not.toMatch(/质询依据|分歧位置|双方票面一致|A 105 105|A 150 210/);
+    expect(run.result).toMatchObject({ passed: false, reviewed: true, disputed: [],
+      check: { valid: false, issue, bits: null }, score: { detected: 0, confirmed: 0 } });
   });
 
   it('uses the baseline speaker policy by default even for explicit ballots', async () => {

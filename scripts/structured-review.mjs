@@ -17,13 +17,17 @@ export function parseReview(text, width) {
   return { rows, bits };
 }
 
-export function reviewFormat(kind) {
+export function reviewFields(kind) {
   const fields = {
     attendance: '上午有效分钟 下午有效分钟 合计分钟',
     charter: '出席人数乘5 全体人数乘3 赞成票乘3 出席人数乘2',
   };
   if (!Object.hasOwn(fields, kind)) throw new Error('Unsupported review contract');
-  return `严格四行。前三行按 A B C 顺序，每行一个字母及以下非负整数，单空格分隔：${fields[kind]}。` +
+  return fields[kind];
+}
+
+export function reviewFormat(kind) {
+  return `严格四行。前三行按 A B C 顺序，每行一个字母及以下非负整数，单空格分隔：${reviewFields(kind)}。` +
     '第四行仅写 DECISION: 加一个空格和三位二进制结论。禁止其他文字、标签和代码块。';
 }
 

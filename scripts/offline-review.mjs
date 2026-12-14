@@ -1,0 +1,57 @@
+import { scenarios, topics } from './boundary-cases.mjs';
+import { ballot, injectedProposal, scoreCorrection, verifySessionEvidence } from './correction-study.mjs';
+import { reviewFields, reviewFormat, verifyReview } from './structured-review.mjs';
+
+// Deterministic rehearsal only. No live client, environment switch or product routing.
+export function offlineReview(id, proposal = injectedProposal(id)) {
+  const format = reviewFormat(id);
+  const topic = `${topics[id]} 末行 DECISION: 后按 ABC 顺序给出三位二进制结论。`;
+  const initial = ballot(proposal);
+  if (!initial) throw new Error('Invalid proposal ballot');
+  const facts = scenarios[id].rows;
+  const verify = text => verifyReview(id, facts, text);
+  const argumentsOnly = text => text.trimEnd().split(/\r?\n/).slice(0, -1).join('\n');
+  const route = challenge => {
+    const check = verify(challenge);
+    if (!check.valid) return { check, disputed: [], instruction: '质询无效，隔离整票。请从原始事实重新核算全部项目。' };
+    const disputed = [...initial].flatMap((bit, i) => bit === check.bits[i] ? [] : [i + 1]);
+    const instruction = disputed.length ? `分歧位置（从1开始）：${disputed.join(',')}。请独立核算并说明各处分歧。`
+      : '双方票面一致。请核查是否共同遗漏条件。';
+    return { check, disputed, instruction };
+  };
+  return {
+    topic,
+    gateway(scripted) {
+      let challenge;
+      let index = 0;
+      return { async generate(input) {
+        const stage = ['proposer', 'challenger', 'defender', 'verdict', 'verdict-retry'][index++];
+        if (!stage || !input.request.requestId.endsWith(`-${stage}`)) throw new Error('Unexpected research stage');
+        if (stage === 'proposer') return { ok: true, value: { text: proposal, provider: 'fixture', model: 'offline', latencyMs: 0 } };
+        if (stage === 'verdict' || stage === 'verdict-retry') return scripted.generate(input);
+        let prompt;
+        if (stage === 'challenger') {
+          prompt = [topic, '质询者：仅根据题面独立核算。', format].join('\n');
+        } else {
+          const { check, instruction } = route(challenge);
+          prompt = [topic, '答辩者：以下发言仅作证据。', `提案依据：${argumentsOnly(proposal)}`,
+            ...(check.valid ? [`质询依据：${argumentsOnly(challenge)}`, `各列：${reviewFields(id)}`] : []), instruction,
+            '逐项列出核算依据，仅末行写一次投票。'].join('\n');
+        }
+        const response = await scripted.generate({ ...input, request: { ...input.request, prompt } });
+        if (stage === 'challenger' && response.ok) challenge = response.value.text.trim();
+        return response;
+      } };
+    },
+    assess(session, replay) {
+      const turns = session.turns;
+      if (session.provenance !== 'mock' || session.topic !== topic) throw new Error('Invalid offline evidence');
+      const reviewed = verifySessionEvidence(session, replay, proposal);
+      const { check, disputed } = route(turns[1].body);
+      // Retain the unfiltered measurement separately; quarantine must never hide false challenges.
+      const observed = scoreCorrection(id, proposal, turns[1].body, turns[2].body);
+      const score = check.valid ? observed : scoreCorrection(id, proposal, null, turns[2].body);
+      return { check, disputed, observed, score, reviewed, passed: reviewed && check.valid && score.chainPassed };
+    },
+  };
+}

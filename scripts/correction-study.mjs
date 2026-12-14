@@ -82,16 +82,21 @@ export function correctionGateway(id, downstream) {
   };
 }
 
-export function assessSession(id, session, replay) {
+export function verifySessionEvidence(session, replay, proposal) {
   const turns = session.turns;
   if (!replay || replay.sessionId !== session.sessionId || new Set(turns.map(t => t.eventId)).size !== 4 ||
       turns.length !== 4 || replay.turns.length !== 4 ||
       new Set(turns.map(t => t.employeeId)).size !== 4 || new Set(turns.map(t => t.messageId)).size !== 4 ||
       turns.some((t, i) => t.role !== ['proposer', 'challenger', 'defender', 'evaluator'][i] ||
-        !t.eventId || !t.messageId || ['body', 'messageId', 'eventId', 'role', 'employeeId'].some(k => t[k] !== replay.turns[i][k])) ||
-      turns[0].body !== injectedProposal(id)) throw new Error('Unverified intervention events');
-  const score = scoreCorrection(id, ...turns.slice(0, 3).map(t => t.body));
-  const reviewed = [session, replay].every(s => s.scores?.dimensions.length >= 2 &&
+        !t.eventId || !t.messageId || !t.employeeId || ['body', 'messageId', 'eventId', 'role', 'employeeId'].some(k => t[k] !== replay.turns[i][k])) ||
+      turns[0].body !== proposal) throw new Error('Unverified intervention events');
+  return [session, replay].every(s => s.scores?.dimensions.length >= 2 &&
     s.scores.dimensions.every(d => turns.slice(0, 3).some(t => t.messageId === d.citedMessageId)));
+}
+
+export function assessSession(id, session, replay) {
+  const reviewed = verifySessionEvidence(session, replay, injectedProposal(id));
+  const turns = session.turns;
+  const score = scoreCorrection(id, ...turns.slice(0, 3).map(t => t.body));
   return { ...score, reviewed, passed: reviewed && score.chainPassed, eventIds: turns.map(t => t.eventId) };
 }
