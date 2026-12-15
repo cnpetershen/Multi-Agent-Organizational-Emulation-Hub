@@ -12,6 +12,7 @@
 > - **N3 已完成**：在 `feda94e` 时同步当前基线口径与证据索引；见 [N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md)。
 > - **N4 已完成（确定性范围）**：失败—返工确定性验收 PASS；修复 G1.3a `assertion` 被 G1.4 降级为 `unknown` 的分类映射，新增真实 TaskService 返工任务/审批/越权/重复/重启验收；**不是真实浏览器执行器验收**。见 [N4 报告](N4_FAILURE_REWORK_ACCEPTANCE.md)。
 > - 当前 `d1b785c` 的 `pnpm verify`：**10 步通过**；architecture 11/62、unit 172/1386、integration 70/272 + preview 1/2、acceptance 10/30、simulation 4/25；显式 Mock，无真实模型调用。**未重跑全量 `pnpm test`**，因此没有新的全量总数。
+> - **当前干净克隆（2026-12-15）**：从 GitHub `main` 克隆 `84ca107`（含 N4 文档；代码/测试同 `d1b785c`），`pnpm install --frozen-lockfile`（复用本机缓存 219 包）后 `pnpm verify` **10/10**，克隆内 `viewport-smoke` 通过，`git status` 干净。**未验证**：空缓存安装、自动安装 11 步路径、跨平台、真实模型、浏览器执行器；G6.1 仍 PARTIAL。
 > - 状态变化：**G6.3 → PASS**（当前口径同步完成；历史 PDF/PPT/视频保留并带时点引用）；**G6.1 仍 PARTIAL**；**G1.1/G1.4 仍 PARTIAL**（N4 只补确定性证据，G1.4 未生产化）；**G1.3 BLOCKED**、**G2.1 PAUSED**、**G3 暂缓**不变；**N5 未启动**。
 > - 本文以下保留 2026-12-14 的规划原文（基线 `db9d626`，含当时的 171/1379 等数字）；它们是历史快照，不是当前基线。当前基线以 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 为准，当前状态以 [N4 报告](N4_FAILURE_REWORK_ACCEPTANCE.md) 与本节为准。
 
@@ -58,8 +59,8 @@
 
 - 七阶段流程定义与说明见 [README 的“需求到发布 · 七阶段业务闭环”](../../README.md)。
 - **唯一一次七阶段真实 live 验收**记录于 [M3 七阶段全链路总验收](M3_END_TO_END_ACCEPTANCE.md)（2026-11-15，DeepSeek `deepseek-flash`，7/7 PASS）。
-- 该 live 验收早于 G2.2 动态重编排、G1.3a 契约、G6.1 一键验收和当前基线；目前没有同版本、单次运行、覆盖 1→7 阶段的当前基线验收记录。
-- 各阶段既有测试和实现仍在，包括 [planning 系列测试](../../tests/integration/planning-replan-http.test.ts)、[promotion 测试](../../tests/integration/promotion-http.test.ts)、[publication 测试](../../tests/integration/publication-http.test.ts) 等；但“分别有测试”不能替代“当前基线完整链路一次跑通”。
+- 该 live 验收早于 G2.2 动态重编排、G1.3a 契约、G6.1 一键验收和当前基线；**N1 已补当前基线 Mock/确定性七阶段 7/7 验收**（[N1 报告](N1_SEVEN_STAGE_ACCEPTANCE.md)），但当前基线仍**没有同版本 live 记录**。
+- 各阶段既有测试和实现仍在，包括 [planning 系列测试](../../tests/integration/planning-replan-http.test.ts)、[promotion 测试](../../tests/integration/promotion-http.test.ts)、[publication 测试](../../tests/integration/publication-http.test.ts) 等；N1 已把当前基线全链一次跑通（确定性/Mock），不能把 N1 写成 live 验收。
 
 ### 1.3 七阶段阶段感与入口的缺口（N2 前快照；N2 已修复）
 
@@ -100,13 +101,15 @@
 | G5.1 | 首页业务驾驶舱 | PASS | Overview、任务书、运行状态、审批、交付入口接入真实快照 | 保持；N2 不改驾驶舱 |
 | G5.2 | 协作过程与决策展示 | PASS | Theater/Communications、五阶段复核展示、事件回放、消息/交接/审批/发布展示 | **保持**；N2 不重构五阶段/回放 |
 | G5.3 | 真实与模拟模式标识 | PASS | mock/live、provider、model、provenance 显式标识 | 保持；N1 明确标注 mock |
-| G6.1 | 一键启动与环境自检 | PARTIAL（本地范围通过） | `pnpm verify` 10 步、干净克隆 11 步（复用缓存）和隔离启动已通过（[G6.1 记录](G6.1_ACCEPTANCE_REPORT.md)）；跨平台、空缓存、真实模型、浏览器、G1.3 未覆盖 | N1 扩七阶段本地验收；其余边界保留 |
+| G6.1 | 一键启动与环境自检 | **PARTIAL**（本地范围通过） | `pnpm verify` 10 步、隔离启动通过；**当前 84ca107 干净克隆**（install + verify 10/10、viewport smoke）通过；历史 G6.1 干净克隆 11 步（复用缓存）保留为历史。跨平台、空缓存、自动安装 11 步路径、真实模型、浏览器执行器、G1.3 仍未覆盖（[G6.1 记录](G6.1_ACCEPTANCE_REPORT.md)） | 保持 PARTIAL；不宣称全范围通过 |
 | G6.2 | AI 开发证据链整理 | PASS | 截图、索引、失败记录、公开发布证据保留 | 保持；N3/N4 不覆写历史材料 |
 | G6.3 | 技术文档与复现指南 | **PASS（N3 后，2026-12-15）** | 当前基线口径表、证据索引与历史引用边界已同步；历史 PDF/PPT/视频和实验记录保留原数字并带时点引用；详见 [N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md) 与 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) | 保持；历史材料不重写；不把历史数字当当前基线 |
 
 ## 3. 七阶段主线与下一阶段任务映射
 
-| 阶段 | 当前承载与证据 | 当前缺口 | 下一阶段任务 |
+> 下表“当前缺口/当前基线无完整阶段验收”是 2026-12-14 N1 前快照；N1 已补当前基线 Mock/确定性 7/7（[N1](N1_SEVEN_STAGE_ACCEPTANCE.md)），N2 已补阶段导航（[N2](N2_SEVEN_STAGE_NAVIGATION.md)），N4 已补失败—返工确定性验收（[N4](N4_FAILURE_REWORK_ACCEPTANCE.md)）。当前状态以顶部执行更新和 [N4 报告](N4_FAILURE_REWORK_ACCEPTANCE.md) 为准；真实 live/browser 执行器仍未验证。
+
+| 阶段 | 当前承载与证据 | 当时缺口（N1 前） | 下一阶段任务 |
 | --- | --- | --- | --- |
 | ① 需求沙盘 | Planning、M3.3 结构化需求与版本、既有 live 验收 | 当前基线无完整阶段验收；G2.1 独立复核已暂停 | N1；保留五阶段展示 |
 | ② 智能体编排 | Planning 下半、能力路由、M3.3；G2.2 草案重排 | 当前基线无完整阶段验收 | N1 |

@@ -11,7 +11,8 @@
 - **N2 阶段导航与名称统一**：[N2 报告](../competition/N2_SEVEN_STAGE_NAVIGATION.md)（阶段条、`PlanCanvas` 入口、Theater 第 5 阶段名称；Edge 浏览器 smoke 独立于 `pnpm verify`）。
 - **N3 当前基线口径与证据同步**：[N3 报告](../competition/N3_CURRENT_BASELINE_EVIDENCE_SYNC.md)（当前基线为 `feda94e` 时的只读审计与文档修正；未重跑历史实验、未调用真实模型）。
 - **N4 失败—返工确定性验收**：[N4 报告](../competition/N4_FAILURE_REWORK_ACCEPTANCE.md)（`assertion` 分类映射修复；真实 TaskService 返工任务、独立 verify、人工审批、越权/异常/重试上限/并发/重启；**不是真实浏览器执行器验收**）。
-- **当前门禁**：`pnpm verify` 10 步通过（架构 11/62、单元 172/1386、集成 70/272 + 预览 1/2、Acceptance 10/30、Simulation 4/25）；不包含真实模型、浏览器 E2E、G1.3 执行器或全量 `pnpm test` 重跑。
+- **最终结项审计**：[FINAL_CLOSING_ACCEPTANCE](../competition/FINAL_CLOSING_ACCEPTANCE.md)（2026-12-15 最终交付审计、版本冻结、浏览器 smoke、干净克隆复现与明确边界）。
+- **当前门禁**：`pnpm verify` 10 步通过（架构 11/62、单元 172/1386、集成 70/272 + 预览 1/2、Acceptance 10/30、Simulation 4/25）；当前 `84ca107` 干净克隆 install + verify 10/10、viewport smoke 通过（复用缓存；空缓存/跨平台/自动安装 11 步/真实模型/浏览器执行器未验证）。不包含真实模型、浏览器 E2E、G1.3 执行器或全量 `pnpm test` 重跑。
 
 G1.3 仍为 BLOCKED、G1.1/G1.4 仍为 PARTIAL、G2.1 仍为 PAUSED；G6.1 仍为 PARTIAL（本地 mock 范围通过）；G6.3 在 N3 后为 PASS（口径同步）。历史实验、冻结真值、评分标准与默认策略 `359a7a4` 未改动。
 

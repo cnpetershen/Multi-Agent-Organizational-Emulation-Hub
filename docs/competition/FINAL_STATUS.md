@@ -1,6 +1,6 @@
 # MAOEH 最终状态（FINAL_STATUS）
 
-> **历史快照（2026-11-14）**：本文的 173 文件 / 1254 测试、真实浏览器/真实 DeepSeek 运行等均为当时记录，不是当前 `feda94e` 的复测。当前基线、历史口径与待核实项见 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 和 [N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md)；G2.1 已 PAUSED、G1.3 仍 BLOCKED。
+> **历史快照（2026-11-14）**：本文的 173 文件 / 1254 测试、真实浏览器/真实 DeepSeek 运行等均为当时记录，不是当前 `d1b785c` 基线的复测。当前基线、历史口径与待核实项见 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md)；G2.1 已 PAUSED、G1.3 仍 BLOCKED、G1.1/G1.4 仍 PARTIAL。
 
 - 核实时间：2026-11-14 20:20–21:00（Asia/Shanghai）
 - 核实方式：最新源码 + 运行中的进程 + 真实浏览器（headless Edge + CDP）+ 真实 DeepSeek 调用 + 全量门禁

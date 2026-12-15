@@ -1,13 +1,13 @@
 # 国赛材料数字口径
 
-本文件是当前与历史数字的**唯一口径索引**。答辩引用数字时，请同时说明提交、日期、命令或材料范围；当前基线在最前，历史数字保留原值，不覆盖、不改写历史 PDF/PPT/视频或实验记录。口径审计见 [N3 当前基线数字口径与证据同步](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md)；失败—返工确定性验收见 [N4 失败—返工确定性验收](N4_FAILURE_REWORK_ACCEPTANCE.md)。
+本文件是当前与历史数字的**唯一口径索引**。答辩引用数字时，请同时说明提交、日期、命令或材料范围；当前基线在最前，历史数字保留原值，不覆盖、不改写历史 PDF/PPT/视频或实验记录。口径审计见 [N3 当前基线数字口径与证据同步](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md)；失败—返工确定性验收见 [N4 失败—返工确定性验收](N4_FAILURE_REWORK_ACCEPTANCE.md)；最终结项审计见 [FINAL_CLOSING_ACCEPTANCE](FINAL_CLOSING_ACCEPTANCE.md)。
 
 ## 当前基线（2026-12-15，`d1b785c`，N4 后；显式 Mock）
 
 - 基线提交：`d1b785c`（N4 后；N4 只修 `rework` 的 `assertion` 分类映射并新增确定性验收测试；未改生产 API/UI、历史实验、冻结真值、评分标准或默认策略）；N3 文档提交为 `8b5e049`；N2 为 `feda94e`
 - 运行环境：Windows x64，Node `22.22.0`（`pnpm verify` 报告环境字段），pnpm `9.15.9`（本机 `pnpm --version`）
 - 命令：`pnpm verify`（`node scripts/acceptance.mjs`），强制 Mock；本机日志与报告在 `.maoeh/acceptance/2026-12-15T04-52-50-965Z-44256/`（**未跟踪，仅本机证据**；`gitHead=d1b785c`、`trackedChanges=0`）
-- 运行范围：本地一键验收 10 步；**不包含**真实模型调用、浏览器 E2E、G1.3 隔离执行器、跨平台/空缓存/干净克隆复验或历史实验重跑
+- 运行范围：本地一键验收 10 步；**当前干净克隆（`84ca107`）已用 `pnpm install --frozen-lockfile` + `pnpm verify` 复核 10/10、`viewport-smoke` 通过**；仍**不包含**真实模型调用、浏览器执行器、G1.3 隔离执行器、空缓存/跨平台/自动安装 11 步复验或历史实验重跑
 
 | 当前基线检查 | 可引用结果 | 原始证据 |
 | --- | --- | --- |
@@ -19,12 +19,13 @@
 | Acceptance runtime | **10 文件 / 30 测试**通过（N4 新增 `failure-rework` 5 项） | `07-acceptance.log` |
 | Simulation | **4 文件 / 25 测试**通过 | `08-simulation.log` |
 | N4 失败—返工确定性验收 | **PASS（确定性/Mock 范围）**；新增 `assertion` 分类修复 + 真实 TaskService 返工任务/审批/越权/重复/重启测试；**不是真实浏览器执行器验收** | [N4 报告](N4_FAILURE_REWORK_ACCEPTANCE.md) |
+| 当前干净克隆（2026-12-15） | 从 GitHub `main` 克隆 `84ca107`（代码/测试同 `d1b785c`）；`pnpm install --frozen-lockfile` 复用本机缓存 219 包；`pnpm verify` **10/10**；`viewport-smoke` 通过；`git status` 干净 | 干净克隆内 `.maoeh/acceptance/2026-12-15T05-04-10-234Z-39444/report.json`（本机临时克隆；未跟踪） |
 | 全量 `pnpm test` | **未在 `d1b785c` 重跑，无当前全量总数**；历史 `262/1733`（2026-12-14，`83a67fe`）等不得当作当前数字，也不要把分项数简单相加 | 见下方历史表；当前基线只报告各命令分项 |
 
 当前基线边界：
 
 - **七阶段主线（Mock/确定性）**：[N1 验收](N1_SEVEN_STAGE_ACCEPTANCE.md) 在基线 `6813083`（结果提交 `765c864`）记录 **7/7 PASS**；当前 `pnpm verify` 的集成测试包含其扩展后的 `tests/integration/observability-events.test.ts`。这不是 live 模型验收。
-- **浏览器 smoke（独立于 `pnpm verify`）**：[N2 验收](N2_SEVEN_STAGE_NAVIGATION.md) 在 `feda94e` 使用 Edge `Edg/159.0.4402.55`、显式 Mock，检查 11 个核心页面 × 1024/390、PlanCanvas 侧栏直达、七阶段阶段条跳转、Theater 第 5 阶段名称和 Communications，未发现 console/React 错误或页面级横向溢出。N3/N4 未重跑浏览器 smoke；N4 未改 UI，也不验证真实浏览器执行器。
+- **浏览器 smoke（独立于 `pnpm verify`）**：[N2 验收](N2_SEVEN_STAGE_NAVIGATION.md) 在 `feda94e` 使用 Edge `Edg/159.0.4402.55`、显式 Mock，检查 11 个核心页面 × 1024/390、PlanCanvas 侧栏直达、七阶段阶段条跳转、Theater 第 5 阶段名称和 Communications，未发现 console/React 错误或页面级横向溢出。N3/N4 未重跑浏览器 smoke；**最终结项审计（2026-12-15）已在 workspace 与 `84ca107` 干净克隆重跑 `viewport-smoke`，并在 workspace 运行 `console-loop`**（Chrome 134）；均无 console/React 错误。详见 [最终结项报告](FINAL_CLOSING_ACCEPTANCE.md)。N2/N4 均不验证真实浏览器执行器。
 - **真实模型 / 历史实验**：N3/N4 不调用真实模型、不产生 API 费用、不重跑历史实验；[M3 七阶段 live 验收](M3_END_TO_END_ACCEPTANCE.md) 仍是 **2026-11-15 的历史记录**，不是当前 HEAD 复测。
 - **失败—返工（G1.1/G1.4）**：N4 确定性验收通过（QA 失败判定、审批阻断、G1.3a→G1.4 桥接、真实 TaskService 返工任务、人工审批、独立 verify、重试上限、越权/异常/重复/重启）；但 **G1.4 未接入生产 HTTP/UI，G1.1/G1.4 仍为 PARTIAL**，真实浏览器失败→返工→复验依赖 G1.3。详见 [N4 报告](N4_FAILURE_REWORK_ACCEPTANCE.md)。
 - **G1.3 / G2.1**：G1.3 隔离验收执行器保持 **BLOCKED**；G2.1 保持 **PAUSED**，不启用候选、不重跑盲测。详见 [N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md)、[N4 报告](N4_FAILURE_REWORK_ACCEPTANCE.md) 和 [G1–G6 计划](G1_G6_NEXT_PHASE_PLAN.md)。
@@ -68,7 +69,7 @@ G4.2 的结论是“候选没有可辩护的整体质量/成本优势”，不�
 - **历史材料保留原数字**：`FINAL_STATUS`（2026-11-14，173/1254）、`TEACHER_BRIEFING`（2026-11-15，材料基准 2026-11-14，7 名员工/1254）、`PROVINCIAL_FIRST_PLAN`（2026-11-14 基线）、`G6.1`（2026-12-14，`83a67fe`，262/1733）、`G1.3a`（164/1346）、`G2.2`（163/1340）、`G2.1` 各轮（如 170/1376、170/1378、171/1379）等，均是各自日期和提交的快照；不得用它们描述当前 `d1b785c`。
 - **当前口径以本文件“当前基线”、[N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md) 与 [N4 报告](N4_FAILURE_REWORK_ACCEPTANCE.md) 为准**；N3 的 `feda94e` 基线保留在历史表。
 - **未跟踪本地材料**：`.workbuddy/`、`.tmp/`、`deliverables/`、`docs/competition/G0_*`、`docs/competition/UI_AUDIT.md`、`docs/competition/MAOEH-汇报视频脚本-v4.md` 等不在 `main`，不作为公开证据引用；其中旧口径（如“16 个导航页”）已过期，N3/N4 不修改、不提交。公开的截图证据见 [证据索引](../prompt-history/README.md)。
-- **待核实清单**：① 2026-12-14 集成“232 项 × 三次”无原始日志；② ASS 的 238 个认知周期无原始账本；③ 历史 live 运行的浏览器/模型原始日志、`.maoeh` 证据未入库（仅本机），仓库内报告可核对结论但不能重放；④ 当前 `d1b785c` 未重跑全量 `pnpm test`、干净克隆、真实模型或浏览器 E2E。
+- **待核实清单**：① 2026-12-14 集成“232 项 × 三次”无原始日志；② ASS 的 238 个认知周期无原始账本；③ 历史 live 运行的浏览器/模型原始日志、`.maoeh` 证据未入库（仅本机），仓库内报告可核对结论但不能重放；④ 当前 `d1b785c`/`84ca107` 未重跑全量 `pnpm test`、真实模型、空缓存/跨平台安装或浏览器执行器；当前干净克隆（`84ca107`）已验证 `pnpm install --frozen-lockfile` + `pnpm verify` + `viewport-smoke`，`G6.1` 仍 PARTIAL。
 
 ## 成片和字幕核对（2026-12-14）
 
