@@ -13,21 +13,27 @@ import { SEVEN_STAGES, stagesActiveOnPage } from '../stages';
  * M3.3 page, not two competing destinations.
  */
 export function StageNav({ control, page }: { readonly control: ConsoleControl; readonly page: Page }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const listRef = useRef<HTMLOListElement | null>(null);
   const active = stagesActiveOnPage(page);
 
-  // The seven steps form a horizontal rail on narrow screens. Keep the current step in view
-  // when paging, resizing or changing language instead of leaving steps 4–7 off-screen.
+  // The seven steps form a horizontal rail on narrow screens. Keep the current step(s) in view
+  // when paging, resizing or changing language instead of leaving steps off-screen. Locale is an
+  // explicit dependency: English labels are wider and change the scrollable width without
+  // changing the rail's border box, so a ResizeObserver alone would miss the reflow.
   useEffect(() => {
     const list = listRef.current;
     if (list === null) return;
     const align = (): void => {
-      const current = list.querySelector<HTMLElement>('.stage-nav-item.active');
-      if (current === null) return;
+      const current = [...list.querySelectorAll<HTMLElement>('.stage-nav-item.active')];
+      if (current.length === 0) return;
       const listRect = list.getBoundingClientRect();
-      const itemRect = current.getBoundingClientRect();
-      const delta = (itemRect.left + itemRect.right) / 2 - (listRect.left + listRect.right) / 2;
+      const first = current[0];
+      const last = current[current.length - 1];
+      if (first === undefined || last === undefined) return;
+      const firstRect = first.getBoundingClientRect();
+      const lastRect = last.getBoundingClientRect();
+      const delta = (firstRect.left + lastRect.right) / 2 - (listRect.left + listRect.right) / 2;
       if (Math.abs(delta) > 1) list.scrollLeft += delta;
     };
     align();
@@ -38,7 +44,7 @@ export function StageNav({ control, page }: { readonly control: ConsoleControl; 
       observer?.disconnect();
       window.removeEventListener('resize', align);
     };
-  }, [page]);
+  }, [page, locale]);
 
   if (active.length === 0) return null;
 
