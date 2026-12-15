@@ -1,0 +1,353 @@
+{
+  "generatedAt": "2026-12-15T14:26:35.720Z",
+  "base": "http://127.0.0.1:3321",
+  "seed": {
+    "sessionId": "sandbox-session-40294ade-94bd-4009-93ed-f340a2fa5b99",
+    "taskId": "task-1",
+    "executionId": "exec-1",
+    "requirementId": "req-1",
+    "planId": "plan-1",
+    "approvedExecutionId": "exec-2",
+    "promotionId": "promotion-1",
+    "publicationId": "publication-1",
+    "companyId": "future-ai-lab",
+    "simTime": 9
+  },
+  "pages": {
+    "desktop/Overview": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "总览",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 2748,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 1,
+      "contrastWorst": [
+        {
+          "selector": "h2",
+          "text": "Future AI Lab",
+          "ratio": 1,
+          "required": 3,
+          "fontSize": 26,
+          "weight": 700,
+          "fg": "rgb(11, 20, 32)",
+          "bg": "rgb(11,20,32)",
+          "gradient": false
+        }
+      ],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "diagnostics": {
+        ".topbar h1": {
+          "text": "总览",
+          "ratio": 17.09,
+          "fg": "rgb(233, 240, 251)",
+          "bg": "rgb(6,12,22)",
+          "fontSize": "20px",
+          "width": 95,
+          "height": 24,
+          "overflowX": "hidden"
+        },
+        ".page-intro h2": {
+          "text": "Future AI Lab",
+          "ratio": 1,
+          "fg": "rgb(11, 20, 32)",
+          "bg": "rgb(11,20,32)",
+          "fontSize": "26px",
+          "width": 280,
+          "height": 29,
+          "overflowX": "visible"
+        }
+      },
+      "pageErrors": [],
+      "page": "Overview",
+      "viewportName": "desktop"
+    },
+    "tablet/Overview": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "总览",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 3625,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 1,
+      "contrastWorst": [
+        {
+          "selector": "h2",
+          "text": "Future AI Lab",
+          "ratio": 1,
+          "required": 3,
+          "fontSize": 26,
+          "weight": 700,
+          "fg": "rgb(11, 20, 32)",
+          "bg": "rgb(11,20,32)",
+          "gradient": false
+        }
+      ],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 396,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "diagnostics": {
+        ".topbar h1": {
+          "text": "总览",
+          "ratio": 17.09,
+          "fg": "rgb(233, 240, 251)",
+          "bg": "rgb(6,12,22)",
+          "fontSize": "20px",
+          "width": 95,
+          "height": 24,
+          "overflowX": "hidden"
+        },
+        ".page-intro h2": {
+          "text": "Future AI Lab",
+          "ratio": 1,
+          "fg": "rgb(11, 20, 32)",
+          "bg": "rgb(11,20,32)",
+          "fontSize": "26px",
+          "width": 280,
+          "height": 29,
+          "overflowX": "visible"
+        }
+      },
+      "pageErrors": [],
+      "page": "Overview",
+      "viewportName": "tablet"
+    },
+    "phone/Overview": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "总览",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 4053,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 1,
+      "contrastWorst": [
+        {
+          "selector": "h2",
+          "text": "Future AI Lab",
+          "ratio": 1,
+          "required": 3,
+          "fontSize": 26,
+          "weight": 700,
+          "fg": "rgb(11, 20, 32)",
+          "bg": "rgb(11,20,32)",
+          "gradient": false
+        }
+      ],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 254,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button.active",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "diagnostics": {
+        ".topbar h1": {
+          "text": "总览",
+          "ratio": 17.09,
+          "fg": "rgb(233, 240, 251)",
+          "bg": "rgb(6,12,22)",
+          "fontSize": "16px",
+          "width": 95,
+          "height": 19,
+          "overflowX": "hidden"
+        },
+        ".page-intro h2": {
+          "text": "Future AI Lab",
+          "ratio": 1,
+          "fg": "rgb(11, 20, 32)",
+          "bg": "rgb(11,20,32)",
+          "fontSize": "26px",
+          "width": 280,
+          "height": 29,
+          "overflowX": "visible"
+        }
+      },
+      "pageErrors": [],
+      "page": "Overview",
+      "viewportName": "phone"
+    }
+  }
+}

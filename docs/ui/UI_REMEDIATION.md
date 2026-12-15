@@ -3,6 +3,11 @@
 > 依据：[`docs/competition/UI_AUDIT.md`](../competition/UI_AUDIT.md)（2026-12-04 只读审计）、
 > [`docs/ui/DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md) 与用户 2026-12-15 的整改指令。
 > 工作分支：`dsh/ui-unification`（从冻结基线 `b4186b2` 切出，不直接改 `main`）。
+>
+> **第二轮（2026-12-15）**：Codex 对 `dsh/ui-unification@7dc1345` 的独立复核判为 FAIL，
+> 指出 B1–B6 六个阻断项（协同网络坐标/重置、主按钮四态对比度、整页截图 12000px 截断、
+> 验收脚本失败不退出、四个未定义 CSS 变量、阶段导航当前步骤可见性）。第二轮定点修复、
+> 前后证据与复测见 **第 7 节**；第 7 节为当前最终结论。
 
 ## 0. 工作区保护
 
@@ -205,7 +210,12 @@
     现在按浏览器实际渲染隐藏折叠内容，规划台三视口均 clean。
 - 完整结果见最终验收（第 6 节，`docs/ui/evidence/final/`）。
 
-## 6. 最终全量验收
+## 6. 最终全量验收（第一轮，历史记录）
+
+> 本节记录第一轮验收（`dsh/ui-unification@7dc1345`）。该版本的验收脚本没有把视觉/交互
+> 失败转成非零退出，且未覆盖主按钮四态对比度、阶段导航可见性、协同网络几何和真实整页
+> 高度，因此其“全部 clean”结论被第二轮复核修正。第二轮结果与证据见第 7 节；
+> `docs/ui/evidence/final/` 已替换为第二轮产物，第一轮 `final/` 可在 Git 历史 `7dc1345` 查看。
 
 ### 6.1 执行方式
 
@@ -320,9 +330,232 @@ node tests/e2e/ui-visual-audit.mjs --out docs/ui/evidence/final --full --interac
 | `1d9742c` | feat(ui): unify the console on one dark token-driven design system |
 | `0a8e6f0` | fix(ui): finish seven-stage page polish and responsive states |
 | `21a5869` | fix(ui): finish remaining pages and harden visual audit coverage |
-| 本提交 | docs(ui): add final 19-page acceptance evidence and report |
+| `7dc1345` | docs(ui): add final 19-page acceptance evidence and report |
 
 > 分支推送：`origin/dsh/ui-unification`。基线 `main` 仍为 `b4186b2`；未创建 PR，
 > 可按 `https://github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub/compare/main...dsh/ui-unification`
 > 供 Codex 独立复核。
+
+## 7. 第二轮定点修复（Codex 独立复核 FAIL）
+
+> 来源：Codex 对 `dsh/ui-unification@7dc1345` 的独立复核 FAIL 报告（B1–B6）。
+> 本轮不推倒重构、不合并 `main`；`main` 与 `origin/main` 仍为 `b4186b2`；
+> 既有 `stash@{0}` 未 pop/apply/drop；原有 **3676** 个未跟踪文件保留；只提交本轮的
+> UI、测试与证据文件。未改变业务逻辑、数据结构、模型策略或历史实验。
+
+### 7.1 阻断项总表
+
+| 编号 | 复核发现 | 根因与修复 | 前后证据（`docs/ui/evidence/round2/`） | 复现测试 |
+| --- | --- | --- | --- | --- |
+| **B1** | 协同网络 768/390 节点坐标异常，重置视图/居中不正常 | `network.css` 的窄屏规则先写 `top/left` 后写 `inset: auto`，后者把 `top/left` 重置为 `auto`，世界容器被定位到静态位置后再 `translate(-50%,-50%)`；现调整顺序 | `before/b1-tablet-network.png`、`before/b1-phone-network.png`；`after/b1b6-*.png`；两份 report JSON | 审计 `networkGeometry` + `network … reset view` 交互 |
+| **B2** | 主按钮交互态文字对比度不足 | `--green-fill-hover` 为 `#12927a`，与 `--green-fill-ink` 仅 3.77:1；改为 `#0c6e5c`（6.00:1），新增按下态 `--green-fill-active: #0a5c4d`（7.70:1）及 `.primary:active:not(:disabled)` | `before/b2-primary-states/`、`after/b2-primary-states/`；两种 report | 设计令牌单测 + 审计对全部 `.primary` 的四态浏览器测量 |
+| **B3** | 整页截图被 12000px 截断 | `captureScreenshot` 使用 `Math.min(size.height, 12000)`；删除上限，并对每张整页 PNG 解析实际宽高，与 `scrollWidth`/`scrollHeight` 比对，同时校验 57 组完整 | `before/b3-before-*.json`、`before/b3-*-events-full.png`；`after/b3-*`、`after/b3-screenshot-check.json` | `ui-visual-audit` 内置校验 + `ui-screenshot-check.mjs --require-57` |
+| **B4** | 视觉/交互失败仍退出 0；断言不够真实 | 旧脚本只记录 flags，只有抛异常才设置退出码。现累计 `failures`，所有视觉/交互断言失败在 `finally` 统一设置非零退出；补齐筛选恢复、交付审批目标证据切换等真实断言 | `before/b4-before-script-exit-zero.log`、`before/b4-before-report.json`；`after/b4-negative-selftest/`、`after/b4-negative-selftest.log` | `ui-visual-audit-selftest.mjs` 注入故障证明非零退出 |
+| **B5** | `--cyan-line`、`--violet-line`、`--shadow-tint`、`--edge` 未定义 | 在设计令牌补上四个值；移除所有无 fallback 的未定义引用 | `before/b5-before-undefined-vars.json`、`before/b5-*.png`；`after/b5-after-undefined-vars.json`、`after/b5-*.png` | 设计系统 guard 测试扫描 `var(--…)` 无 fallback 引用 |
+| **B6** | 手机 4–7 阶段、平板 5–7 阶段当前步骤不可见 | 阶段横向 rail 不会自动滚动到当前步骤；`StageNav` 在页面切换、容器/窗口尺寸变化时把当前步骤居中到 rail 内 | `before/b6-*.png`；`after/b1b6-*.png` | 审计 `stageActiveVisibility`：全部阶段页 × 三视口，当前步骤必须完整位于 rail 内 |
+
+### 7.2 B1 — 协同网络居中与重置视图
+
+- 修复文件：`apps/web/src/network.css`。
+- 修改前（`before/b1-b2-b6-before-report.json`）：
+  - 768px：`worldCenterDelta = (-249.33, -250)`，`coreCenterDelta = (-249.33, -250)`；
+  - 390px：`worldCenterDelta = (-178.33, -250)`，`coreCenterDelta = (-178.33, -250)`；
+  - 修改前截图：`before/b1-tablet-network.png`、`before/b1-phone-network.png`（图中核心与节点偏到左上）。
+- 修改后（`final/report.json` 与本轮 after target report）：
+  - 1440/768/390 三视口 `worldCenterDelta` 均为 `(0, 0)`，核心中心偏差为 `(0, 0)`（桌面 y 为 `-0.01`）；
+  - 节点坐标检查改为 `offsetLeft/offsetTop`（节点按 3D `translateZ` 分层，用投影矩形会假阳性），
+    三个视口最大误差：桌面 `0.65px`、平板 `0px`、手机 `0px`（阈值 1.5px）；
+  - 实际交互通过：768/390 下放大到 110% → 拖拽画布（`dragged: true`）→ 点击“重置视图”→ 缩放回到 100%，世界与核心均重新居中；
+  - 修改后截图：`after/b1b6-tablet-Network.png`、`after/b1b6-phone-Network.png`。
+- 复现：
+  ```bash
+  node tests/e2e/ui-visual-audit.mjs --out <dir> --interactions
+  ```
+  查看 `report.pages["tablet/Network"].networkGeometry`、`phone/Network` 以及
+  `report.interactions` 中两条 `network … reset view restores center`。
+
+### 7.3 B2 — 主按钮四态对比度
+
+- 修复文件：`apps/web/src/tokens.css`、`apps/web/src/phase1.css`、`tests/unit/web/ui-design-system.test.ts`。
+- 修改前：Overview 主按钮实测
+  `default 4.91 / hover 3.77 / focus 4.91 / active 3.77`；before 审计在
+  Overview、Tasks、Promotion、Publication 上共报 8 个 `primary-contrast` 失败。
+- 修改后令牌：`--green-fill-hover: #0c6e5c`、`--green-fill-active: #0a5c4d`；
+  Overview 实测 `default 4.91 / hover 6.00 / focus 4.91 / active 7.70`。
+- 完整最终审计对 57 个页面×视口、**492** 个按钮-状态组合进行测量，
+  default/hover/focus/active 的最低值均为 **4.91:1**，没有 `primary-contrast` 失败。
+  按下、悬停、聚焦通过 CDP `CSS.forcePseudoState` 强制；聚焦同时覆盖 `:focus` 与 `:focus-visible`。
+- 脚本与截图：`before/b2-primary-states/before-overview-*.png`、
+  `after/b2-primary-states/after-overview-*.png`；
+  `after/b1-b2-b6-after-report.json` 内有 `primaryStateEvidence`。
+- 复现：
+  ```bash
+  pnpm exec vitest run tests/unit/web/ui-design-system.test.ts
+  node tests/e2e/ui-visual-audit.mjs --out <dir> --interactions
+  ```
+
+### 7.4 B3 — 整页截图完整性
+
+- 修复文件：`tests/e2e/ui-visual-audit.mjs`、`tests/e2e/ui-screenshot-check.mjs`。
+- 修改前：整页截图使用 `Math.min(size.height, 12000)`；`desktop/Events` 实际 12221px、
+  `tablet/Events` 实际 15137px，但旧 `docs/ui/evidence/final` 中两张 `.full.png` 均为 12000px。
+  证据：`before/b3-before-page-heights.json`、`before/b3-before-image-heights.json`、
+  `before/b3-desktop-events-full.png`、`before/b3-tablet-events-full.png`。
+- 修改后：
+  - 每页/视口固定同时输出视口图与整页图（不再依赖 `--full` 才完整）；
+  - 移除 12000 上限，整页 clip 使用完整 `scrollHeight`；
+  - 读取每张 PNG 的 IHDR 宽高，与页面的 `scrollWidth`/`scrollHeight` 精确比较；
+  - 无 `--only` 时必须为 57 组，任何缺图/高度不符都会进入 failures 并使退出码非零。
+- 最终结果：57 组、114 张页面截图全部通过；两张 Events 整页图实际高度分别为
+  1440×12221（桌面）与 768×15137（平板），与页面高度一致。
+  `after/b3-screenshot-check.json`：
+  `groups: 57, imagesChecked: 114, errors: [], ok: true`。
+- 复现：
+  ```bash
+  node tests/e2e/ui-visual-audit.mjs --out docs/ui/evidence/final --interactions
+  node tests/e2e/ui-screenshot-check.mjs --out docs/ui/evidence/final --require-57
+  ```
+- 最终证据目录另含 4 张主按钮状态图与 2 张 contact sheet；页面截图数为 114（57 对）。
+
+### 7.5 B4 — 失败断言、真实交互断言与负向证明
+
+- 修改前：旧版本 `docs/ui/evidence/round2/before/b4-before-script-exit-zero.log` 记录：
+  通过临时把构建产物中的 `.page-intro h2` 改成同色低对比，审计报告在 3 个视口各记录
+  `contrastFailures = 1`，但脚本 **退出码仍为 0**（`EXIT=0`），报告 `failure: null`。
+  这是 Codex 指出的“只证明正常运行”的直接证据。
+- 修改文件：`tests/e2e/ui-visual-audit.mjs`、
+  `tests/e2e/ui-visual-audit-selftest.mjs`、`tests/e2e/ui-screenshot-check.mjs`、`package.json`。
+- 修复后：
+  - `addFailure()` 累计所有 `horizontal-overflow`、`page-error`、`contrast`、`overlap`、
+    `clipped`、`stage-nav`、`network-geometry`、`primary-contrast`、`screenshot-size`、
+    `screenshot-missing`、`screenshot-set` 与 `interaction` 失败；`finally` 中若存在失败则
+    `process.exitCode = 1`，报告写入 `failures` / `assertions`；
+  - 真正的交互断言：
+    - 交付成果筛选：验证筛选后 `aria-selected` 为“待你决定”、所有可见卡片
+      `data-state = needAction`；点击“全部”后恢复选中态、卡片标题列表和状态列表与初始完全一致；
+    - 交付审批目标证据：找到 ≥2 个证据的任务，切换到目标 artifact 后，选中按钮、
+      预览标题（“目标”）、预览内容三者同步变化；切回后三者完全恢复；
+    - 另外覆盖网络拖拽/重置、导航侧栏、抽屉、结果深链、规划需求、运行时详情、语言切换、
+      主按钮四态与浏览器错误。
+  - 验证所有断言的负向测试：
+    ```bash
+    node tests/e2e/ui-visual-audit-selftest.mjs \
+      --out docs/ui/evidence/round2/after/b4-negative-selftest
+    ```
+    包装脚本注入低对比文本、横向溢出、重叠文本、整页高度差 1px，并移除筛选按钮/证据按钮；
+    主审计以退出码 **1** 结束，报告记录 **14** 个失败：
+    `screenshot-size` ×3、`horizontal-overflow` ×3、`contrast` ×3、`overlap` ×3、
+    `interaction` ×2（筛选与证据切换）；包装脚本 7 项检查全部通过并退出 0。
+    证据：`after/b4-negative-selftest/report.json`、`after/b4-negative-selftest.log`。
+  - 正常完整运行退出码为 0，12/12 交互通过（见 7.8）。
+
+### 7.6 B5 — 四个未定义 CSS 变量
+
+- 修复文件：`apps/web/src/tokens.css`、`tests/unit/web/ui-design-system.test.ts`。
+- 修改前静态扫描（无 fallback 的引用）：`before/b5-before-undefined-vars.json` 仅列出：
+  `--cyan-line`、`--violet-line`、`--shadow-tint`、`--edge`。
+- 新增令牌：
+  - `--cyan-line: rgba(95, 210, 234, 0.36)`
+  - `--violet-line: rgba(176, 156, 255, 0.36)`
+  - `--edge: rgba(148, 163, 184, 0.22)`
+  - `--shadow-tint: rgba(2, 6, 14, 0.55)`
+- 修复后静态扫描：`after/b5-after-undefined-vars.json` 为 `{}`。
+  `ui-design-system.test.ts` 新增守卫：所有 CSS 中无 fallback 的 `var(--…)` 必须在 CSS
+  或运行时 TSX 变量声明集合中有定义；本轮该测试连同原有 6 项共 **8 项**通过。
+- 截图（受影响界面）：`before/b5-before-theater-desktop.png`、`before/b5-before-promotion-desktop.png`；
+  `after/b5-after-theater-desktop.png`、`after/b5-after-promotion-desktop.png`。
+  涉及 holo 环/轨道线、theater 阶段激活边框、网络边 `stroke`、节点文字阴影、
+  推广状态徽标阴影。
+- 复现：
+  ```bash
+  pnpm exec vitest run tests/unit/web/ui-design-system.test.ts
+  ```
+
+### 7.7 B6 — 当前阶段步骤可见性
+
+- 修复文件：`apps/web/src/components/StageNav.tsx`。
+- 修改前 `stageActiveVisibility` 失败：
+  - 平板 5–7 阶段：`DeliveryApproval` 当前项 `643..735` 超出 rail `259..729`；`Promotion`
+    `739..831`；`Publication` `835..927`；
+  - 手机 5–7 阶段：`DeliveryApproval` 当前项 `396..484` 超出 rail `28..362`；`Promotion`
+    `488..576`；`Publication` `580..668`；
+  - 手机第 4 阶段：`before/b6-phone-stage4-workflows.png` 中第 4/7 步的激活卡片右侧被 rail 截断。
+- 修复：`StageNav` 增加 `useRef` + `useEffect`，在页面切换、`ResizeObserver` 尺寸变化、
+  窗口 resize 时把 `.stage-nav-item.active` 中心对齐到 `.stage-nav-list` 中心；不用滚动页面，
+  只改 rail 的 `scrollLeft`（`ResizeObserver` 不存在时安全降级）。
+- 修复后 `stageActiveVisibility` 全部为 true；示例（`after/final-audit-summary.json`）：
+  - 手机：Workflows（4）`151..239 ⊂ 28..362`、DeliveryApproval（5）`151..239`、
+    Promotion（6）`182..270`、Publication（7）`274..362`；
+  - 平板：DeliveryApproval（5）`448..540 ⊂ 259..729`、Promotion（6）`541..633`、
+    Publication（7）`637..729`。
+- 前后截图：`before/b6-phone-stage4-workflows.png`、`before/b6-phone-stage5..7-*.png`、
+  `before/b6-tablet-stage5..7-*.png`；`after/b1b6-phone-*.png`、`after/b1b6-tablet-*.png`。
+- 复现：完整审计报告内查看所有阶段页的 `stageActiveVisibility` / `stageActiveVisible`
+  （最终运行 0 个 `stage-nav` 失败）。
+
+### 7.8 第二轮完整验收
+
+执行：
+
+```bash
+node tests/e2e/ui-visual-audit.mjs --out docs/ui/evidence/final --interactions
+node tests/e2e/ui-screenshot-check.mjs --out docs/ui/evidence/final --require-57
+```
+
+最终结果（`docs/ui/evidence/final/report.json`）：
+
+- 19 页 × 3 视口 = **57 组**；最终 `final/` 共 120 张 PNG，其中 114 张为页面截图
+  （57 视口 + 57 整页），另有 4 张主按钮状态图与 2 张 contact sheet；完整检查
+  `imagesChecked: 114`、`errors: []`、`ok: true`。
+- 横向溢出 **0**、控制台/未捕获错误 **0**、文本对比度失败 **0**、文本重叠 **0**、
+  非预期裁剪 **0**、stage-nav 失败 **0**、network-geometry 失败 **0**、
+  primary-contrast 失败 **0**、截图高度失败 **0**；`failures: []`。
+- `screenshotSummary`：`expectedGroups: 57, capturedGroups: 57, complete: true`,
+  `heightLimit: null`, `missing: [], mismatches: []`。
+- 12 项交互全部通过，包括：
+  桌面侧栏、手机抽屉、网络 768/390 居中与重置、交付成果筛选恢复、
+  结果深链、交付审批目标证据切换与恢复、规划需求编辑器、运行时详情、语言切换、
+  主按钮四态取证、交互全程无浏览器错误。
+- 主按钮：57 个页面×视口共测量 **492** 个按钮-状态；四态最低均为 **4.91:1**；
+  Overview 取证具体值 `default 4.91 / hover 6.00 / focus 4.91 / active 7.70`。
+- `Events` 整页图：桌面 `1440×12221`，平板 `768×15137`，与页面高度一致。
+
+本轮回归测试（全部在最终代码上重新执行）：
+
+| 检查 | 结果 |
+| --- | --- |
+| `pnpm --filter @maoeh/web typecheck` | 通过 |
+| `pnpm test:unit` | 173 文件 / **1394** 测试通过（原 1392 + 新增 2 项令牌/变量守卫） |
+| `pnpm test:integration` | 70 文件 / 272 测试通过；预览 HTTP 另 1 文件 / 2 测试通过 |
+| `pnpm test:acceptance` | 10 文件 / 30 测试通过 |
+| `pnpm test:simulation` | 4 文件 / 25 测试通过 |
+| `pnpm --filter @maoeh/web build` | 通过（仅既有 chunk 提示） |
+| `node tests/e2e/viewport-smoke.mjs` | 通过（Edge 159） |
+| `node tests/e2e/ui-screenshot-check.mjs --out docs/ui/evidence/final --require-57` | 通过：57 组 / 114 张 / `errors: []` |
+| `node tests/e2e/ui-visual-audit-selftest.mjs …` | 通过：主审计退出 1 并记录 14 个注入失败，包装脚本 7/7 检查通过 |
+| `node tests/e2e/ui-visual-audit.mjs --out docs/ui/evidence/final --interactions` | 通过：57 组、`failures: []`、12/12 交互 |
+| ESLint（本轮改动 TS/MJS 文件） | 通过 |
+
+说明：
+
+- 工作区原有未跟踪文件/目录与 `stash@{0}` 未触碰；全仓 `pnpm lint` 仍因原有未跟踪历史目录
+  产生噪声（整改前即存在），本轮只对改动文件执行 ESLint；未调用真实模型，全部为 mock/隔离验证。
+- B4 的 `--fault` 注入只用于负向自测，不在正常审计或产品代码路径中启用。
+- B1 的几何断言使用 `offsetLeft/offsetTop` 验证作者坐标，避免把 3D `translateZ` 透视造成的
+  投影偏移误判为坐标错误；中心/核心居中则直接用世界与视口矩形比对。
+
+### 7.9 Git 提交记录（本轮）
+
+| 提交 | 说明 |
+| --- | --- |
+| `3841858` | fix(ui): center network canvas and reveal active stage step（B1、B6） |
+| `dfac3e2` | fix(ui): restore primary-state contrast and graph tokens（B2、B5） |
+| `523dd26` | test(ui): make visual audit fail closed and validate full pages（B3、B4 + B1/B2/B6 回归断言） |
+| 本轮文档/证据提交 | docs(ui): record round-2 review fixes and evidence（见 `git log -1`） |
+
+> 以上提交均推送到 `origin/dsh/ui-unification`；未合并 `main`（`origin/main` 仍为 `b4186b2`）。
+> 本轮前三个代码提交独立可复现；最终文档与证据提交包含 `docs/ui/evidence/round2/` 及
+> 更新后的 `docs/ui/evidence/final/`。
+> Codex 复审入口：
+> `https://github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub/compare/main...dsh/ui-unification`。
 
