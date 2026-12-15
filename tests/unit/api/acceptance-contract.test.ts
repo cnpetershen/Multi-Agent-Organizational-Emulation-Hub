@@ -198,6 +198,107 @@ describe('G1.3a declarative acceptance contract', () => {
     ).toBe(false);
   });
 
+  it('maps timeout, unavailable and exception evidence, and never invents failure from a pass', () => {
+    const timedOut = AcceptanceRunResultSchema.parse(
+      runResult([
+        {
+          ...passedCheck('timeout check'),
+          status: 'timed_out',
+          errorCategory: 'wall_clock_timeout',
+          actions: [],
+          evidence: [],
+        },
+      ]),
+    );
+    const timedEvidence = acceptanceFailureEvidence(timedOut);
+    expect(timedEvidence).toMatchObject({
+      runId: 'run-1',
+      status: 'timed_out',
+      failedStep: 'timeout check',
+      errorCategory: 'wall_clock_timeout',
+    });
+    const timeoutTask: string[] = [];
+    const timedCoordinator = createReworkCoordinator({
+      createReworkTask: () => {
+        timeoutTask.push('created');
+        return 'task-rework-timeout';
+      },
+      execute: async () => ({ passed: true, resultSummary: 'fixed' }),
+      verify: async () => true,
+    });
+    const timedRecord = timedCoordinator.request('task-1', timedEvidence!);
+    expect(timedRecord.analysis).toMatchObject({ category: 'timeout', risk: 'low' });
+    expect(timedRecord.status).toBe('queued');
+    expect(timeoutTask).toHaveLength(1);
+
+    const unavailable = AcceptanceRunResultSchema.parse(
+      runResult([
+        {
+          ...passedCheck('security browser check'),
+          status: 'unavailable',
+          errorCategory: 'browser_unavailable',
+          actions: [],
+          evidence: [],
+        },
+      ]),
+    );
+    const unavailableEvidence = acceptanceFailureEvidence(unavailable);
+    expect(unavailableEvidence).toMatchObject({
+      status: 'unavailable',
+      failedStep: 'security browser check',
+      errorCategory: 'browser_unavailable',
+    });
+    const highRiskTasks: string[] = [];
+    const highRiskCoordinator = createReworkCoordinator({
+      authorizeApproval: () => true,
+      createReworkTask: () => {
+        highRiskTasks.push('created');
+        return 'task-rework-high';
+      },
+      execute: async () => ({ passed: true, resultSummary: 'fixed' }),
+      verify: async () => true,
+    });
+    const highRiskRecord = highRiskCoordinator.request('task-1', unavailableEvidence!);
+    expect(highRiskRecord.analysis).toMatchObject({ category: 'environment', risk: 'high' });
+    expect(highRiskRecord.status).toBe('awaiting_approval');
+    expect(highRiskRecord.reworkTaskId).toBeNull();
+    expect(highRiskTasks).toHaveLength(0);
+
+    const exception = AcceptanceRunResultSchema.parse(
+      runResult([failedCheck('checkout flow', 'scenario_exception')]),
+    );
+    const exceptionEvidence = acceptanceFailureEvidence(exception);
+    expect(exceptionEvidence).toMatchObject({ status: 'exception', errorCategory: 'scenario_exception' });
+    const exceptionCoordinator = createReworkCoordinator({
+      createReworkTask: () => 'task-rework-exception',
+      execute: async () => ({ passed: true, resultSummary: 'fixed' }),
+      verify: async () => true,
+    });
+    const exceptionRecord = exceptionCoordinator.request('task-1', exceptionEvidence!);
+    expect(exceptionRecord.analysis).toMatchObject({ category: 'exception', risk: 'low' });
+    expect(exceptionRecord.status).toBe('queued');
+
+    const passed = AcceptanceRunResultSchema.parse(runResult([passedCheck('all green')]));
+    expect(acceptanceFailureEvidence(passed)).toBeNull();
+
+    const failedAndUnavailable = AcceptanceRunResultSchema.parse(
+      runResult([
+        failedCheck('failed check', 'assertion'),
+        {
+          ...passedCheck('unavailable check'),
+          status: 'unavailable',
+          errorCategory: 'browser_unavailable',
+          actions: [],
+          evidence: [],
+        },
+      ]),
+    );
+    expect(acceptanceFailureEvidence(failedAndUnavailable)).toMatchObject({
+      status: 'failed',
+      failedStep: 'failed check',
+    });
+  });
+
   it('maps real failure evidence into the existing G1.4 rework coordinator without inventing a pass', async () => {
     const failed = AcceptanceRunResultSchema.parse(
       runResult([failedCheck('security browser check', 'security_violation')]),

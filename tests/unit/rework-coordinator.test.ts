@@ -161,6 +161,29 @@ describe('G1.4 failure rework coordinator', () => {
     expect(rework?.requiredSkills).toEqual(source.task.requiredSkills);
   });
 
+  it('blocks a high-risk rework when approved task creation fails, without leaving a runnable record', async () => {
+    const coordinator = createReworkCoordinator({
+      authorizeApproval: () => true,
+      createReworkTask: () => null,
+      execute: async () => ({ passed: true, resultSummary: 'must not run' }),
+      verify: async () => true,
+    });
+    const record = coordinator.request('task-create-fail', evidence({
+      status: 'unavailable',
+      errorCategory: 'browser_unavailable',
+      failedStep: 'security check',
+    }));
+    expect(record.status).toBe('awaiting_approval');
+    expect(record.reworkTaskId).toBeNull();
+    const blocked = coordinator.approve(record.reworkId, 'reviewer', 'approved but task creation fails');
+    expect(blocked).toMatchObject({
+      status: 'blocked',
+      reworkTaskId: null,
+      approval: { status: 'approved', reason: 'rework task creation failed' },
+    });
+    await expect(coordinator.run(record.reworkId)).rejects.toThrow('rework_not_runnable');
+  });
+
   it('does not create high-risk work before approval and deduplicates a repeated run', () => {
     const fixture = createWorkflowFixture({
       policy: {

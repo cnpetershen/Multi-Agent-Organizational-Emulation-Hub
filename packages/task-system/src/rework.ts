@@ -151,7 +151,15 @@ function categoryOf(evidence: FailureEvidence): ReworkFailureCategory {
   if (evidence.status === 'timed_out' || evidence.errorCategory === 'wall_clock_timeout') return 'timeout';
   if (evidence.status === 'unavailable' || evidence.errorCategory === 'browser_unavailable') return 'environment';
   if (evidence.status === 'exception' || evidence.errorCategory === 'scenario_exception') return 'exception';
-  if (evidence.status === 'failed' && evidence.errorCategory === 'scenario_assertion') return 'assertion';
+  // G1.3a acceptance results use `assertion`; older G1.4 callers used `scenario_assertion`.
+  // Both are the same deterministic assertion-failure category, so the adapter must not
+  // silently downgrade an acceptance assertion to `unknown`.
+  if (
+    evidence.status === 'failed' &&
+    (evidence.errorCategory === 'scenario_assertion' || evidence.errorCategory === 'assertion')
+  ) {
+    return 'assertion';
+  }
   return 'unknown';
 }
 
