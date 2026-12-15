@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { ConsoleControl, Page } from '../control';
 import { useI18n, type MessageKey } from '../i18n';
 import { SEVEN_STAGES, stagesActiveOnPage } from '../stages';
@@ -13,7 +14,32 @@ import { SEVEN_STAGES, stagesActiveOnPage } from '../stages';
  */
 export function StageNav({ control, page }: { readonly control: ConsoleControl; readonly page: Page }) {
   const { t } = useI18n();
+  const listRef = useRef<HTMLOListElement | null>(null);
   const active = stagesActiveOnPage(page);
+
+  // The seven steps form a horizontal rail on narrow screens. Keep the current step in view
+  // when paging, resizing or changing language instead of leaving steps 4–7 off-screen.
+  useEffect(() => {
+    const list = listRef.current;
+    if (list === null) return;
+    const align = (): void => {
+      const current = list.querySelector<HTMLElement>('.stage-nav-item.active');
+      if (current === null) return;
+      const listRect = list.getBoundingClientRect();
+      const itemRect = current.getBoundingClientRect();
+      const delta = (itemRect.left + itemRect.right) / 2 - (listRect.left + listRect.right) / 2;
+      if (Math.abs(delta) > 1) list.scrollLeft += delta;
+    };
+    align();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(align);
+    observer?.observe(list);
+    window.addEventListener('resize', align);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', align);
+    };
+  }, [page]);
+
   if (active.length === 0) return null;
 
   const labelOf = (id: (typeof SEVEN_STAGES)[number]['id'], number: number): string =>
@@ -34,7 +60,7 @@ export function StageNav({ control, page }: { readonly control: ConsoleControl; 
           {current.map((stage) => labelOf(stage.id, stage.number)).join(' → ')}
         </span>
       </div>
-      <ol className="stage-nav-list">
+      <ol className="stage-nav-list" ref={listRef}>
         {SEVEN_STAGES.map((stage) => {
           const isActive = active.includes(stage.id);
           const label = labelOf(stage.id, stage.number);

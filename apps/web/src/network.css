@@ -1364,9 +1364,11 @@
      and pan/zoom that world; stretching percentage coordinates into a narrow viewport used
      to make fixed-width node cards overlap. */
   .network-world {
+    /* Reset the base inset first; setting top/left before `inset: auto` would wipe out the
+       centering offsets and leave the world anchored to its static position. */
+    inset: auto;
     top: 50%;
     left: 50%;
-    inset: auto;
     width: 1000px;
     height: 640px;
     transform:
