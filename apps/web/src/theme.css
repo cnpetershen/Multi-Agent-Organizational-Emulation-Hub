@@ -1,0 +1,430 @@
+/* MAOEH 全局设计令牌与深色主题层
+   目的：把原先分散在各页面的字面色值收敛成一套语义 token，并让外壳与高频页面
+   跟随同一套主题。只改颜色与边框，不改任何布局、间距与交互结构。
+   导入位置：App.tsx 末尾（在全部页面样式之后），因此同选择器后定义生效。 */
+
+:root {
+  --canvas: #080d18;
+  --surface: #111c30;
+  --surface-subtle: #0d1727;
+  --border: #22334f;
+  --border-strong: #2d4066;
+  --ink: #e9f0fb;
+  --ink-soft: #c6d4ea;
+  --muted: #93a5c4;
+  --faint: #64789b;
+  --nav: #0b1322;
+  --nav-soft: #152238;
+  --nav-ink: #c3d3ee;
+  --green: #37d3b0;
+  --green-soft: rgba(55, 211, 176, 0.12);
+  --amber: #f6a12a;
+  --amber-soft: rgba(246, 161, 42, 0.12);
+  --red: #f2708a;
+  --red-soft: rgba(242, 112, 138, 0.12);
+  --blue: #4c8dff;
+  --blue-soft: rgba(76, 141, 255, 0.14);
+  --radius: 12px;
+  --shadow: none;
+  --line: var(--border);
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.shell,
+.shell > main {
+  background: var(--canvas);
+}
+
+.shell > aside {
+  background: var(--nav);
+  border-right: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.company-block {
+  border-bottom-color: var(--border);
+}
+
+.nav-group button,
+.sidebar-collapse {
+  color: var(--nav-ink);
+  border-color: var(--border);
+}
+
+.nav-group button:hover,
+.sidebar-collapse:hover {
+  background: var(--nav-soft);
+  color: #fff;
+}
+
+.nav-group button.active {
+  background: rgba(55, 211, 176, 0.14);
+  color: #fff;
+  box-shadow: inset 2px 0 0 var(--green);
+}
+
+header,
+.shell header,
+.topbar {
+  background: rgba(11, 19, 34, 0.92);
+  border-bottom: 1px solid var(--border);
+}
+
+h1,
+h2,
+h3,
+.topbar h1 {
+  color: var(--ink);
+}
+
+.eyebrow,
+.status,
+.muted,
+.field-label,
+.field-hint,
+.signal span,
+.feedback span,
+.notice span,
+.empty-block,
+.pill.muted {
+  color: var(--muted);
+}
+
+.content {
+  color: var(--ink);
+}
+
+.hero,
+.metric,
+.panel,
+.card,
+.stat-card,
+.person-card,
+.work-card,
+.vacancy-card,
+.submit-result,
+.record-advanced,
+.feedback,
+.notice {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.hero {
+  background: linear-gradient(160deg, var(--surface), #152238);
+}
+
+.metric strong,
+.stat-card strong,
+.runtime-state strong,
+.empty-block b,
+.objective,
+.detail-block .objective {
+  color: var(--ink);
+}
+
+.objective,
+.detail-block .objective {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+.empty-block b {
+  color: var(--ink-soft);
+}
+
+.actions button,
+.button-row button,
+.row-actions button,
+.deliverable-actions a {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.actions button:hover,
+.button-row button:hover,
+.row-actions button:hover {
+  background: var(--nav-soft);
+}
+
+.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #06231c;
+}
+
+.primary:hover {
+  background: #5fe3c4;
+}
+
+.primary:disabled {
+  opacity: 0.5;
+}
+
+.link {
+  color: var(--green);
+}
+
+input:not([type]),
+input[type=text],
+input[type=number],
+input[type=search],
+textarea,
+select {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--faint);
+}
+
+input:not([type]):focus,
+input[type=text]:focus,
+input[type=number]:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid rgba(55, 211, 176, 0.35);
+  border-color: var(--green);
+}
+
+.checkline,
+.capability-row label {
+  color: var(--ink-soft);
+}
+
+.pill {
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+}
+
+.pill.ok {
+  background: var(--green-soft);
+  color: #66e6c2;
+}
+
+.pill.warn {
+  background: var(--amber-soft);
+  color: #ffc46b;
+}
+
+.pill.bad {
+  background: var(--red-soft);
+  color: #ff9fb2;
+}
+
+.pill.neutral {
+  background: var(--blue-soft);
+  color: #a9c6ff;
+}
+
+.pill.muted {
+  background: rgba(147, 165, 196, 0.12);
+  color: var(--muted);
+}
+
+.feedback {
+  border-color: var(--border);
+}
+
+.feedback.pending {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.feedback.success {
+  border-color: rgba(55, 211, 176, 0.4);
+  background: var(--green-soft);
+}
+
+.feedback.success b {
+  color: var(--green);
+}
+
+.feedback.error {
+  border-color: rgba(242, 112, 138, 0.4);
+  background: var(--red-soft);
+}
+
+.feedback.error b,
+.failure p {
+  color: var(--red);
+}
+
+.notice {
+  border-color: rgba(246, 161, 42, 0.35);
+  background: var(--amber-soft);
+}
+
+.notice b {
+  color: var(--amber);
+}
+
+.signal b {
+  color: var(--green);
+}
+
+.table .tr,
+.tr,
+th,
+td {
+  border-color: var(--border);
+}
+
+.th,
+thead th {
+  color: var(--muted);
+}
+
+.company-mark,
+.foundry-company-mark,
+.foundry-founder-chip {
+  background: rgba(55, 211, 176, 0.16);
+  color: var(--green);
+}
+
+.card-delete {
+  color: var(--faint);
+}
+
+.card-delete:hover {
+  border-color: rgba(242, 112, 138, 0.4);
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.boundary {
+  background: var(--canvas);
+}
+
+.boundary .card {
+  background: var(--surface);
+  border-color: rgba(242, 112, 138, 0.4);
+}
+
+.boundary p {
+  color: var(--ink);
+}
+
+.boundary pre {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+  color: var(--ink-soft);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 6px;
+}
+
+.shell > aside > nav {
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* —— OPC 改造：更轻的层次 ——
+   目的：降低边框密度与视觉噪音，把首屏从“监控盘”变成“一天的工作台”；
+   只调整间距、圆角、层次与文字节奏，不动任何布局结构与交互。 */
+:root {
+  --surface: #0f1a2c;
+  --surface-subtle: #0b1524;
+  --border: #1c2b44;
+  --border-strong: #2a3d5e;
+  --radius: 14px;
+}
+
+.content {
+  padding: 36px clamp(22px, 3.4vw, 48px) 72px;
+  max-width: 1200px;
+}
+
+.stack {
+  gap: 24px;
+}
+
+.panel-head {
+  padding: 18px 22px;
+}
+
+.panel-head h3 {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+.overview-hero {
+  border-radius: var(--radius);
+}
+
+.overview-hero h3 {
+  font-size: clamp(20px, 2.2vw, 26px);
+  letter-spacing: -0.02em;
+}
+
+.stat-grid {
+  gap: 14px;
+}
+
+.eyebrow {
+  letter-spacing: 0.16em;
+}
+
+/* 场景入口：三张入口卡，点一下把模板填进任务书 */
+.opc-scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+  padding: 20px 22px 22px;
+}
+
+.opc-scene {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.opc-scene:hover {
+  border-color: var(--green);
+  background: rgba(55, 211, 176, 0.08);
+}
+
+.opc-scene b {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.opc-scene span {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.opc-scene em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--green);
+}
