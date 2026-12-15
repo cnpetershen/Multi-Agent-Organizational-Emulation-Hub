@@ -5,6 +5,15 @@
 - 性质：规划与状态文档更新；**不修改代码、历史实验、冻结真值、评分标准或默认策略；不调用真实模型、不产生 API 费用**
 - 指导原则：以老师指定的**七阶段业务主线**（需求沙盘 → 智能体编排 → 调整画布 → 任务实施 → 交付审批 → 推广 → 发布）为下一阶段主轴；先保主线可验收，再补质量证据；研究性能力不抢主线资源
 
+> **执行状态更新（2026-12-15，N3 后）**
+>
+> - **N1 已完成**：七阶段当前基线验收 **PASS（Mock/确定性，非 live）**，基线 `6813083`，结果提交 `765c864`；见 [N1 报告](N1_SEVEN_STAGE_ACCEPTANCE.md)。
+> - **N2 已完成**：七阶段阶段条、名称统一与 `PlanCanvas` 侧栏入口已推送 `feda94e`；浏览器 smoke（Edge，Mock）无 console error/横向溢出；见 [N2 报告](N2_SEVEN_STAGE_NAVIGATION.md)。
+> - **N3 已完成**：当前基线口径与证据索引已同步；**当前数字以 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 的“当前基线”与 [N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md) 为准**。
+> - 当前 `feda94e` 的 `pnpm verify`：**10 步通过**；architecture 11/62、unit 172/1384、integration 70/272 + preview 1/2、acceptance 9/25、simulation 4/25；显式 Mock，无真实模型调用。**未重跑全量 `pnpm test`**，因此没有新的全量总数。
+> - 状态变化：**G6.3 → PASS**（当前口径同步完成；历史 PDF/PPT/视频保留并带时点引用）；**G6.1 仍 PARTIAL**；**G1.3 BLOCKED**、**G2.1 PAUSED**、**G3 暂缓**不变；**N4 未启动**。
+> - 本文以下保留 2026-12-14 的规划原文（基线 `db9d626`，含当时的 171/1379 等数字）；它们是历史快照，不是当前基线。当前基线以 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 为准。
+
 ## 0. 决策摘要
 
 **下一阶段优先做三件事，另保留一项条件性质量加固：**
@@ -27,7 +36,9 @@
 
 ## 1. 当前基线事实
 
-### 1.1 当前门禁
+### 1.1 当时门禁（2026-12-14 快照，`db9d626`）
+
+> 当前基线（`feda94e`，2026-12-15）为 unit 172/1384 等，见顶部“执行状态更新”和 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md)；本节为规划当时的历史快照。
 
 `db9d626` 上执行 `pnpm verify`：**10 步全部通过**。本次执行为显式 Mock，无真实模型调用、无 API 费用。
 
@@ -49,9 +60,11 @@
 - 该 live 验收早于 G2.2 动态重编排、G1.3a 契约、G6.1 一键验收和当前基线；目前没有同版本、单次运行、覆盖 1→7 阶段的当前基线验收记录。
 - 各阶段既有测试和实现仍在，包括 [planning 系列测试](../../tests/integration/planning-replan-http.test.ts)、[promotion 测试](../../tests/integration/promotion-http.test.ts)、[publication 测试](../../tests/integration/publication-http.test.ts) 等；但“分别有测试”不能替代“当前基线完整链路一次跑通”。
 
-### 1.3 七阶段阶段感与入口的当前缺口
+### 1.3 七阶段阶段感与入口的缺口（N2 前快照；N2 已修复）
 
-按当前代码核对：
+> N2 已增加阶段条并把 `PlanCanvas` 加入侧栏；以下为 2026-12-14 规划时的审计事实，保留作历史依据。
+
+按当时代码核对：
 
 - `PlanCanvas` 已实现且可从 Planning / Canvas 流程跳转，但 **不在导航菜单**中（[App.tsx](../../apps/web/src/App.tsx) 的 `NAV_GROUPS`）。
 - 七阶段标签由 Theater 的 `THEATER_STAGES` 定义并在 Theater 渲染；**其它阶段页没有共享的阶段序号/进度指示**（当前搜索没有发现共享 Stepper）。
@@ -88,7 +101,7 @@
 | G5.3 | 真实与模拟模式标识 | PASS | mock/live、provider、model、provenance 显式标识 | 保持；N1 明确标注 mock |
 | G6.1 | 一键启动与环境自检 | PARTIAL（本地范围通过） | `pnpm verify` 10 步、干净克隆 11 步（复用缓存）和隔离启动已通过（[G6.1 记录](G6.1_ACCEPTANCE_REPORT.md)）；跨平台、空缓存、真实模型、浏览器、G1.3 未覆盖 | N1 扩七阶段本地验收；其余边界保留 |
 | G6.2 | AI 开发证据链整理 | PASS | 截图、索引、失败记录、公开发布证据保留 | 保持；N3 不覆写历史材料 |
-| G6.3 | 技术文档与复现指南 | PARTIAL | 文档体系完整，但测试数字随版本/范围变化，部分历史材料仍用旧数字；缺当前基线七阶段验收记录 | **N3** 增加带提交/命令/范围的当前口径表；保留历史版本 |
+| G6.3 | 技术文档与复现指南 | **PASS（N3 后，2026-12-15）** | 当前基线口径表、证据索引与历史引用边界已同步；历史 PDF/PPT/视频和实验记录保留原数字并带时点引用；详见 [N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md) 与 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) | 保持；历史材料不重写；不把历史数字当当前基线 |
 
 ## 3. 七阶段主线与下一阶段任务映射
 
@@ -278,5 +291,6 @@ N3 当前口径/证据同步（G6.3）
 - **G3.1–G3.3**：暂缓；状态不变。
 - **G4.1–G4.3、G5.1–G5.3、G6.2**：保持 PASS；不做重开。
 - **G6.1**：本地范围通过、整体仍 PARTIAL；不做全范围通过声明。
-- **G6.3**：PARTIAL；由 N3 处理当前口径。
-- **下一步**：从 N1 开始；本轮只完成规划与状态文档，不改变代码或历史实验。
+- **G6.3**：2026-12-15 N3 后由 PARTIAL 更新为 **PASS**（当前基线口径与证据索引同步完成；历史材料保留并标注；不等于 live/跨平台/干净克隆已复验）。
+- **N1/N2/N3**：N1（Mock/确定性 7/7）、N2（阶段导航/名称统一 + 浏览器 smoke）、N3（当前基线口径/证据同步）均已完成；**N4 未启动**。当前基线为 `feda94e`，当前数字以 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 为准。
+- **下一步**：N4 仅条件性、按老师要求另行启动；任何真实模型/新盲测需单独授权，不在本轮。

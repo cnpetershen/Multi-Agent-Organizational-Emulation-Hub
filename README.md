@@ -459,7 +459,9 @@ Multi-Agent-Organizational-Emulation-Hub/
 - **协作剧场**（M3.2，Theater 页）：以 `seq` 为游标的真实 SSE 尾部——断线续传 + 重复保护；七阶段证据透镜（不强行归类）；员工舞台 / 协作现场 / 历史回放；只读，不产生任何事件。
 - **可观测性收尾**（M3.9）：`Document.RequirementAnalyzed/Confirmed`、`Document.PromotionGenerated/Confirmed` 的真实触发与幂等；Theater 归类正确；持久化回放验证。
 
-**历史验收（2026-11-15，DeepSeek `deepseek-flash` · live）**：七阶段 7/7 PASS；全量 **220 个测试文件 / 1481 条用例**通过；架构守卫 11 文件 / 62 条；dependency-cruiser 0 违规；typecheck / lint / build 全绿。详见 [`docs/competition/M3_END_TO_END_ACCEPTANCE.md`](docs/competition/M3_END_TO_END_ACCEPTANCE.md)。
+**历史验收（2026-11-15，DeepSeek `deepseek-flash` · live）**：七阶段 7/7 PASS；全量 **220 个测试文件 / 1481 条用例**通过；架构守卫 11 文件 / 62 条；dependency-cruiser 0 违规；typecheck / lint / build 全绿。详见 [`docs/competition/M3_END_TO_END_ACCEPTANCE.md`](docs/competition/M3_END_TO_END_ACCEPTANCE.md)。这是历史 live 记录，不是当前 HEAD 复测。
+
+**当前基线（2026-12-15，`feda94e`，显式 Mock）**：`pnpm verify` 10 步全部通过；分项为架构守卫 11 文件 / 62 测试、单元 172 文件 / 1384 测试、集成 70 文件 / 272 测试（预览 HTTP 另 1 文件 / 2 测试）、Acceptance 9 文件 / 25 测试、Simulation 4 文件 / 25 测试。七阶段主线的当前 Mock/确定性验收见 [`N1`](docs/competition/N1_SEVEN_STAGE_ACCEPTANCE.md)；阶段导航与浏览器 smoke 见 [`N2`](docs/competition/N2_SEVEN_STAGE_NAVIGATION.md)（Edge 159，1024/390，11 个核心页 + 七阶段阶段条，独立于 `pnpm verify`）。这些数字不包含真实模型、浏览器 E2E、G1.3 执行器或全量 `pnpm test` 重跑；G2.1 保持 PAUSED、G1.3 保持 BLOCKED。历史 1254/1481/1733 等数字继续按各自日期引用。完整口径、实验数字边界和待核实项见[国赛材料数字口径](docs/competition/NATIONAL_FINAL_METRICS.md)与 [N3 报告](docs/competition/N3_CURRENT_BASELINE_EVIDENCE_SYNC.md)。
 
 > 控制台还包含 **赛博沙盘**（Results 页内嵌：CTO 提案 / QA 质询 / Engineer 答辩 / CEO 评审的多角色对抗质询，评分带逐条消息引用）与**内容工作室**（一鱼多吃：一次素材 → 小红书 / 抖音 / B站 / 公众号四个平台的真实 LLM 生成，可编辑 / 审核 / 导出 JSON，provenance 标注 `mock` 或真实模型）。
 
@@ -483,7 +485,7 @@ pnpm install
 # 检查 Node、pnpm、依赖与默认端口（不读取或输出 API 密钥）
 pnpm run check:environment
 
-# 一键完整验收：preflight → typecheck → lint → architecture → unit → integration → build → 隔离启动冒烟
+# 一键完整验收：preflight → typecheck → lint → architecture → unit → integration → acceptance → simulation → build → 隔离启动冒烟
 # 报告和每步日志写入 .maoeh/acceptance/<run>/；缺少依赖时默认先执行 pnpm install --frozen-lockfile
 pnpm verify
 

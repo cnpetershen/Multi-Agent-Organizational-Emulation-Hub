@@ -2,6 +2,18 @@
 
 从 C 线开始可核对试跑记录，再看 B 线的失败修复与 A 线的架构取舍。原始记录摘录保留截图像素，仓库报告提供事后整理的结论，源码用于核对实现。验收记录属于历史运行，本次核验的对象是证据材料。
 
+## 当前基线入口（2026-12-15）
+
+本索引下方的六张截图与 M3 记录是 **2026-11-15/16 的历史过程证据**，不是当前 HEAD 的复测。当前基线（`feda94e`，显式 Mock）的入口如下：
+
+- **数字与运行边界**：[NATIONAL_FINAL_METRICS](../competition/NATIONAL_FINAL_METRICS.md)（当前基线、历史口径、实验数字与待核实项的唯一索引）。
+- **N1 七阶段 Mock/确定性验收**：[N1 报告](../competition/N1_SEVEN_STAGE_ACCEPTANCE.md)（7/7 PASS；不是 live）。
+- **N2 阶段导航与名称统一**：[N2 报告](../competition/N2_SEVEN_STAGE_NAVIGATION.md)（阶段条、`PlanCanvas` 入口、Theater 第 5 阶段名称；Edge 浏览器 smoke 独立于 `pnpm verify`）。
+- **N3 当前基线口径与证据同步**：[N3 报告](../competition/N3_CURRENT_BASELINE_EVIDENCE_SYNC.md)（本次只读审计与文档修正；未重跑历史实验、未调用真实模型）。
+- **当前门禁**：`pnpm verify` 10 步通过（架构 11/62、单元 172/1384、集成 70/272 + 预览 1/2、Acceptance 9/25、Simulation 4/25）；不包含真实模型、浏览器 E2E、G1.3 执行器或全量 `pnpm test` 重跑。
+
+G1.3 仍为 BLOCKED、G2.1 仍为 PAUSED；G6.1 仍为 PARTIAL（本地 mock 范围通过）；G6.3 在 N3 后为 PASS（口径同步）。历史实验、冻结真值、评分标准与默认策略 `359a7a4` 未改动。
+
 ## 六张截图
 
 原 PNG 文件名标注的采集日期均为 2026-11-16，采集时间见表。第六张截图中，验收消息显示「11 月 15 日 13:20」，这是消息时间。按下表顺序对应原 PNG、历史 JPEG 导出与公开 PNG 裁切。六对原 PNG 与 JPEG 均能完整解码，且逐对尺寸一致。公开图只保留下表注明的内容。完整长图及旧 JPEG 留在本地。哈希可复核文件身份，截图无法确认会话在采集前是否已被截断。

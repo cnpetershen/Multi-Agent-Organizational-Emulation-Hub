@@ -1,5 +1,7 @@
 # MAOEH 指导老师汇报材料（TEACHER_BRIEFING）
 
+> **历史汇报材料（2026-11-15，材料基准 2026-11-14）**：文中的 7 名 AI 员工、1254 个测试等是当时演示/材料快照，不是当前 `feda94e` 基线。当前口径见 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 与 [N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md)；N1 已补当前 Mock/确定性七阶段验收，G2.1 已 PAUSED。
+
 - 汇报日期：2026-11-15
 - 材料基准：2026-11-14 夜间核实的源码、运行进程、真实浏览器操作与全量门禁
 - 一句话：**MAOEH 是一个“能被审计的 AI 公司”——它不只让 AI 干活，还让每一步决策、每一次协作、每一个交付都能从事件日志里还原。**
