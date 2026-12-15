@@ -215,6 +215,9 @@
 
 .network-viewport.dragging { cursor: grabbing; }
 
+/* The graph is authored in a fixed 1000×640 world. Keeping that size independent of the
+   viewport means percentage node positions and fixed node widths scale together; a narrow
+   viewport pans/zooms the world instead of compressing coordinates into overlapping cards. */
 .network-world {
   position: absolute;
   inset: 0;
@@ -1357,6 +1360,21 @@
   .network-deck-body { grid-template-columns: 1fr; }
   .network-inspector { border-left: 0; border-top: 1px solid var(--net-line); max-height: none; }
   .network-viewport { aspect-ratio: auto; min-height: 540px; }
+  /* Once the deck collapses to one column, keep the graph in its authored 1000×640 world
+     and pan/zoom that world; stretching percentage coordinates into a narrow viewport used
+     to make fixed-width node cards overlap. */
+  .network-world {
+    top: 50%;
+    left: 50%;
+    inset: auto;
+    width: 1000px;
+    height: 640px;
+    transform:
+      translate(calc(-50% + var(--pan-x, 0px)), calc(-50% + var(--pan-y, 0px)))
+      scale(var(--zoom, 1))
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+  }
 }
 
 @media (max-width: 900px) {
@@ -1377,6 +1395,12 @@
 
 @media (max-width: 520px) {
   .network-page { --core-size: 210px; }
+  /* At phone width the fixed world-scale brings the workflow column close to the delivery
+     row; the inspector carries draft/gate state, so keep the node cards compact instead of
+     letting their badge rows collide with the delivery titles. */
+  .net-node-badges { display: none; }
+  .net-workflow { width: 150px; padding: 6px 8px 7px; }
+  .net-workflow-row b { font-size: var(--text-2xs); }
 }
 
 @media (prefers-reduced-motion: reduce) {

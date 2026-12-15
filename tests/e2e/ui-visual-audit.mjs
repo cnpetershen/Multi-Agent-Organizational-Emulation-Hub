@@ -27,6 +27,9 @@ if (outIndex === -1 || args[outIndex + 1] === undefined) {
 }
 const outDir = path.resolve(process.cwd(), args[outIndex + 1]);
 mkdirSync(outDir, { recursive: true });
+const fullAll = args.includes('--full');
+const onlyArg = args.find((arg) => arg.startsWith('--only='));
+const only = onlyArg === undefined ? null : new Set(onlyArg.slice('--only='.length).split(',').filter((value) => value !== ''));
 
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
@@ -256,7 +259,7 @@ async function seedPlanExecution(goal, title, label) {
   const planId = String(plan.body.planId);
   const confirmed = await postJson(`/api/plans/${encodeURIComponent(planId)}/confirm`, {
     baseVersion: plan.body.version,
-    note: `UI visual audit — ${label}`,
+    note: `已核对方案范围与验收标准（${label}）`,
   });
   if (confirmed.status >= 400) throw new Error(`plan confirm failed: ${JSON.stringify(confirmed.body)}`);
   const started = await postJson(`/api/plans/${encodeURIComponent(planId)}/start`, {
@@ -294,8 +297,58 @@ async function seed() {
   const pending = await seedPlanExecution(
     '为一家 20 人的设计咨询公司做团队周报生成器：员工每周填写项目进展，系统汇总成管理层周报，并保留历史记录。',
     '设计咨询公司周报生成器',
-    'pending evidence',
+    '待审批交付',
   );
+
+  // A second execution is approved, promoted and published so the stage-6/7 workbenches are
+  // exercised with real records instead of only their empty states.
+  const promoted = await seedPlanExecution(
+    '为一家 20 人的设计咨询公司做团队周报发布版：员工提交周进展，系统汇总成管理层周报，并保留历史记录。',
+    '设计咨询公司周报生成器（发布版）',
+    '推广来源',
+  );
+  const approval = await postJson(
+    `/api/execution-approvals/${encodeURIComponent(promoted.executionId)}/decide`,
+    { action: 'approve', reason: 'UI 视觉验收种子：批准交付' },
+  );
+  if (approval.status >= 400) {
+    throw new Error(`seed execution approval failed: ${JSON.stringify(approval.body)}`);
+  }
+  const promotion = await postJson('/api/promotions', { executionId: promoted.executionId });
+  if (promotion.status >= 400) throw new Error(`seed promotion failed: ${JSON.stringify(promotion.body)}`);
+  const promotionId = String(promotion.body.promotionId ?? '');
+  const promotionConfirmed = await postJson(
+    `/api/promotions/${encodeURIComponent(promotionId)}/confirm`,
+    { baseVersion: Number(promotion.body.version ?? 1), note: '可交给发布阶段' },
+  );
+  if (promotionConfirmed.status >= 400) {
+    throw new Error(`seed promotion confirm failed: ${JSON.stringify(promotionConfirmed.body)}`);
+  }
+  const publication = await postJson('/api/publications', { promotionId });
+  if (publication.status >= 400) {
+    throw new Error(`seed publication failed: ${JSON.stringify(publication.body)}`);
+  }
+  const publicationId = String(publication.body.publicationId ?? '');
+  const readPublicationVersion = async () => {
+    const current = await getJson(`/api/publications/${encodeURIComponent(publicationId)}`);
+    const record = current.body.record ?? current.body;
+    return Number(record.currentVersion ?? record.version ?? 1);
+  };
+  const publicationVersion = await readPublicationVersion();
+  const publicationReady = await postJson(
+    `/api/publications/${encodeURIComponent(publicationId)}/confirm`,
+    { baseVersion: publicationVersion, confirm: true },
+  );
+  if (publicationReady.status >= 400) {
+    throw new Error(`seed publication confirm failed: ${JSON.stringify(publicationReady.body)}`);
+  }
+  const published = await postJson(
+    `/api/publications/${encodeURIComponent(publicationId)}/publish`,
+    { baseVersion: await readPublicationVersion(), confirm: true },
+  );
+  if (published.status >= 400) {
+    throw new Error(`seed publication publish failed: ${JSON.stringify(published.body)}`);
+  }
 
   const firstTask = (pending.execution.tasks ?? []).find((task) => task.taskId !== undefined);
   const snapshot = await getJson('/api/snapshot');
@@ -305,6 +358,9 @@ async function seed() {
     executionId: pending.executionId,
     requirementId: pending.requirementId,
     planId: pending.planId,
+    approvedExecutionId: promoted.executionId,
+    promotionId,
+    publicationId,
     companyId: String(snapshot.body.company?.id ?? ''),
     simTime: snapshot.body.simulation?.simTime ?? 0,
   };
@@ -326,9 +382,21 @@ async function pauseRuntime(companyId, simTime) {
 }
 
 const COLLECT_METRICS = `(() => {
+  const hiddenByClosedDetails = (el) => {
+    let node = el;
+    while (node !== null && node !== document.documentElement) {
+      if (node.tagName === 'DETAILS' && !node.hasAttribute('open')) {
+        const summary = [...node.children].find((child) => child.tagName === 'SUMMARY') ?? null;
+        if (summary === null || !summary.contains(el)) return true;
+      }
+      node = node.parentElement;
+    }
+    return false;
+  };
   const visible = (el) => {
     const style = getComputedStyle(el);
     if (style.display === 'none' || style.visibility === 'hidden') return false;
+    if (hiddenByClosedDetails(el)) return false;
     let n = el;
     while (n !== null && n !== document.documentElement) {
       const s = getComputedStyle(n);
@@ -385,6 +453,14 @@ const COLLECT_METRICS = `(() => {
     for (let index = layers.length - 1; index >= 0; index -= 1) result = blend(layers[index], result);
     return { color: result, gradient };
   };
+  const measureColor = (el) => {
+    const style = getComputedStyle(el);
+    const fg = parseColor(style.color);
+    if (fg === null) return null;
+    const bg = backgroundOf(el);
+    const ratio = contrast(blend(fg, bg.color), bg.color);
+    return { style, fg, bg, ratio };
+  };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = [];
   const seen = new Set();
@@ -405,12 +481,9 @@ const COLLECT_METRICS = `(() => {
     const key = entry.parent;
     if (seen.has(key)) continue;
     seen.add(key);
-    const style = getComputedStyle(entry.parent);
-    const fg = parseColor(style.color);
-    if (fg === null) continue;
-    const bg = backgroundOf(entry.parent);
-    const composedFg = blend(fg, bg.color);
-    const ratio = contrast(composedFg, bg.color);
+    const measured = measureColor(entry.parent);
+    if (measured === null) continue;
+    const { style, bg, ratio } = measured;
     const fontSize = Number.parseFloat(style.fontSize);
     const weight = Number.parseInt(style.fontWeight, 10) || 400;
     const large = fontSize >= 24 || (fontSize >= 18.66 && weight >= 700);
@@ -561,6 +634,52 @@ const COLLECT_METRICS = `(() => {
   const stageNav = document.querySelector('[data-testid="stage-nav"]');
   const h1 = document.querySelector('h1');
   const body = document.body;
+
+  // Named measurements for the specific findings in the audit report; these make the
+  // before/after claims inspectable without re-deriving computed style by hand.
+  const diagnostics = {};
+  for (const selector of [
+    '.planning-form textarea',
+    '.planning-node b',
+    '.planning-node',
+    '.doc-tabs button',
+    '.delivery-artifact-preview pre',
+    '.delivery-review-plan small',
+    '.delivery-evidence-note',
+    '.project-card-head',
+    '.project-metrics',
+    '.stage-nav',
+    '.topbar h1',
+    '.page-intro h2',
+    '.form-error',
+    '.empty-block',
+    '.loading-state',
+  ]) {
+    const el = document.querySelector(selector);
+    if (el === null) continue;
+    const measured = measureColor(el);
+    const style = getComputedStyle(el);
+    const rect = el.getBoundingClientRect();
+    diagnostics[selector] = {
+      text: (el.textContent ?? '').trim().replace(/\\s+/g, ' ').slice(0, 80),
+      ratio: measured === null ? null : Number(measured.ratio.toFixed(2)),
+      fg: style.color,
+      bg:
+        measured === null
+          ? null
+          : 'rgb(' +
+            Math.round(measured.bg.color.r) +
+            ',' +
+            Math.round(measured.bg.color.g) +
+            ',' +
+            Math.round(measured.bg.color.b) +
+            ')',
+      fontSize: style.fontSize,
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+      overflowX: style.overflowX,
+    };
+  }
   return JSON.stringify({
     title: document.title,
     lang: document.documentElement.lang,
@@ -584,6 +703,7 @@ const COLLECT_METRICS = `(() => {
     clippedSamples: clipping.slice(0, 20),
     overflowingCount: overflowing.length,
     overflowingSamples: overflowing,
+    diagnostics,
   });
 })()`;
 
@@ -735,13 +855,24 @@ const main = async () => {
       // Make sure every viewport starts from the console root with the shell in a fresh scroll.
       await cdp.evaluate(`if (location.pathname !== '/') { history.pushState(null, '', '/'); window.dispatchEvent(new PopStateEvent('popstate')); } true`);
       for (const [page, label] of PAGES) {
+        if (only !== null && !only.has(page)) continue;
         await nav(label);
+        if (page === 'Planning') {
+          // Select the first confirmed requirement so the capture also covers the editable plan
+          // and orchestration pane below the requirement sandbox, not only the blank form.
+          await sleep(400);
+          const selectedRequirement = await cdp.evaluate(
+            `(() => { const button = document.querySelector('.planning-list li button'); if (button === null) return false; button.click(); return true; })()`,
+          );
+          if (selectedRequirement) await sleep(900);
+        }
         await settleAndMeasure(`${page}`, viewport, {
-          fullPage: viewport.name === 'desktop' || page === 'Deliverables' || page === 'DeliveryApproval',
+          fullPage:
+            fullAll || viewport.name === 'desktop' || page === 'Deliverables' || page === 'DeliveryApproval',
         });
       }
       // Results is the one true deep link. Load it with the task created by the seed plan.
-      if (report.seed.taskId !== null) {
+      if (report.seed.taskId !== null && (only === null || only.has('Results'))) {
         await cdp.evaluate(
           `(() => { history.pushState(null, '', '/results/${encodeURIComponent(report.seed.taskId)}'); window.dispatchEvent(new PopStateEvent('popstate')); return true; })()`,
         );
@@ -750,18 +881,137 @@ const main = async () => {
           'results page',
         );
         await settleAndMeasure('Results', viewport, {
-          fullPage: viewport.name === 'desktop' || viewport.name === 'phone',
+          fullPage: fullAll || viewport.name === 'desktop' || viewport.name === 'phone',
         });
+      }
+      if (only !== null && !only.has('Foundry')) {
+        // A targeted run keeps the session and starts the next viewport at the console root.
+        await cdp.evaluate(
+          `if (location.pathname !== '/') { history.pushState(null, '', '/'); window.dispatchEvent(new PopStateEvent('popstate')); } true`,
+        );
+        continue;
       }
       // Back to the console shell; the gate page is captured after clearing this browser's session.
       await cdp.evaluate(
         `(() => { history.pushState(null, '', '/'); window.dispatchEvent(new PopStateEvent('popstate')); localStorage.removeItem('maoeh.session'); localStorage.removeItem('maoeh.held'); location.reload(); return true; })()`,
       );
       await cdp.waitFor(`document.querySelector('[data-testid="foundry-signin"]') !== null`, 'foundry gate');
-      await settleAndMeasure('Foundry', viewport, { fullPage: viewport.name !== 'phone' });
+      await settleAndMeasure('Foundry', viewport, { fullPage: fullAll || viewport.name !== 'phone' });
       // Re-enter so the next viewport starts inside the console.
       await enterConsole(cdp);
       await cdp.waitFor(`document.querySelector('h1')?.textContent === '总览'`, 'overview after gate');
+    }
+
+    if (args.includes('--interactions')) {
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: 1440,
+        height: 900,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      const interactions = [];
+      const record = (name, ok, detail = '') => {
+        interactions.push({ name, ok, detail });
+        console.log(`[interaction] ${name}: ${ok ? 'ok' : 'FAIL'}${detail === '' ? '' : ` — ${detail}`}`);
+      };
+      const clickMatching = async (selector, includes = null) =>
+        cdp.evaluate(`(() => {
+          const nodes = [...document.querySelectorAll(${JSON.stringify(selector)})];
+          const node = nodes.find((item) => ${includes === null ? 'true' : `item.textContent.includes(${JSON.stringify(includes)})`});
+          if (!node) return false;
+          node.click();
+          return true;
+        })()`);
+
+      // 1. Collapsible navigation rail (desktop).
+      const collapsed = await cdp.evaluate(`(() => { const b = document.querySelector('.sidebar-collapse'); if (!b) return false; b.click(); return true; })()`);
+      await cdp.waitFor(`document.querySelector('.shell')?.classList.contains('sidebar-collapsed') === true`, 'collapsed rail');
+      const expanded = await cdp.evaluate(`(() => { const b = document.querySelector('.sidebar-collapse'); if (!b) return false; b.click(); return true; })()`);
+      await cdp.waitFor(`document.querySelector('.shell')?.classList.contains('sidebar-collapsed') === false`, 'expanded rail');
+      record('sidebar rail collapses and expands', collapsed && expanded);
+
+      // 2. Mobile navigation drawer.
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: 390,
+        height: 844,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      const drawerOpened = await cdp.evaluate(`(() => { const b = document.querySelector('.menu-toggle'); if (!b) return false; b.click(); return true; })()`);
+      await cdp.waitFor(`document.querySelector('.shell > aside')?.classList.contains('open') === true`, 'mobile drawer open');
+      const drawerClosed = await cdp.evaluate(`(() => { const b = document.querySelector('.sidebar-close'); if (!b) return false; b.click(); return true; })()`);
+      await cdp.waitFor(`document.querySelector('.shell > aside')?.classList.contains('open') === false`, 'mobile drawer close');
+      record('mobile navigation drawer opens and closes', drawerOpened && drawerClosed);
+
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: 1440,
+        height: 900,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+
+      // 3. Deliverables filter + result deep link.
+      await nav('交付成果');
+      await sleep(400);
+      const filterClicked = await clickMatching('.deliverable-filter', '待你决定');
+      await sleep(300);
+      const filterState = JSON.parse(
+        await cdp.evaluate(`JSON.stringify({
+          selected: [...document.querySelectorAll('.deliverable-filter')].filter((b) => b.getAttribute('aria-selected') === 'true').map((b) => b.textContent.trim()),
+          cards: document.querySelectorAll('.project-card').length,
+        })`),
+      );
+      await clickMatching('.deliverable-filter', '全部');
+      record('deliverables filter switches and restores', filterClicked && filterState.selected.some((text) => text.includes('待你决定')), JSON.stringify(filterState));
+
+      const openResult = await cdp.evaluate(`(() => { const b = document.querySelector('.project-card .primary'); if (!b || b.disabled) return false; b.click(); return true; })()`);
+      await cdp.waitFor(`location.pathname.startsWith('/results/')`, 'result deep link');
+      await cdp.waitFor(`document.querySelector('h1')?.textContent === '成果交付中心'`, 'result heading');
+      record('deliverables card opens the result deep link', openResult);
+      await nav('交付成果');
+
+      // 4. Delivery approval evidence selector.
+      await nav('交付审批');
+      await sleep(500);
+      const artifactBefore = await cdp.evaluate(`document.querySelector('.delivery-artifact-preview pre')?.textContent ?? ''`);
+      const artifactClicked = await cdp.evaluate(`(() => { const buttons = [...document.querySelectorAll('.delivery-artifacts button')]; const b = buttons.find((item) => !item.classList.contains('active')) ?? buttons[0]; if (!b) return false; b.click(); return true; })()`);
+      await sleep(300);
+      const artifactAfter = await cdp.evaluate(`document.querySelector('.delivery-artifact-preview pre')?.textContent ?? ''`);
+      record('delivery approval evidence switches without losing the preview', artifactClicked && artifactAfter.length > 0, `${artifactBefore.length}->${artifactAfter.length} chars`);
+
+      // 5. Planning requirement selection reveals the plan/orchestration pane.
+      await nav('规划台');
+      await sleep(400);
+      const requirementClicked = await cdp.evaluate(`(() => { const b = document.querySelector('.planning-list li button'); if (!b) return false; b.click(); return true; })()`);
+      await sleep(700);
+      const planningState = JSON.parse(
+        await cdp.evaluate(`JSON.stringify({
+          active: document.querySelector('.planning-list li button.active') !== null,
+          nodes: document.querySelectorAll('.planning-node').length,
+          textarea: document.querySelector('.planning-form textarea')?.value?.length ?? 0,
+        })`),
+      );
+      record('planning requirement selection reveals its editor', requirementClicked && planningState.active, JSON.stringify(planningState));
+
+      // 6. Runtime advanced details.
+      await nav('运行时');
+      await sleep(400);
+      const advancedClicked = await cdp.evaluate(`(() => { const s = document.querySelector('.runtime-advanced > summary'); if (!s) return false; s.click(); return true; })()`);
+      await sleep(200);
+      const advancedOpen = await cdp.evaluate(`document.querySelector('.runtime-advanced')?.hasAttribute('open') === true`);
+      record('runtime advanced details expand', advancedClicked && advancedOpen);
+
+      // 7. Language switch round-trip.
+      await nav('总览');
+      const toEnglish = await clickMatching('.lang-switch button', 'English');
+      await cdp.waitFor(`document.querySelector('h1')?.textContent === 'Overview'`, 'English overview');
+      const toChinese = await cdp.evaluate(`(() => { const b = document.querySelectorAll('.lang-switch button')[0]; if (!b) return false; b.click(); return true; })()`);
+      await cdp.waitFor(`document.querySelector('h1')?.textContent === '总览'`, 'Chinese overview');
+      record('language switch round-trips Overview', toEnglish && toChinese);
+
+      const interactionErrors = JSON.parse(await cdp.evaluate(`JSON.stringify(window.__pageErrors ?? [])`));
+      record('no browser errors during interactions', interactionErrors.length === 0, interactionErrors.slice(0, 3).join(' | '));
+      report.interactions = interactions;
     }
   } catch (error) {
     console.error(`[fail] ${error instanceof Error ? error.stack ?? error.message : String(error)}`);

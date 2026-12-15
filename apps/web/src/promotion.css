@@ -526,11 +526,11 @@
   gap: var(--space-2);
   flex-wrap: wrap;
   padding: 12px 14px;
-  border: 1px solid var(--wb-line);
+  border: 1px solid var(--wb-line-strong);
   border-radius: var(--radius-md);
-  background: var(--border-soft);
-  backdrop-filter: blur(6px);
-  box-shadow: var(--shadow-1);
+  background: var(--surface-overlay);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-2);
 }
 
 .promotion-actions .muted,
@@ -540,6 +540,15 @@
 }
 
 @media (max-width: 900px) {
+  /* On a narrow workbench a floating footer would sit over the form while it scrolls;
+     let the action sequence finish the form instead. */
+  .promotion-actions,
+  .publication-actions {
+    position: static;
+    background: var(--surface);
+    backdrop-filter: none;
+  }
+
   .promotion-form,
   .promotion-split {
     grid-template-columns: 1fr;
