@@ -42,7 +42,8 @@
   --green-soft: rgba(53, 208, 174, 0.12);
   --green-line: rgba(53, 208, 174, 0.36);
   --green-fill: #0e7d68;
-  --green-fill-hover: #12927a;
+  --green-fill-hover: #0c6e5c;
+  --green-fill-active: #0a5c4d;
   --green-fill-ink: #f0fffb;
 
   --amber: #f0b25e;
@@ -71,8 +72,14 @@
 
   --violet: #b09cff;
   --violet-soft: rgba(176, 156, 255, 0.14);
+  --violet-line: rgba(176, 156, 255, 0.36);
   --cyan: #5fd2ea;
   --cyan-soft: rgba(95, 210, 234, 0.12);
+  --cyan-line: rgba(95, 210, 234, 0.36);
+
+  /* ---- Network graph ---------------------------------------------------- */
+  --edge: rgba(148, 163, 184, 0.22);
+  --shadow-tint: rgba(2, 6, 14, 0.55);
 
   /* ---- Execution canvas (stage 3) -------------------------------------- */
   --studio-bg: #09131f;

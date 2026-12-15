@@ -469,6 +469,11 @@ input[type="radio"] {
   border-color: var(--green-fill-hover);
 }
 
+.primary:active:not(:disabled) {
+  background: var(--green-fill-active);
+  border-color: var(--green-fill-active);
+}
+
 .primary:disabled {
   opacity: 0.5;
   cursor: not-allowed;

@@ -23,11 +23,43 @@ function cssFiles(dir: string): string[] {
   return files.sort();
 }
 
+function sourceFiles(dir: string): string[] {
+  const list: string[] = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) list.push(...sourceFiles(full));
+    else if (/\.(css|ts|tsx)$/.test(entry)) list.push(full);
+  }
+  return list.sort();
+}
+
 const files = cssFiles(WEB_SRC);
+const allSourceFiles = sourceFiles(WEB_SRC);
 const stripComments = (source: string): string => source.replace(/\/\*[\s\S]*?\*\//g, '');
 const read = (file: string): string => readFileSync(file, 'utf8');
 const rel = (file: string): string => relative(WEB_SRC, file).split(sep).join('/');
 const LITERAL_PALETTES = new Set(['tokens.css', 'roles.css']);
+
+const channel = (value: number): number => {
+  const v = value / 255;
+  return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+};
+const luminance = (hex: string): number => {
+  const channels = hex.replace('#', '').match(/../g);
+  if (channels === null || channels.length !== 3) throw new Error(`not a 6-digit hex colour: ${hex}`);
+  const [r, g, b] = channels.map((part) => channel(Number.parseInt(part, 16)));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: string, b: string): number => {
+  const x = luminance(a);
+  const y = luminance(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+};
+const tokenValue = (tokens: string, name: string): string => {
+  const match = tokens.match(new RegExp(`${name}\\s*:\\s*([^;]+);`));
+  if (match === null) throw new Error(`missing token ${name}`);
+  return match[1].trim();
+};
 
 describe('UI design-system contract', () => {
   it('keeps colour literals in the token palette and the role identity palette only', () => {
@@ -63,10 +95,16 @@ describe('UI design-system contract', () => {
       '--green',
       '--green-soft',
       '--green-fill',
+      '--green-fill-hover',
+      '--green-fill-active',
       '--green-fill-ink',
       '--amber',
       '--red',
       '--blue',
+      '--cyan-line',
+      '--violet-line',
+      '--edge',
+      '--shadow-tint',
       '--paper-bg',
       '--preview-panel',
       '--radius-sm',
@@ -102,6 +140,36 @@ describe('UI design-system contract', () => {
       'max-width:900px',
       'min-width:701px',
     ]);
+  });
+
+  it('keeps primary buttons above 4.5:1 in default, hover and pressed states', () => {
+    const tokens = stripComments(read(join(WEB_SRC, 'tokens.css')));
+    const ink = tokenValue(tokens, '--green-fill-ink');
+    for (const name of ['--green-fill', '--green-fill-hover', '--green-fill-active']) {
+      const ratio = contrast(tokenValue(tokens, name), ink);
+      expect(ratio, `${name} on ${ink}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('defines every custom property referenced without a fallback', () => {
+    const defined = new Set<string>();
+    for (const file of allSourceFiles) {
+      const source = stripComments(read(file));
+      if (file.endsWith('.css')) {
+        for (const match of source.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)) defined.add(match[1]);
+      } else {
+        // Runtime graph variables are set through inline style objects / setProperty calls.
+        for (const match of source.matchAll(/['"](--[a-zA-Z0-9_-]+)['"]/g)) defined.add(match[1]);
+      }
+    }
+    const missing = [...new Set(
+      files.flatMap((file) =>
+        [...stripComments(read(file)).matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)\s*(,?)/g)]
+          .filter((match) => match[2] !== ',' && !defined.has(match[1]))
+          .map((match) => `${rel(file)}: ${match[1]}`),
+      ),
+    )].sort();
+    expect(missing).toEqual([]);
   });
 
   it('keeps the single dark shell instead of a second override theme file', () => {
