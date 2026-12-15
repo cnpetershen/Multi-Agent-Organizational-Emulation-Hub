@@ -205,3 +205,124 @@
     现在按浏览器实际渲染隐藏折叠内容，规划台三视口均 clean。
 - 完整结果见最终验收（第 6 节，`docs/ui/evidence/final/`）。
 
+## 6. 最终全量验收
+
+### 6.1 执行方式
+
+```bash
+node tests/e2e/ui-visual-audit.mjs --out docs/ui/evidence/final --full --interactions
+```
+
+- 隔离环境：临时 API（强制 mock）、临时事件日志、内存 ownership、临时状态/浏览器 profile，
+  不读写操作者真实公司数据；状态目录在成功后删除。
+- 真实 HTTP 种子链：
+  - 1 条沙箱任务书（用于 Planning 会话、Theater 独立复核、工作流草案）；
+  - 执行 A：已确认方案 → 真实 workflow/task/agent 执行 → 停在 M3.6 交付审批门；
+  - 执行 B：同样执行完成后人工批准 → 推广方案创建并确认 → 发布草稿确认并执行本地发布。
+- 19 页：17 个 `Page` 组件 + `Results` 深链 + `Foundry` 建公司门禁。
+- 3 视口：桌面 1440×900、平板 768×1024、手机 390×844（`prefers-reduced-motion: reduce`）。
+
+### 6.2 截图与指标
+
+- `docs/ui/evidence/final/<viewport>/<Page>.png`：57 张视口截图（19 × 3）。
+- `docs/ui/evidence/final/<viewport>/<Page>.full.png`：57 张整页截图（`--full`）。
+- `docs/ui/evidence/final/contact-sheet-desktop.png`、`contact-sheet-phone.png`：全站总览拼图。
+- `docs/ui/evidence/final/report.json`：每页/视口的完整指标、诊断值、9 项交互结果。
+- 最终审计结果（57 个页面×视口）：
+  - 页面级横向溢出：**0**
+  - 浏览器控制台/未捕获错误：**0**
+  - 文本对比度失败（WCAG AA）：**0**
+  - 文本行框重叠：**0**
+  - 非预期内容裁剪：**0**
+  - 有意裁剪（省略号、行截断、可拖拽/缩放画布视口、装饰光晕）：单独归类，不计为缺陷。
+
+关键诊断值（`report.json` 内的 `diagnostics`）：
+
+| 项 | 位置 | 结果 |
+| --- | --- | --- |
+| 需求沙盘输入框 | Planning 桌面/手机 | **15.66:1**，文字 `--ink` on `--surface` |
+| 编排节点标题 | Planning 桌面/手机 | **15.66:1** |
+| 文档视图切换按钮 | Results 桌面/手机 | **7.73:1** |
+| 交付审批证据预览 | DeliveryApproval 桌面/手机 | **14.78:1**（preview 面板上） |
+| 交付审批证据标签 | DeliveryApproval 手机 | **7.43:1** |
+| 交付成果卡片头高度 | Deliverables 手机 | **129px**（原全局 header 规则固定 82px 导致溢出） |
+| 交付成果指标行 | Deliverables 手机 | **49px**，与卡片头无重叠 |
+
+### 6.3 实际交互（`report.interactions`，9/9 通过）
+
+1. 桌面侧栏折叠/展开。
+2. 手机导航抽屉打开/关闭。
+3. 交付成果筛选切换并恢复“全部”。
+4. 交付成果卡片打开 `/results/:taskId` 深链。
+5. 交付审批证据泊位切换，预览保留。
+6. 规划台选择需求后显示编辑器与 4 个编排节点。
+7. 运行时“高级详情”展开。
+8. 语言切换（中文 → English → 中文，Overview 标题往返）。
+9. 全部交互过程无浏览器错误。
+
+### 6.4 测试报告
+
+| 检查 | 结果 |
+| --- | --- |
+| `pnpm --filter @maoeh/web typecheck` | 通过 |
+| `pnpm test:unit` | 173 文件 / **1392** 测试通过（含新增 6 项设计系统守卫） |
+| `pnpm test:integration` | 70 文件 / 272 测试通过；预览 HTTP 1 文件 / 2 测试通过 |
+| `pnpm test:acceptance` | 10 文件 / 30 测试通过 |
+| `pnpm test:simulation` | 4 文件 / 25 测试通过 |
+| `pnpm --filter @maoeh/web build` | 通过（仅既有的大 chunk 提示） |
+| `node tests/e2e/viewport-smoke.mjs` | 通过（Edge 159，11 页 × 1024/390 + 七阶段条 + Theater/Communications） |
+| `node tests/e2e/ui-visual-audit.mjs --out docs/ui/evidence/final --full --interactions` | 57 个页面×视口全部 clean；9/9 交互通过 |
+| ESLint（改动 TS/MJS 文件） | 通过 |
+
+> 本工作区有大量与本任务无关的未跟踪历史目录，导致全仓 `pnpm lint` 报错（约 1274 项）；
+> 该噪声在整改前即存在。这里只对触及的 TS/MJS/CSS 以及新增测试执行 ESLint 与设计系统守卫。
+> 本分支未修改业务事件、API、数据结构、实验结果或默认策略；所有验证均为 Mock/确定性环境，
+> 未调用真实模型。
+
+### 6.5 变更清单（按范围）
+
+- **设计令牌**：新增 `apps/web/src/tokens.css`；删除被合入的 `apps/web/src/theme.css`。
+- **壳层/基础**：重写 `console.css`（作用域限定在 `.shell`）、`phase1.css`（基础元素/共用原语）；
+  `App.tsx` 调整样式导入顺序并引入 `tokens.css`。
+- **样式迁移**：页面与组件 CSS（31 个文件）移除字面量颜色/字号/圆角/阴影/断点，
+  统一走令牌；保留 `roles.css` 角色身份色板作为约定例外。
+- **文档预览**：`document.css` 采用 `--paper-*` 纸张令牌 + 深色控制台预览条；
+  `delivery-package.css` 统一到 preview/深色令牌。
+- **P0**：`console.css` 移除全局 `header` 影响；`delivery-approval.css` 修正证据预览背景与
+  标签/按钮对比度。
+- **七阶段**：`deliverables.css` 贡献行换行、`plan-canvas.css` 工具栏折行、
+  `canvas.css` 手机顶栏换行、`phase1.css` 新增 `.form-error`。
+- **其余页面**：`network.css` 窄屏固定 1000×640 世界坐标并保持拖拽/缩放；
+  `promotion.css` sticky 操作栏背景与窄屏静态化。
+- **验收工具**：新增 `tests/e2e/ui-visual-audit.mjs`、`tests/unit/web/ui-design-system.test.ts`；
+  证据目录 `docs/ui/evidence/{before,p0-after,design-after,stage-after,final}/`；
+  本文档 `docs/ui/UI_REMEDIATION.md`。
+- **保留不动**：`stash@{0}`（DSH pre-sync WIP）未 pop/apply/drop；所有未跟踪历史文件保留；
+  `main`/`origin/main` 未改（基线仍为 `b4186b2`）。
+
+### 6.6 明确未纳入本分支的审计条目
+
+以下条目会改动交互状态、业务外壳或导航命名，超出“视觉统一且不改业务逻辑/页面结构”的约束，
+本分支有意保持原状，建议作为后续独立专题处理：
+
+- 审计 P0-5 的首屏 loading 与空态区分（本次统一了 loading/empty 的视觉，但未重构各页
+  首次请求的状态机）；
+- 审计 P0-7 的 `window.confirm` 替换为自定义对话框；
+- P1-1/P1-2 的双标题与重复页名（保留现有 i18n 与 E2E 标题选择器）；
+- P1-7 对话框 Esc/焦点陷阱、P1-9 技术字段折叠、P2-8 图标体系升级。
+
+### 6.7 Git 提交记录（分支 `dsh/ui-unification`）
+
+| 提交 | 说明 |
+| --- | --- |
+| `8823d85` | chore(ui): preserve pre-remediation theme layer and audit inputs |
+| `76a1144` | fix(ui): resolve P0 delivery evidence contrast and mobile deliverable overlap |
+| `1d9742c` | feat(ui): unify the console on one dark token-driven design system |
+| `0a8e6f0` | fix(ui): finish seven-stage page polish and responsive states |
+| `21a5869` | fix(ui): finish remaining pages and harden visual audit coverage |
+| 本提交 | docs(ui): add final 19-page acceptance evidence and report |
+
+> 分支推送：`origin/dsh/ui-unification`。基线 `main` 仍为 `b4186b2`；未创建 PR，
+> 可按 `https://github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub/compare/main...dsh/ui-unification`
+> 供 Codex 独立复核。
+
