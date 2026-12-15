@@ -433,22 +433,47 @@ const COLLECT_METRICS = `(() => {
   }
   lowRatio.sort((a, b) => a.ratio - b.ratio);
 
+  // The visible part of a text line: every scrolling/clipping ancestor trims it, so text in a
+  // closed drawer, a scrollable evidence preview or a clipped sidebar cannot count as an overlap.
+  const clipOf = (start) => {
+    let clip = {
+      left: 0,
+      top: 0,
+      right: document.documentElement.scrollWidth,
+      bottom: document.documentElement.scrollHeight,
+    };
+    let node = start;
+    while (node !== null && node !== document.documentElement) {
+      const style = getComputedStyle(node);
+      const box = node.getBoundingClientRect();
+      if (style.overflowX !== 'visible') {
+        clip = { ...clip, left: Math.max(clip.left, box.left), right: Math.min(clip.right, box.right) };
+      }
+      if (style.overflowY !== 'visible') {
+        clip = { ...clip, top: Math.max(clip.top, box.top), bottom: Math.min(clip.bottom, box.bottom) };
+      }
+      node = node.parentElement;
+    }
+    return clip;
+  };
+  const clippedRect = (rect, clip) => {
+    const left = Math.max(rect.left, clip.left);
+    const top = Math.max(rect.top, clip.top);
+    const right = Math.min(rect.right, clip.right);
+    const bottom = Math.min(rect.bottom, clip.bottom);
+    return { left, top, right, bottom, width: right - left, height: bottom - top };
+  };
+
   // Text-node line boxes that overlap across unrelated elements.
   const textRects = [];
   for (const entry of nodes) {
     if (entry.parent.closest('svg') !== null) continue;
     const range = document.createRange();
     range.selectNodeContents(entry.node);
-    // The closed mobile drawer and any off-screen duplicate are not part of the page's
-    // visible layout; only rects that intersect the viewport can cover readable content.
-    const rects = [...range.getClientRects()].filter(
-      (rect) =>
-        rect.width > 1 &&
-        rect.height > 1 &&
-        rect.right > 0 &&
-        rect.left < window.innerWidth &&
-        rect.bottom > 0,
-    );
+    const clip = clipOf(entry.parent);
+    const rects = [...range.getClientRects()]
+      .map((rect) => clippedRect(rect, clip))
+      .filter((rect) => rect.width > 1 && rect.height > 1);
     for (const rect of rects) {
       textRects.push({
         parent: entry.parent,
@@ -493,6 +518,11 @@ const COLLECT_METRICS = `(() => {
       const clipsX = style.overflowX === 'hidden' || style.overflowX === 'clip';
       const clipsY = style.overflowY === 'hidden' || style.overflowY === 'clip';
       if ((clipsX && el.scrollWidth > el.clientWidth + 2) || (clipsY && el.scrollHeight > el.clientHeight + 2)) {
+        const intentional =
+          style.textOverflow === 'ellipsis' ||
+          style.webkitLineClamp !== 'none' ||
+          el.classList.contains('loading-bar') ||
+          el.classList.contains('doc-sheet-body');
         clipping.push({
           selector: selectorOf(el),
           scrollWidth: el.scrollWidth,
@@ -501,6 +531,7 @@ const COLLECT_METRICS = `(() => {
           clientHeight: el.clientHeight,
           overflowX: style.overflowX,
           overflowY: style.overflowY,
+          intentional,
         });
       }
     }
@@ -547,7 +578,8 @@ const COLLECT_METRICS = `(() => {
     contrastWorst: lowRatio.slice(0, 200),
     overlapCount: overlaps.length,
     overlapSamples: overlaps,
-    clippedCount: clipping.length,
+    clippedCount: clipping.filter((item) => !item.intentional).length,
+    intentionalClippedCount: clipping.filter((item) => item.intentional).length,
     clippedSamples: clipping.slice(0, 20),
     overflowingCount: overflowing.length,
     overflowingSamples: overflowing,

@@ -73,3 +73,65 @@
 
 > 说明：工作区存在大量与本任务无关的未跟踪历史目录（`.dumate`、`.workbuddy` 等），
 > 全仓 `pnpm lint` 会被这些未跟踪文件污染；本批对新整改文件单独执行 ESLint 通过。
+
+## 3. 统一设计系统批次
+
+整改后证据：`docs/ui/evidence/design-after/`（19 页 × 3 视口，57 个视口截图 +
+桌面整页截图 + `report.json`）。
+
+### 3.1 令牌层：单一来源
+
+- 新增 `apps/web/src/tokens.css`，把原 `theme.css`、`phase1.css` 中两套相互覆盖的
+  `:root` 合并为唯一一份深色令牌；全仓只有一个 `:root`。
+- 语义分层：画布/表面层级（`--canvas`、`--surface`、`--surface-subtle`、
+  `--surface-raised`、`--surface-hover`）、边框（`--border`、`--border-strong`、
+  `--border-soft`）、文字（`--ink`、`--ink-soft`、`--muted`、`--faint`）、语义色
+  （`--green/--amber/--red/--blue/--violet/--cyan` 及各自的 `-soft/-line/-fill/-fill-ink`）、
+  代码预览（`--preview-*`）、纸张（`--paper-*`）、圆角（5 档）、间距（8 档）、
+  字号/字重、阴影/焦点、动效时长与缓动。
+- 字体统一为 `--font-sans`（Inter → Segoe UI → Microsoft YaHei/PingFang SC）与
+  `--font-mono`；页面中 591 处字号声明改为 10 档字号令牌，47 处阴影改为 3 档阴影令牌，
+  191 处圆角改为 5 档圆角令牌；所有 `gap` 声明改为 8 档间距令牌（1–2px 的微型间距保留）。
+- 断点统一为 **520 / 700 / 900 / 1180**（折叠侧栏 `min-width: 701px`），原有
+  640/680/760/820/860/980/1080/1100 等零散断点全部归并。
+- 色彩字面量从审计时的 **956 处 hex / 423 个色值** 收敛为：除 `tokens.css`（78 个
+  主题令牌色）与 `roles.css`（角色身份色板，按设计约定豁免）外，所有页面 CSS 的
+  hex/rgba 字面量为 **0**；全站 `var(--…)` 引用约 3,676 处。
+- 新增单测 `tests/unit/web/ui-design-system.test.ts` 作为守卫：只允许
+  `tokens.css`/`roles.css` 出现颜色字面量、只允许一个 `:root`、断点白名单、
+  必需令牌存在、`theme.css` 不再存在、shell 不再泄漏裸 `header/aside/pre` 选择器。
+
+### 3.2 外壳与共用原语
+
+- 重写 `console.css` 为只负责壳层结构（侧栏、顶栏、内容框、折叠轨、移动抽屉）；
+  所有选择器限定在 `.shell` 作用域，不再污染页面元素。
+- 重写 `phase1.css` 为元素与共用原语层：字体/排版、焦点、滚动条、表单、按钮
+  （主按钮统一 `--green-fill` + `--green-fill-ink`，对比度 4.91:1）、卡片/面板、
+  表格、状态标签（`pill` 五态）、反馈/错误/提示、空态/加载态、详情格。
+- 删除旧的 `theme.css` 覆盖层：它的深色令牌并入 `tokens.css`，shell 规则并入
+  `console.css`/`phase1.css`，不再存在“后置覆盖页面的主题补丁”。
+- 调整 `App.tsx` 的样式导入顺序：`tokens → console → phase1 → 页面样式`，
+  保证页面能在同一层叠上下文里覆盖共用样式。
+- 导航、卡片、表单、按钮、表格、状态标签全部改走同一套令牌；侧栏图标、
+  未读数、连接状态、顶栏运行时状态、语言切换同步统一为深色科技风。
+- 文档预览保留纸张配色（`--paper-*`），但预览条、标签页、页脚等控制台外壳
+  全部为深色令牌；`doc-tabs` 在深色条上达到 AA 对比度（修复 P0-3）。
+- 角色头像改用已校准的深色身份色板，状态点与人工标记继续使用小圆点，不改变
+  角色识别色语义。
+- 平板/手机顶栏改为两行结构（标题行 + 控件行），避免页名被截断；文档预览条
+  在 700px 以下自动换行，避免 `doc-sheet` 横向裁剪。
+
+### 3.3 本批验收
+
+- `pnpm --filter @maoeh/web typecheck`：通过。
+- `pnpm exec vitest run tests/unit/web/ui-design-system.test.ts`：6 项通过。
+- `pnpm test:unit`：173 文件 / 1392 测试通过（含新增 6 项设计系统守卫测试）。
+- `pnpm --filter @maoeh/web build`：通过。
+- `node tests/e2e/viewport-smoke.mjs`：通过（Edge，11 页 × 1024/390、七阶段条、
+  PlanCanvas 侧栏直达、Theater/Communications 回归）。
+- `node tests/e2e/ui-visual-audit.mjs --out docs/ui/evidence/design-after`：
+  57 个页面×视口采集完成；**页面级横向溢出 0、浏览器控制台错误 0、文本对比度
+  失败 0**。剩余审计项为下一批的页面级响应式细化：平板/手机 `Network` 画布
+  与 `Canvas` 画布的内部裁剪/节点徽标重叠、平板 `Deliverables` 贡献行的任务标题
+  与状态标签挤压（归入任务实施阶段修复）、`Foundry` 装饰光晕的容器裁剪。
+

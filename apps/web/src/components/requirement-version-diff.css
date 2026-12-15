@@ -1,14 +1,14 @@
-.requirement-diff { margin: 12px 16px; border: 1px solid var(--border, #e2e6eb); border-radius: 7px; background: var(--surface, #fff); }
-.requirement-diff summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; cursor: pointer; color: var(--ink, #17202a); font-size: 12px; }
-.requirement-diff summary span, .requirement-diff > p { color: var(--muted, #71808f); font-size: 11px; line-height: 1.5; }
+.requirement-diff { margin: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.requirement-diff summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 12px; cursor: pointer; color: var(--ink); font-size: var(--text-sm); }
+.requirement-diff summary span, .requirement-diff > p { color: var(--muted); font-size: var(--text-xs); line-height: 1.5; }
 .requirement-diff > p { margin: 0; padding: 0 12px 10px; }
-.requirement-diff-list { display: grid; gap: 8px; padding: 0 12px 12px; }
-.requirement-diff-item { border: 1px solid var(--border, #e2e6eb); border-radius: 6px; overflow: hidden; }
-.requirement-diff-item h4 { margin: 0; padding: 9px 10px; color: var(--ink, #17202a); background: var(--surface-subtle, #fafbfc); font-size: 12px; }
+.requirement-diff-list { display: grid; gap: var(--space-2); padding: 0 12px 12px; }
+.requirement-diff-item { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.requirement-diff-item h4 { margin: 0; padding: 9px 10px; color: var(--ink); background: var(--surface-subtle); font-size: var(--text-sm); }
 .requirement-diff-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .requirement-diff-sides > div { min-width: 0; padding: 10px; }
-.requirement-diff-sides > div + div { border-left: 1px solid var(--border, #e2e6eb); }
-.requirement-diff-sides small, .requirement-diff-empty { color: var(--muted, #71808f); font-size: 11px; }
-.requirement-diff-sides ul { margin: 6px 0 0; padding-left: 17px; color: var(--ink, #17202a); font-size: 12px; line-height: 1.5; }
+.requirement-diff-sides > div + div { border-left: 1px solid var(--border); }
+.requirement-diff-sides small, .requirement-diff-empty { color: var(--muted); font-size: var(--text-xs); }
+.requirement-diff-sides ul { margin: 6px 0 0; padding-left: 17px; color: var(--ink); font-size: var(--text-sm); line-height: 1.5; }
 .requirement-diff-sides li { white-space: pre-wrap; overflow-wrap: anywhere; }
-@media (max-width: 700px) { .requirement-diff-sides { grid-template-columns: 1fr; } .requirement-diff-sides > div + div { border-left: 0; border-top: 1px solid var(--border, #e2e6eb); } }
+@media (max-width: 700px) { .requirement-diff-sides { grid-template-columns: 1fr; } .requirement-diff-sides > div + div { border-left: 0; border-top: 1px solid var(--border); } }

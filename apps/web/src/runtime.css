@@ -8,7 +8,7 @@
 
 .runtime-console {
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
   min-width: 0;
 }
 
@@ -18,18 +18,18 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--space-6);
   min-width: 0;
   padding: 20px 22px;
-  border: 1px solid #253b32;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #17221f;
-  color: #f6fbf8;
+  background: var(--surface-subtle);
+  color: var(--ink);
 }
 
 .runtime-hero-main {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
   flex: 1;
 }
@@ -45,21 +45,21 @@
   align-items: center;
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: 10px;
+  gap: var(--space-2);
   padding: 0;
-  color: #dcefe5;
+  color: var(--ink);
 }
 
 .runtime-hero .runtime-state strong {
-  color: #f6fbf8;
-  font-size: 22px;
+  color: var(--ink);
+  font-size: var(--text-xl);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .runtime-hero .runtime-state span {
-  color: #a9bab3;
-  font-size: 12px;
+  color: var(--muted);
+  font-size: var(--text-sm);
 }
 
 .runtime-pulse {
@@ -67,18 +67,18 @@
   height: 9px;
   flex: none;
   border-radius: 50%;
-  background: #62c58e;
-  box-shadow: 0 0 0 4px rgba(98, 197, 142, 0.16);
+  background: var(--green-fill);
+  box-shadow: 0 0 0 4px var(--green-soft);
 }
 
 .runtime-pulse.paused {
-  background: #e9ad61;
-  box-shadow: 0 0 0 4px rgba(233, 173, 97, 0.16);
+  background: var(--amber-fill);
+  box-shadow: 0 0 0 4px var(--amber-soft);
 }
 
 .runtime-brief {
-  color: #dcefe5;
-  font-size: 13px;
+  color: var(--ink);
+  font-size: var(--text-base);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -86,23 +86,23 @@
 .runtime-tags {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
-  gap: 10px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
 .runtime-tag {
   display: grid;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
   padding: 9px 11px;
-  border: 1px solid #2a3b34;
-  border-radius: 6px;
-  background: #1c2925;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
 }
 
 .runtime-tag small {
-  color: #8fa69c;
-  font-size: 10px;
+  color: var(--muted);
+  font-size: var(--text-2xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -110,8 +110,8 @@
 
 .runtime-tag b {
   overflow: hidden;
-  color: #f3faf6;
-  font-size: 14px;
+  color: var(--ink);
+  font-size: var(--text-md);
   font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -119,50 +119,50 @@
 
 .runtime-tag span {
   overflow: hidden;
-  color: #93a8a0;
-  font-size: 11px;
+  color: var(--muted);
+  font-size: var(--text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .runtime-tag.activity-ok b {
-  color: #8fe0b3;
+  color: var(--green);
 }
 
 .runtime-tag.activity-warn b {
-  color: #eec27f;
+  color: var(--amber);
 }
 
 .runtime-tag.activity-muted b {
-  color: #c9d6d1;
+  color: var(--muted);
 }
 
 .runtime-note {
-  color: #a9bab3;
-  font-size: 12px;
+  color: var(--muted);
+  font-size: var(--text-sm);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .runtime-note.held {
   padding: 9px 11px;
-  border: 1px solid #4a3f24;
-  border-radius: 6px;
-  background: #241f14;
-  color: #eec27f;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  color: var(--amber);
 }
 
 .runtime-hero-actions {
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   margin-top: 0;
   min-width: 0;
   max-width: 320px;
 }
 
 .runtime-hint {
-  color: #93a8a0;
-  font-size: 11.5px;
+  color: var(--muted);
+  font-size: var(--text-xs);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -172,31 +172,31 @@
 .runtime-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--space-3);
   min-width: 0;
   align-items: start;
 }
 
 .runtime-agents {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
   padding: 14px 16px 16px;
 }
 
 .runtime-agent {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
+  gap: var(--space-3);
   min-width: 0;
   padding: 11px 12px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface-subtle);
 }
 
 .runtime-agent-copy {
   display: grid;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
   flex: 1;
 }
@@ -205,13 +205,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
 .runtime-agent-top b {
   overflow: hidden;
-  font-size: 13.5px;
+  font-size: var(--text-base);
   font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -220,7 +220,7 @@
 .runtime-agent-role {
   overflow: hidden;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -228,7 +228,7 @@
 .runtime-agent-copy small {
   overflow: hidden;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: var(--text-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -237,9 +237,9 @@
   flex: none;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #eef1f4;
-  color: #41505e;
-  font-size: 11px;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
   font-weight: 650;
   white-space: nowrap;
 }
@@ -255,26 +255,26 @@
 }
 
 .runtime-chip.tone-muted {
-  background: #f1f3f5;
+  background: var(--surface-subtle);
   color: var(--faint);
 }
 
 .runtime-work {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
   padding: 14px 16px 16px;
 }
 
 .runtime-work-group {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
 .runtime-work-group h4 {
   margin: 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 750;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -284,23 +284,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface-subtle);
 }
 
 .runtime-work-main {
   display: grid;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
 .runtime-work-main b {
   overflow: hidden;
-  font-size: 13px;
+  font-size: var(--text-base);
   font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -309,14 +309,14 @@
 .runtime-work-main span {
   overflow: hidden;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .runtime-empty {
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -325,7 +325,7 @@
 
 .runtime-approvals {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
   padding: 14px 16px 16px;
 }
 
@@ -333,18 +333,18 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
+  gap: var(--space-3);
   min-width: 0;
   padding: 13px 14px;
   border: 1px solid var(--border);
   border-left: 3px solid var(--amber);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface-subtle);
 }
 
 .runtime-approval-main {
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 0;
   flex: 1;
 }
@@ -352,7 +352,7 @@
 .runtime-kicker {
   overflow: hidden;
   color: var(--amber);
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 750;
   letter-spacing: 0.09em;
   text-overflow: ellipsis;
@@ -362,7 +362,7 @@
 
 .runtime-approval-main b {
   overflow: hidden;
-  font-size: 13.5px;
+  font-size: var(--text-base);
   font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -372,7 +372,7 @@
   display: -webkit-box;
   overflow: hidden;
   color: var(--ink-soft);
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   line-height: 1.45;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -381,7 +381,7 @@
 .runtime-approval-side {
   display: grid;
   justify-items: end;
-  gap: 5px;
+  gap: var(--space-1);
   flex: none;
 }
 
@@ -389,7 +389,7 @@
   max-width: 170px;
   overflow: hidden;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
   text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -414,7 +414,7 @@
 .runtime-advanced > summary {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
   min-width: 0;
   padding: 14px 16px;
@@ -430,7 +430,7 @@
 .runtime-advanced > summary::before {
   content: "▸";
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 .runtime-advanced[open] > summary::before {
@@ -442,7 +442,7 @@
 }
 
 .runtime-advanced-title {
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 650;
   white-space: nowrap;
 }
@@ -451,7 +451,7 @@
   flex: 1 1 140px;
   min-width: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-sm);
   overflow-wrap: anywhere;
 }
 
@@ -469,11 +469,11 @@
   margin: 0;
   overflow: auto;
   padding: 12px;
-  border: 1px solid #e7eaee;
-  border-radius: 6px;
-  background: #fafbfc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
   color: var(--ink-soft);
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -481,16 +481,16 @@
 
 /* --- responsive ----------------------------------------------------------- */
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .runtime-columns {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .runtime-hero {
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-4);
     padding: 16px;
   }
 
@@ -509,7 +509,7 @@
 
   .runtime-approval {
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space-2);
   }
 
   .runtime-approval-side {

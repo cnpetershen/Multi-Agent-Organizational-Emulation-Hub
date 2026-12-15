@@ -8,30 +8,30 @@
    ========================================================================== */
 
 .theater-page {
-  --th-bg: #080d12;
-  --th-panel: #0b1219;
-  --th-panel-2: #0e1720;
-  --th-line: rgba(148, 163, 184, 0.16);
-  --th-line-strong: rgba(148, 163, 184, 0.3);
-  --th-ink: #e6edf3;
-  --th-muted: #8b9bab;
-  --th-faint: #617180;
-  --th-mint: #69c092;
-  --th-cyan: #67d4e8;
-  --th-amber: #e9ad61;
-  --th-rose: #e07a7a;
-  --th-violet: #a78bfa;
+  --th-bg: var(--canvas);
+  --th-panel: var(--surface-subtle);
+  --th-panel-2: var(--surface-subtle);
+  --th-line: var(--border-soft);
+  --th-line-strong: var(--border-soft);
+  --th-ink: var(--ink);
+  --th-muted: var(--muted);
+  --th-faint: var(--muted);
+  --th-mint: var(--green);
+  --th-cyan: var(--cyan);
+  --th-amber: var(--amber);
+  --th-rose: var(--red);
+  --th-violet: var(--violet);
   display: grid;
-  gap: 14px;
+  gap: var(--space-3);
   padding: 20px;
   border: 1px solid var(--th-line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--th-ink);
   background:
-    radial-gradient(1000px 480px at 12% -8%, rgba(37, 133, 90, 0.16), transparent 60%),
-    radial-gradient(760px 420px at 88% 0%, rgba(59, 92, 204, 0.16), transparent 62%),
-    linear-gradient(180deg, #0b1218 0%, #080d12 100%);
-  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.10);
+    radial-gradient(1000px 480px at 12% -8%, var(--green-soft), transparent 60%),
+    radial-gradient(760px 420px at 88% 0%, var(--blue-soft), transparent 62%),
+    linear-gradient(180deg, var(--surface-subtle) 0%, var(--canvas) 100%);
+  box-shadow: var(--shadow-1);
 }
 
 .theater-page h2,
@@ -43,13 +43,13 @@
 /* The page header now lives on the console canvas (PageIntro), so the live state chips sit on a
    light surface: same components, light palette. The dark palette below stays inside the deck. */
 .theater-status {
-  --th-muted: #71808f;
-  --th-faint: #9aa5b1;
-  --th-ink: #17202a;
-  --th-mint: #25855a;
+  --th-muted: var(--muted);
+  --th-faint: var(--muted);
+  --th-ink: var(--ink);
+  --th-mint: var(--green);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: nowrap;
   justify-content: flex-end;
 }
@@ -63,21 +63,21 @@
 .theater-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .theater-metric {
   padding: 10px 12px;
   border: 1px solid var(--th-line);
-  border-radius: 8px;
-  background: rgba(9, 15, 21, 0.55);
+  border-radius: var(--radius-md);
+  background: var(--surface-overlay);
   backdrop-filter: blur(8px);
 }
 
 .theater-metric b {
   display: block;
-  color: #f4f8fb;
-  font-size: 22px;
+  color: var(--ink);
+  font-size: var(--text-xl);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
@@ -86,7 +86,7 @@
   display: block;
   margin-top: 2px;
   color: var(--th-muted);
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   font-weight: 650;
 }
 
@@ -94,7 +94,7 @@
   display: block;
   margin-top: 3px;
   color: var(--th-faint);
-  font-size: 9.5px;
+  font-size: var(--text-2xs);
   line-height: 1.3;
 }
 
@@ -104,14 +104,14 @@
 .theater-hold {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
   letter-spacing: 0.06em;
   color: var(--th-muted);
   border: 1px solid var(--th-line);
   border-radius: 999px;
   padding: 4px 10px;
-  background: rgba(8, 13, 18, 0.5);
+  background: var(--surface-overlay);
 }
 
 .theater-live i {
@@ -126,18 +126,18 @@
 .theater-status .theater-runtime,
 .theater-status .theater-tick,
 .theater-status .theater-hold {
-  background: var(--surface, #fff);
-  border-color: var(--border, #e2e6eb);
+  background: var(--surface);
+  border-color: var(--border);
 }
 
 .theater-live-live {
   color: var(--th-mint);
-  border-color: rgba(105, 192, 146, 0.4);
+  border-color: var(--green-line);
 }
 
 .theater-live-live i {
   background: var(--th-mint);
-  box-shadow: 0 0 0 4px rgba(105, 192, 146, 0.16);
+  box-shadow: 0 0 0 4px var(--green-soft);
 }
 
 .theater-live-reconnecting,
@@ -160,23 +160,23 @@
 
 .theater-runtime.paused {
   color: var(--th-amber);
-  border-color: rgba(233, 173, 97, 0.4);
+  border-color: var(--amber-line);
 }
 
 .theater-control {
-  border: 1px solid rgba(105, 192, 146, 0.45);
-  background: rgba(105, 192, 146, 0.12);
+  border: 1px solid var(--green-line);
+  background: var(--green-soft);
   color: var(--th-mint);
   border-radius: 999px;
   padding: 6px 14px;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 650;
   cursor: pointer;
 }
 
 .theater-control:hover {
-  background: rgba(105, 192, 146, 0.2);
+  background: var(--green-soft);
 }
 
 .theater-control:disabled {
@@ -186,41 +186,41 @@
 
 .theater-hold {
   color: var(--th-amber);
-  border-color: rgba(233, 173, 97, 0.35);
+  border-color: var(--amber-line);
 }
 
 /* --- stages --------------------------------------------------------------- */
 
 .theater-stages {
   border: 1px solid var(--th-line);
-  background: rgba(11, 18, 25, 0.72);
-  border-radius: 8px;
+  background: var(--surface-overlay);
+  border-radius: var(--radius-md);
   padding: 12px 14px;
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .theater-stage-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 14px;
+  gap: var(--space-3);
   flex-wrap: wrap;
 }
 
 .theater-stage-head h3 {
-  font-size: 13px;
+  font-size: var(--text-base);
   letter-spacing: 0.04em;
 }
 
 .theater-stage-head span {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--th-faint);
 }
 
 .theater-stage-rail {
   display: flex;
-  gap: 6px;
+  gap: var(--space-1);
   overflow-x: auto;
   padding-bottom: 2px;
   scrollbar-width: thin;
@@ -230,21 +230,21 @@
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-2);
   border: 1px solid var(--th-line);
-  background: rgba(14, 23, 32, 0.7);
+  background: var(--surface-overlay);
   color: var(--th-muted);
   border-radius: 999px;
   padding: 5px 11px;
   font: inherit;
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   cursor: pointer;
   white-space: nowrap;
 }
 
 .theater-stage b {
   color: var(--th-ink);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -254,17 +254,17 @@
 }
 
 .theater-stage.active {
-  border-color: rgba(105, 192, 146, 0.5);
-  background: rgba(105, 192, 146, 0.12);
+  border-color: var(--green-line);
+  background: var(--green-soft);
   color: var(--th-ink);
 }
 
-.theater-stage.theme-sandbox.active { border-color: rgba(103, 212, 232, 0.5); background: rgba(103, 212, 232, 0.12); }
-.theater-stage.theme-orchestration.active { border-color: rgba(167, 139, 250, 0.5); background: rgba(167, 139, 250, 0.12); }
-.theater-stage.theme-canvas.active { border-color: rgba(233, 173, 97, 0.5); background: rgba(233, 173, 97, 0.12); }
-.theater-stage.theme-approval.active { border-color: rgba(224, 122, 122, 0.5); background: rgba(224, 122, 122, 0.12); }
-.theater-stage.theme-promotion.active { border-color: rgba(240, 171, 252, 0.5); background: rgba(240, 171, 252, 0.12); }
-.theater-stage.theme-release.active { border-color: rgba(105, 192, 146, 0.6); background: rgba(105, 192, 146, 0.16); }
+.theater-stage.theme-sandbox.active { border-color: var(--cyan-line); background: var(--cyan-soft); }
+.theater-stage.theme-orchestration.active { border-color: var(--violet-line); background: var(--violet-soft); }
+.theater-stage.theme-canvas.active { border-color: var(--amber-line); background: var(--amber-soft); }
+.theater-stage.theme-approval.active { border-color: var(--red-line); background: var(--red-soft); }
+.theater-stage.theme-promotion.active { border-color: var(--violet-line); background: var(--violet-soft); }
+.theater-stage.theme-release.active { border-color: var(--green-line); background: var(--green-soft); }
 
 .theater-stage.unclassified {
   border-style: dashed;
@@ -275,40 +275,40 @@
 .theater-body {
   display: grid;
   grid-template-columns: 286px minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--space-3);
   align-items: start;
 }
 
 .theater-team,
 .theater-feed {
   border: 1px solid var(--th-line);
-  background: rgba(11, 18, 25, 0.78);
-  border-radius: 8px;
+  background: var(--surface-overlay);
+  border-radius: var(--radius-md);
   padding: 13px 14px;
   min-width: 0;
 }
 
 .theater-team {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .theater-side-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .theater-side-head h3 {
-  font-size: 12px;
+  font-size: var(--text-sm);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--th-muted);
 }
 
 .theater-side-head span {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--th-faint);
 }
 
@@ -317,7 +317,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
   max-height: 360px;
   overflow-y: auto;
 }
@@ -325,16 +325,16 @@
 .theater-person {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   padding: 8px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .theater-person.is-live {
-  background: rgba(105, 192, 146, 0.07);
-  border-color: rgba(105, 192, 146, 0.28);
+  background: var(--green-soft);
+  border-color: var(--green-line);
 }
 
 .theater-person.is-paused {
@@ -348,7 +348,7 @@
 }
 
 .theater-person-copy b {
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   font-weight: 650;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -356,7 +356,7 @@
 }
 
 .theater-person-copy span {
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--th-faint);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -364,7 +364,7 @@
 }
 
 .theater-person-copy small {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--th-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -377,7 +377,7 @@
 
 .theater-empty,
 .theater-side-hint {
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   color: var(--th-faint);
   line-height: 1.5;
 }
@@ -388,7 +388,7 @@
   border-top: 1px solid var(--th-line);
   padding-top: 10px;
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .theater-text-button {
@@ -396,7 +396,7 @@
   background: none;
   color: var(--th-cyan);
   font: inherit;
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   cursor: pointer;
   padding: 0;
 }
@@ -410,7 +410,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 5px;
+  gap: var(--space-1);
   max-height: 240px;
   overflow-y: auto;
 }
@@ -421,9 +421,9 @@
   display: grid;
   gap: 2px;
   border: 1px solid var(--th-line);
-  background: rgba(14, 23, 32, 0.6);
+  background: var(--surface-overlay);
   color: var(--th-ink);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 7px 9px;
   font: inherit;
   cursor: pointer;
@@ -431,11 +431,11 @@
 
 .theater-sessions button:hover {
   border-color: var(--th-line-strong);
-  background: rgba(23, 35, 47, 0.8);
+  background: var(--surface-overlay);
 }
 
 .theater-sessions b {
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -443,22 +443,22 @@
 }
 
 .theater-sessions span {
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--th-faint);
   font-variant-numeric: tabular-nums;
 }
 
 .theater-replay-active {
   display: grid;
-  gap: 7px;
-  border: 1px solid rgba(103, 212, 232, 0.3);
-  background: rgba(103, 212, 232, 0.06);
-  border-radius: 8px;
+  gap: var(--space-2);
+  border: 1px solid var(--cyan-line);
+  background: var(--cyan-soft);
+  border-radius: var(--radius-md);
   padding: 9px;
 }
 
 .theater-replay-active b {
-  font-size: 12px;
+  font-size: var(--text-sm);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -466,26 +466,26 @@
 
 .theater-replay-bar {
   display: flex;
-  gap: 6px;
+  gap: var(--space-1);
   align-items: center;
 }
 
 .theater-replay-bar button,
 .theater-replay-bar select {
   border: 1px solid var(--th-line);
-  background: rgba(8, 13, 18, 0.6);
+  background: var(--surface-overlay);
   color: var(--th-ink);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 4px 8px;
   font: inherit;
-  font-size: 11px;
+  font-size: var(--text-xs);
   cursor: pointer;
   white-space: nowrap;
 }
 
 .theater-progress,
 .theater-live-note {
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--th-faint);
   font-variant-numeric: tabular-nums;
 }
@@ -494,7 +494,7 @@
 
 .theater-feed {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
   min-height: 320px;
 }
 
@@ -502,13 +502,13 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-2);
   border-bottom: 1px solid var(--th-line);
   padding-bottom: 8px;
 }
 
 .theater-feed-head h3 {
-  font-size: 12px;
+  font-size: var(--text-sm);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--th-muted);
@@ -516,7 +516,7 @@
 
 .theater-feed-head h3 span {
   margin-left: 8px;
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--th-faint);
   font-variant-numeric: tabular-nums;
 }
@@ -526,7 +526,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 7px;
+  gap: var(--space-2);
   max-height: 620px;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -535,11 +535,11 @@
 .theater-card {
   border: 1px solid var(--th-line);
   border-left: 3px solid var(--th-line-strong);
-  background: linear-gradient(180deg, rgba(14, 23, 32, 0.82), rgba(11, 18, 25, 0.92));
-  border-radius: 8px;
+  background: linear-gradient(180deg, var(--surface-overlay), var(--surface-overlay));
+  border-radius: var(--radius-md);
   padding: 10px 12px;
   display: grid;
-  gap: 5px;
+  gap: var(--space-1);
 }
 
 .theater-card.card-message { border-left-color: var(--th-cyan); }
@@ -553,11 +553,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .theater-kind {
-  font-size: 9.5px;
+  font-size: var(--text-2xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--th-faint);
@@ -565,24 +565,24 @@
 }
 
 .theater-when {
-  font-size: 10px;
+  font-size: var(--text-2xs);
   color: var(--th-faint);
   font-variant-numeric: tabular-nums;
 }
 
 .theater-line {
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   line-height: 1.4;
   font-weight: 600;
 }
 
 .theater-subject {
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--th-cyan);
 }
 
 .theater-body-text {
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.55;
   color: var(--th-muted);
   white-space: pre-wrap;
@@ -600,27 +600,27 @@
 .theater-card-foot {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .theater-card-foot .pill {
-  background: rgba(148, 163, 184, 0.12);
+  background: var(--border-soft);
   color: var(--th-muted);
 }
 
-.theater-card-foot .pill.ok { background: rgba(105, 192, 146, 0.16); color: var(--th-mint); }
-.theater-card-foot .pill.warn { background: rgba(233, 173, 97, 0.14); color: var(--th-amber); }
-.theater-card-foot .pill.bad { background: rgba(224, 122, 122, 0.14); color: var(--th-rose); }
+.theater-card-foot .pill.ok { background: var(--green-soft); color: var(--th-mint); }
+.theater-card-foot .pill.warn { background: var(--amber-soft); color: var(--th-amber); }
+.theater-card-foot .pill.bad { background: var(--red-soft); color: var(--th-rose); }
 
 .theater-meta {
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--th-faint);
 }
 
 .theater-empty-block {
   display: grid;
-  gap: 5px;
+  gap: var(--space-1);
   padding: 28px 10px;
   text-align: center;
   color: var(--th-muted);
@@ -628,15 +628,15 @@
 
 .theater-empty-block b {
   color: var(--th-ink);
-  font-size: 13px;
+  font-size: var(--text-base);
 }
 
 .theater-empty-block p {
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--th-faint);
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .theater-body {
     grid-template-columns: 1fr;
   }
@@ -647,13 +647,13 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .theater-page {
     padding: 14px;
   }
 
   .theater-hero h2 {
-    font-size: 21px;
+    font-size: var(--text-xl);
   }
 
   .theater-hero-state {

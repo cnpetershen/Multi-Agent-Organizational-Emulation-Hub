@@ -3,29 +3,29 @@
    pages keep one visual language; only the hiring-specific rows get their own rules. */
 
 .hiring-card{border-left:3px solid var(--border-strong)}
-.hiring-card .hiring-card-head{display:flex;align-items:center;gap:10px;min-width:0}
-.hiring-card .hiring-card-head>div{display:grid;gap:5px;min-width:0}
+.hiring-card .hiring-card-head{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.hiring-card .hiring-card-head>div{display:grid;gap:var(--space-1);min-width:0}
 .hiring-card.hiring-pending{border-left-color:var(--amber)}
 .hiring-card.hiring-approved{border-left-color:var(--green)}
 .hiring-card.hiring-rejected{border-left-color:var(--red)}
 .hiring-facts{margin-top:2px}
-.hiring-tasks{display:grid;gap:6px}
-.hiring-task-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.hiring-task-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-subtle)}
-.hiring-task-list li b{overflow:hidden;font-size:12.5px;font-weight:600;color:var(--ink-soft);text-overflow:ellipsis;white-space:nowrap}
-.hiring-outcome{margin:0;padding:10px 12px;border-radius:var(--radius);font-size:12.5px;line-height:1.5}
+.hiring-tasks{display:grid;gap:var(--space-1)}
+.hiring-task-list{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none}
+.hiring-task-list li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-subtle)}
+.hiring-task-list li b{overflow:hidden;font-size:var(--text-sm);font-weight:600;color:var(--ink-soft);text-overflow:ellipsis;white-space:nowrap}
+.hiring-outcome{margin:0;padding:10px 12px;border-radius:var(--radius);font-size:var(--text-sm);line-height:1.5}
 .hiring-outcome-approved{background:var(--green-soft);color:var(--green)}
 .hiring-outcome-rejected{background:var(--red-soft);color:var(--red)}
 
-.hiring-task-note{display:grid;gap:6px;margin-top:10px;padding:11px 12px;border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius);background:var(--surface-subtle)}
+.hiring-task-note{display:grid;gap:var(--space-1);margin-top:10px;padding:11px 12px;border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius);background:var(--surface-subtle)}
 .hiring-task-note-approved{border-left-color:var(--green)}
 .hiring-task-note-rejected{border-left-color:var(--red)}
-.hiring-task-explain{margin:0;font-size:12.5px;color:var(--ink-soft)}
-.hiring-task-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.hiring-task-facts span{display:grid;gap:3px;min-width:0}
-.hiring-task-facts small{color:var(--muted);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
-.hiring-task-facts b{overflow:hidden;font-size:12px;font-weight:600;color:var(--ink-soft);text-overflow:ellipsis}
-.hiring-task-human{display:grid;gap:3px;margin:0}
-.hiring-task-human b{font-size:12px;font-weight:600;color:var(--ink-soft)}
+.hiring-task-explain{margin:0;font-size:var(--text-sm);color:var(--ink-soft)}
+.hiring-task-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}
+.hiring-task-facts span{display:grid;gap:var(--space-1);min-width:0}
+.hiring-task-facts small{color:var(--muted);font-size:var(--text-2xs);letter-spacing:.06em;text-transform:uppercase}
+.hiring-task-facts b{overflow:hidden;font-size:var(--text-sm);font-weight:600;color:var(--ink-soft);text-overflow:ellipsis}
+.hiring-task-human{display:grid;gap:var(--space-1);margin:0}
+.hiring-task-human b{font-size:var(--text-sm);font-weight:600;color:var(--ink-soft)}
 
-@media(max-width:700px){.hiring-task-facts{grid-template-columns:1fr}.hiring-task-list li{flex-wrap:wrap}}
+@media(max-width: 700px){.hiring-task-facts{grid-template-columns:1fr}.hiring-task-list li{flex-wrap:wrap}}

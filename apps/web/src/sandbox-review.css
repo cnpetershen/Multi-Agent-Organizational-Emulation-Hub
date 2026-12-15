@@ -5,35 +5,35 @@
 .sandbox-review-panel .panel-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .sandbox-review-note {
   margin: 0 0 12px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.5;
 }
 
 .sandbox-review-layout {
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--space-3);
   align-items: start;
 }
 
 .sandbox-review-list {
   display: grid;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .sandbox-review-session {
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
   text-align: left;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   background: var(--surface-subtle);
   padding: 9px 10px;
   cursor: pointer;
@@ -46,13 +46,13 @@
 }
 
 .sandbox-review-session.active {
-  border-color: #2c8b5b;
-  box-shadow: inset 2px 0 0 #2c8b5b;
-  background: #eef7f1;
+  border-color: var(--green-line);
+  box-shadow: inset 2px 0 0 var(--green);
+  background: var(--surface-subtle);
 }
 
 .sandbox-review-session b {
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -61,20 +61,20 @@
 .sandbox-review-session-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   flex-wrap: wrap;
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
 .sandbox-review-session small {
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
 .sandbox-review-detail {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
 }
 
@@ -82,36 +82,36 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
 }
 
 .sandbox-review-head h4 {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-md);
 }
 
 .sandbox-review-sub {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
 .sandbox-review-toolbar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
 .sandbox-review-toolbar button {
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   padding: 4px 8px;
   font: inherit;
-  font-size: 11px;
+  font-size: var(--text-xs);
   cursor: pointer;
   color: var(--ink-soft);
 }
@@ -122,19 +122,19 @@
 
 .sandbox-review-meta {
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
 .sandbox-review-meta code,
 .sandbox-stage code {
-  font-family: ui-monospace, Consolas, monospace;
-  font-size: 10.5px;
-  color: #5f6f7f;
-  background: #eef1f4;
-  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  background: var(--surface-subtle);
+  border-radius: var(--radius-xs);
   padding: 1px 4px;
 }
 
@@ -144,29 +144,29 @@
 
 .sandbox-review-stages {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .sandbox-stage {
   border: 1px solid var(--border);
-  border-left: 3px solid #9fb0c0;
-  border-radius: 7px;
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   background: var(--surface);
   padding: 10px 12px;
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
-.sandbox-stage-proposal { border-left-color: #4d7ea8; }
-.sandbox-stage-challenge { border-left-color: #b42318; }
-.sandbox-stage-defence { border-left-color: #a36b12; }
-.sandbox-stage-correction { border-left-color: #3b5ccc; }
-.sandbox-stage-verdict { border-left-color: #25855a; }
+.sandbox-stage-proposal { border-left-color: var(--blue-line); }
+.sandbox-stage-challenge { border-left-color: var(--red-line); }
+.sandbox-stage-defence { border-left-color: var(--amber-line); }
+.sandbox-stage-correction { border-left-color: var(--blue-line); }
+.sandbox-stage-verdict { border-left-color: var(--green-line); }
 
 .sandbox-stage-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
@@ -176,41 +176,41 @@
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  background: #edf1f4;
+  background: var(--surface-subtle);
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
 .sandbox-stage-head b {
-  font-size: 12.5px;
+  font-size: var(--text-sm);
 }
 
 .sandbox-stage-note {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 .sandbox-stage-derived {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 1px 6px;
-  font-size: 10px;
+  font-size: var(--text-2xs);
   color: var(--muted);
 }
 
 .sandbox-stage-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 .sandbox-turn {
   display: grid;
-  gap: 4px;
+  gap: var(--space-1);
   border-top: 1px dashed var(--border);
   padding-top: 8px;
 }
@@ -218,26 +218,26 @@
 .sandbox-turn-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
 .sandbox-turn-head b {
   color: var(--ink);
-  font-size: 11.5px;
+  font-size: var(--text-xs);
 }
 
 .sandbox-turn-body {
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font: 12.5px/1.55 ui-monospace, Consolas, "Microsoft YaHei", monospace;
+  font: var(--font-mono);
   color: var(--ink-soft);
-  background: #f7f9fa;
-  border: 1px solid #eef1f3;
-  border-radius: 5px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   padding: 8px;
   max-height: 260px;
   overflow: auto;
@@ -246,25 +246,25 @@
 .sandbox-ballots {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .sandbox-ballots span {
   display: grid;
-  gap: 3px;
+  gap: var(--space-1);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 6px 8px;
 }
 
 .sandbox-ballots small {
-  font-size: 10px;
+  font-size: var(--text-2xs);
   color: var(--muted);
 }
 
 .sandbox-ballots code {
-  font-family: ui-monospace, Consolas, monospace;
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
   letter-spacing: 0.08em;
   background: transparent;
   padding: 0;
@@ -274,62 +274,62 @@
 .sandbox-diff {
   margin: 0;
   display: grid;
-  gap: 5px;
+  gap: var(--space-1);
 }
 
 .sandbox-diff > div {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: baseline;
 }
 
 .sandbox-diff dt {
   min-width: 190px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
 .sandbox-diff dd {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--ink);
 }
 
 .sandbox-note {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
   line-height: 1.5;
 }
 
 .sandbox-scores {
   display: grid;
-  gap: 5px;
+  gap: var(--space-1);
 }
 
 .sandbox-score-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .sandbox-score-head b {
-  font-size: 22px;
+  font-size: var(--text-xl);
   color: var(--green);
 }
 
 .sandbox-score-head span {
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
 .sandbox-score-row {
   display: grid;
   grid-template-columns: 110px 34px minmax(0, 1fr) auto;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: baseline;
-  font-size: 11.5px;
-  border-top: 1px solid #eef1f3;
+  font-size: var(--text-xs);
+  border-top: 1px solid var(--border);
   padding-top: 5px;
 }
 
@@ -338,7 +338,7 @@
 }
 
 .sandbox-review-all {
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
@@ -350,7 +350,7 @@
   margin-top: 8px;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .sandbox-review-layout {
     grid-template-columns: 1fr;
   }
