@@ -58,6 +58,56 @@ const PAGES = [
   ['Events', '事件'],
 ];
 const RESULTS_TITLE = '成果交付中心';
+const ALL_PAGE_NAMES = [...PAGES.map(([page]) => page), 'Results', 'Foundry'];
+const SELECTABLE_PAGE_NAMES = new Set(ALL_PAGE_NAMES);
+const requestedPages = only === null ? [...ALL_PAGE_NAMES] : ALL_PAGE_NAMES.filter((name) => only.has(name));
+const unknownPages = only === null ? [] : [...only].filter((name) => !SELECTABLE_PAGE_NAMES.has(name));
+
+// Fail closed for an empty or unknown `--only` selection before booting the browser and
+// seeding a company. A run with zero page checks must never look like a successful audit.
+if (unknownPages.length > 0 || requestedPages.length === 0) {
+  const selectionFailures = [
+    ...unknownPages.map((name) => ({
+      type: 'unknown-page',
+      message: `--only requested unknown page "${name}"`,
+    })),
+  ];
+  if (requestedPages.length === 0) {
+    selectionFailures.push({
+      type: 'page-set',
+      message: `--only selected no checkable pages${only === null ? '' : ` (${[...only].join(', ') || 'empty'})`}`,
+    });
+  }
+  const failureMessage = selectionFailures.map((item) => item.message).join('; ');
+  const selectionReport = {
+    generatedAt: new Date().toISOString(),
+    requestedPages: only === null ? null : [...only],
+    expectedPages: requestedPages,
+    unknownPages,
+    pages: {},
+    interactions: [],
+    failures: selectionFailures,
+    failure: failureMessage,
+    assertions: { failed: selectionFailures.length, types: [...new Set(selectionFailures.map((item) => item.type))] },
+    screenshotSummary: {
+      expectedPages: requestedPages,
+      requestedPages: only === null ? null : [...only],
+      expectedGroups: requestedPages.length * VIEWPORTS.length,
+      capturedGroups: 0,
+      checkedGroups: 0,
+      verifiedGroups: 0,
+      complete: false,
+      heightLimit: null,
+      missing: [],
+      mismatches: [],
+      unknownPages,
+    },
+  };
+  writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(selectionReport, null, 2));
+  console.error(`[fail] ${failureMessage}`);
+  process.exit(1);
+}
+
 const FIND_EDGE = () =>
   [
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -889,6 +939,66 @@ const NETWORK_GEOMETRY = `(() => {
   });
 })()`;
 
+const STAGE_NAV_STATE = `(() => {
+  const nav = document.querySelector('[data-testid="stage-nav"]');
+  if (nav === null) return JSON.stringify({ present: false });
+  const list = nav.querySelector('.stage-nav-list');
+  const style = getComputedStyle(nav);
+  const navRect = nav.getBoundingClientRect();
+  const listRect = list === null ? null : list.getBoundingClientRect();
+  const active = [...nav.querySelectorAll('.stage-nav-item.active')].map((el) => {
+    const rect = el.getBoundingClientRect();
+    return {
+      id: el.dataset.stageId ?? '',
+      text: (el.textContent ?? '').trim().slice(0, 80),
+      left: Math.round(rect.left),
+      right: Math.round(rect.right),
+      listLeft: listRect === null ? null : Math.round(listRect.left),
+      listRight: listRect === null ? null : Math.round(listRect.right),
+      visible:
+        listRect !== null &&
+        rect.left >= listRect.left - 1 &&
+        rect.right <= listRect.right + 1,
+    };
+  });
+  return JSON.stringify({
+    present: true,
+    display: style.display,
+    visibility: style.visibility,
+    opacity: Number(style.opacity),
+    width: Math.round(navRect.width),
+    height: Math.round(navRect.height),
+    scrollLeft: list === null ? null : Math.round(list.scrollLeft),
+    active,
+    allActiveVisible: active.length > 0 && active.every((item) => item.visible),
+  });
+})()`;
+
+const DRAWER_STATE = `(() => {
+  const aside = document.querySelector('.shell > aside');
+  const main = document.querySelector('.shell > main');
+  const toggle = document.querySelector('.menu-toggle');
+  if (aside === null) return JSON.stringify(null);
+  const focusables = [...aside.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(
+    (el) => el.disabled !== true && el.getClientRects().length > 0,
+  );
+  const active = document.activeElement;
+  return JSON.stringify({
+    open: aside.classList.contains('open'),
+    asideInert: aside.inert === true,
+    mainInert: main?.inert === true,
+    activeInsideAside: aside.contains(active),
+    activeIsMenuToggle: active === toggle,
+    activeIndex: focusables.indexOf(active),
+    focusableCount: focusables.length,
+    activeTag: active?.tagName ?? '',
+    activeLabel: active?.getAttribute('aria-label') ?? '',
+    activeText: (active?.textContent ?? '').trim().slice(0, 40),
+    toggleExpanded: toggle?.getAttribute('aria-expanded') ?? null,
+    toggleControls: toggle?.getAttribute('aria-controls') ?? null,
+  });
+})()`;
+
 const main = async () => {
   const api = spawn(process.execPath, ['apps/api/dist/index.js'], {
     cwd: root,
@@ -932,7 +1042,16 @@ const main = async () => {
     failures.push({ type, message, ...extra });
     console.error(`[assert] ${type}: ${message}`);
   };
-  const report = { generatedAt: new Date().toISOString(), base, seed: null, pages: {}, interactions: [] };
+  const report = {
+    generatedAt: new Date().toISOString(),
+    base,
+    seed: null,
+    requestedPages: only === null ? null : [...only],
+    expectedPages: requestedPages,
+    unknownPages,
+    pages: {},
+    interactions: [],
+  };
   try {
     await waitHttp(`${base}/api/simulation`);
     await waitHttp(url);
@@ -1118,14 +1237,14 @@ const main = async () => {
         addFailure(
           'screenshot-size',
           `${key} ${viewport.name}: viewport image is ${viewportShot.width}x${viewportShot.height}, page viewport is ${metrics.viewport.width}x${metrics.viewport.height}`,
-          { page: key, viewport: viewport.name },
+          { page: key, viewport: viewport.name, pageView: `${viewport.name}/${key}` },
         );
       }
       if (!fullOk) {
         addFailure(
           'screenshot-size',
           `${key} ${viewport.name}: full image is ${fullShot.width}x${fullShot.height}, page is ${metrics.scrollWidth}x${metrics.scrollHeight}`,
-          { page: key, viewport: viewport.name },
+          { page: key, viewport: viewport.name, pageView: `${viewport.name}/${key}` },
         );
       }
 
@@ -1181,7 +1300,9 @@ const main = async () => {
         }
       }
       report.pages[`${viewport.name}/${key}`] = { ...metrics, page: key, viewportName: viewport.name };
-      for (const [type, message] of visual) addFailure(type, message, { page: key, viewport: viewport.name });
+      for (const [type, message] of visual) {
+        addFailure(type, message, { page: key, viewport: viewport.name, pageView: `${viewport.name}/${key}` });
+      }
 
       const flags = visual.map(([type]) => type);
       if (!viewportOk || !fullOk) flags.push('screenshot-size');
@@ -1243,34 +1364,78 @@ const main = async () => {
       await cdp.waitFor(`document.querySelector('h1')?.textContent === '总览'`, 'overview after gate');
     }
 
-    // The final acceptance must contain all 19 × 3 groups and both images for every group.
-    // A targeted run is allowed to validate only its selected pages, but every selected group
-    // still has to be complete.
-    if (only === null && Object.keys(report.pages).length !== 57) {
+    // Every expected page×viewport group must actually be checked and pass. Targeted runs
+    // contract to exactly their selected pages; the default run contracts to all 19 pages.
+    const expectedKeys = VIEWPORTS.flatMap((viewport) =>
+      requestedPages.map((page) => `${viewport.name}/${page}`),
+    );
+    const expectedKeySet = new Set(expectedKeys);
+    const capturedKeys = Object.keys(report.pages);
+    const capturedKeySet = new Set(capturedKeys);
+    const missingKeys = expectedKeys.filter((key) => !capturedKeySet.has(key));
+    const unexpectedKeys = capturedKeys.filter((key) => !expectedKeySet.has(key));
+    if (capturedKeys.length === 0) {
+      addFailure('page-set', 'no page×viewport checks were actually run');
+    }
+    if (missingKeys.length > 0) {
       addFailure(
-        'screenshot-set',
-        `expected 57 page×viewport groups, captured ${Object.keys(report.pages).length}`,
+        'page-set',
+        `expected ${expectedKeys.length} page×viewport checks; missing: ${missingKeys.join(', ')}; captured ${capturedKeys.length}`,
       );
     }
+    if (unexpectedKeys.length > 0) {
+      addFailure('page-set', `unexpected page×viewport checks: ${unexpectedKeys.join(', ')}`);
+    }
+
     const missingImages = [];
+    const mismatchedGroups = [];
     for (const [pageKey, entry] of Object.entries(report.pages)) {
       for (const suffix of ['', '.full']) {
         const file = path.join(outDir, entry.viewportName, `${entry.page}${suffix}.png`);
         if (!existsSync(file)) missingImages.push(`${pageKey}${suffix}`);
       }
+      if (!entry.screenshots?.viewport?.ok || !entry.screenshots?.full?.ok) {
+        mismatchedGroups.push(pageKey);
+      }
     }
     if (missingImages.length > 0) {
       addFailure('screenshot-missing', `missing screenshot(s): ${missingImages.join(', ')}`);
     }
+    if (mismatchedGroups.length > 0) {
+      addFailure('screenshot-size', `screenshot size mismatch: ${mismatchedGroups.join(', ')}`);
+    }
+
+    const failedPageViews = new Set(
+      failures.filter((item) => typeof item.pageView === 'string').map((item) => item.pageView),
+    );
+    const verifiedKeys = expectedKeys.filter(
+      (key) =>
+        report.pages[key]?.screenshots?.viewport?.ok === true &&
+        report.pages[key]?.screenshots?.full?.ok === true &&
+        !failedPageViews.has(key),
+    );
+    const pageSetOk =
+      expectedKeys.length > 0 &&
+      missingKeys.length === 0 &&
+      unexpectedKeys.length === 0 &&
+      missingImages.length === 0 &&
+      mismatchedGroups.length === 0 &&
+      verifiedKeys.length === expectedKeys.length;
+
     report.screenshotSummary = {
-      expectedGroups: only === null ? 57 : null,
-      capturedGroups: Object.keys(report.pages).length,
-      complete: missingImages.length === 0 && (only !== null || Object.keys(report.pages).length === 57),
+      expectedPages: requestedPages,
+      requestedPages: only === null ? null : [...only],
+      expectedGroups: expectedKeys.length,
+      capturedGroups: capturedKeys.length,
+      checkedGroups: verifiedKeys.length,
+      verifiedGroups: verifiedKeys.length,
+      complete: pageSetOk && failures.length === 0,
       heightLimit: null,
       missing: missingImages,
-      mismatches: Object.entries(report.pages)
-        .filter(([, entry]) => !entry.screenshots?.viewport?.ok || !entry.screenshots?.full?.ok)
-        .map(([pageKey]) => pageKey),
+      missingGroups: missingKeys,
+      mismatches: mismatchedGroups,
+      failedGroups: [...failedPageViews].filter((key) => expectedKeySet.has(key)).sort(),
+      unknownPages,
     };
 
     if (args.includes('--interactions')) {
@@ -1293,6 +1458,24 @@ const main = async () => {
           node.click();
           return true;
         })()`);
+      const pressKey = async (key, code, windowsVirtualKeyCode, modifiers = 0) => {
+        const text = key === 'Enter' ? '\r' : key === ' ' ? ' ' : undefined;
+        const base = {
+          key,
+          code,
+          windowsVirtualKeyCode,
+          nativeVirtualKeyCode: windowsVirtualKeyCode,
+          modifiers,
+        };
+        await cdp.send('Input.dispatchKeyEvent', {
+          ...base,
+          type: text === undefined ? 'rawKeyDown' : 'keyDown',
+          ...(text === undefined ? {} : { text, unmodifiedText: text }),
+        });
+        await cdp.send('Input.dispatchKeyEvent', { ...base, type: 'keyUp' });
+        await sleep(140);
+      };
+      const readDrawer = async () => JSON.parse(await cdp.evaluate(DRAWER_STATE));
 
       // 1. Collapsible navigation rail (desktop).
       const collapsed = await cdp.evaluate(`(() => { const b = document.querySelector('.sidebar-collapse'); if (!b) return false; b.click(); return true; })()`);
@@ -1313,6 +1496,110 @@ const main = async () => {
       const drawerClosed = await cdp.evaluate(`(() => { const b = document.querySelector('.sidebar-close'); if (!b) return false; b.click(); return true; })()`);
       await cdp.waitFor(`document.querySelector('.shell > aside')?.classList.contains('open') === false`, 'mobile drawer close');
       record('mobile navigation drawer opens and closes', drawerOpened && drawerClosed);
+
+      // 2b. Keyboard focus: closed drawer controls must be unreachable, an open drawer must
+      // contain focus, and closing must return focus to the menu toggle.
+      await cdp.evaluate(`(() => { document.querySelector('.menu-toggle')?.focus(); return true; })()`);
+      const closedBefore = await readDrawer();
+      let offscreenFocused = false;
+      for (let step = 0; step < 4; step += 1) {
+        await pressKey('Tab', 'Tab', 9, 8);
+        const state = await readDrawer();
+        if (state?.activeInsideAside === true) offscreenFocused = true;
+      }
+      record(
+        'mobile drawer closed keeps off-screen controls out of tab order',
+        closedBefore?.asideInert === true &&
+          closedBefore?.toggleExpanded === 'false' &&
+          closedBefore?.toggleControls === 'console-sidebar' &&
+          offscreenFocused === false,
+        JSON.stringify({ closedBefore, offscreenFocused }),
+      );
+
+      await cdp.evaluate(`(() => { document.querySelector('.menu-toggle')?.focus(); return true; })()`);
+      await pressKey('Enter', 'Enter', 13);
+      await cdp.waitFor(`document.querySelector('.shell > aside')?.classList.contains('open') === true`, 'mobile drawer keyboard open');
+      await sleep(160);
+      const opened = await readDrawer();
+      await cdp.evaluate(`(() => {
+        const aside = document.querySelector('.shell > aside');
+        const focusables = [...aside.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((el) => el.disabled !== true && el.getClientRects().length > 0);
+        focusables[focusables.length - 1]?.focus();
+        return true;
+      })()`);
+      await pressKey('Tab', 'Tab', 9);
+      const afterForwardTab = await readDrawer();
+      await cdp.evaluate(`(() => {
+        const aside = document.querySelector('.shell > aside');
+        const focusables = [...aside.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((el) => el.disabled !== true && el.getClientRects().length > 0);
+        focusables[0]?.focus();
+        return true;
+      })()`);
+      await pressKey('Tab', 'Tab', 9, 8);
+      const afterBackwardTab = await readDrawer();
+      await pressKey('Escape', 'Escape', 27);
+      await sleep(200);
+      const afterEscape = await readDrawer();
+      if (afterEscape?.open === true) {
+        await cdp.evaluate(`(() => { document.querySelector('.sidebar-close')?.click(); return true; })()`);
+        await sleep(160);
+      }
+      const trapped =
+        opened?.toggleExpanded === 'true' &&
+        opened?.activeInsideAside === true &&
+        opened?.mainInert === true &&
+        opened?.asideInert === false &&
+        afterForwardTab?.activeInsideAside === true &&
+        afterForwardTab?.activeIndex === 0 &&
+        afterBackwardTab?.activeInsideAside === true &&
+        afterBackwardTab?.activeIndex === afterBackwardTab?.focusableCount - 1;
+      record(
+        'mobile drawer keyboard focus is contained and Escape restores the menu button',
+        trapped && afterEscape?.open === false && afterEscape?.activeIsMenuToggle === true,
+        JSON.stringify({ opened, afterForwardTab, afterBackwardTab, afterEscape }),
+      );
+
+      await cdp.evaluate(`(() => { document.querySelector('.menu-toggle')?.focus(); return true; })()`);
+      await pressKey('Enter', 'Enter', 13);
+      await cdp.waitFor(`document.querySelector('.shell > aside')?.classList.contains('open') === true`, 'mobile drawer keyboard open for close button');
+      await sleep(140);
+      await cdp.evaluate(`(() => { document.querySelector('.sidebar-close')?.focus(); return true; })()`);
+      await pressKey('Enter', 'Enter', 13);
+      await sleep(220);
+      const afterCloseButton = await readDrawer();
+      if (afterCloseButton?.open === true) {
+        await cdp.evaluate(`(() => { document.querySelector('.sidebar-close')?.click(); return true; })()`);
+        await sleep(160);
+      }
+      record(
+        'mobile drawer close button works by keyboard and restores focus',
+        afterCloseButton?.open === false && afterCloseButton?.activeIsMenuToggle === true,
+        JSON.stringify(afterCloseButton),
+      );
+
+      await cdp.evaluate(`(() => { document.querySelector('.menu-toggle')?.focus(); return true; })()`);
+      await pressKey('Enter', 'Enter', 13);
+      await cdp.waitFor(`document.querySelector('.shell > aside')?.classList.contains('open') === true`, 'mobile drawer keyboard open for navigation');
+      await sleep(140);
+      const navFocused = await cdp.evaluate(`(() => {
+        const aside = document.querySelector('.shell > aside');
+        const button = [...aside.querySelectorAll('nav button')].find((item) => item.querySelector('.nav-text')?.textContent?.trim() === '总览');
+        if (!button) return false;
+        button.focus();
+        return true;
+      })()`);
+      await pressKey('Enter', 'Enter', 13);
+      await sleep(280);
+      const afterNavKey = await readDrawer();
+      if (afterNavKey?.open === true) {
+        await cdp.evaluate(`(() => { document.querySelector('.sidebar-close')?.click(); return true; })()`);
+        await sleep(160);
+      }
+      record(
+        'mobile drawer navigation works by keyboard and restores focus',
+        navFocused === true && afterNavKey?.open === false && afterNavKey?.activeIsMenuToggle === true,
+        JSON.stringify(afterNavKey),
+      );
 
       await cdp.send('Emulation.setDeviceMetricsOverride', {
         width: 1440,
@@ -1682,6 +1969,140 @@ const main = async () => {
         }
       }
 
+      // 9. Stage navigation must remain visible through locale switches, for every one of the
+      // seven stages and all three viewports (a stage may cover two steps, as Planning does).
+      const stageLanguagePages = [
+        ['Planning', '规划台', ['sandbox', 'orchestration']],
+        ['PlanCanvas', '调整画布', ['canvas']],
+        ['Workflows', '工作流', ['implementation']],
+        ['DeliveryApproval', '交付审批', ['approval']],
+        ['Promotion', '推广', ['promotion']],
+        ['Publication', '发布', ['release']],
+      ];
+      const stageLanguageChecks = [];
+      const stageScreenshotDir = path.join(outDir, 'stage-language');
+      mkdirSync(stageScreenshotDir, { recursive: true });
+      const switchLocale = async (locale) => {
+        const current = await cdp.evaluate(`document.documentElement.lang`);
+        if (current === locale) return true;
+        const clicked = await clickMatching('.lang-switch button', locale === 'en-US' ? 'English' : '中文');
+        if (!clicked) return false;
+        await cdp.waitFor(`document.documentElement.lang === ${JSON.stringify(locale)}`, `locale ${locale}`);
+        await cdp.waitFor(
+          `document.querySelector('.lang-switch button[aria-pressed="true"] .lang-code')?.textContent === ${JSON.stringify(locale === 'en-US' ? 'US' : 'CN')}`,
+          `language switch marker ${locale}`,
+        );
+        await sleep(280);
+        return true;
+      };
+      const stageStatePass = (state, expectedStages) =>
+        state?.present === true &&
+        state.display !== 'none' &&
+        state.visibility !== 'hidden' &&
+        state.opacity > 0 &&
+        state.width > 0 &&
+        state.height > 0 &&
+        state.allActiveVisible === true &&
+        expectedStages.every((id) => state.active.some((item) => item.id === id));
+      for (const viewport of VIEWPORTS) {
+        await cdp.send('Emulation.setDeviceMetricsOverride', {
+          width: viewport.width,
+          height: viewport.height,
+          deviceScaleFactor: 1,
+          mobile: false,
+        });
+        for (const [page, label, expectedStages] of stageLanguagePages) {
+          const zhReady = await switchLocale('zh-CN');
+          if (!zhReady) throw new Error(`could not switch to zh-CN before ${page}`);
+          await nav(label);
+          await settle();
+          const zh = JSON.parse(await cdp.evaluate(STAGE_NAV_STATE));
+          const enReady = await switchLocale('en-US');
+          const en = enReady ? JSON.parse(await cdp.evaluate(STAGE_NAV_STATE)) : null;
+          if (enReady && (viewport.name === 'phone' || viewport.name === 'tablet')) {
+            await cdp.evaluate(`window.scrollTo(0, 0); true`);
+            await sleep(80);
+            const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+            writeFileSync(
+              path.join(stageScreenshotDir, `${viewport.name}-${page}-en.png`),
+              Buffer.from(shot.data, 'base64'),
+            );
+          }
+          const zhBackReady = await switchLocale('zh-CN');
+          const zhBack = zhBackReady ? JSON.parse(await cdp.evaluate(STAGE_NAV_STATE)) : null;
+          const check = {
+            viewport: viewport.name,
+            page,
+            expectedStages,
+            zh,
+            en,
+            zhBack,
+            ok:
+              stageStatePass(zh, expectedStages) &&
+              stageStatePass(en, expectedStages) &&
+              stageStatePass(zhBack, expectedStages),
+          };
+          stageLanguageChecks.push(check);
+          if (!check.ok) {
+            addFailure(
+              'stage-language',
+              `${viewport.name} ${page}: current stage is not fully visible across the language switch (zh=${zh?.allActiveVisible}, en=${en?.allActiveVisible}, zhBack=${zhBack?.allActiveVisible}; present zh/en=${zh?.present}/${en?.present}; active zh=${zh?.active?.length ?? 0}, en=${en?.active?.length ?? 0})`,
+              { page, viewport: viewport.name },
+            );
+          }
+        }
+      }
+      const allStageIds = ['sandbox', 'orchestration', 'canvas', 'implementation', 'approval', 'promotion', 'release'];
+      const stageLanguageCoverage = {};
+      let stageCoverageOk = true;
+      for (const viewport of VIEWPORTS) {
+        stageLanguageCoverage[viewport.name] = {};
+        for (const [phase, key] of [['zh', 'zh'], ['en', 'en'], ['zhAfter', 'zhBack']]) {
+          const ids = new Set();
+          for (const check of stageLanguageChecks.filter((item) => item.viewport === viewport.name)) {
+            for (const item of check[key]?.active ?? []) ids.add(item.id);
+          }
+          const missing = allStageIds.filter((id) => !ids.has(id));
+          stageLanguageCoverage[viewport.name][phase] = { stages: [...ids].sort(), missing };
+          if (missing.length > 0) stageCoverageOk = false;
+        }
+      }
+      if (!stageCoverageOk) {
+        addFailure(
+          'stage-language-coverage',
+          `stage language coverage incomplete: ${JSON.stringify(stageLanguageCoverage)}`,
+        );
+      }
+      report.stageLanguage = { checks: stageLanguageChecks, coverage: stageLanguageCoverage };
+      for (const viewport of VIEWPORTS) {
+        const viewChecks = stageLanguageChecks.filter((check) => check.viewport === viewport.name);
+        const coverage = stageLanguageCoverage[viewport.name];
+        const viewOk =
+          viewChecks.length === stageLanguagePages.length &&
+          viewChecks.every((check) => check.ok) &&
+          Object.values(coverage).every((entry) => entry.missing.length === 0);
+        record(
+          `stage navigation remains visible through language switch (${viewport.name})`,
+          viewOk,
+          JSON.stringify({
+            checks: viewChecks.map((check) => ({
+              page: check.page,
+              ok: check.ok,
+              zh: check.zh?.allActiveVisible,
+              en: check.en?.allActiveVisible,
+              zhBack: check.zhBack?.allActiveVisible,
+            })),
+            coverage,
+          }),
+        );
+      }
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: 1440,
+        height: 900,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+
       const interactionErrors = JSON.parse(await cdp.evaluate(`JSON.stringify(window.__pageErrors ?? [])`));
       record('no browser errors during interactions', interactionErrors.length === 0, interactionErrors.slice(0, 3).join(' | '));
       for (const item of interactions) {
@@ -1710,6 +2131,11 @@ const main = async () => {
       failed: failures.length,
       types: [...new Set(failures.map((item) => item.type))],
     };
+    if (report.screenshotSummary !== undefined) {
+      report.screenshotSummary.complete =
+        report.screenshotSummary.complete === true && failures.length === 0;
+      report.screenshotSummary.failedAssertions = failures.length;
+    }
     writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2));
     if (cdp !== undefined) {
       try {

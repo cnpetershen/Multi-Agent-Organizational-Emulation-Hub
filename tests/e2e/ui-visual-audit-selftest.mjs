@@ -1,15 +1,16 @@
 /**
  * Negative self-test for the UI visual audit.
  *
- * A visual audit is only useful if a broken page makes it fail. This runner deliberately injects
- * a low-contrast line, horizontal overflow, overlapping text, a one-pixel screenshot-height
- * truncation, and broken filter/artifact interactions through the audit's own `--fault` hooks,
- * then asserts that the audit exits non-zero and records every failure category. It does not
- * modify the web application or the real evidence directories.
+ * A visual audit is only useful if a broken page or an empty page selection makes it fail. This
+ * runner deliberately injects a low-contrast line, horizontal overflow, overlapping text, a
+ * one-pixel screenshot-height truncation, and broken filter/artifact interactions through the
+ * audit's own `--fault` hooks, then additionally feeds it a nonexistent page name and an empty
+ * `--only` selection. It asserts that every run exits non-zero and records the expected failure
+ * categories. It does not modify the web application or the real evidence directories.
  *
  * Usage:
  *   node tests/e2e/ui-visual-audit-selftest.mjs
- *   node tests/e2e/ui-visual-audit-selftest.mjs --out docs/ui/evidence/round2/after/b4-negative-selftest
+ *   node tests/e2e/ui-visual-audit-selftest.mjs --out docs/ui/evidence/round3/after/b4-negative-selftest
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -95,6 +96,53 @@ if (report !== null) {
 } else {
   process.exitCode = 1;
 }
+
+// Page selection must also fail closed: a typo or an empty selection checks zero pages and must
+// not be reported as a complete acceptance run.
+let selectionOk = true;
+for (const [name, onlyArg, expectedType] of [
+  ['unknown page name rejected', '--only=NoSuchPage', 'unknown-page'],
+  ['empty page selection rejected', '--only=', 'page-set'],
+]) {
+  const selectionDir = mkdtempSync(path.join(tmpdir(), 'maoeh-ui-audit-selection-'));
+  const selectionRun = spawnSync(
+    process.execPath,
+    ['tests/e2e/ui-visual-audit.mjs', '--out', selectionDir, onlyArg],
+    {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      timeout: 60_000,
+    },
+  );
+  process.stdout.write(`${selectionRun.stdout ?? ''}${selectionRun.stderr ?? ''}`);
+  let selectionReport = null;
+  try {
+    selectionReport = JSON.parse(readFileSync(path.join(selectionDir, 'report.json'), 'utf8'));
+  } catch {
+    /* handled by the check below */
+  }
+  const failures = Array.isArray(selectionReport?.failures) ? selectionReport.failures : [];
+  const passed =
+    selectionRun.status !== 0 &&
+    selectionReport !== null &&
+    selectionReport.screenshotSummary?.complete === false &&
+    Object.keys(selectionReport.pages ?? {}).length === 0 &&
+    failures.some((item) => item.type === expectedType);
+  console.log(
+    `[selftest] ${name}: ${passed ? 'ok' : 'FAIL'} — status=${String(selectionRun.status)}, failureTypes=${[...new Set(failures.map((item) => item.type))].join(',') || 'none'}`,
+  );
+  if (!passed) {
+    selectionOk = false;
+    process.exitCode = 1;
+  }
+  try {
+    rmSync(selectionDir, { recursive: true, force: true });
+  } catch {
+    /* best effort */
+  }
+}
+if (selectionOk) console.log('[selftest] zero-page and unknown-page selections both fail closed');
 
 if (!keepOutput) {
   try {
