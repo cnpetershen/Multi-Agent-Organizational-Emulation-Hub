@@ -5,14 +5,15 @@
 - 性质：规划与状态文档更新；**不修改代码、历史实验、冻结真值、评分标准或默认策略；不调用真实模型、不产生 API 费用**
 - 指导原则：以老师指定的**七阶段业务主线**（需求沙盘 → 智能体编排 → 调整画布 → 任务实施 → 交付审批 → 推广 → 发布）为下一阶段主轴；先保主线可验收，再补质量证据；研究性能力不抢主线资源
 
-> **执行状态更新（2026-12-15，N3 后）**
+> **执行状态更新（2026-12-15，N4 后）**
 >
 > - **N1 已完成**：七阶段当前基线验收 **PASS（Mock/确定性，非 live）**，基线 `6813083`，结果提交 `765c864`；见 [N1 报告](N1_SEVEN_STAGE_ACCEPTANCE.md)。
 > - **N2 已完成**：七阶段阶段条、名称统一与 `PlanCanvas` 侧栏入口已推送 `feda94e`；浏览器 smoke（Edge，Mock）无 console error/横向溢出；见 [N2 报告](N2_SEVEN_STAGE_NAVIGATION.md)。
-> - **N3 已完成**：当前基线口径与证据索引已同步；**当前数字以 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 的“当前基线”与 [N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md) 为准**。
-> - 当前 `feda94e` 的 `pnpm verify`：**10 步通过**；architecture 11/62、unit 172/1384、integration 70/272 + preview 1/2、acceptance 9/25、simulation 4/25；显式 Mock，无真实模型调用。**未重跑全量 `pnpm test`**，因此没有新的全量总数。
-> - 状态变化：**G6.3 → PASS**（当前口径同步完成；历史 PDF/PPT/视频保留并带时点引用）；**G6.1 仍 PARTIAL**；**G1.3 BLOCKED**、**G2.1 PAUSED**、**G3 暂缓**不变；**N4 未启动**。
-> - 本文以下保留 2026-12-14 的规划原文（基线 `db9d626`，含当时的 171/1379 等数字）；它们是历史快照，不是当前基线。当前基线以 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 为准。
+> - **N3 已完成**：在 `feda94e` 时同步当前基线口径与证据索引；见 [N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md)。
+> - **N4 已完成（确定性范围）**：失败—返工确定性验收 PASS；修复 G1.3a `assertion` 被 G1.4 降级为 `unknown` 的分类映射，新增真实 TaskService 返工任务/审批/越权/重复/重启验收；**不是真实浏览器执行器验收**。见 [N4 报告](N4_FAILURE_REWORK_ACCEPTANCE.md)。
+> - 当前 `d1b785c` 的 `pnpm verify`：**10 步通过**；architecture 11/62、unit 172/1386、integration 70/272 + preview 1/2、acceptance 10/30、simulation 4/25；显式 Mock，无真实模型调用。**未重跑全量 `pnpm test`**，因此没有新的全量总数。
+> - 状态变化：**G6.3 → PASS**（当前口径同步完成；历史 PDF/PPT/视频保留并带时点引用）；**G6.1 仍 PARTIAL**；**G1.1/G1.4 仍 PARTIAL**（N4 只补确定性证据，G1.4 未生产化）；**G1.3 BLOCKED**、**G2.1 PAUSED**、**G3 暂缓**不变；**N5 未启动**。
+> - 本文以下保留 2026-12-14 的规划原文（基线 `db9d626`，含当时的 171/1379 等数字）；它们是历史快照，不是当前基线。当前基线以 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 为准，当前状态以 [N4 报告](N4_FAILURE_REWORK_ACCEPTANCE.md) 与本节为准。
 
 ## 0. 决策摘要
 
@@ -38,7 +39,7 @@
 
 ### 1.1 当时门禁（2026-12-14 快照，`db9d626`）
 
-> 当前基线（`feda94e`，2026-12-15）为 unit 172/1384 等，见顶部“执行状态更新”和 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md)；本节为规划当时的历史快照。
+> 当前基线（`d1b785c`，N4 后，2026-12-15）为 unit 172/1386、acceptance 10/30 等，见顶部“执行状态更新”和 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md)；本节为规划当时的历史快照。
 
 `db9d626` 上执行 `pnpm verify`：**10 步全部通过**。本次执行为显式 Mock，无真实模型调用、无 API 费用。
 
@@ -82,10 +83,10 @@
 
 | ID | 任务 | 当前状态 | 当前证据与边界 | 下一阶段处置 |
 | --- | --- | --- | --- | --- |
-| G1.1 | QA 失败判定修复 | PARTIAL | failed/rejected 分支与审批阻断已有测试（如生成式失败分支）；仍缺当前版本稳定无人工介入的真实失败闭环证据 | N4 条件性补确定性证据；不宣称 live 可靠性 |
+| G1.1 | QA 失败判定修复 | **PARTIAL**（N4 后未升级） | N4 确定性证据：QA `false/'false'/缺失` → failed/无 ApprovalRequested；`reject`/`request_changes` → failed 且不批准；failed/rejected 分支与审批阻断测试通过（[N4](N4_FAILURE_REWORK_ACCEPTANCE.md)）。仍缺当前版本稳定、无人工介入的真实失败闭环/live 证据 | N4 确定性部分已完成；不宣称 live 可靠性；N5 不启动 |
 | G1.2 | 结构化验收标准 | PASS | 验收字段、检查类型、验证键与失败语义已进入计划/工作流；浏览器检查仍受 G1.3 限制 | 保持；不重构 |
 | G1.3 | 浏览器自动化测试执行 | **BLOCKED** | G1.3a 契约（声明式动作、结果状态、证据引用）已完成；无隔离执行器、容器编排、网络隔离或生产启用 | **暂缓**；不启动 G1.3b/c |
-| G1.4 | 测试失败自动返工 | PARTIAL | 已有失败分析、风险分类、人工审批、重试上限、持久化和 G1.3a 到 FailureEvidence 的桥接；真实浏览器失败→返工→复验仍依赖 G1.3 | N4 仅补确定性失败/返工门禁；浏览器部分暂缓 |
+| G1.4 | 测试失败自动返工 | **PARTIAL**（N4 后未升级） | N4 确定性验收通过：G1.3a→FailureEvidence→返工协调器→真实 TaskService 建任务；人工审批、独立 verify、重试上限、越权/异常/重复/重启；修复 `assertion` 分类映射（[N4](N4_FAILURE_REWORK_ACCEPTANCE.md)）。**未接入生产 HTTP/UI**；真实浏览器失败→返工→复验仍依赖 G1.3 | 确定性部分已完成；生产化/浏览器闭环另行立项；G1.3 保持关闭 |
 | G1.5 | 发布质量门禁 | PASS | 人工审批、交付证据、发布版本、幂等、重试和本地发布闭环；无外部平台连接器/凭据 | 保持；N1 重新验收 |
 | G2.1 | Agent 意见分歧与裁决 | **PAUSED（正式）** | 三轮冻结盲测 0/6；独立审计结论暂缓；run-01～03、真值、评分与审计证据保留 | **不再迭代/不启用/不跑真实盲测** |
 | G2.2 | 需求变更与动态重编排 | **PASS（本轮更新）** | 草案重排 + 需求驱动重排 + 新执行版本替换旧活动执行；引擎、控制面、规划 HTTP/重启测试通过（[验收记录](G2.2_DYNAMIC_REPLANNING_ACCEPTANCE.md)） | 保持；N1 纳入七阶段回归；不做热改定义 |
@@ -100,7 +101,7 @@
 | G5.2 | 协作过程与决策展示 | PASS | Theater/Communications、五阶段复核展示、事件回放、消息/交接/审批/发布展示 | **保持**；N2 不重构五阶段/回放 |
 | G5.3 | 真实与模拟模式标识 | PASS | mock/live、provider、model、provenance 显式标识 | 保持；N1 明确标注 mock |
 | G6.1 | 一键启动与环境自检 | PARTIAL（本地范围通过） | `pnpm verify` 10 步、干净克隆 11 步（复用缓存）和隔离启动已通过（[G6.1 记录](G6.1_ACCEPTANCE_REPORT.md)）；跨平台、空缓存、真实模型、浏览器、G1.3 未覆盖 | N1 扩七阶段本地验收；其余边界保留 |
-| G6.2 | AI 开发证据链整理 | PASS | 截图、索引、失败记录、公开发布证据保留 | 保持；N3 不覆写历史材料 |
+| G6.2 | AI 开发证据链整理 | PASS | 截图、索引、失败记录、公开发布证据保留 | 保持；N3/N4 不覆写历史材料 |
 | G6.3 | 技术文档与复现指南 | **PASS（N3 后，2026-12-15）** | 当前基线口径表、证据索引与历史引用边界已同步；历史 PDF/PPT/视频和实验记录保留原数字并带时点引用；详见 [N3 报告](N3_CURRENT_BASELINE_EVIDENCE_SYNC.md) 与 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) | 保持；历史材料不重写；不把历史数字当当前基线 |
 
 ## 3. 七阶段主线与下一阶段任务映射
@@ -230,6 +231,8 @@
 
 **预估**：0.5–1 天；仅在 N1–N3 完成后、且老师要求质量闭环时执行。
 
+> **N4 执行结果（2026-12-15）**：确定性范围 **PASS**，代码/测试提交 `d1b785c`。修复 G1.3a `assertion` 被 G1.4 降级为 `unknown` 的分类映射；新增真实 TaskService 返工任务、审批/越权/重复/重启验收。**G1.1/G1.4 仍 PARTIAL、G1.3 仍 BLOCKED**；G1.4 未接入生产 HTTP/UI，未启用 G1.3；详见 [N4 报告](N4_FAILURE_REWORK_ACCEPTANCE.md)。本项不再作为当前动作，N5 未启动。
+
 ## 5. 建议执行顺序与门禁
 
 ```text
@@ -292,5 +295,5 @@ N3 当前口径/证据同步（G6.3）
 - **G4.1–G4.3、G5.1–G5.3、G6.2**：保持 PASS；不做重开。
 - **G6.1**：本地范围通过、整体仍 PARTIAL；不做全范围通过声明。
 - **G6.3**：2026-12-15 N3 后由 PARTIAL 更新为 **PASS**（当前基线口径与证据索引同步完成；历史材料保留并标注；不等于 live/跨平台/干净克隆已复验）。
-- **N1/N2/N3**：N1（Mock/确定性 7/7）、N2（阶段导航/名称统一 + 浏览器 smoke）、N3（当前基线口径/证据同步）均已完成；**N4 未启动**。当前基线为 `feda94e`，当前数字以 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 为准。
-- **下一步**：N4 仅条件性、按老师要求另行启动；任何真实模型/新盲测需单独授权，不在本轮。
+- **N1/N2/N3/N4**：N1（Mock/确定性 7/7）、N2（阶段导航/名称统一 + 浏览器 smoke）、N3（当前基线口径/证据同步）、N4（失败—返工确定性验收，代码/测试 `d1b785c`）均已完成。当前基线为 `d1b785c`，当前数字以 [NATIONAL_FINAL_METRICS](NATIONAL_FINAL_METRICS.md) 为准；N4 只补确定性证据，**G1.1/G1.4 仍 PARTIAL、G1.3 仍 BLOCKED**；N5 未启动。
+- **下一步**：材料冻结/答辩前抽查；G1.4 生产化/浏览器闭环与 G1.3 执行器不启动；任何真实模型/新盲测需单独授权，不在本轮。
