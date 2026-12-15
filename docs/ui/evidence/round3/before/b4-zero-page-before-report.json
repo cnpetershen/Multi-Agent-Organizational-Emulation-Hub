@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-15T15:09:28.342Z",
+  "base": "http://127.0.0.1:3321",
+  "seed": {
+    "sessionId": "sandbox-session-e46c914b-6658-4824-bd3e-a0435cb9fe03",
+    "taskId": "task-1",
+    "executionId": "exec-1",
+    "requirementId": "req-1",
+    "planId": "plan-1",
+    "approvedExecutionId": "exec-2",
+    "promotionId": "promotion-1",
+    "publicationId": "publication-1",
+    "companyId": "future-ai-lab",
+    "simTime": 11
+  },
+  "pages": {},
+  "interactions": [],
+  "screenshotSummary": {
+    "expectedGroups": null,
+    "capturedGroups": 0,
+    "complete": true,
+    "heightLimit": null,
+    "missing": [],
+    "mismatches": []
+  },
+  "failures": [],
+  "assertions": {
+    "failed": 0,
+    "types": []
+  }
+}

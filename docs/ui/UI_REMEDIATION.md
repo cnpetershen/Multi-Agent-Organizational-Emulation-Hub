@@ -7,7 +7,12 @@
 > **第二轮（2026-12-15）**：Codex 对 `dsh/ui-unification@7dc1345` 的独立复核判为 FAIL，
 > 指出 B1–B6 六个阻断项（协同网络坐标/重置、主按钮四态对比度、整页截图 12000px 截断、
 > 验收脚本失败不退出、四个未定义 CSS 变量、阶段导航当前步骤可见性）。第二轮定点修复、
-> 前后证据与复测见 **第 7 节**；第 7 节为当前最终结论。
+> 前后证据与复测见 **第 7 节**；第 7 节为第二轮历史结论。
+>
+> **第三轮（2026-12-15）**：Codex 对 `dsh/ui-unification@8d28c5d` 的第二轮独立复核指出四项问题：
+> 语言切换后阶段导航当前步骤不可见（B6）、零页面验收假通过（B4）、截图检查器假通过、
+> 手机抽屉键盘焦点缺陷。第三轮定点修复、正负向证据、完整验收与提交记录见 **第 8 节**；
+> 第 8 节为当前最终结论。
 
 ## 0. 工作区保护
 
@@ -335,6 +340,210 @@ node tests/e2e/ui-visual-audit.mjs --out docs/ui/evidence/final --full --interac
 > 分支推送：`origin/dsh/ui-unification`。基线 `main` 仍为 `b4186b2`；未创建 PR，
 > 可按 `https://github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub/compare/main...dsh/ui-unification`
 > 供 Codex 独立复核。
+
+## 8. 第三轮定点整改（Codex 第二轮 FAIL）
+
+> 基线：`dsh/ui-unification@8d28c5d`。本轮仅在 `dsh/ui-unification` 分支修改，不合并 `main`；
+> `main` 与 `origin/main` 仍为 `b4186b2`。既有 `stash@{0}` 未 pop/apply/drop，既有未跟踪历史
+> 文件保留；不修改业务逻辑、数据结构、模型策略或历史实验；不调用真实模型，全部使用隔离
+> Mock API 与临时状态。本轮不扩大范围：仅改阶段导航、移动抽屉键盘焦点和验收工具，不改
+> 已通过的视觉令牌、页面布局或业务页面。
+
+### 8.1 四项复核问题与修复摘要
+
+| 项 | 复核发现 | 根因 | 修复 | 证据（`docs/ui/evidence/round3/`） |
+| --- | --- | --- | --- | --- |
+| **B6** | 中英文切换后手机/平板阶段导航当前步骤不可见 | `StageNav` 只以 `page` 为 effect 依赖，英文标签变宽只改变 rail 的 `scrollWidth`、不改变 border-box，`ResizeObserver` 不会触发；旧实现只对齐第一个 active 步骤 | effect 依赖加入 `locale`；按 active 步骤整体组居中，覆盖 Planning 双激活；保留 resize/ResizeObserver | `before/stage-language/*-en.png`；`after/stage-language/*-en.png`；before/after report |
+| **B4** | 指定不存在页面或零检查时假通过 | `--only` 未校验；`only!==null` 时旧的 `complete` 公式直接为 true；`expectedGroups` 为 null | 启动前 preflight 拒绝未知页面/空选择；运行后按预期 page×viewport 清单校验缺页/多页/零检查；`complete` 必须所有预期项实际检查通过且无任何失败 | `before/b4-zero-page-before-*`；`after/b4-zero-page-after-*`；`after/audit-selftest.log` |
+| **检查器** | 截图检查器假通过 | 旧检查器只读 PNG 头部宽高与 report，不解码像素、不查预期页面清单/身份、不查重复图 | 全量 PNG 结构 + CRC + IDAT inflate + 扫描线 filter 解码；强制 19 页×3 视口、预期页/数量/身份、重复内容检测、report 完整性检查 | `before/checker-before-*`；`after/screenshot-check-after.json`；`after/screenshot-check-selftest.log` |
+| **焦点** | 手机导航抽屉焦点进入屏外控件 | 关闭的抽屉仍可聚焦；无焦点陷阱、无 Escape、无焦点恢复；菜单按钮无展开/控制关系 | `App` 增加窄屏状态与媒体监听；关闭时 aside `inert`、打开时 main `inert`；打开聚焦抽屉控件并限制 Tab/Shift+Tab；Escape 关闭；关闭后恢复焦点到菜单按钮 | `before/b6-focus-before-report.json`；`after/b6-focus-after-report.json`；`after/round3-final-report.json` |
+
+### 8.2 B6 — 语言切换后的阶段导航
+
+- 修复文件：`apps/web/src/components/StageNav.tsx`。
+- 修复内容：
+  - `useI18n()` 取出 `locale`，导航对齐 effect 依赖 `[page, locale]`；
+  - 不再只居中第一个 active 步骤，而是按全部 active 步骤的首尾矩形整体居中；Planning 同时标记
+    第 1、2 阶段时也会统一保持可见；
+  - 保留 `ResizeObserver` 与窗口 resize 监听，切换语言、改变字体/标签宽度时重新对齐 rail 的
+    `scrollLeft`，不触碰页面滚动或业务状态。
+- 修复前复现（`before/b6-focus-before-report.json`，18 个 stage-language 检查）：
+  - 5 个检查失败：平板 `Promotion`、`Publication`，手机 `DeliveryApproval`、`Promotion`、`Publication`；
+  - 例：手机切英文后 `Promotion` 当前项为 `322..424`，rail 为 `28..362`（右侧 62px 不可见）；
+  - 其余阶段（含 Planning 双激活、Workflows 第 4 阶段）作为正向对照由同一检查覆盖；
+  - 每个视口在 zh / en / zhAfter 三个相位都覆盖全部七阶段（覆盖率在所有视口、所有相位均为
+    7/7，未发现阶段缺失）。
+- 修复后（`after/round3-final-report.json`）：
+  - 18/18 stage-language 检查通过；三视口 × zh/en/zhAfter 的阶段覆盖均为完整七阶段；
+  - 修复后位置示例：手机 Promotion `168..270 ⊂ 28..362`；平板 Publication `637..729 ⊂ 259..729`；
+  - 导航节点始终 `present=true`、`allActiveVisible=true`，切换文本方向后再切回中文也保持可见；
+  - 前后对照截图：`before/stage-language/phone-Promotion-en.png` 与
+    `after/stage-language/phone-Promotion-en.png`（以及全部 6 个阶段页 × 手机/平板）。
+- 复现：`node tests/e2e/ui-visual-audit.mjs --out <dir> --interactions`；报告字段
+  `report.stageLanguage.checks[]` 与 `report.stageLanguage.coverage`。
+- 说明：本轮复现中组件通常仍挂载，但当前步骤滑出可滚动 rail 可视区（在复现场景中即阶段导航
+  的当前步骤“消失”）；检查同时要求 stage-nav 存在、可见且所有 active 步骤完整落在 rail 内。
+
+### 8.3 B4 — 零页面验收与 `complete` 语义
+
+- 修复文件：`tests/e2e/ui-visual-audit.mjs`、`tests/e2e/ui-visual-audit-selftest.mjs`。
+- 修复前（`before/b4-zero-page-before-report.json`、`before/b4-zero-page-before-exit.json`、
+  `before/b4-zero-page-before.log`）：
+  - `--only=NoSuchPage` 退出码为 **0**；
+  - `pages` 为 0、`failures` 为 0、`screenshotSummary.expectedGroups` 为 `null`、
+    `capturedGroups` 为 0、`complete` 为 **true**。
+- 修复后：
+  - 启动浏览器/seed 之前先解析请求页面集合：未知名称记录 `unknown-page`；空/无有效选中记录
+    `page-set`；直接写报告并 `exit 1`，不会再出现“0 页但 complete=true”；
+  - 正常执行结束后按 `requestedPages × 3 viewports` 生成预期页面清单，逐一校验实际捕获；
+    缺页/多页/零捕获均记录 `page-set`；
+  - 报告新增 `expectedPages`、`requestedPages`、`unknownPages`，摘要新增
+    `expectedPages`、`expectedGroups`、`capturedGroups`、`checkedGroups`、`verifiedGroups`、
+    `missingGroups`、`failedGroups`；
+  - `complete` 仅在以下条件同时成立时为 true：存在预期页面、全部预期 page×viewport 实际
+    捕获、每个页面截图记录为 ok、页面级断言无失败；所有断言（含交互）结束后若有任何失败，
+    `finally` 会把 `complete` 置为 false 并设置退出码 1。
+  - 定向 `--only=Overview` 的预期集合是 3 组（该次实际检查的对象）；`--only` 为空或全是未知名称
+    时为 0 组并失败。最终完整运行预期为 19 页 × 3 视口 = 57 组。
+- 修复后证据：
+  - `--only=NoSuchPage`：退出码 1，failure types `unknown-page,page-set`，0 页，`complete=false`；
+  - `--only=`：退出码 1，failure types `page-set`，0 页，`complete=false`；
+  - `after/b4-negative-selftest/report.json`：定向 Overview 注入故障后 `complete=false`；
+  - `after/round3-final-report.json`：57 页组、`checkedGroups=57`、`verifiedGroups=57`、
+    `complete=true`、`failures=[]`。
+- 正/负向测试：`after/audit-selftest.log` 的包装脚本同时运行：
+  - 正常预期集合 + 注入故障 → 主审计退出 1，捕获 `contrast` / `horizontal-overflow` /
+    `overlap` / `screenshot-size` / `interaction` 等 15 个失败（其中 `screenshot-size` 包含
+    3 个逐页失败和 1 个汇总失败）；
+  - 未知页面 `--only=NoSuchPage` → 退出 1，`unknown-page,page-set`；
+  - 空选择 `--only=` → 退出 1，`page-set`；
+  - 包装脚本 9 项断言全部通过（退出 0）。
+
+### 8.4 截图检查器加固与负向注入
+
+- 修复文件：`tests/e2e/ui-screenshot-check.mjs`、新增
+  `tests/e2e/ui-screenshot-check-selftest.mjs`。
+- 修复前（`before/checker-before-mutations.json`、`before/checker-before-*.log`）：
+  - 旧检查器对三类注入全部返回 0 / `ok:true`：
+    1. 截断 `tablet/Events.full.png` 末尾 16 字节；
+    2. 将 `desktop/Network.png` 覆盖为 `desktop/Overview.png`；
+    3. 删除 `phone/Agents` 的 report 条目与图片。
+- 修复后检查内容：
+  - **真实 PNG 解码**：签名、分块边界、CRC32、IHDR、IEND、IDAT `inflate`、
+    解压后每行长度与扫描线过滤字节；并验证解码宽高等于 report 页面指标；
+  - **预期页面清单**：内置 19 个页面 × 3 个视口的 57 个唯一 page×viewport key；要求
+    report 的页面 key 集合、数量、`page`/`viewportName` 身份和每页文件路径一致；
+  - **截图数量与身份**：每页必须有视口图与整页图，共 114 张；禁止重复文件引用；
+  - **重复内容防冒充**：对同一视口/同一类型（视口或整页）的不同页面计算 SHA-256，
+    检测跨页面重复内容（同页视口图与整页图相同是允许的，如 Foundry）；
+  - **report 完整性**：`screenshotSummary.complete === true`、预期/捕获组数 57、
+    `failures` 为空、未列出 missing/mismatch、预期页面清单存在；
+  - 输出结构化 `errors`、`duplicates`、`imagesDecoded`、`tallPagesOver12000`，有任何
+    错误以非零退出。
+- 修复后证据：
+  - `after/screenshot-check-after.json`（在 `docs/ui/evidence/final` 上运行）：
+    `groups: 57`、`imagesChecked: 114`、`imagesDecoded: 114`、`errors: []`、
+    `duplicates: []`、`ok: true`；高于 12000px 的 Events 两页仍完整解码；
+  - `after/screenshot-check-selftest.log`：原始证据通过（status 0）；截断 PNG、破坏 CRC、
+    缺页、缺图片文件、跨页重复图片 5 个负向注入全部 status 1（错误分别命中 truncated/CRC/
+    missing group/missing file/identical image content）。
+- 复现：
+  ```bash
+  node tests/e2e/ui-screenshot-check.mjs --out docs/ui/evidence/final --require-57
+  node tests/e2e/ui-screenshot-check-selftest.mjs --out docs/ui/evidence/final
+  ```
+
+### 8.5 手机抽屉键盘焦点
+
+- 修复文件：`apps/web/src/App.tsx`（无 CSS 改动）。
+- 修复前（`before/b6-focus-before-report.json` / `before/b6-focus-before.log`）：
+  - 抽屉关闭时 `aside.inert=false`，`menu-toggle` 无 `aria-expanded`/`aria-controls`；
+    从菜单按钮 Shift+Tab 后焦点进入屏外抽屉控件（`offscreenFocused:true`）；
+  - 用 Enter 打开后焦点留在菜单按钮（`activeInsideAside:false`、`mainInert:false`）；
+  - Escape 不关闭抽屉；用 Enter 点击关闭按钮或导航按钮后，焦点仍留在屏外抽屉内的按钮上；
+  - 4 个键盘焦点交互全部失败，前一份 report 共 11 个失败（含 B6）。
+- 修复后：
+  - 用 `matchMedia('(max-width: 700px)')` + resize 同步窄屏状态；
+  - 窄屏关闭：`aside.inert=true`，屏外按钮退出 Tab 顺序；菜单按钮带
+    `aria-expanded` / `aria-controls="console-sidebar"`；
+  - 窄屏打开：`main.inert=true`；焦点进入抽屉（关闭按钮），Tab 从最后一项回卷到第一项，
+    Shift+Tab 从第一项回卷到最后一项（20 个可见抽屉控件）；
+  - Escape 关闭并把焦点还给菜单按钮；关闭按钮 Enter、导航按钮 Enter 关闭后同样恢复焦点；
+  - `after/b6-focus-after-report.json` 与 `after/round3-final-report.json`：
+    4 个焦点交互全部通过；完整 19 项交互全部通过。
+- 复现：`node tests/e2e/ui-visual-audit.mjs --out <dir> --interactions`，查看
+  `report.interactions` 中 4 条 `mobile drawer …` 与 `report.pages` 的页面错误为 0。
+
+### 8.6 第三轮完整验收
+
+执行：
+
+```bash
+node tests/e2e/ui-visual-audit.mjs --out docs/ui/evidence/final --interactions
+node tests/e2e/ui-screenshot-check.mjs --out docs/ui/evidence/final --require-57
+node tests/e2e/ui-visual-audit-selftest.mjs --out docs/ui/evidence/round3/after/b4-negative-selftest
+node tests/e2e/ui-screenshot-check-selftest.mjs --out docs/ui/evidence/final
+```
+
+最终结果（`docs/ui/evidence/final/report.json`）：
+
+- 19 页 × 3 视口 = **57 组**；`failures: []`，`assertions.failed: 0`；
+- `screenshotSummary`：`expectedGroups: 57`、`capturedGroups: 57`、`checkedGroups: 57`、
+  `verifiedGroups: 57`、`complete: true`、`missing/mismatches/failedGroups` 均为空；
+- 页面级横向溢出、控制台错误、对比度、文本重叠、非预期裁剪、网络几何、主按钮对比度、
+  截图高度等检查全部无失败；主按钮仍为 492 个状态测量、四态最低 4.91:1（沿用并复测通过）；
+- 交互 **19/19 通过**（原 12 项 + 4 项抽屉键盘焦点 + 3 项阶段语言切换；其中原 12 项保留）；
+- 阶段语言：18/18 检查通过，桌面/平板/手机 × zh/en/zhAfter 全七阶段覆盖；
+- 截图：最终 `final/` 含 **132 张 PNG**：114 张页面截图（57 视口 + 57 整页）、12 张语言
+  切换后的阶段页截图（`stage-language/`）、4 张主按钮状态图、2 张 contact sheet；
+- 独立检查器：114 张页面截图全部真实解码（`imagesDecoded:114`），跨页重复 0，
+  57 组/预期清单/身份/数量全部通过；Events 整页 1440×12221 与 768×15137 仍一致。
+
+本轮回归：
+
+| 检查 | 结果 |
+| --- | --- |
+| `pnpm test:unit` | 173 文件 / **1394** 测试通过 |
+| `pnpm test:integration` | 70 文件 / 272 测试通过；预览 HTTP 另 1 文件 / 2 测试通过 |
+| `pnpm test:acceptance` | 10 文件 / 30 测试通过 |
+| `pnpm test:simulation` | 4 文件 / 25 测试通过 |
+| `pnpm --filter @maoeh/web typecheck` | 通过 |
+| `pnpm --filter @maoeh/web build` | 通过 |
+| `node tests/e2e/viewport-smoke.mjs` | 通过（Edge 159；1024/390 两档各 11 页） |
+| `ui-visual-audit`（含 interactions） | 通过：57 页组、0 failures、19/19 交互 |
+| `ui-visual-audit-selftest` | 通过：注入故障主审计退出 1（15 次失败），未知页面/空选择均退出 1 |
+| `ui-screenshot-check` + selftest | 正向 57 组/114 张解码/0 errors；5 个负向注入全部退出 1 |
+| ESLint（本轮改动 TS/MJS 文件） | 通过 |
+
+> 说明：全仓 `pnpm lint` 仍会扫描工作区原有未跟踪历史目录产生噪声（整改前即存在）；
+> 本轮对全部改动文件单独执行 ESLint，均通过。未调用真实模型，全部为 Mock/隔离数据。
+
+### 8.7 Git 提交记录（第三轮）
+
+| 提交 | 说明 |
+| --- | --- |
+| `514c0b5` | fix(ui): keep stage navigation visible through language switches（B6） |
+| `c26c16c` | fix(ui): trap keyboard focus in the mobile navigation drawer（键盘焦点） |
+| `b33ff25` | test(ui): fail closed on zero-page audits and harden screenshot checks（B4、检查器与正负向测试） |
+| 本轮文档/证据提交 | docs(ui): record round-3 review fixes and evidence（见 `git log -1`） |
+
+> 上述提交均推送到 `origin/dsh/ui-unification`；`origin/main` 未动（仍为 `b4186b2`）。
+> 第三轮证据：`docs/ui/evidence/round3/`（before/after）；最终证据：
+> `docs/ui/evidence/final/`（已替换为第三轮产物；第二轮 final 保留在 Git 历史中）。
+> Codex 复审入口：
+> `https://github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub/compare/main...dsh/ui-unification`。
+
+### 8.8 第三轮变更文件
+
+- `apps/web/src/components/StageNav.tsx` — B6 语言切换对齐。
+- `apps/web/src/App.tsx` — 移动抽屉焦点约束、inert、Escape、焦点恢复、ARIA 关系。
+- `tests/e2e/ui-visual-audit.mjs` — 预期页面契约、零页/缺页失败、阶段语言检查、
+  抽屉键盘焦点断言与交互测试。
+- `tests/e2e/ui-visual-audit-selftest.mjs` — 负向故障 + 未知页面/空选择用例。
+- `tests/e2e/ui-screenshot-check.mjs` — 真实 PNG 解码与预期清单/身份/重复内容校验。
+- `tests/e2e/ui-screenshot-check-selftest.mjs` — 新增检查器负向注入自测。
+- `docs/ui/UI_REMEDIATION.md`、`docs/ui/evidence/round3/`、`docs/ui/evidence/final/`。
+- 未改动：`main`、`stash@{0}`、既有未跟踪历史文件、业务逻辑/API/数据结构/模型策略/实验结果。
 
 ## 7. 第二轮定点修复（Codex 独立复核 FAIL）
 

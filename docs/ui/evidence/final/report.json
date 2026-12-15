@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-15T14:38:07.077Z",
+  "generatedAt": "2026-12-15T15:20:17.148Z",
   "base": "http://127.0.0.1:3321",
   "seed": {
-    "sessionId": "sandbox-session-36e48ea6-39e1-46ae-9165-8813b1bc3398",
+    "sessionId": "sandbox-session-b5cc3645-57b8-4b95-95e4-55f85f739eda",
     "taskId": "task-1",
     "executionId": "exec-1",
     "requirementId": "req-1",
@@ -13,6 +13,29 @@
     "companyId": "future-ai-lab",
     "simTime": 9
   },
+  "requestedPages": null,
+  "expectedPages": [
+    "Overview",
+    "Network",
+    "Agents",
+    "Deliverables",
+    "Planning",
+    "PlanCanvas",
+    "Tasks",
+    "Workflows",
+    "Canvas",
+    "Approvals",
+    "DeliveryApproval",
+    "Promotion",
+    "Publication",
+    "Communications",
+    "Theater",
+    "Runtime",
+    "Events",
+    "Results",
+    "Foundry"
+  ],
+  "unknownPages": [],
   "pages": {
     "desktop/Overview": {
       "title": "MAOEH 控制台",
@@ -14633,9 +14656,29 @@
       "detail": ""
     },
     {
+      "name": "mobile drawer closed keeps off-screen controls out of tab order",
+      "ok": true,
+      "detail": "{\"closedBefore\":{\"open\":false,\"asideInert\":true,\"mainInert\":false,\"activeInsideAside\":false,\"activeIsMenuToggle\":true,\"activeIndex\":-1,\"focusableCount\":20,\"activeTag\":\"BUTTON\",\"activeLabel\":\"打开导航\",\"activeText\":\"☰\",\"toggleExpanded\":\"false\",\"toggleControls\":\"console-sidebar\"},\"offscreenFocused\":false}"
+    },
+    {
+      "name": "mobile drawer keyboard focus is contained and Escape restores the menu button",
+      "ok": true,
+      "detail": "{\"opened\":{\"open\":true,\"asideInert\":false,\"mainInert\":true,\"activeInsideAside\":true,\"activeIsMenuToggle\":false,\"activeIndex\":0,\"focusableCount\":20,\"activeTag\":\"BUTTON\",\"activeLabel\":\"关闭导航\",\"activeText\":\"×\",\"toggleExpanded\":\"true\",\"toggleControls\":\"console-sidebar\"},\"afterForwardTab\":{\"open\":true,\"asideInert\":false,\"mainInert\":true,\"activeInsideAside\":true,\"activeIsMenuToggle\":false,\"activeIndex\":0,\"focusableCount\":20,\"activeTag\":\"BUTTON\",\"activeLabel\":\"关闭导航\",\"activeText\":\"×\",\"toggleExpanded\":\"true\",\"toggleControls\":\"console-sidebar\"},\"afterBackwardTab\":{\"open\":true,\"asideInert\":false,\"mainInert\":true,\"activeInsideAside\":true,\"activeIsMenuToggle\":false,\"activeIndex\":19,\"focusableCount\":20,\"activeTag\":\"BUTTON\",\"activeLabel\":\"\",\"activeText\":\"新建公司\",\"toggleExpanded\":\"true\",\"toggleControls\":\"console-sidebar\"},\"afterEscape\":{\"open\":false,\"asideInert\":true,\"mainInert\":false,\"activeInsideAside\":false,\"activeIsMenuToggle\":true,\"activeIndex\":-1,\"focusableCount\":20,\"activeTag\":\"BUTTON\",\"activeLabel\":\"打开导航\",\"activeText\":\"☰\",\"toggleExpanded\":\"false\",\"toggleControls\":\"console-sidebar\"}}"
+    },
+    {
+      "name": "mobile drawer close button works by keyboard and restores focus",
+      "ok": true,
+      "detail": "{\"open\":false,\"asideInert\":true,\"mainInert\":false,\"activeInsideAside\":false,\"activeIsMenuToggle\":true,\"activeIndex\":-1,\"focusableCount\":20,\"activeTag\":\"BUTTON\",\"activeLabel\":\"打开导航\",\"activeText\":\"☰\",\"toggleExpanded\":\"false\",\"toggleControls\":\"console-sidebar\"}"
+    },
+    {
+      "name": "mobile drawer navigation works by keyboard and restores focus",
+      "ok": true,
+      "detail": "{\"open\":false,\"asideInert\":true,\"mainInert\":false,\"activeInsideAside\":false,\"activeIsMenuToggle\":true,\"activeIndex\":-1,\"focusableCount\":20,\"activeTag\":\"BUTTON\",\"activeLabel\":\"打开导航\",\"activeText\":\"☰\",\"toggleExpanded\":\"false\",\"toggleControls\":\"console-sidebar\"}"
+    },
+    {
       "name": "network tablet nodes stay centered and reset view restores center",
       "ok": true,
-      "detail": "{\"initial\":{\"viewport\":{\"left\":16.67,\"top\":586.3,\"width\":734.67,\"height\":500},\"world\":{\"left\":-116,\"top\":516.3,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomBefore\":\"−100%+\",\"zoomAfter\":\"−110%+\",\"dragged\":true,\"reset\":{\"viewport\":{\"left\":244.67,\"top\":262.1,\"width\":498.67,\"height\":500},\"world\":{\"left\":-6,\"top\":192.1,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomReset\":\"−100%+\"}"
+      "detail": "{\"initial\":{\"viewport\":{\"left\":244.67,\"top\":-1090.56,\"width\":498.67,\"height\":500},\"world\":{\"left\":-6,\"top\":-1160.56,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomBefore\":\"−100%+\",\"zoomAfter\":\"−110%+\",\"dragged\":true,\"reset\":{\"viewport\":{\"left\":244.67,\"top\":262.1,\"width\":498.67,\"height\":500},\"world\":{\"left\":-6,\"top\":192.1,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomReset\":\"−100%+\"}"
     },
     {
       "name": "network phone nodes stay centered and reset view restores center",
@@ -14678,18 +14721,61 @@
       "detail": "{\"default\":4.91,\"hover\":6,\"focus\":4.91,\"active\":7.7}"
     },
     {
+      "name": "stage navigation remains visible through language switch (desktop)",
+      "ok": true,
+      "detail": "{\"checks\":[{\"page\":\"Planning\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"PlanCanvas\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"Workflows\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"DeliveryApproval\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"Promotion\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"Publication\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true}],\"coverage\":{\"zh\":{\"stages\":[\"approval\",\"canvas\",\"implementation\",\"orchestration\",\"promotion\",\"release\",\"sandbox\"],\"missing\":[]},\"en\":{\"stages\":[\"approval\",\"canvas\",\"implementation\",\"orchestration\",\"promotion\",\"release\",\"sandbox\"],\"missing\":[]},\"zhAfter\":{\"stages\":[\"approval\",\"canvas\",\"implementation\",\"orchestration\",\"promotion\",\"release\",\"sandbox\"],\"missing\":[]}}}"
+    },
+    {
+      "name": "stage navigation remains visible through language switch (tablet)",
+      "ok": true,
+      "detail": "{\"checks\":[{\"page\":\"Planning\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"PlanCanvas\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"Workflows\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"DeliveryApproval\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"Promotion\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"Publication\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true}],\"coverage\":{\"zh\":{\"stages\":[\"approval\",\"canvas\",\"implementation\",\"orchestration\",\"promotion\",\"release\",\"sandbox\"],\"missing\":[]},\"en\":{\"stages\":[\"approval\",\"canvas\",\"implementation\",\"orchestration\",\"promotion\",\"release\",\"sandbox\"],\"missing\":[]},\"zhAfter\":{\"stages\":[\"approval\",\"canvas\",\"implementation\",\"orchestration\",\"promotion\",\"release\",\"sandbox\"],\"missing\":[]}}}"
+    },
+    {
+      "name": "stage navigation remains visible through language switch (phone)",
+      "ok": true,
+      "detail": "{\"checks\":[{\"page\":\"Planning\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"PlanCanvas\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"Workflows\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"DeliveryApproval\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"Promotion\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true},{\"page\":\"Publication\",\"ok\":true,\"zh\":true,\"en\":true,\"zhBack\":true}],\"coverage\":{\"zh\":{\"stages\":[\"approval\",\"canvas\",\"implementation\",\"orchestration\",\"promotion\",\"release\",\"sandbox\"],\"missing\":[]},\"en\":{\"stages\":[\"approval\",\"canvas\",\"implementation\",\"orchestration\",\"promotion\",\"release\",\"sandbox\"],\"missing\":[]},\"zhAfter\":{\"stages\":[\"approval\",\"canvas\",\"implementation\",\"orchestration\",\"promotion\",\"release\",\"sandbox\"],\"missing\":[]}}}"
+    },
+    {
       "name": "no browser errors during interactions",
       "ok": true,
       "detail": ""
     }
   ],
   "screenshotSummary": {
+    "expectedPages": [
+      "Overview",
+      "Network",
+      "Agents",
+      "Deliverables",
+      "Planning",
+      "PlanCanvas",
+      "Tasks",
+      "Workflows",
+      "Canvas",
+      "Approvals",
+      "DeliveryApproval",
+      "Promotion",
+      "Publication",
+      "Communications",
+      "Theater",
+      "Runtime",
+      "Events",
+      "Results",
+      "Foundry"
+    ],
+    "requestedPages": null,
     "expectedGroups": 57,
     "capturedGroups": 57,
+    "checkedGroups": 57,
+    "verifiedGroups": 57,
     "complete": true,
     "heightLimit": null,
     "missing": [],
-    "mismatches": []
+    "missingGroups": [],
+    "mismatches": [],
+    "failedGroups": [],
+    "unknownPages": [],
+    "failedAssertions": 0
   },
   "primaryStateEvidence": {
     "default": {
@@ -14715,6 +14801,1488 @@
       "fg": "rgb(240, 255, 251)",
       "bg": "rgb(10,92,77)",
       "text": "开始工作"
+    }
+  },
+  "stageLanguage": {
+    "checks": [
+      {
+        "viewport": "desktop",
+        "page": "Planning",
+        "expectedStages": [
+          "sandbox",
+          "orchestration"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "sandbox",
+              "text": "第 1/7 步需求沙盘",
+              "left": 299,
+              "right": 391,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            },
+            {
+              "id": "orchestration",
+              "text": "第 2/7 步智能体编排",
+              "left": 395,
+              "right": 487,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "sandbox",
+              "text": "Step 1/7Discovery sandbox",
+              "left": 299,
+              "right": 434,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            },
+            {
+              "id": "orchestration",
+              "text": "Step 2/7Agent orchestration",
+              "left": 438,
+              "right": 581,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "sandbox",
+              "text": "第 1/7 步需求沙盘",
+              "left": 299,
+              "right": 391,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            },
+            {
+              "id": "orchestration",
+              "text": "第 2/7 步智能体编排",
+              "left": 395,
+              "right": 487,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "desktop",
+        "page": "PlanCanvas",
+        "expectedStages": [
+          "canvas"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "canvas",
+              "text": "第 3/7 步调整画布",
+              "left": 491,
+              "right": 583,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "canvas",
+              "text": "Step 3/7Plan canvas",
+              "left": 585,
+              "right": 677,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "canvas",
+              "text": "第 3/7 步调整画布",
+              "left": 491,
+              "right": 583,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "desktop",
+        "page": "Workflows",
+        "expectedStages": [
+          "implementation"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "implementation",
+              "text": "第 4/7 步任务实施",
+              "left": 587,
+              "right": 679,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "implementation",
+              "text": "Step 4/7Execution",
+              "left": 681,
+              "right": 773,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "implementation",
+              "text": "第 4/7 步任务实施",
+              "left": 587,
+              "right": 679,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "desktop",
+        "page": "DeliveryApproval",
+        "expectedStages": [
+          "approval"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "approval",
+              "text": "第 5/7 步交付审批",
+              "left": 683,
+              "right": 775,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "approval",
+              "text": "Step 5/7Delivery Approval",
+              "left": 777,
+              "right": 907,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "approval",
+              "text": "第 5/7 步交付审批",
+              "left": 683,
+              "right": 775,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "desktop",
+        "page": "Promotion",
+        "expectedStages": [
+          "promotion"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "promotion",
+              "text": "第 6/7 步推广",
+              "left": 779,
+              "right": 871,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "promotion",
+              "text": "Step 6/7Go-to-market",
+              "left": 911,
+              "right": 1015,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "promotion",
+              "text": "第 6/7 步推广",
+              "left": 779,
+              "right": 871,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "desktop",
+        "page": "Publication",
+        "expectedStages": [
+          "release"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "release",
+              "text": "第 7/7 步发布",
+              "left": 875,
+              "right": 967,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "release",
+              "text": "Step 7/7Release",
+              "left": 1019,
+              "right": 1111,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 1116,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "release",
+              "text": "第 7/7 步发布",
+              "left": 875,
+              "right": 967,
+              "listLeft": 299,
+              "listRight": 1385,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "tablet",
+        "page": "Planning",
+        "expectedStages": [
+          "sandbox",
+          "orchestration"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "sandbox",
+              "text": "第 1/7 步需求沙盘",
+              "left": 259,
+              "right": 351,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            },
+            {
+              "id": "orchestration",
+              "text": "第 2/7 步智能体编排",
+              "left": 355,
+              "right": 447,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 126,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "sandbox",
+              "text": "Step 1/7Discovery sandbox",
+              "left": 259,
+              "right": 394,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            },
+            {
+              "id": "orchestration",
+              "text": "Step 2/7Agent orchestration",
+              "left": 398,
+              "right": 541,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "sandbox",
+              "text": "第 1/7 步需求沙盘",
+              "left": 259,
+              "right": 351,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            },
+            {
+              "id": "orchestration",
+              "text": "第 2/7 步智能体编排",
+              "left": 355,
+              "right": 447,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "tablet",
+        "page": "PlanCanvas",
+        "expectedStages": [
+          "canvas"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 2,
+          "active": [
+            {
+              "id": "canvas",
+              "text": "第 3/7 步调整画布",
+              "left": 449,
+              "right": 541,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 97,
+          "active": [
+            {
+              "id": "canvas",
+              "text": "Step 3/7Plan canvas",
+              "left": 448,
+              "right": 540,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 2,
+          "active": [
+            {
+              "id": "canvas",
+              "text": "第 3/7 步调整画布",
+              "left": 449,
+              "right": 541,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "tablet",
+        "page": "Workflows",
+        "expectedStages": [
+          "implementation"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 98,
+          "active": [
+            {
+              "id": "implementation",
+              "text": "第 4/7 步任务实施",
+              "left": 449,
+              "right": 541,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 193,
+          "active": [
+            {
+              "id": "implementation",
+              "text": "Step 4/7Execution",
+              "left": 448,
+              "right": 540,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 98,
+          "active": [
+            {
+              "id": "implementation",
+              "text": "第 4/7 步任务实施",
+              "left": 449,
+              "right": 541,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "tablet",
+        "page": "DeliveryApproval",
+        "expectedStages": [
+          "approval"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 195,
+          "active": [
+            {
+              "id": "approval",
+              "text": "第 5/7 步交付审批",
+              "left": 448,
+              "right": 540,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 307,
+          "active": [
+            {
+              "id": "approval",
+              "text": "Step 5/7Delivery Approval",
+              "left": 429,
+              "right": 559,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 194,
+          "active": [
+            {
+              "id": "approval",
+              "text": "第 5/7 步交付审批",
+              "left": 449,
+              "right": 541,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "tablet",
+        "page": "Promotion",
+        "expectedStages": [
+          "promotion"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 197,
+          "active": [
+            {
+              "id": "promotion",
+              "text": "第 6/7 步推广",
+              "left": 541,
+              "right": 633,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 342,
+          "active": [
+            {
+              "id": "promotion",
+              "text": "Step 6/7Go-to-market",
+              "left": 529,
+              "right": 633,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 197,
+          "active": [
+            {
+              "id": "promotion",
+              "text": "第 6/7 步推广",
+              "left": 541,
+              "right": 633,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "tablet",
+        "page": "Publication",
+        "expectedStages": [
+          "release"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 197,
+          "active": [
+            {
+              "id": "release",
+              "text": "第 7/7 步发布",
+              "left": 637,
+              "right": 729,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 342,
+          "active": [
+            {
+              "id": "release",
+              "text": "Step 7/7Release",
+              "left": 637,
+              "right": 729,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 500,
+          "height": 103,
+          "scrollLeft": 197,
+          "active": [
+            {
+              "id": "release",
+              "text": "第 7/7 步发布",
+              "left": 637,
+              "right": 729,
+              "listLeft": 259,
+              "listRight": 729,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "phone",
+        "page": "Planning",
+        "expectedStages": [
+          "sandbox",
+          "orchestration"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 120,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "sandbox",
+              "text": "第 1/7 步需求沙盘",
+              "left": 28,
+              "right": 116,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            },
+            {
+              "id": "orchestration",
+              "text": "第 2/7 步智能体编排",
+              "left": 120,
+              "right": 208,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 137,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "sandbox",
+              "text": "Step 1/7Discovery sandbox",
+              "left": 28,
+              "right": 161,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            },
+            {
+              "id": "orchestration",
+              "text": "Step 2/7Agent orchestration",
+              "left": 165,
+              "right": 306,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 120,
+          "scrollLeft": 0,
+          "active": [
+            {
+              "id": "sandbox",
+              "text": "第 1/7 步需求沙盘",
+              "left": 28,
+              "right": 116,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            },
+            {
+              "id": "orchestration",
+              "text": "第 2/7 步智能体编排",
+              "left": 120,
+              "right": 208,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "phone",
+        "page": "PlanCanvas",
+        "expectedStages": [
+          "canvas"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 60,
+          "active": [
+            {
+              "id": "canvas",
+              "text": "第 3/7 步调整画布",
+              "left": 152,
+              "right": 240,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 159,
+          "active": [
+            {
+              "id": "canvas",
+              "text": "Step 3/7Plan canvas",
+              "left": 150,
+              "right": 240,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 60,
+          "active": [
+            {
+              "id": "canvas",
+              "text": "第 3/7 步调整画布",
+              "left": 152,
+              "right": 240,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "phone",
+        "page": "Workflows",
+        "expectedStages": [
+          "implementation"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 152,
+          "active": [
+            {
+              "id": "implementation",
+              "text": "第 4/7 步任务实施",
+              "left": 152,
+              "right": 240,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 252,
+          "active": [
+            {
+              "id": "implementation",
+              "text": "Step 4/7Execution",
+              "left": 151,
+              "right": 239,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 152,
+          "active": [
+            {
+              "id": "implementation",
+              "text": "第 4/7 步任务实施",
+              "left": 152,
+              "right": 240,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "phone",
+        "page": "DeliveryApproval",
+        "expectedStages": [
+          "approval"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 245,
+          "active": [
+            {
+              "id": "approval",
+              "text": "第 5/7 步交付审批",
+              "left": 151,
+              "right": 239,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 120,
+          "scrollLeft": 364,
+          "active": [
+            {
+              "id": "approval",
+              "text": "Step 5/7Delivery Approval",
+              "left": 131,
+              "right": 259,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 245,
+          "active": [
+            {
+              "id": "approval",
+              "text": "第 5/7 步交付审批",
+              "left": 151,
+              "right": 239,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "phone",
+        "page": "Promotion",
+        "expectedStages": [
+          "promotion"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 305,
+          "active": [
+            {
+              "id": "promotion",
+              "text": "第 6/7 步推广",
+              "left": 182,
+              "right": 270,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 120,
+          "scrollLeft": 459,
+          "active": [
+            {
+              "id": "promotion",
+              "text": "Step 6/7Go-to-market",
+              "left": 168,
+              "right": 270,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 305,
+          "active": [
+            {
+              "id": "promotion",
+              "text": "第 6/7 步推广",
+              "left": 182,
+              "right": 270,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      },
+      {
+        "viewport": "phone",
+        "page": "Publication",
+        "expectedStages": [
+          "release"
+        ],
+        "zh": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 305,
+          "active": [
+            {
+              "id": "release",
+              "text": "第 7/7 步发布",
+              "left": 274,
+              "right": 362,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "en": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 459,
+          "active": [
+            {
+              "id": "release",
+              "text": "Step 7/7Release",
+              "left": 274,
+              "right": 362,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "zhBack": {
+          "present": true,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": 1,
+          "width": 358,
+          "height": 97,
+          "scrollLeft": 305,
+          "active": [
+            {
+              "id": "release",
+              "text": "第 7/7 步发布",
+              "left": 274,
+              "right": 362,
+              "listLeft": 28,
+              "listRight": 362,
+              "visible": true
+            }
+          ],
+          "allActiveVisible": true
+        },
+        "ok": true
+      }
+    ],
+    "coverage": {
+      "desktop": {
+        "zh": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "en": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "zhAfter": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        }
+      },
+      "tablet": {
+        "zh": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "en": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "zhAfter": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        }
+      },
+      "phone": {
+        "zh": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "en": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "zhAfter": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        }
+      }
     }
   },
   "failures": [],

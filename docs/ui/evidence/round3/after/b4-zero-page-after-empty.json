@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-15T15:16:15.439Z",
+  "requestedPages": [],
+  "expectedPages": [],
+  "unknownPages": [],
+  "pages": {},
+  "interactions": [],
+  "failures": [
+    {
+      "type": "page-set",
+      "message": "--only selected no checkable pages (empty)"
+    }
+  ],
+  "failure": "--only selected no checkable pages (empty)",
+  "assertions": {
+    "failed": 1,
+    "types": [
+      "page-set"
+    ]
+  },
+  "screenshotSummary": {
+    "expectedPages": [],
+    "requestedPages": [],
+    "expectedGroups": 0,
+    "capturedGroups": 0,
+    "checkedGroups": 0,
+    "verifiedGroups": 0,
+    "complete": false,
+    "heightLimit": null,
+    "missing": [],
+    "mismatches": [],
+    "unknownPages": []
+  }
+}

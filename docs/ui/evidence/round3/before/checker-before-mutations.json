@@ -1,0 +1,7 @@
+{
+  "truncated": "tablet/Events.full.png truncated by 16 bytes",
+  "duplicate": "desktop/Network.png overwritten with desktop/Overview.png",
+  "missing": "phone/Agents entry removed from report.json",
+  "observed_exit_codes": { "truncated": 0, "duplicate": 0, "missing": 0 },
+  "note": "Old checker only read PNG header dimensions and report entries; all three mutations returned exit 0."
+}

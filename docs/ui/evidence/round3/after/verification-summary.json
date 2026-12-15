@@ -1,0 +1,225 @@
+{
+  "round": 3,
+  "baseline": "8d28c5d",
+  "finalAudit": {
+    "pages": 57,
+    "failures": 0,
+    "expectedPages": [
+      "Overview",
+      "Network",
+      "Agents",
+      "Deliverables",
+      "Planning",
+      "PlanCanvas",
+      "Tasks",
+      "Workflows",
+      "Canvas",
+      "Approvals",
+      "DeliveryApproval",
+      "Promotion",
+      "Publication",
+      "Communications",
+      "Theater",
+      "Runtime",
+      "Events",
+      "Results",
+      "Foundry"
+    ],
+    "screenshotSummary": {
+      "expectedPages": [
+        "Overview",
+        "Network",
+        "Agents",
+        "Deliverables",
+        "Planning",
+        "PlanCanvas",
+        "Tasks",
+        "Workflows",
+        "Canvas",
+        "Approvals",
+        "DeliveryApproval",
+        "Promotion",
+        "Publication",
+        "Communications",
+        "Theater",
+        "Runtime",
+        "Events",
+        "Results",
+        "Foundry"
+      ],
+      "requestedPages": null,
+      "expectedGroups": 57,
+      "capturedGroups": 57,
+      "checkedGroups": 57,
+      "verifiedGroups": 57,
+      "complete": true,
+      "heightLimit": null,
+      "missing": [],
+      "missingGroups": [],
+      "mismatches": [],
+      "failedGroups": [],
+      "unknownPages": [],
+      "failedAssertions": 0
+    },
+    "interactionsPassed": 19,
+    "interactionsTotal": 19,
+    "stageLanguageChecks": 18,
+    "stageLanguageCoverage": {
+      "desktop": {
+        "zh": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "en": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "zhAfter": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        }
+      },
+      "tablet": {
+        "zh": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "en": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "zhAfter": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        }
+      },
+      "phone": {
+        "zh": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "en": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        },
+        "zhAfter": {
+          "stages": [
+            "approval",
+            "canvas",
+            "implementation",
+            "orchestration",
+            "promotion",
+            "release",
+            "sandbox"
+          ],
+          "missing": []
+        }
+      }
+    },
+    "stageLanguageAllPass": true
+  },
+  "screenshotChecker": {
+    "groups": 57,
+    "imagesChecked": 114,
+    "imagesDecoded": 114,
+    "duplicates": 0,
+    "errors": 0,
+    "ok": true
+  },
+  "screenshotCheckerSelftest": [
+    "[selftest] pristine evidence passes: ok — status=0",
+    "[selftest] truncated PNG rejected: ok — status=1",
+    "[selftest] corrupt PNG chunk CRC rejected: ok — status=1",
+    "[selftest] missing page rejected: ok — status=1",
+    "[selftest] missing image file rejected: ok — status=1",
+    "[selftest] duplicate image across pages rejected: ok — status=1",
+    "[selftest] all screenshot checker negative cases were rejected"
+  ],
+  "auditNegativeSelftest": [
+    "[selftest] audit exits non-zero on injected failures: ok — status=1",
+    "[selftest] contrast failure captured: ok",
+    "[selftest] horizontal overflow captured: ok",
+    "[selftest] text overlap captured: ok",
+    "[selftest] screenshot height mismatch captured: ok",
+    "[selftest] deliverables filter interaction failure captured: ok",
+    "[selftest] delivery approval artifact interaction failure captured: ok",
+    "[selftest] all injected failures were detected and propagated to the exit code",
+    "[selftest] unknown page name rejected: ok — status=1, failureTypes=unknown-page,page-set",
+    "[selftest] empty page selection rejected: ok — status=1, failureTypes=page-set",
+    "[selftest] zero-page and unknown-page selections both fail closed"
+  ],
+  "regressionSuites": {
+    "unit": "173 files / 1394 tests passed",
+    "integration": "70 files / 272 tests passed",
+    "integrationPreview": "1 file / 2 tests passed",
+    "acceptance": "10 files / 30 tests passed",
+    "simulation": "4 files / 25 tests passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "viewportSmoke": "passed (Edge 159; 11 pages x 1024/390)"
+  }
+}
