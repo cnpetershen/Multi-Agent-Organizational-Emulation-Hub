@@ -23,6 +23,7 @@
     "test:acceptance": "vitest run tests/acceptance",
     "test:simulation": "vitest run tests/simulation",
     "test:e2e": "node tests/e2e/console-loop.mjs",
+    "test:e2e:ui-selftest": "node tests/e2e/ui-visual-audit-selftest.mjs",
     "test:e2e:brief": "node tests/e2e/work-brief.mjs",
     "test:e2e:create": "node tests/e2e/create-company-smoke.mjs",
     "test:e2e:report": "node scripts/run-browser-e2e.mjs"

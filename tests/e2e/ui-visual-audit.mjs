@@ -27,9 +27,11 @@ if (outIndex === -1 || args[outIndex + 1] === undefined) {
 }
 const outDir = path.resolve(process.cwd(), args[outIndex + 1]);
 mkdirSync(outDir, { recursive: true });
-const fullAll = args.includes('--full');
 const onlyArg = args.find((arg) => arg.startsWith('--only='));
 const only = onlyArg === undefined ? null : new Set(onlyArg.slice('--only='.length).split(',').filter((value) => value !== ''));
+const faultArg = args.find((arg) => arg.startsWith('--fault='));
+const faults = new Set(faultArg === undefined ? [] : faultArg.slice('--fault='.length).split(',').filter((value) => value !== ''));
+const PRIMARY_MIN_CONTRAST = 4.5;
 
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
@@ -66,6 +68,13 @@ const browserPath = FIND_EDGE();
 if (browserPath === undefined) throw new Error('Chrome or Edge executable not found');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const pngDimensions = (buffer) => {
+  if (buffer.length < 24 || buffer.toString('ascii', 1, 4) !== 'PNG') {
+    throw new Error('screenshot is not a PNG');
+  }
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+};
 
 async function pickBindablePort(preferred) {
   for (let port = preferred; port < preferred + 800; port += 1) {
@@ -632,8 +641,82 @@ const COLLECT_METRICS = `(() => {
   const empty = document.querySelectorAll('.empty-block, .empty, .theater-empty, .assignment-empty, .network-preview-empty').length;
   const errors = [...document.querySelectorAll('[role="alert"], .failure, .boundary, .form-error')].filter(visible).map((el) => el.textContent.trim().slice(0, 120));
   const stageNav = document.querySelector('[data-testid="stage-nav"]');
+  const stageNavList = stageNav === null ? null : stageNav.querySelector('.stage-nav-list');
+  const stageNavListRect = stageNavList === null ? null : stageNavList.getBoundingClientRect();
+  const activeStageItems = stageNav === null ? [] : [...stageNav.querySelectorAll('.stage-nav-item.active')];
+  const stageActiveVisibility = activeStageItems.map((el) => {
+    const rect = el.getBoundingClientRect();
+    const visible =
+      stageNavListRect !== null &&
+      rect.left >= stageNavListRect.left - 1 &&
+      rect.right <= stageNavListRect.right + 1;
+    return {
+      id: el.dataset.stageId ?? '',
+      text: (el.textContent ?? '').trim().replace(/\\s+/g, ' ').slice(0, 60),
+      left: Math.round(rect.left),
+      right: Math.round(rect.right),
+      listLeft: stageNavListRect === null ? null : Math.round(stageNavListRect.left),
+      listRight: stageNavListRect === null ? null : Math.round(stageNavListRect.right),
+      visible,
+    };
+  });
+  const stageActiveVisible =
+    stageNav === null || stageActiveVisibility.length === 0
+      ? null
+      : stageActiveVisibility.every((item) => item.visible);
+  const stageScrollLeft = stageNavList === null ? null : Math.round(stageNavList.scrollLeft);
   const h1 = document.querySelector('h1');
   const body = document.body;
+
+  // B1: on the Network page the graph is authored in a 1000×640 world. Verify that the world
+  // is centered in its viewport and that every node's rendered center matches its authored
+  // percentage coordinate, so a responsive rule cannot silently shift nodes again.
+  let networkGeometry = null;
+  const networkViewport = document.querySelector('.network-viewport');
+  if (networkViewport !== null) {
+    const networkWorld = networkViewport.querySelector('.network-world');
+    if (networkWorld !== null) {
+      const vr = networkViewport.getBoundingClientRect();
+      const wr = networkWorld.getBoundingClientRect();
+      const core = networkWorld.querySelector('.net-core');
+      const cr = core === null ? null : core.getBoundingClientRect();
+      const nodeErrors = [...networkWorld.querySelectorAll('.net-node')].map((el) => {
+        const leftPct = Number.parseFloat(el.style.left);
+        const topPct = Number.parseFloat(el.style.top);
+        // Use offset coordinates, not the 3D-projected rect: nodes intentionally sit on
+        // different translateZ depth layers, so their projected screen centers differ by design
+        // while their authored x/y coordinates must still map exactly into the world box.
+        const expectedX = (leftPct / 100) * networkWorld.clientWidth;
+        const expectedY = (topPct / 100) * networkWorld.clientHeight;
+        return {
+          id: el.dataset.testid ?? '',
+          errorX: Math.abs(el.offsetLeft - expectedX),
+          errorY: Math.abs(el.offsetTop - expectedY),
+        };
+      });
+      const nodeOffsetError = nodeErrors.length === 0
+        ? 0
+        : Math.max(...nodeErrors.flatMap((item) => [item.errorX, item.errorY]));
+      const round = (value) => Number(value.toFixed(2));
+      networkGeometry = {
+        viewport: { left: round(vr.left), top: round(vr.top), width: round(vr.width), height: round(vr.height) },
+        world: { left: round(wr.left), top: round(wr.top), width: round(wr.width), height: round(wr.height) },
+        worldCenterDelta: {
+          x: round(wr.left + wr.width / 2 - (vr.left + vr.width / 2)),
+          y: round(wr.top + wr.height / 2 - (vr.top + vr.height / 2)),
+        },
+        coreCenterDelta:
+          cr === null
+            ? null
+            : {
+                x: round(cr.left + cr.width / 2 - (vr.left + vr.width / 2)),
+                y: round(cr.top + cr.height / 2 - (vr.top + vr.height / 2)),
+              },
+        nodeCount: nodeErrors.length,
+        maxNodeOffsetError: round(nodeOffsetError),
+      };
+    }
+  }
 
   // Named measurements for the specific findings in the audit report; these make the
   // before/after claims inspectable without re-deriving computed style by hand.
@@ -692,6 +775,10 @@ const COLLECT_METRICS = `(() => {
     empty,
     errors,
     stage: stageNav === null ? null : stageNav.dataset.currentStage,
+    stageActiveVisibility,
+    stageActiveVisible,
+    stageScrollLeft,
+    networkGeometry,
     bodyBackground: getComputedStyle(body).backgroundColor,
     colorScheme: getComputedStyle(document.documentElement).colorScheme,
     contrastFailures: failures.length,
@@ -704,6 +791,101 @@ const COLLECT_METRICS = `(() => {
     overflowingCount: overflowing.length,
     overflowingSamples: overflowing,
     diagnostics,
+  });
+})()`;
+
+const PRIMARY_CONTRAST = `(() => {
+  const parseColor = (value) => {
+    const match = String(value).match(/rgba?\\(([^)]+)\\)/);
+    if (match === null) return null;
+    const parts = match[1].split(',').map((part) => Number.parseFloat(part));
+    if (parts.length < 3 || parts.some((part) => Number.isNaN(part))) return null;
+    return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+  };
+  const blend = (front, back) => ({
+    r: front.r * front.a + back.r * (1 - front.a),
+    g: front.g * front.a + back.g * (1 - front.a),
+    b: front.b * front.a + back.b * (1 - front.a),
+    a: 1,
+  });
+  const channel = (value) => {
+    const v = value / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  const luminance = (color) => 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
+  const contrast = (a, b) => {
+    const x = luminance(a);
+    const y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  const backgroundOf = (el) => {
+    const layers = [];
+    let node = el;
+    while (node !== null) {
+      const style = getComputedStyle(node);
+      const color = parseColor(style.backgroundColor);
+      if (color !== null && color.a > 0) layers.push(color);
+      node = node.parentElement;
+    }
+    const rootColor = parseColor(getComputedStyle(document.body).backgroundColor) ?? { r: 255, g: 255, b: 255, a: 1 };
+    let result = rootColor.a > 0 ? { r: rootColor.r, g: rootColor.g, b: rootColor.b, a: 1 } : { r: 255, g: 255, b: 255, a: 1 };
+    for (let index = layers.length - 1; index >= 0; index -= 1) result = blend(layers[index], result);
+    return result;
+  };
+  const visible = (el) => {
+    let node = el;
+    while (node !== null && node !== document.documentElement) {
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+      node = node.parentElement;
+    }
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0.5 && rect.height > 0.5;
+  };
+  return JSON.stringify([...document.querySelectorAll('.primary')].map((el) => {
+    const style = getComputedStyle(el);
+    const fg = parseColor(style.color);
+    const bg = backgroundOf(el);
+    const ratio = fg === null ? null : contrast(blend(fg, bg), bg);
+    return {
+      text: (el.textContent ?? '').trim().slice(0, 60),
+      visible: visible(el),
+      disabled: el.disabled === true || el.getAttribute('aria-disabled') === 'true',
+      ratio: ratio === null ? null : Number(ratio.toFixed(2)),
+      fg: style.color,
+      bg: 'rgb(' + Math.round(bg.r) + ',' + Math.round(bg.g) + ',' + Math.round(bg.b) + ')',
+    };
+  }));
+})()`;
+
+const NETWORK_GEOMETRY = `(() => {
+  const viewport = document.querySelector('.network-viewport');
+  const world = viewport === null ? null : viewport.querySelector('.network-world');
+  if (viewport === null || world === null) return JSON.stringify(null);
+  const round = (value) => Number(value.toFixed(2));
+  const vr = viewport.getBoundingClientRect();
+  const wr = world.getBoundingClientRect();
+  const core = world.querySelector('.net-core');
+  const cr = core === null ? null : core.getBoundingClientRect();
+  const center = (rect) => ({ x: round(rect.left + rect.width / 2), y: round(rect.top + rect.height / 2) });
+  const dr = { left: round(wr.left), top: round(wr.top), width: round(wr.width), height: round(wr.height) };
+  const nodes = [...world.querySelectorAll('.net-node')];
+  const maxNodeOffsetError = nodes.reduce((max, el) => {
+    const expectedX = (Number.parseFloat(el.style.left) / 100) * world.clientWidth;
+    const expectedY = (Number.parseFloat(el.style.top) / 100) * world.clientHeight;
+    return Math.max(
+      max,
+      Math.abs(el.offsetLeft - expectedX),
+      Math.abs(el.offsetTop - expectedY),
+    );
+  }, 0);
+  return JSON.stringify({
+    viewport: { left: round(vr.left), top: round(vr.top), width: round(vr.width), height: round(vr.height) },
+    world: dr,
+    worldCenterDelta: { x: round(center(wr).x - center(vr).x), y: round(center(wr).y - center(vr).y) },
+    coreCenterDelta: cr === null ? null : { x: round(center(cr).x - center(vr).x), y: round(center(cr).y - center(vr).y) },
+    nodeCount: nodes.length,
+    maxNodeOffsetError: round(maxNodeOffsetError),
   });
 })()`;
 
@@ -745,7 +927,12 @@ const main = async () => {
     { stdio: 'ignore' },
   );
   let cdp;
-  const report = { generatedAt: new Date().toISOString(), base, seed: null, pages: {} };
+  const failures = [];
+  const addFailure = (type, message, extra = {}) => {
+    failures.push({ type, message, ...extra });
+    console.error(`[assert] ${type}: ${message}`);
+  };
+  const report = { generatedAt: new Date().toISOString(), base, seed: null, pages: {}, interactions: [] };
   try {
     await waitHttp(`${base}/api/simulation`);
     await waitHttp(url);
@@ -762,6 +949,8 @@ const main = async () => {
     cdp = await Cdp.connect(target.webSocketDebuggerUrl);
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
+    await cdp.send('DOM.enable');
+    await cdp.send('CSS.enable');
     await cdp.send('Emulation.setEmulatedMedia', {
       features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
     });
@@ -810,36 +999,192 @@ const main = async () => {
 
     const captureScreenshot = async (file, fullPage) => {
       const params = { format: 'png', captureBeyondViewport: fullPage };
+      let expected = null;
       if (fullPage) {
-        const metrics = await cdp.evaluate(
-          `JSON.stringify({ width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight })`,
+        const metrics = JSON.parse(
+          await cdp.evaluate(
+            `JSON.stringify({ width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight })`,
+          ),
         );
-        const size = JSON.parse(metrics);
-        params.clip = { x: 0, y: 0, width: size.width, height: Math.min(size.height, 12000), scale: 1 };
+        expected = metrics;
+        let height = metrics.height;
+        if (faults.has('height')) height = Math.max(1, height - 1);
+        // No height cap: the image must cover the complete page so that later pages cannot be
+        // silently truncated at an arbitrary pixel limit.
+        params.clip = { x: 0, y: 0, width: metrics.width, height, scale: 1 };
       }
       const result = await cdp.send('Page.captureScreenshot', params);
-      writeFileSync(file, Buffer.from(result.data, 'base64'));
+      const buffer = Buffer.from(result.data, 'base64');
+      writeFileSync(file, buffer);
+      const size = pngDimensions(buffer);
+      return {
+        file: path.relative(outDir, file).split(path.sep).join('/'),
+        width: size.width,
+        height: size.height,
+        expected,
+      };
     };
 
-    const settleAndMeasure = async (key, viewport, options = {}) => {
+    const measurePrimaryStates = async () => {
+      const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+      const { nodeIds } = await cdp.send('DOM.querySelectorAll', {
+        nodeId: root.nodeId,
+        selector: '.primary',
+      });
+      if (nodeIds.length === 0) return { checked: 0, states: {} };
+      const states = [
+        ['default', []],
+        ['hover', ['hover']],
+        ['focus', ['focus', 'focus-visible']],
+        ['active', ['hover', 'active']],
+      ];
+      const results = {};
+      for (const [state, forcedPseudoClasses] of states) {
+        for (const nodeId of nodeIds) {
+          await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses });
+        }
+        if (forcedPseudoClasses.length > 0) {
+          await cdp.evaluate(
+            `new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))`,
+          );
+        }
+        const items = JSON.parse(await cdp.evaluate(PRIMARY_CONTRAST));
+        const measured = items.filter((item) => item.visible && !item.disabled && item.ratio !== null);
+        const failing = measured.filter((item) => item.ratio < PRIMARY_MIN_CONTRAST);
+        results[state] = {
+          checked: measured.length,
+          minRatio: measured.length === 0 ? null : Math.min(...measured.map((item) => item.ratio)),
+          failures: failing.slice(0, 8),
+          items: measured.map((item) => ({ text: item.text, ratio: item.ratio, fg: item.fg, bg: item.bg })),
+        };
+        for (const nodeId of nodeIds) {
+          await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
+        }
+      }
+      return { checked: nodeIds.length, states: results };
+    };
+
+    const injectFaults = async (page) => {
+      if (page !== 'Overview' || (!faults.has('contrast') && !faults.has('overflow') && !faults.has('overlap'))) return;
+      const code = [];
+      if (faults.has('contrast')) {
+        code.push(
+          "const c = document.createElement('p'); c.id = 'fault-contrast'; c.textContent = 'INJECTED LOW CONTRAST PROBE'; c.style.cssText = 'color:#666;background-color:#666;padding:4px;margin:0;font-size:14px'; document.body.appendChild(c);",
+        );
+      }
+      if (faults.has('overflow')) {
+        code.push(
+          "const o = document.createElement('div'); o.id = 'fault-overflow'; o.style.cssText = 'display:block;width:2400px;height:2px;background:#333'; document.body.appendChild(o);",
+        );
+      }
+      if (faults.has('overlap')) {
+        code.push(
+          "const w = document.createElement('div'); w.id = 'fault-overlap'; w.style.cssText = 'position:relative;width:240px;height:30px;color:#fff;background:#111;font-size:16px;line-height:20px'; const p1 = document.createElement('span'); p1.textContent = 'INJECTED OVERLAP A'; p1.style.cssText = 'position:absolute;left:0;top:0'; const p2 = document.createElement('span'); p2.textContent = 'INJECTED OVERLAP B'; p2.style.cssText = 'position:absolute;left:0;top:0'; w.append(p1, p2); document.body.appendChild(w);",
+        );
+      }
+      await cdp.evaluate(`(() => { ${code.join(' ')} return true; })()`);
+    };
+
+    const settleAndMeasure = async (key, viewport) => {
       await settle();
       const metrics = JSON.parse(await cdp.evaluate(COLLECT_METRICS));
       const pageErrors = JSON.parse(await cdp.evaluate(`JSON.stringify(window.__pageErrors ?? [])`));
       metrics.pageErrors = pageErrors;
-      report.pages[`${viewport.name}/${key}`] = { ...metrics, page: key, viewportName: viewport.name };
 
       const dir = path.join(outDir, viewport.name);
       mkdirSync(dir, { recursive: true });
-      await captureScreenshot(path.join(dir, `${key}.png`), false);
-      if (options.fullPage === true) {
-        await captureScreenshot(path.join(dir, `${key}.full.png`), true);
+      // Every group is captured twice: the viewport state and the complete page. The full
+      // screenshot height is validated against scrollHeight immediately after capture.
+      const viewportShot = await captureScreenshot(path.join(dir, `${key}.png`), false);
+      const fullShot = await captureScreenshot(path.join(dir, `${key}.full.png`), true);
+      const viewportOk =
+        viewportShot.width === metrics.viewport.width && viewportShot.height === metrics.viewport.height;
+      const fullOk = fullShot.width === metrics.scrollWidth && fullShot.height === metrics.scrollHeight;
+      metrics.screenshots = {
+        viewport: {
+          ...viewportShot,
+          ok: viewportOk,
+          expectedWidth: metrics.viewport.width,
+          expectedHeight: metrics.viewport.height,
+        },
+        full: {
+          ...fullShot,
+          ok: fullOk,
+          expectedWidth: metrics.scrollWidth,
+          expectedHeight: metrics.scrollHeight,
+        },
+      };
+      if (!viewportOk) {
+        addFailure(
+          'screenshot-size',
+          `${key} ${viewport.name}: viewport image is ${viewportShot.width}x${viewportShot.height}, page viewport is ${metrics.viewport.width}x${metrics.viewport.height}`,
+          { page: key, viewport: viewport.name },
+        );
       }
-      const flags = [];
-      if (metrics.horizontalOverflow) flags.push(`overflow ${String(metrics.scrollWidth)}>${String(metrics.viewport.width)}`);
-      if (metrics.overlapCount > 0) flags.push(`overlap ${String(metrics.overlapCount)}`);
-      if (metrics.clippedCount > 0) flags.push(`clipped ${String(metrics.clippedCount)}`);
-      if (metrics.contrastFailures > 0) flags.push(`contrast ${String(metrics.contrastFailures)}`);
-      if (pageErrors.length > 0) flags.push(`errors ${String(pageErrors.length)}`);
+      if (!fullOk) {
+        addFailure(
+          'screenshot-size',
+          `${key} ${viewport.name}: full image is ${fullShot.width}x${fullShot.height}, page is ${metrics.scrollWidth}x${metrics.scrollHeight}`,
+          { page: key, viewport: viewport.name },
+        );
+      }
+
+      const visual = [];
+      if (metrics.horizontalOverflow) {
+        visual.push(['horizontal-overflow', `${key} ${viewport.name}: scrollWidth ${metrics.scrollWidth} > viewport ${metrics.viewport.width}`]);
+      }
+      if (pageErrors.length > 0) {
+        visual.push(['page-error', `${key} ${viewport.name}: ${pageErrors.slice(0, 3).join(' | ')}`]);
+      }
+      if (metrics.contrastFailures > 0) {
+        visual.push(['contrast', `${key} ${viewport.name}: ${metrics.contrastFailures} text contrast failure(s)`]);
+      }
+      if (metrics.overlapCount > 0) {
+        visual.push(['overlap', `${key} ${viewport.name}: ${metrics.overlapCount} text overlap(s)`]);
+      }
+      if (metrics.clippedCount > 0) {
+        visual.push(['clipped', `${key} ${viewport.name}: ${metrics.clippedCount} unexpected clipped element(s)`]);
+      }
+      if (metrics.stageActiveVisible === false) {
+        visual.push(['stage-nav', `${key} ${viewport.name}: active stage is outside the stage nav viewport`]);
+      }
+      if (metrics.networkGeometry !== null) {
+        const geometry = metrics.networkGeometry;
+        const worldDelta = Math.max(
+          Math.abs(geometry.worldCenterDelta.x),
+          Math.abs(geometry.worldCenterDelta.y),
+        );
+        const coreDelta =
+          geometry.coreCenterDelta === null
+            ? worldDelta
+            : Math.max(
+                Math.abs(geometry.coreCenterDelta.x),
+                Math.abs(geometry.coreCenterDelta.y),
+              );
+        if (worldDelta > 1.5 || coreDelta > 1.5 || geometry.maxNodeOffsetError > 1.5) {
+          visual.push([
+            'network-geometry',
+            `${key} ${viewport.name}: world center delta ${geometry.worldCenterDelta.x},${geometry.worldCenterDelta.y}; core delta ${geometry.coreCenterDelta?.x ?? 'n/a'},${geometry.coreCenterDelta?.y ?? 'n/a'}; node coordinate error ${geometry.maxNodeOffsetError}px`,
+          ]);
+        }
+      }
+      const primaryStates = await measurePrimaryStates();
+      if (primaryStates !== null) {
+        metrics.primaryStates = primaryStates;
+        for (const [state, result] of Object.entries(primaryStates.states)) {
+          if (result.failures.length > 0) {
+            visual.push([
+              'primary-contrast',
+              `${key} ${viewport.name} ${state}: minimum ratio ${String(result.minRatio)} (${result.failures.length} below ${PRIMARY_MIN_CONTRAST}) — ${result.failures.map((item) => item.text).join(', ')}`,
+            ]);
+          }
+        }
+      }
+      report.pages[`${viewport.name}/${key}`] = { ...metrics, page: key, viewportName: viewport.name };
+      for (const [type, message] of visual) addFailure(type, message, { page: key, viewport: viewport.name });
+
+      const flags = visual.map(([type]) => type);
+      if (!viewportOk || !fullOk) flags.push('screenshot-size');
       console.log(
         `[${viewport.name}] ${key}: ${flags.length === 0 ? 'clean' : flags.join(', ')}`,
       );
@@ -857,6 +1202,7 @@ const main = async () => {
       for (const [page, label] of PAGES) {
         if (only !== null && !only.has(page)) continue;
         await nav(label);
+        await injectFaults(page);
         if (page === 'Planning') {
           // Select the first confirmed requirement so the capture also covers the editable plan
           // and orchestration pane below the requirement sandbox, not only the blank form.
@@ -866,10 +1212,7 @@ const main = async () => {
           );
           if (selectedRequirement) await sleep(900);
         }
-        await settleAndMeasure(`${page}`, viewport, {
-          fullPage:
-            fullAll || viewport.name === 'desktop' || page === 'Deliverables' || page === 'DeliveryApproval',
-        });
+        await settleAndMeasure(`${page}`, viewport);
       }
       // Results is the one true deep link. Load it with the task created by the seed plan.
       if (report.seed.taskId !== null && (only === null || only.has('Results'))) {
@@ -880,9 +1223,7 @@ const main = async () => {
           `document.querySelector('h1')?.textContent === ${JSON.stringify(RESULTS_TITLE)}`,
           'results page',
         );
-        await settleAndMeasure('Results', viewport, {
-          fullPage: fullAll || viewport.name === 'desktop' || viewport.name === 'phone',
-        });
+        await settleAndMeasure('Results', viewport);
       }
       if (only !== null && !only.has('Foundry')) {
         // A targeted run keeps the session and starts the next viewport at the console root.
@@ -896,11 +1237,41 @@ const main = async () => {
         `(() => { history.pushState(null, '', '/'); window.dispatchEvent(new PopStateEvent('popstate')); localStorage.removeItem('maoeh.session'); localStorage.removeItem('maoeh.held'); location.reload(); return true; })()`,
       );
       await cdp.waitFor(`document.querySelector('[data-testid="foundry-signin"]') !== null`, 'foundry gate');
-      await settleAndMeasure('Foundry', viewport, { fullPage: fullAll || viewport.name !== 'phone' });
+      await settleAndMeasure('Foundry', viewport);
       // Re-enter so the next viewport starts inside the console.
       await enterConsole(cdp);
       await cdp.waitFor(`document.querySelector('h1')?.textContent === '总览'`, 'overview after gate');
     }
+
+    // The final acceptance must contain all 19 × 3 groups and both images for every group.
+    // A targeted run is allowed to validate only its selected pages, but every selected group
+    // still has to be complete.
+    if (only === null && Object.keys(report.pages).length !== 57) {
+      addFailure(
+        'screenshot-set',
+        `expected 57 page×viewport groups, captured ${Object.keys(report.pages).length}`,
+      );
+    }
+    const missingImages = [];
+    for (const [pageKey, entry] of Object.entries(report.pages)) {
+      for (const suffix of ['', '.full']) {
+        const file = path.join(outDir, entry.viewportName, `${entry.page}${suffix}.png`);
+        if (!existsSync(file)) missingImages.push(`${pageKey}${suffix}`);
+      }
+    }
+    if (missingImages.length > 0) {
+      addFailure('screenshot-missing', `missing screenshot(s): ${missingImages.join(', ')}`);
+    }
+    report.screenshotSummary = {
+      expectedGroups: only === null ? 57 : null,
+      capturedGroups: Object.keys(report.pages).length,
+      complete: missingImages.length === 0 && (only !== null || Object.keys(report.pages).length === 57),
+      heightLimit: null,
+      missing: missingImages,
+      mismatches: Object.entries(report.pages)
+        .filter(([, entry]) => !entry.screenshots?.viewport?.ok || !entry.screenshots?.full?.ok)
+        .map(([pageKey]) => pageKey),
+    };
 
     if (args.includes('--interactions')) {
       await cdp.send('Emulation.setDeviceMetricsOverride', {
@@ -950,19 +1321,157 @@ const main = async () => {
         mobile: false,
       });
 
-      // 3. Deliverables filter + result deep link.
+      // 3. Network geometry at tablet/phone: nodes must stay at their authored coordinates,
+      // world/core must be centered, and reset view must restore the center after zoom and drag.
+      const networkCheck = async (width, height, label) => {
+        await cdp.send('Emulation.setDeviceMetricsOverride', {
+          width,
+          height,
+          deviceScaleFactor: 1,
+          mobile: false,
+        });
+        await nav('协同网络');
+        await cdp.waitFor(`document.querySelector('.network-viewport .network-world') !== null`, `network canvas ${label}`);
+        await sleep(300);
+        const centered = (geometry) =>
+          geometry !== null &&
+          Math.abs(geometry.worldCenterDelta.x) <= 1.5 &&
+          Math.abs(geometry.worldCenterDelta.y) <= 1.5 &&
+          geometry.coreCenterDelta !== null &&
+          Math.abs(geometry.coreCenterDelta.x) <= 1.5 &&
+          Math.abs(geometry.coreCenterDelta.y) <= 1.5 &&
+          geometry.maxNodeOffsetError <= 1.5;
+        const initial = JSON.parse(await cdp.evaluate(NETWORK_GEOMETRY));
+        const initialCentered = centered(initial);
+        const zoomBefore = await cdp.evaluate(`document.querySelector('.network-zoom')?.textContent ?? ''`);
+        const zoomClicked = await cdp.evaluate(
+          `(() => { const buttons = [...document.querySelectorAll('.network-zoom button')]; const plus = buttons[buttons.length - 1]; if (!plus) return false; plus.click(); return true; })()`,
+        );
+        await sleep(250);
+        const zoomAfter = await cdp.evaluate(`document.querySelector('.network-zoom')?.textContent ?? ''`);
+        await cdp.evaluate(
+          `(() => { document.querySelector('.network-viewport')?.scrollIntoView({ block: 'center', inline: 'nearest' }); return true; })()`,
+        );
+        await sleep(250);
+        const point = JSON.parse(await cdp.evaluate(`(() => {
+          const viewport = document.querySelector('.network-viewport');
+          if (!viewport) return JSON.stringify(null);
+          const rect = viewport.getBoundingClientRect();
+          const left = Math.max(rect.left + 20, 0);
+          const right = Math.min(rect.right - 20, window.innerWidth - 10);
+          const top = Math.max(rect.top + 20, 0);
+          const bottom = Math.min(rect.bottom - 20, window.innerHeight - 10);
+          for (let y = top + 20; y < bottom; y += 24) {
+            for (let x = left + 20; x < right; x += 24) {
+              const el = document.elementFromPoint(x, y);
+              if (el !== null && el.closest('[data-network-node], .network-toolbar, .network-load-note') === null) {
+                return JSON.stringify({ x, y });
+              }
+            }
+          }
+          return JSON.stringify(null);
+        })()`));
+        let dragged = false;
+        if (point !== null) {
+          await cdp.send('Input.dispatchMouseEvent', {
+            type: 'mousePressed',
+            x: point.x,
+            y: point.y,
+            button: 'left',
+            buttons: 1,
+            clickCount: 1,
+          });
+          await cdp.send('Input.dispatchMouseEvent', {
+            type: 'mouseMoved',
+            x: point.x + 64,
+            y: point.y + 28,
+            button: 'left',
+            buttons: 1,
+          });
+          await cdp.send('Input.dispatchMouseEvent', {
+            type: 'mouseReleased',
+            x: point.x + 64,
+            y: point.y + 28,
+            button: 'left',
+            buttons: 0,
+            clickCount: 1,
+          });
+          await sleep(250);
+          const moved = JSON.parse(await cdp.evaluate(NETWORK_GEOMETRY));
+          dragged =
+            moved !== null &&
+            (Math.abs(moved.worldCenterDelta.x) > 5 || Math.abs(moved.worldCenterDelta.y) > 5);
+        }
+        const resetClicked = await cdp.evaluate(
+          `(() => { const button = [...document.querySelectorAll('.network-toolbar button')].find((item) => item.textContent.includes('重置视图')); if (!button) return false; button.click(); return true; })()`,
+        );
+        await sleep(350);
+        const reset = JSON.parse(await cdp.evaluate(NETWORK_GEOMETRY));
+        const zoomReset = await cdp.evaluate(`document.querySelector('.network-zoom')?.textContent ?? ''`);
+        const ok =
+          initialCentered &&
+          zoomClicked &&
+          zoomAfter !== zoomBefore &&
+          dragged &&
+          resetClicked &&
+          centered(reset) &&
+          zoomReset.includes('100%');
+        record(`network ${label} nodes stay centered and reset view restores center`, ok, JSON.stringify({
+          initial,
+          zoomBefore,
+          zoomAfter,
+          dragged,
+          reset,
+          zoomReset,
+        }));
+      };
+      await networkCheck(768, 1024, 'tablet');
+      await networkCheck(390, 844, 'phone');
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: 1440,
+        height: 900,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+
+      // 4. Deliverables filter + result deep link.
       await nav('交付成果');
       await sleep(400);
+      if (faults.has('filter')) {
+        await cdp.evaluate(
+          `(() => { document.querySelectorAll('.deliverable-filter').forEach((el) => el.remove()); return true; })()`,
+        );
+      }
+      const readDeliverables = async () =>
+        JSON.parse(await cdp.evaluate(`JSON.stringify({
+          selected: [...document.querySelectorAll('.deliverable-filter')].filter((b) => b.getAttribute('aria-selected') === 'true').map((b) => b.textContent.trim()),
+          cards: [...document.querySelectorAll('.project-card')].map((card) => (card.querySelector('.project-identity h3')?.textContent ?? card.textContent).trim().slice(0, 80)),
+          states: [...document.querySelectorAll('.project-card')].map((card) => card.dataset.state ?? ''),
+        })`));
+      const filterInitial = await readDeliverables();
       const filterClicked = await clickMatching('.deliverable-filter', '待你决定');
       await sleep(300);
-      const filterState = JSON.parse(
-        await cdp.evaluate(`JSON.stringify({
-          selected: [...document.querySelectorAll('.deliverable-filter')].filter((b) => b.getAttribute('aria-selected') === 'true').map((b) => b.textContent.trim()),
-          cards: document.querySelectorAll('.project-card').length,
-        })`),
+      const filterPending = await readDeliverables();
+      const filterRestoreClicked = await clickMatching('.deliverable-filter', '全部');
+      await sleep(300);
+      const filterRestored = await readDeliverables();
+      const filterPendingOk =
+        filterClicked &&
+        filterPending.selected.length === 1 &&
+        filterPending.selected[0].includes('待你决定') &&
+        filterPending.states.length > 0 &&
+        filterPending.states.every((state) => state === 'needAction');
+      const filterRestoredOk =
+        filterRestoreClicked &&
+        filterRestored.selected.length === 1 &&
+        filterRestored.selected[0].startsWith('全部') &&
+        JSON.stringify(filterRestored.cards) === JSON.stringify(filterInitial.cards) &&
+        JSON.stringify(filterRestored.states) === JSON.stringify(filterInitial.states);
+      record(
+        'deliverables filter switches and restores',
+        filterPendingOk && filterRestoredOk,
+        JSON.stringify({ filterInitial, filterPending, filterRestored }),
       );
-      await clickMatching('.deliverable-filter', '全部');
-      record('deliverables filter switches and restores', filterClicked && filterState.selected.some((text) => text.includes('待你决定')), JSON.stringify(filterState));
 
       const openResult = await cdp.evaluate(`(() => { const b = document.querySelector('.project-card .primary'); if (!b || b.disabled) return false; b.click(); return true; })()`);
       await cdp.waitFor(`location.pathname.startsWith('/results/')`, 'result deep link');
@@ -970,14 +1479,93 @@ const main = async () => {
       record('deliverables card opens the result deep link', openResult);
       await nav('交付成果');
 
-      // 4. Delivery approval evidence selector.
+      // 4. Delivery approval target evidence switching: the selected artifact button, the preview
+      // label (目标) and the rendered content must move together, and move back on restore.
       await nav('交付审批');
       await sleep(500);
-      const artifactBefore = await cdp.evaluate(`document.querySelector('.delivery-artifact-preview pre')?.textContent ?? ''`);
-      const artifactClicked = await cdp.evaluate(`(() => { const buttons = [...document.querySelectorAll('.delivery-artifacts button')]; const b = buttons.find((item) => !item.classList.contains('active')) ?? buttons[0]; if (!b) return false; b.click(); return true; })()`);
-      await sleep(300);
-      const artifactAfter = await cdp.evaluate(`document.querySelector('.delivery-artifact-preview pre')?.textContent ?? ''`);
-      record('delivery approval evidence switches without losing the preview', artifactClicked && artifactAfter.length > 0, `${artifactBefore.length}->${artifactAfter.length} chars`);
+      if (faults.has('artifact')) {
+        await cdp.evaluate(
+          `(() => { document.querySelectorAll('.delivery-artifacts button').forEach((el) => el.remove()); return true; })()`,
+        );
+      }
+      const artifactSetup = JSON.parse(await cdp.evaluate(`(() => {
+        const tasks = [...document.querySelectorAll('.delivery-review-task')];
+        for (let index = 0; index < tasks.length; index += 1) {
+          const buttons = [...tasks[index].querySelectorAll('.delivery-artifacts button')];
+          const active = buttons.find((button) => button.classList.contains('active'));
+          const target = buttons.find((button) => !button.classList.contains('active'));
+          if (buttons.length >= 2 && active !== undefined && target !== undefined) {
+            const preview = tasks[index].querySelector('.delivery-artifact-preview');
+            return JSON.stringify({
+              taskIndex: index,
+              active: active.textContent.trim(),
+              target: target.textContent.trim(),
+              previewLabel: preview?.querySelector('b')?.textContent?.trim() ?? '',
+              content: preview?.querySelector('pre')?.textContent ?? '',
+              goal: tasks[index].querySelector('.delivery-review-plan p')?.textContent ?? '',
+            });
+          }
+        }
+        return JSON.stringify(null);
+      })()`));
+      const readTaskArtifact = async (taskIndex) =>
+        JSON.parse(await cdp.evaluate(`(() => {
+          const task = [...document.querySelectorAll('.delivery-review-task')][${String(taskIndex)}];
+          if (!task) return JSON.stringify(null);
+          const preview = task.querySelector('.delivery-artifact-preview');
+          return JSON.stringify({
+            active: task.querySelector('.delivery-artifacts button.active')?.textContent?.trim() ?? '',
+            previewLabel: preview?.querySelector('b')?.textContent?.trim() ?? '',
+            content: preview?.querySelector('pre')?.textContent ?? '',
+          });
+        })()`));
+      const summarizeArtifact = (state) =>
+        state === null
+          ? null
+          : { active: state.active, previewLabel: state.previewLabel, contentLength: state.content.length };
+      let artifactOk = false;
+      let artifactDetail = 'no task with at least two switchable artifacts';
+      if (artifactSetup !== null) {
+        const artifactClicked = await cdp.evaluate(`(() => {
+          const task = [...document.querySelectorAll('.delivery-review-task')][${String(artifactSetup.taskIndex)}];
+          const button = [...task.querySelectorAll('.delivery-artifacts button')].find((item) => item.textContent.trim() === ${JSON.stringify(artifactSetup.target)});
+          if (!button) return false;
+          button.click();
+          return true;
+        })()`);
+        await sleep(300);
+        const switched = await readTaskArtifact(artifactSetup.taskIndex);
+        const restoreArtifactClicked = await cdp.evaluate(`(() => {
+          const task = [...document.querySelectorAll('.delivery-review-task')][${String(artifactSetup.taskIndex)}];
+          const button = [...task.querySelectorAll('.delivery-artifacts button')].find((item) => item.textContent.trim() === ${JSON.stringify(artifactSetup.active)});
+          if (!button) return false;
+          button.click();
+          return true;
+        })()`);
+        await sleep(200);
+        const restored = await readTaskArtifact(artifactSetup.taskIndex);
+        artifactOk =
+          artifactClicked &&
+          switched !== null &&
+          restoreArtifactClicked &&
+          restored !== null &&
+          switched.active === artifactSetup.target &&
+          switched.previewLabel === artifactSetup.target &&
+          switched.content !== artifactSetup.content &&
+          restored.active === artifactSetup.active &&
+          restored.previewLabel === artifactSetup.active &&
+          restored.content === artifactSetup.content;
+        artifactDetail = JSON.stringify({
+          active: artifactSetup.active,
+          target: artifactSetup.target,
+          goal: artifactSetup.goal,
+          switched: summarizeArtifact(switched),
+          restored: summarizeArtifact(restored),
+          contentChanged: switched?.content !== artifactSetup.content,
+          contentRestored: restored?.content === artifactSetup.content,
+        });
+      }
+      record('delivery approval target evidence switches and restores', artifactOk, artifactDetail);
 
       // 5. Planning requirement selection reveals the plan/orchestration pane.
       await nav('规划台');
@@ -1009,8 +1597,101 @@ const main = async () => {
       await cdp.waitFor(`document.querySelector('h1')?.textContent === '总览'`, 'Chinese overview');
       record('language switch round-trips Overview', toEnglish && toChinese);
 
+      // 8. Primary button state evidence on desktop Overview: capture default, hover, focus and
+      // pressed states, and record their computed text contrast.
+      {
+        const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+        const { nodeIds } = await cdp.send('DOM.querySelectorAll', {
+          nodeId: root.nodeId,
+          selector: '.primary',
+        });
+        const visibleFlags = JSON.parse(
+          await cdp.evaluate(`JSON.stringify([...document.querySelectorAll('.primary')].map((el) => {
+            const rect = el.getBoundingClientRect();
+            const style = getComputedStyle(el);
+            return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0 && rect.width > 0.5 && rect.height > 0.5;
+          }))`),
+        );
+        const index = visibleFlags.findIndex((value) => value === true);
+        if (index < 0) {
+          record('primary button default/hover/focus/active evidence captured', false, 'no visible .primary button on Overview');
+        } else {
+          const nodeId = nodeIds[index];
+          const stateDir = path.join(outDir, 'primary-states');
+          mkdirSync(stateDir, { recursive: true });
+          const evidence = {};
+          const statePairs = [
+            ['default', []],
+            ['hover', ['hover']],
+            ['focus', ['focus', 'focus-visible']],
+            ['active', ['hover', 'active']],
+          ];
+          for (const [state, forcedPseudoClasses] of statePairs) {
+            await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses });
+            if (forcedPseudoClasses.length > 0) {
+              await cdp.evaluate(
+                `new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))`,
+              );
+            }
+            await cdp.evaluate(
+              `(() => { const el = [...document.querySelectorAll('.primary')][${index}]; if (!el) return false; el.scrollIntoView({ block: 'center', inline: 'nearest' }); return true; })()`,
+            );
+            await sleep(80);
+            const rect = JSON.parse(
+              await cdp.evaluate(`(() => {
+                const el = [...document.querySelectorAll('.primary')][${index}];
+                if (!el) return JSON.stringify(null);
+                const r = el.getBoundingClientRect();
+                return JSON.stringify({ left: r.left, top: r.top, width: r.width, height: r.height });
+              })()`),
+            );
+            if (rect !== null) {
+              const margin = 14;
+              const x = Math.max(0, rect.left - margin);
+              const y = Math.max(0, rect.top - margin);
+              const width = Math.min(rect.width + margin * 2, 1440 - x);
+              const height = Math.min(rect.height + margin * 2, 900 - y);
+              if (width > 0 && height > 0) {
+                const shot = await cdp.send('Page.captureScreenshot', {
+                  format: 'png',
+                  clip: { x, y, width, height, scale: 1 },
+                });
+                writeFileSync(path.join(stateDir, `overview-${state}.png`), Buffer.from(shot.data, 'base64'));
+              }
+            }
+            const items = JSON.parse(await cdp.evaluate(PRIMARY_CONTRAST));
+            evidence[state] =
+              items[index] === undefined
+                ? null
+                : {
+                    ratio: items[index].ratio,
+                    fg: items[index].fg,
+                    bg: items[index].bg,
+                    text: items[index].text,
+                  };
+            await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
+          }
+          report.primaryStateEvidence = evidence;
+          const ratios = Object.fromEntries(
+            Object.entries(evidence).map(([state, item]) => [state, item?.ratio ?? null]),
+          );
+          const ok = Object.values(evidence).every(
+            (item) => item !== null && item.ratio >= PRIMARY_MIN_CONTRAST,
+          );
+          record('primary button default/hover/focus/active evidence captured', ok, JSON.stringify(ratios));
+        }
+      }
+
       const interactionErrors = JSON.parse(await cdp.evaluate(`JSON.stringify(window.__pageErrors ?? [])`));
       record('no browser errors during interactions', interactionErrors.length === 0, interactionErrors.slice(0, 3).join(' | '));
+      for (const item of interactions) {
+        if (!item.ok) {
+          addFailure(
+            'interaction',
+            `${item.name}${item.detail === '' ? '' : ` — ${item.detail}`}`,
+          );
+        }
+      }
       report.interactions = interactions;
     }
   } catch (error) {
@@ -1018,6 +1699,17 @@ const main = async () => {
     report.failure = error instanceof Error ? error.message : String(error);
     process.exitCode = 1;
   } finally {
+    if (failures.length > 0 && process.exitCode !== 1) {
+      process.exitCode = 1;
+      const types = [...new Set(failures.map((item) => item.type))];
+      report.failure = `${failures.length} visual/interaction assertion failure(s): ${types.join(', ')}`;
+      console.error(`[fail] ${report.failure}`);
+    }
+    report.failures = failures;
+    report.assertions = {
+      failed: failures.length,
+      types: [...new Set(failures.map((item) => item.type))],
+    };
     writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2));
     if (cdp !== undefined) {
       try {
