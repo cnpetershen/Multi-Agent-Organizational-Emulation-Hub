@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { messageOf, parseCommandOutcome, parseSnapshot, requestJson, type Feedback, type Snapshot } from './api';
 import { simulationCommand, type Command, type CommandContext } from './commands';
 import { FeedbackBanner, LoadError, Panel } from './components';
+import { StageNav } from './components/StageNav';
 import { type CommandRun, type ConsoleControl, type Page } from './control';
 import { isOpenApproval } from './derive';
 import { useJson } from './hooks';
@@ -52,6 +53,7 @@ import './plan-canvas.css';
 import './delivery-approval.css';
 import './promotion.css';
 import './publication.css';
+import './stage-nav.css';
 
 const POLL_INTERVAL_MS = 2500;
 const SUCCESS_FEEDBACK_MS = 8000;
@@ -59,7 +61,7 @@ const SUCCESS_FEEDBACK_MS = 8000;
 type NavGroup = { readonly labelKey: MessageKey; readonly items: readonly Page[] };
 const NAV_GROUPS: readonly NavGroup[] = [
   { labelKey: 'nav.group.company', items: ['Overview', 'Network', 'Agents'] },
-  { labelKey: 'nav.group.work', items: ['Planning', 'Deliverables', 'Tasks', 'Workflows', 'Canvas'] },
+  { labelKey: 'nav.group.work', items: ['Planning', 'PlanCanvas', 'Deliverables', 'Tasks', 'Workflows', 'Canvas'] },
   { labelKey: 'nav.group.decisions', items: ['Approvals', 'DeliveryApproval', 'Promotion', 'Publication'] },
   { labelKey: 'nav.group.activity', items: ['Theater', 'Communications', 'Events'] },
   { labelKey: 'nav.group.system', items: ['Runtime'] },
@@ -372,7 +374,7 @@ export function App() {
     <main>
       <header className="topbar"><div className="topbar-left"><button className="menu-toggle" type="button" onClick={() => setSidebarOpen(true)} aria-label={t('nav.openMenu')}>☰</button><div><p className="eyebrow">{snapshot?.company.name ?? t('app.eyebrowFallback')}</p><h1>{t(heading)}</h1></div></div><div className="topbar-right"><span className={`connection-status ${connected ? 'connected' : 'offline'}`}><i />{connected ? t('shell.statusConnected') : t('shell.statusOffline')}</span>{simulation !== null && <span className="runtime-status"><b>{runtimeDescription}</b><span>{t('shell.tick', { tick: simulation.tick })}</span></span>}<ModelModeIndicator key={snapshot?.company.id ?? 'unknown'} refreshToken={refreshToken} /><LanguageSwitch /><button type="button" className="topbar-refresh" onClick={snapshotRefresh}>{t('common.refresh')}</button></div></header>
       <FeedbackBanner feedback={feedback} />
-      <section className="content">{control === null ? <Panel title={t(PAGE_KEYS[page].label)}>{snapshotState.error !== null ? <LoadError message={t('app.dataUnavailable')} onRetry={snapshotState.reload} /> : <div className="loading-state"><span className="loading-bar" /><span>{t('app.loadingWorkspace')}</span></div>}</Panel> : route.kind === 'results' ? <ResultsPage control={control} taskId={route.taskId} /> : renderPage(page, control)}</section>
+      <section className="content">{control === null ? <Panel title={t(PAGE_KEYS[page].label)}>{snapshotState.error !== null ? <LoadError message={t('app.dataUnavailable')} onRetry={snapshotState.reload} /> : <div className="loading-state"><span className="loading-bar" /><span>{t('app.loadingWorkspace')}</span></div>}</Panel> : route.kind === 'results' ? <ResultsPage control={control} taskId={route.taskId} /> : <><StageNav control={control} page={page} />{renderPage(page, control)}</>}</section>
     </main>
   </div>;
 }

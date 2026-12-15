@@ -137,6 +137,64 @@ try {
     }
     console.log(`[edge] ${String(width)}px: 11 pages clean, no horizontal overflow, no React/console errors`);
   }
+
+  // N2 · the canonical Chinese stage names and 第 N/7 步 labels, plus direct navigation from
+  // both the sidebar and the stage bar. The locale is switched explicitly so the assertions
+  // read the official Chinese copy rather than depending on the board's English default.
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1024, height: 900, deviceScaleFactor: 1, mobile: false });
+  await cdp.evaluate(`localStorage.setItem('maoeh.locale', 'zh-CN'); location.reload();`);
+  await cdp.waitFor(`document.querySelector('h1')?.textContent === '总览'`, 'overview in zh-CN');
+  await cdp.evaluate(`(() => { const button = [...document.querySelectorAll('nav button')].find((item) => item.textContent.trim() === '调整画布'); if (!button) throw new Error('missing PlanCanvas nav'); button.click(); return true; })()`);
+  await cdp.waitFor(`document.querySelector('h1')?.textContent === '调整画布'`, 'PlanCanvas through the sidebar');
+  await cdp.waitFor(`document.querySelector('[data-testid="stage-nav"]')?.dataset.currentStage === 'canvas'`, 'PlanCanvas stage bar');
+  console.log('[edge] PlanCanvas is directly reachable from the sidebar with the stage bar');
+
+  const stageExpectations = [
+    ['sandbox', '规划台', 'sandbox orchestration', 2, ['第 1/7 步', '第 2/7 步'], ['需求沙盘', '智能体编排']],
+    ['orchestration', '规划台', 'sandbox orchestration', 2, ['第 1/7 步', '第 2/7 步'], ['需求沙盘', '智能体编排']],
+    ['canvas', '调整画布', 'canvas', 1, ['第 3/7 步'], ['调整画布']],
+    ['implementation', '工作流', 'implementation', 1, ['第 4/7 步'], ['任务实施']],
+    ['approval', '交付审批', 'approval', 1, ['第 5/7 步'], ['交付审批']],
+    ['promotion', '推广', 'promotion', 1, ['第 6/7 步'], ['推广']],
+    ['release', '发布', 'release', 1, ['第 7/7 步'], ['发布']],
+  ];
+  for (const [stageId, heading, current, activeCount, steps, names] of stageExpectations) {
+    await cdp.evaluate(`(() => { const button = document.querySelector('[data-testid="stage-nav"] [data-stage-id=${JSON.stringify(stageId)}]'); if (!button) throw new Error('missing stage ${stageId}'); button.click(); return true; })()`);
+    await cdp.waitFor(`document.querySelector('h1')?.textContent === ${JSON.stringify(heading)}`, `stage ${stageId} page`);
+    await sleep(300);
+    const state = JSON.parse(
+      await cdp.evaluate(
+        `JSON.stringify({
+          current: document.querySelector('[data-testid="stage-nav"]')?.dataset.currentStage ?? null,
+          active: [...document.querySelectorAll('[data-testid="stage-nav"] [data-stage-id]')].filter((button) => button.getAttribute('aria-current') === 'step').map((button) => button.dataset.stageId),
+          text: document.querySelector('[data-testid="stage-nav"]')?.textContent ?? '',
+          errors: window.__pageErrors ?? [],
+          width: window.innerWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+        })`,
+      ),
+    );
+    if (state.current !== current) throw new Error(`stage ${stageId}: current="${String(state.current)}", expected "${current}"`);
+    if (state.active.length !== activeCount) throw new Error(`stage ${stageId}: ${String(state.active.length)} active steps, expected ${String(activeCount)}`);
+    for (const step of steps) if (!state.text.includes(step)) throw new Error(`stage ${stageId}: missing label ${step}`);
+    for (const name of names) if (!state.text.includes(name)) throw new Error(`stage ${stageId}: missing name ${name}`);
+    if (state.errors.length > 0) throw new Error(`stage ${stageId}: browser errors: ${String(state.errors)}`);
+    if (state.scrollWidth > state.width + 1) throw new Error(`stage ${stageId}: horizontal overflow ${String(state.scrollWidth)} > ${String(state.width)}`);
+    console.log(`[edge] stage ${stageId}: ${heading} · ${current} clean`);
+  }
+
+  // The theater keeps its own event-stage rail; the stage-5 label must match the mainline name,
+  // and Communications must remain reachable with its replay surface intact.
+  await cdp.evaluate(`(() => { const button = [...document.querySelectorAll('nav button')].find((item) => item.textContent.trim() === '协作剧场'); if (!button) throw new Error('missing Theater nav'); button.click(); return true; })()`);
+  await cdp.waitFor(`document.querySelector('h1')?.textContent === '协作剧场'`, 'Theater in zh-CN');
+  await cdp.waitFor(`document.querySelector('.theater-stages')?.textContent?.includes('交付审批') === true`, 'Theater stage-5 label');
+  const theaterErrors = JSON.parse(await cdp.evaluate(`JSON.stringify(window.__pageErrors ?? [])`));
+  if (theaterErrors.length > 0) throw new Error(`Theater browser errors: ${String(theaterErrors)}`);
+  await cdp.evaluate(`(() => { const button = [...document.querySelectorAll('nav button')].find((item) => item.textContent.trim() === '沟通'); if (!button) throw new Error('missing Communications nav'); button.click(); return true; })()`);
+  await cdp.waitFor(`document.querySelector('h1')?.textContent === '沟通'`, 'Communications in zh-CN');
+  const commErrors = JSON.parse(await cdp.evaluate(`JSON.stringify(window.__pageErrors ?? [])`));
+  if (commErrors.length > 0) throw new Error(`Communications browser errors: ${String(commErrors)}`);
+  console.log('[edge] Theater stage label and Communications are clean; replay surface preserved');
 } finally {
   if (cdp !== undefined) cdp.close();
   stop(edge); stop(web); stop(api);

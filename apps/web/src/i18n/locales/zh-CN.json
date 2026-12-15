@@ -148,6 +148,13 @@
       "system": "系统"
     }
   },
+  "stage": {
+    "nav": {
+      "title": "七阶段业务主线",
+      "aria": "七阶段业务主线导航"
+    },
+    "step": "第 {number}/7 步"
+  },
   "page": {
     "overview": { "title": "总览", "label": "总览" },
     "network": { "title": "协同网络", "label": "公司网络" },
@@ -1803,7 +1810,7 @@
       "orchestration": "智能体编排",
       "canvas": "调整画布",
       "implementation": "任务实施",
-      "approval": "审批",
+      "approval": "交付审批",
       "promotion": "推广",
       "release": "发布",
       "unclassified": "尚未进入业务阶段"

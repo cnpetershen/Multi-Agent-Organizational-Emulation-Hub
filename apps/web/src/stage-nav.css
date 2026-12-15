@@ -1,0 +1,93 @@
+/* N2 · lightweight seven-stage mainline navigation. Read-only; uses the console tokens. */
+.stage-nav {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.stage-nav-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.stage-nav-current {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.stage-nav-list {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 2px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.stage-nav-list > li {
+  flex: 0 0 auto;
+}
+
+.stage-nav-item {
+  display: grid;
+  gap: 2px;
+  min-width: 92px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.stage-nav-item:hover {
+  border-color: var(--green);
+}
+
+.stage-nav-item.active {
+  border-color: var(--green);
+  background: var(--green-soft);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.stage-nav-step {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .04em;
+}
+
+.stage-nav-item.active .stage-nav-step {
+  color: var(--green);
+}
+
+.stage-nav-name {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+@media (max-width: 700px) {
+  .stage-nav {
+    padding: 10px 11px;
+  }
+
+  .stage-nav-item {
+    min-width: 88px;
+    padding: 6px 9px;
+  }
+}

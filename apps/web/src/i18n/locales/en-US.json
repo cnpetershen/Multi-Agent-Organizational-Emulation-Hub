@@ -148,6 +148,13 @@
       "system": "System"
     }
   },
+  "stage": {
+    "nav": {
+      "title": "Seven-stage business flow",
+      "aria": "Seven-stage business flow navigation"
+    },
+    "step": "Step {number}/7"
+  },
   "page": {
     "overview": { "title": "Overview", "label": "Overview" },
     "network": { "title": "Network", "label": "Company network" },
@@ -1803,7 +1810,7 @@
       "orchestration": "Agent orchestration",
       "canvas": "Plan canvas",
       "implementation": "Execution",
-      "approval": "Approval",
+      "approval": "Delivery Approval",
       "promotion": "Go-to-market",
       "release": "Release",
       "unclassified": "Not yet a business stage"
