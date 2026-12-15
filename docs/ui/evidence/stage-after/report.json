@@ -1,0 +1,6654 @@
+{
+  "generatedAt": "2026-12-15T13:19:29.424Z",
+  "base": "http://127.0.0.1:3321",
+  "seed": {
+    "sessionId": "sandbox-session-c59b7de8-4567-470f-b053-5f3d49df4948",
+    "taskId": "task-1",
+    "executionId": "exec-1",
+    "requirementId": "req-1",
+    "planId": "plan-1",
+    "companyId": "future-ai-lab",
+    "simTime": 6
+  },
+  "pages": {
+    "desktop/Overview": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "总览",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 2748,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Overview",
+      "viewportName": "desktop"
+    },
+    "desktop/Network": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "协同网络",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1404,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 13,
+      "clippedSamples": [
+        {
+          "selector": "div.network-viewport",
+          "scrollWidth": 824,
+          "clientWidth": 815,
+          "scrollHeight": 521,
+          "clientHeight": 521,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 107,
+          "clientWidth": 71,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 118,
+          "clientWidth": 71,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 87,
+          "clientWidth": 71,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 95,
+          "clientWidth": 71,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 83,
+          "clientWidth": 71,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 374,
+          "clientWidth": 134,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 154,
+          "clientWidth": 134,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 105,
+          "clientWidth": 89,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 92,
+          "clientWidth": 89,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 135,
+          "clientWidth": 89,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "div.doc-sheet-body",
+          "scrollWidth": 322,
+          "clientWidth": 322,
+          "scrollHeight": 182,
+          "clientHeight": 150,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "div.doc-sheet-body",
+          "scrollWidth": 322,
+          "clientWidth": 322,
+          "scrollHeight": 235,
+          "clientHeight": 150,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Network",
+      "viewportName": "desktop"
+    },
+    "desktop/Agents": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "Agent",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 3723,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 1,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Agents",
+      "viewportName": "desktop"
+    },
+    "desktop/Deliverables": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "交付成果",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Deliverables",
+      "viewportName": "desktop"
+    },
+    "desktop/Planning": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "规划台",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": "sandbox orchestration",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Planning",
+      "viewportName": "desktop"
+    },
+    "desktop/PlanCanvas": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "调整画布",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1891,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": "canvas",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "PlanCanvas",
+      "viewportName": "desktop"
+    },
+    "desktop/Tasks": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "任务",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1643,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 2,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 175,
+          "clientWidth": 112,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 140,
+          "clientWidth": 112,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Tasks",
+      "viewportName": "desktop"
+    },
+    "desktop/Workflows": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "工作流",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1569,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": "implementation",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 3,
+      "clippedSamples": [
+        {
+          "selector": "h3",
+          "scrollWidth": 476,
+          "clientWidth": 320,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "p",
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "scrollHeight": 234,
+          "clientHeight": 38,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 476,
+          "clientWidth": 261,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Workflows",
+      "viewportName": "desktop"
+    },
+    "desktop/Canvas": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "改派画布",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1107,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 21,
+      "clippedSamples": [
+        {
+          "selector": "h2",
+          "scrollWidth": 673,
+          "clientWidth": 560,
+          "scrollHeight": 25,
+          "clientHeight": 25,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "p",
+          "scrollWidth": 3182,
+          "clientWidth": 674,
+          "scrollHeight": 16,
+          "clientHeight": 16,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 109,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 109,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 87,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 183,
+          "clientWidth": 153,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 87,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 109,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 109,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "div.assignment-viewport",
+          "scrollWidth": 663,
+          "clientWidth": 567,
+          "scrollHeight": 648,
+          "clientHeight": 446,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 81,
+          "clientWidth": 76,
+          "scrollHeight": 13,
+          "clientHeight": 13,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.assignment-node-cap",
+          "scrollWidth": 109,
+          "clientWidth": 92,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 118,
+          "clientWidth": 104,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 107,
+          "clientWidth": 104,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Canvas",
+      "viewportName": "desktop"
+    },
+    "desktop/Approvals": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "审批",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1105,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 3,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Approvals",
+      "viewportName": "desktop"
+    },
+    "desktop/DeliveryApproval": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "交付审批",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 2463,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 1,
+      "errors": [],
+      "stage": "approval",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "DeliveryApproval",
+      "viewportName": "desktop"
+    },
+    "desktop/Promotion": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "推广",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 3,
+      "errors": [],
+      "stage": "promotion",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Promotion",
+      "viewportName": "desktop"
+    },
+    "desktop/Publication": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "发布",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 2,
+      "errors": [],
+      "stage": "release",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Publication",
+      "viewportName": "desktop"
+    },
+    "desktop/Communications": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "沟通",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1967,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 2,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 408,
+          "clientWidth": 209,
+          "scrollHeight": 18,
+          "clientHeight": 18,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Communications",
+      "viewportName": "desktop"
+    },
+    "desktop/Theater": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "协作剧场",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 2451,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 3,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 408,
+          "clientWidth": 209,
+          "scrollHeight": 18,
+          "clientHeight": 18,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 570,
+          "clientWidth": 237,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 374,
+          "clientWidth": 237,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Theater",
+      "viewportName": "desktop"
+    },
+    "desktop/Runtime": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "运行时",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 2120,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 2,
+      "clippedSamples": [
+        {
+          "selector": "span",
+          "scrollWidth": 189,
+          "clientWidth": 152,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 429,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Runtime",
+      "viewportName": "desktop"
+    },
+    "desktop/Events": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "事件",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 7438,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 50,
+      "clippedSamples": [
+        {
+          "selector": "span",
+          "scrollWidth": 173,
+          "clientWidth": 170,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 239,
+          "clientWidth": 170,
+          "scrollHeight": 147,
+          "clientHeight": 147,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 198,
+          "clientWidth": 170,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 411,
+          "clientWidth": 170,
+          "scrollHeight": 126,
+          "clientHeight": 126,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 575,
+          "clientWidth": 170,
+          "scrollHeight": 105,
+          "clientHeight": 105,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 273,
+          "clientWidth": 170,
+          "scrollHeight": 168,
+          "clientHeight": 168,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 214,
+          "clientWidth": 170,
+          "scrollHeight": 168,
+          "clientHeight": 168,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 345,
+          "clientWidth": 170,
+          "scrollHeight": 126,
+          "clientHeight": 126,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 292,
+          "clientWidth": 170,
+          "scrollHeight": 189,
+          "clientHeight": 189,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 214,
+          "clientWidth": 170,
+          "scrollHeight": 63,
+          "clientHeight": 63,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 186,
+          "clientWidth": 170,
+          "scrollHeight": 84,
+          "clientHeight": 84,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 369,
+          "clientWidth": 170,
+          "scrollHeight": 126,
+          "clientHeight": 126,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 409,
+          "clientWidth": 170,
+          "scrollHeight": 105,
+          "clientHeight": 105,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 237,
+          "clientWidth": 170,
+          "scrollHeight": 210,
+          "clientHeight": 210,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 273,
+          "clientWidth": 170,
+          "scrollHeight": 147,
+          "clientHeight": 147,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 214,
+          "clientWidth": 170,
+          "scrollHeight": 147,
+          "clientHeight": 147,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 345,
+          "clientWidth": 170,
+          "scrollHeight": 126,
+          "clientHeight": 126,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 352,
+          "clientWidth": 170,
+          "scrollHeight": 168,
+          "clientHeight": 168,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 210,
+          "clientWidth": 170,
+          "scrollHeight": 63,
+          "clientHeight": 63,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 182,
+          "clientWidth": 170,
+          "scrollHeight": 63,
+          "clientHeight": 63,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Events",
+      "viewportName": "desktop"
+    },
+    "desktop/Results": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "成果交付中心",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 4414,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Results",
+      "viewportName": "desktop"
+    },
+    "desktop/Foundry": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "创建你的 AI 公司",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "section.foundry-hero",
+          "scrollWidth": 901,
+          "clientWidth": 763,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Foundry",
+      "viewportName": "desktop"
+    },
+    "tablet/Overview": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "总览",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 3553,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 396,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Overview",
+      "viewportName": "tablet"
+    },
+    "tablet/Network": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "协同网络",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 2817,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 12,
+      "clippedSamples": [
+        {
+          "selector": "div.network-viewport",
+          "scrollWidth": 532,
+          "clientWidth": 499,
+          "scrollHeight": 500,
+          "clientHeight": 500,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 107,
+          "clientWidth": 75,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 118,
+          "clientWidth": 75,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 87,
+          "clientWidth": 75,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 95,
+          "clientWidth": 75,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 83,
+          "clientWidth": 75,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 374,
+          "clientWidth": 134,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 154,
+          "clientWidth": 134,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 105,
+          "clientWidth": 93,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 135,
+          "clientWidth": 93,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "div.doc-sheet-body",
+          "scrollWidth": 430,
+          "clientWidth": 430,
+          "scrollHeight": 163,
+          "clientHeight": 150,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "div.doc-sheet-body",
+          "scrollWidth": 430,
+          "clientWidth": 430,
+          "scrollHeight": 161,
+          "clientHeight": 150,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 7,
+      "overflowingSamples": [
+        {
+          "selector": "button.net-node.net-workflow.tone-warn",
+          "left": 609,
+          "right": 775,
+          "width": 166
+        },
+        {
+          "selector": "button.net-node.net-workflow.tone-warn",
+          "left": 609,
+          "right": 775,
+          "width": 166
+        },
+        {
+          "selector": "button.net-node.net-workflow.tone-bad",
+          "left": 609,
+          "right": 775,
+          "width": 166
+        },
+        {
+          "selector": "button.net-node.net-delivery",
+          "left": 641,
+          "right": 778,
+          "width": 137
+        },
+        {
+          "selector": "span.net-delivery-copy",
+          "left": 677,
+          "right": 770,
+          "width": 93
+        },
+        {
+          "selector": "b",
+          "left": 677,
+          "right": 770,
+          "width": 93
+        },
+        {
+          "selector": "small",
+          "left": 677,
+          "right": 770,
+          "width": 93
+        }
+      ],
+      "pageErrors": [],
+      "page": "Network",
+      "viewportName": "tablet"
+    },
+    "tablet/Agents": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "Agent",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 6793,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 1,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Agents",
+      "viewportName": "tablet"
+    },
+    "tablet/Deliverables": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "交付成果",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 1055,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Deliverables",
+      "viewportName": "tablet"
+    },
+    "tablet/Planning": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "规划台",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 1265,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": "sandbox orchestration",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 8,
+      "overflowingSamples": [
+        {
+          "selector": "li",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "li",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        }
+      ],
+      "pageErrors": [],
+      "page": "Planning",
+      "viewportName": "tablet"
+    },
+    "tablet/PlanCanvas": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "调整画布",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 2923,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": "canvas",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 8,
+      "overflowingSamples": [
+        {
+          "selector": "li",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "li",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        }
+      ],
+      "pageErrors": [],
+      "page": "PlanCanvas",
+      "viewportName": "tablet"
+    },
+    "tablet/Tasks": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "任务",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 2338,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 2,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 351,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 175,
+          "clientWidth": 164,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Tasks",
+      "viewportName": "tablet"
+    },
+    "tablet/Workflows": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "工作流",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 2114,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": "implementation",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 8,
+      "clippedSamples": [
+        {
+          "selector": "h3",
+          "scrollWidth": 476,
+          "clientWidth": 433,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "p",
+          "scrollWidth": 433,
+          "clientWidth": 433,
+          "scrollHeight": 162,
+          "clientHeight": 38,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 476,
+          "clientWidth": 161,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 196,
+          "clientWidth": 161,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 375,
+          "clientWidth": 192,
+          "scrollHeight": 18,
+          "clientHeight": 18,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 303,
+          "clientWidth": 192,
+          "scrollHeight": 18,
+          "clientHeight": 18,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 240,
+          "clientWidth": 192,
+          "scrollHeight": 18,
+          "clientHeight": 18,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 211,
+          "clientWidth": 192,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 12,
+      "overflowingSamples": [
+        {
+          "selector": "li",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "li",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        },
+        {
+          "selector": "div.tr.th",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        }
+      ],
+      "pageErrors": [],
+      "page": "Workflows",
+      "viewportName": "tablet"
+    },
+    "tablet/Canvas": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "改派画布",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 2409,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 18,
+      "clippedSamples": [
+        {
+          "selector": "em",
+          "scrollWidth": 109,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 109,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 87,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 183,
+          "clientWidth": 161,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 87,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 109,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 109,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "div.assignment-viewport",
+          "scrollWidth": 629,
+          "clientWidth": 499,
+          "scrollHeight": 648,
+          "clientHeight": 440,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 81,
+          "clientWidth": 76,
+          "scrollHeight": 13,
+          "clientHeight": 13,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.assignment-node-cap",
+          "scrollWidth": 109,
+          "clientWidth": 92,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 118,
+          "clientWidth": 104,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 107,
+          "clientWidth": 104,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 3,
+      "overflowingSamples": [
+        {
+          "selector": "div.assignment-world",
+          "left": 114,
+          "right": 874,
+          "width": 760
+        },
+        {
+          "selector": "div.assignment-board.canvas-board",
+          "left": 114,
+          "right": 874,
+          "width": 760
+        },
+        {
+          "selector": "svg.assignment-edges",
+          "left": 114,
+          "right": 874,
+          "width": 760
+        }
+      ],
+      "pageErrors": [],
+      "page": "Canvas",
+      "viewportName": "tablet"
+    },
+    "tablet/Approvals": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "审批",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 1165,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 3,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 2,
+      "overflowingSamples": [
+        {
+          "selector": "div.tr.th",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "span",
+          "left": 780,
+          "right": 868,
+          "width": 88
+        }
+      ],
+      "pageErrors": [],
+      "page": "Approvals",
+      "viewportName": "tablet"
+    },
+    "tablet/DeliveryApproval": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "交付审批",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 3027,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 1,
+      "errors": [],
+      "stage": "approval",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 8,
+      "overflowingSamples": [
+        {
+          "selector": "li",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "li",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        }
+      ],
+      "pageErrors": [],
+      "page": "DeliveryApproval",
+      "viewportName": "tablet"
+    },
+    "tablet/Promotion": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "推广",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 1207,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 3,
+      "errors": [],
+      "stage": "promotion",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 8,
+      "overflowingSamples": [
+        {
+          "selector": "li",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item.active",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "li",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        }
+      ],
+      "pageErrors": [],
+      "page": "Promotion",
+      "viewportName": "tablet"
+    },
+    "tablet/Publication": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "发布",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 1084,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 2,
+      "errors": [],
+      "stage": "release",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 8,
+      "overflowingSamples": [
+        {
+          "selector": "li",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item",
+          "left": 739,
+          "right": 831,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 749,
+          "right": 820,
+          "width": 71
+        },
+        {
+          "selector": "li",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "button.stage-nav-item.active",
+          "left": 835,
+          "right": 927,
+          "width": 92
+        },
+        {
+          "selector": "b.stage-nav-step",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        },
+        {
+          "selector": "span.stage-nav-name",
+          "left": 845,
+          "right": 916,
+          "width": 71
+        }
+      ],
+      "pageErrors": [],
+      "page": "Publication",
+      "viewportName": "tablet"
+    },
+    "tablet/Communications": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "沟通",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 2686,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 2,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "span",
+          "scrollWidth": 191,
+          "clientWidth": 161,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 2,
+      "overflowingSamples": [
+        {
+          "selector": "div.tr.th",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        }
+      ],
+      "pageErrors": [],
+      "page": "Communications",
+      "viewportName": "tablet"
+    },
+    "tablet/Theater": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "协作剧场",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 3715,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 4,
+      "clippedSamples": [
+        {
+          "selector": "span",
+          "scrollWidth": 201,
+          "clientWidth": 161,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 168,
+          "clientWidth": 161,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 167,
+          "clientWidth": 161,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 570,
+          "clientWidth": 410,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 8,
+      "overflowingSamples": [
+        {
+          "selector": "button.theater-stage.theme-approval",
+          "left": 735,
+          "right": 817,
+          "width": 82
+        },
+        {
+          "selector": "b",
+          "left": 798,
+          "right": 805,
+          "width": 7
+        },
+        {
+          "selector": "button.theater-stage.theme-promotion",
+          "left": 821,
+          "right": 881,
+          "width": 60
+        },
+        {
+          "selector": "b",
+          "left": 862,
+          "right": 869,
+          "width": 7
+        },
+        {
+          "selector": "button.theater-stage.theme-release",
+          "left": 885,
+          "right": 945,
+          "width": 60
+        },
+        {
+          "selector": "b",
+          "left": 926,
+          "right": 933,
+          "width": 7
+        },
+        {
+          "selector": "button.theater-stage.unclassified",
+          "left": 949,
+          "right": 1075,
+          "width": 126
+        },
+        {
+          "selector": "b",
+          "left": 1057,
+          "right": 1063,
+          "width": 7
+        }
+      ],
+      "pageErrors": [],
+      "page": "Theater",
+      "viewportName": "tablet"
+    },
+    "tablet/Runtime": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "运行时",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 2791,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 3,
+      "clippedSamples": [
+        {
+          "selector": "span",
+          "scrollWidth": 189,
+          "clientWidth": 113,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 129,
+          "clientWidth": 113,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 377,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Runtime",
+      "viewportName": "tablet"
+    },
+    "tablet/Events": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "事件",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 9094,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 57,
+      "clippedSamples": [
+        {
+          "selector": "span",
+          "scrollWidth": 173,
+          "clientWidth": 161,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 239,
+          "clientWidth": 161,
+          "scrollHeight": 147,
+          "clientHeight": 147,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 198,
+          "clientWidth": 161,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 411,
+          "clientWidth": 161,
+          "scrollHeight": 126,
+          "clientHeight": 126,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 575,
+          "clientWidth": 161,
+          "scrollHeight": 105,
+          "clientHeight": 105,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 170,
+          "clientWidth": 161,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 273,
+          "clientWidth": 161,
+          "scrollHeight": 168,
+          "clientHeight": 168,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 214,
+          "clientWidth": 161,
+          "scrollHeight": 168,
+          "clientHeight": 168,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 345,
+          "clientWidth": 161,
+          "scrollHeight": 126,
+          "clientHeight": 126,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 292,
+          "clientWidth": 161,
+          "scrollHeight": 189,
+          "clientHeight": 189,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 214,
+          "clientWidth": 161,
+          "scrollHeight": 63,
+          "clientHeight": 63,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 186,
+          "clientWidth": 161,
+          "scrollHeight": 84,
+          "clientHeight": 84,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 369,
+          "clientWidth": 161,
+          "scrollHeight": 126,
+          "clientHeight": 126,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 409,
+          "clientWidth": 161,
+          "scrollHeight": 105,
+          "clientHeight": 105,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 237,
+          "clientWidth": 161,
+          "scrollHeight": 210,
+          "clientHeight": 210,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 170,
+          "clientWidth": 161,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 273,
+          "clientWidth": 161,
+          "scrollHeight": 147,
+          "clientHeight": 147,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 214,
+          "clientWidth": 161,
+          "scrollHeight": 147,
+          "clientHeight": 147,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 345,
+          "clientWidth": 161,
+          "scrollHeight": 126,
+          "clientHeight": 126,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 352,
+          "clientWidth": 161,
+          "scrollHeight": 189,
+          "clientHeight": 189,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.tr.th",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        },
+        {
+          "selector": "div.tr",
+          "left": 245,
+          "right": 785,
+          "width": 540
+        }
+      ],
+      "pageErrors": [],
+      "page": "Events",
+      "viewportName": "tablet"
+    },
+    "tablet/Results": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "成果交付中心",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 5058,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 2,
+      "clippedSamples": [
+        {
+          "selector": "span.doc-source-path",
+          "scrollWidth": 122,
+          "clientWidth": 83,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.doc-source-path",
+          "scrollWidth": 122,
+          "clientWidth": 94,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Results",
+      "viewportName": "tablet"
+    },
+    "tablet/Foundry": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "创建你的 AI 公司",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 1024,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "section.foundry-hero",
+          "scrollWidth": 906,
+          "clientWidth": 768,
+          "scrollHeight": 540,
+          "clientHeight": 540,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Foundry",
+      "viewportName": "tablet"
+    },
+    "phone/Overview": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "总览",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 3981,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 254,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button.active",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Overview",
+      "viewportName": "phone"
+    },
+    "phone/Network": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "协同网络",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2860,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 1,
+      "overlapSamples": [
+        {
+          "a": {
+            "selector": "span.net-badge.bad",
+            "text": "审批",
+            "rect": {
+              "left": 268.6793212890625,
+              "top": 1120.497314453125,
+              "right": 289.9293212890625,
+              "bottom": 1133.3148193359375
+            }
+          },
+          "b": {
+            "selector": "b",
+            "text": "Implementation",
+            "rect": {
+              "left": 198.34910583496094,
+              "top": 1124.442626953125,
+              "right": 287.65478515625,
+              "bottom": 1138.5087890625
+            }
+          },
+          "ratioOfSmaller": 0.62
+        }
+      ],
+      "clippedCount": 0,
+      "intentionalClippedCount": 12,
+      "clippedSamples": [
+        {
+          "selector": "div.network-viewport",
+          "scrollWidth": 400,
+          "clientWidth": 357,
+          "scrollHeight": 500,
+          "clientHeight": 500,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 107,
+          "clientWidth": 75,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 118,
+          "clientWidth": 75,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 87,
+          "clientWidth": 75,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 95,
+          "clientWidth": 75,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 83,
+          "clientWidth": 75,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 374,
+          "clientWidth": 134,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 154,
+          "clientWidth": 134,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 105,
+          "clientWidth": 93,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 135,
+          "clientWidth": 93,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "div.doc-sheet-body",
+          "scrollWidth": 288,
+          "clientWidth": 288,
+          "scrollHeight": 182,
+          "clientHeight": 150,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "div.doc-sheet-body",
+          "scrollWidth": 288,
+          "clientWidth": 288,
+          "scrollHeight": 235,
+          "clientHeight": 150,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button.active",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Network",
+      "viewportName": "phone"
+    },
+    "phone/Agents": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "Agent",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 6995,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 1,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button.active",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Agents",
+      "viewportName": "phone"
+    },
+    "phone/Deliverables": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "交付成果",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 1209,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Deliverables",
+      "viewportName": "phone"
+    },
+    "phone/Planning": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "规划台",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 1221,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": "sandbox orchestration",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Planning",
+      "viewportName": "phone"
+    },
+    "phone/PlanCanvas": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "调整画布",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2997,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": "canvas",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "PlanCanvas",
+      "viewportName": "phone"
+    },
+    "phone/Tasks": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "任务",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2817,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 3,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 293,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 175,
+          "clientWidth": 122,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 140,
+          "clientWidth": 122,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Tasks",
+      "viewportName": "phone"
+    },
+    "phone/Workflows": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "工作流",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2419,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": "implementation",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 8,
+      "clippedSamples": [
+        {
+          "selector": "h3",
+          "scrollWidth": 476,
+          "clientWidth": 295,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "p",
+          "scrollWidth": 295,
+          "clientWidth": 295,
+          "scrollHeight": 252,
+          "clientHeight": 38,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "p",
+          "scrollWidth": 295,
+          "clientWidth": 295,
+          "scrollHeight": 54,
+          "clientHeight": 38,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "p",
+          "scrollWidth": 295,
+          "clientWidth": 295,
+          "scrollHeight": 54,
+          "clientHeight": 38,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 476,
+          "clientWidth": 150,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 196,
+          "clientWidth": 150,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 154,
+          "clientWidth": 150,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 375,
+          "clientWidth": 308,
+          "scrollHeight": 18,
+          "clientHeight": 18,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Workflows",
+      "viewportName": "phone"
+    },
+    "phone/Canvas": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "改派画布",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2599,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 37,
+      "clippedSamples": [
+        {
+          "selector": "span.assignment-caps",
+          "scrollWidth": 106,
+          "clientWidth": 98,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 109,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.assignment-caps",
+          "scrollWidth": 106,
+          "clientWidth": 98,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.assignment-caps",
+          "scrollWidth": 158,
+          "clientWidth": 98,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.assignment-caps",
+          "scrollWidth": 106,
+          "clientWidth": 98,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 102,
+          "clientWidth": 98,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.assignment-caps",
+          "scrollWidth": 160,
+          "clientWidth": 98,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.assignment-caps",
+          "scrollWidth": 106,
+          "clientWidth": 98,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 109,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.assignment-caps",
+          "scrollWidth": 106,
+          "clientWidth": 98,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 84,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.assignment-caps",
+          "scrollWidth": 106,
+          "clientWidth": 98,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 87,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "small",
+          "scrollWidth": 183,
+          "clientWidth": 90,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span.assignment-caps",
+          "scrollWidth": 143,
+          "clientWidth": 90,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "em",
+          "scrollWidth": 87,
+          "clientWidth": 74,
+          "scrollHeight": 15,
+          "clientHeight": 15,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Canvas",
+      "viewportName": "phone"
+    },
+    "phone/Approvals": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "审批",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 1139,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 3,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 346,
+          "clientWidth": 308,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Approvals",
+      "viewportName": "phone"
+    },
+    "phone/DeliveryApproval": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "交付审批",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 3431,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 1,
+      "errors": [],
+      "stage": "approval",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "DeliveryApproval",
+      "viewportName": "phone"
+    },
+    "phone/Promotion": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "推广",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 1175,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 3,
+      "errors": [],
+      "stage": "promotion",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Promotion",
+      "viewportName": "phone"
+    },
+    "phone/Publication": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "发布",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 1033,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 2,
+      "errors": [],
+      "stage": "release",
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Publication",
+      "viewportName": "phone"
+    },
+    "phone/Communications": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "沟通",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2951,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 2,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 2,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 408,
+          "clientWidth": 335,
+          "scrollHeight": 18,
+          "clientHeight": 18,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 191,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Communications",
+      "viewportName": "phone"
+    },
+    "phone/Theater": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "协作剧场",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 5309,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 3,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 408,
+          "clientWidth": 335,
+          "scrollHeight": 18,
+          "clientHeight": 18,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 570,
+          "clientWidth": 280,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 374,
+          "clientWidth": 280,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Theater",
+      "viewportName": "phone"
+    },
+    "phone/Runtime": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "运行时",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2785,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 4,
+      "clippedSamples": [
+        {
+          "selector": "span",
+          "scrollWidth": 189,
+          "clientWidth": 113,
+          "scrollHeight": 17,
+          "clientHeight": 17,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 129,
+          "clientWidth": 113,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 235,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 293,
+          "clientWidth": 293,
+          "scrollHeight": 52,
+          "clientHeight": 35,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Runtime",
+      "viewportName": "phone"
+    },
+    "phone/Events": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "事件",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2120,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 65,
+      "clippedSamples": [
+        {
+          "selector": "span",
+          "scrollWidth": 173,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 198,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 113,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 148,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 113,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 170,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 113,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 106,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 113,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 151,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 152,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 95,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 143,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 148,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 113,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 93,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 113,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 113,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 170,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        },
+        {
+          "selector": "span",
+          "scrollWidth": 113,
+          "clientWidth": 90,
+          "scrollHeight": 21,
+          "clientHeight": 21,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Events",
+      "viewportName": "phone"
+    },
+    "phone/Results": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "成果交付中心",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 5293,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "pageErrors": [],
+      "page": "Results",
+      "viewportName": "phone"
+    },
+    "phone/Foundry": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "创建你的 AI 公司",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "horizontalOverflow": false,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 0,
+      "contrastWorst": [],
+      "overlapCount": 0,
+      "overlapSamples": [],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "section.foundry-hero",
+          "scrollWidth": 460,
+          "clientWidth": 390,
+          "scrollHeight": 452,
+          "clientHeight": 452,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 0,
+      "overflowingSamples": [],
+      "pageErrors": [],
+      "page": "Foundry",
+      "viewportName": "phone"
+    }
+  }
+}

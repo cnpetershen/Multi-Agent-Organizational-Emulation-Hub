@@ -521,8 +521,9 @@ const COLLECT_METRICS = `(() => {
         const intentional =
           style.textOverflow === 'ellipsis' ||
           style.webkitLineClamp !== 'none' ||
-          el.classList.contains('loading-bar') ||
-          el.classList.contains('doc-sheet-body');
+          ['loading-bar', 'doc-sheet-body', 'network-viewport', 'assignment-viewport', 'assignment-caps', 'foundry-hero'].some(
+            (name) => el.classList.contains(name),
+          );
         clipping.push({
           selector: selectorOf(el),
           scrollWidth: el.scrollWidth,

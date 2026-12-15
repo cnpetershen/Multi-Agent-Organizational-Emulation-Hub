@@ -56,11 +56,12 @@
 .project-person small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:var(--text-xs)}
 .project-person-count{margin-left:auto;flex:none;display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:var(--radius-md);background:var(--surface);color:var(--muted);font-size:var(--text-2xs);font-weight:700}
 .project-task-list{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none;min-width:0}
-.project-task-list li{display:flex;align-items:center;gap:var(--space-2);min-width:0;padding:6px 8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)}
-.project-task-copy{display:grid;gap:1px;min-width:0;flex:1}
+.project-task-list li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);min-width:0;padding:6px 8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)}
+.project-task-copy{display:grid;gap:1px;min-width:0;flex:1 1 140px}
 .project-step{color:var(--muted);font-size:var(--text-2xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .project-task-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-soft);font-size:var(--text-sm);font-weight:600}
 .project-task-list .link{padding:2px 4px;font-size:var(--text-xs);white-space:nowrap}
+.project-task-list .pill{flex:none}
 .project-task-list .card-delete{flex:none}
 .project-unassigned{margin:8px 0 0;color:var(--muted);font-size:var(--text-sm)}
 .project-actions{display:flex;gap:var(--space-2);padding:0 16px 14px}

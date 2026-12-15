@@ -570,6 +570,18 @@ input[type="radio"] {
   color: var(--red);
 }
 
+.form-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--red-line);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius-sm);
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
 .failure {
   display: flex;
   align-items: center;
