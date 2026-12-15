@@ -74,7 +74,7 @@
 .delivery-pending-card span,
 .delivery-pending-card small {
   font-size: 11px;
-  color: #74808c;
+  color: #586574;
 }
 
 .delivery-pending-card > .pill {
@@ -104,7 +104,7 @@
 
 .delivery-history-card span {
   font-size: 10.5px;
-  color: #74808c;
+  color: #586574;
 }
 
 .delivery-history-card small {
@@ -122,7 +122,7 @@
   gap: 6px;
   flex-wrap: wrap;
   font-size: 11px;
-  color: #74808c;
+  color: #586574;
 }
 
 .delivery-approval-summary {
@@ -136,7 +136,7 @@
 }
 
 .delivery-approval-open {
-  color: #a4762f;
+  color: #8a5c1c;
   font-weight: 700;
 }
 
@@ -153,7 +153,7 @@
 }
 
 .delivery-qa-verdict { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--ink, #17202a); }
-.delivery-qa-verdict span { color: var(--muted, #71808f); }
+.delivery-qa-verdict span { color: #586574; }
 .delivery-qa-verdict b { font-weight: 650; }
 
 .delivery-review-tasks {
@@ -192,7 +192,7 @@
   font-size: 9.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #74808c;
+  color: #586574;
   font-weight: 700;
 }
 
@@ -204,7 +204,7 @@
 
 .delivery-review-owner {
   font-size: 11px;
-  color: #74808c;
+  color: #586574;
 }
 
 .delivery-review-plan {
@@ -222,7 +222,7 @@
   font-size: 9px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8b98a5;
+  color: #586574;
   font-weight: 700;
   margin-bottom: 2px;
 }
@@ -248,7 +248,7 @@
   font-size: 9.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #2c8b5b;
+  color: #1f6b45;
   font-weight: 700;
 }
 
@@ -315,6 +315,8 @@
   padding: 10px;
   max-height: 320px;
   overflow: auto;
+  border-top: 0;
+  background: transparent;
   color: #d5e4ee;
   font-size: 11px;
   line-height: 1.5;
@@ -380,7 +382,7 @@
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #74808c;
+  color: #586574;
   font-weight: 700;
 }
 
@@ -401,9 +403,9 @@
 
 .delivery-submit {
   justify-self: start;
-  border: 1px solid #2c8b5b;
+  border: 1px solid #246f4a;
   border-radius: 6px;
-  background: #2c8b5b;
+  background: #246f4a;
   color: #fff;
   font: inherit;
   font-size: 12.5px;
@@ -418,8 +420,8 @@
 }
 
 .delivery-submit.request_changes {
-  border-color: #b77b24;
-  background: #b77b24;
+  border-color: #8a5e1f;
+  background: #8a5e1f;
 }
 
 .delivery-submit:disabled {
@@ -429,7 +431,7 @@
 
 .delivery-decision-hint {
   font-size: 10.5px;
-  color: #74808c;
+  color: #586574;
   line-height: 1.45;
 }
 
@@ -480,7 +482,7 @@
   display: flex;
   gap: 8px;
   font-size: 10.5px;
-  color: #74808c;
+  color: #586574;
 }
 
 .delivery-decision-history {
@@ -495,7 +497,7 @@
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #74808c;
+  color: #586574;
 }
 
 .delivery-history-row {
@@ -511,7 +513,7 @@
 }
 
 .delivery-history-row span {
-  color: #74808c;
+  color: #586574;
 }
 
 @media (max-width: 1100px) {
