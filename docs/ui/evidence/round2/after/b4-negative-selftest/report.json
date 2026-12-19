@@ -1,0 +1,902 @@
+{
+  "generatedAt": "2026-12-15T14:33:07.683Z",
+  "base": "http://127.0.0.1:3321",
+  "seed": {
+    "sessionId": "sandbox-session-14924887-3f43-413a-9970-7a932a650f1a",
+    "taskId": "task-1",
+    "executionId": "exec-1",
+    "requirementId": "req-1",
+    "planId": "plan-1",
+    "approvedExecutionId": "exec-2",
+    "promotionId": "promotion-1",
+    "publicationId": "publication-1",
+    "companyId": "future-ai-lab",
+    "simTime": 9
+  },
+  "pages": {
+    "desktop/Overview": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "总览",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 2400,
+      "scrollHeight": 2809,
+      "horizontalOverflow": true,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "stageActiveVisibility": [],
+      "stageActiveVisible": null,
+      "stageScrollLeft": null,
+      "networkGeometry": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 1,
+      "contrastWorst": [
+        {
+          "selector": "p#fault-contrast",
+          "text": "INJECTED LOW CONTRAST PROBE",
+          "ratio": 1,
+          "required": 4.5,
+          "fontSize": 14,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "bg": "rgb(102,102,102)",
+          "gradient": false
+        }
+      ],
+      "overlapCount": 1,
+      "overlapSamples": [
+        {
+          "a": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP A",
+            "rect": {
+              "left": 0,
+              "top": 2779.17724609375,
+              "right": 167.2916717529297,
+              "bottom": 2799.17724609375
+            }
+          },
+          "b": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP B",
+            "rect": {
+              "left": 0,
+              "top": 2779.17724609375,
+              "right": 166.0729217529297,
+              "bottom": 2799.17724609375
+            }
+          },
+          "ratioOfSmaller": 1
+        }
+      ],
+      "clippedCount": 0,
+      "intentionalClippedCount": 0,
+      "clippedSamples": [],
+      "overflowingCount": 1,
+      "overflowingSamples": [
+        {
+          "selector": "div#fault-overflow",
+          "left": 0,
+          "right": 2400,
+          "width": 2400
+        }
+      ],
+      "diagnostics": {
+        ".topbar h1": {
+          "text": "总览",
+          "ratio": 17.09,
+          "fg": "rgb(233, 240, 251)",
+          "bg": "rgb(6,12,22)",
+          "fontSize": "20px",
+          "width": 95,
+          "height": 24,
+          "overflowX": "hidden"
+        },
+        ".page-intro h2": {
+          "text": "Future AI Lab",
+          "ratio": 17.07,
+          "fg": "rgb(233, 240, 251)",
+          "bg": "rgb(7,12,22)",
+          "fontSize": "26px",
+          "width": 280,
+          "height": 29,
+          "overflowX": "visible"
+        }
+      },
+      "pageErrors": [],
+      "screenshots": {
+        "viewport": {
+          "file": "desktop/Overview.png",
+          "width": 1440,
+          "height": 900,
+          "expected": null,
+          "ok": true,
+          "expectedWidth": 1440,
+          "expectedHeight": 900
+        },
+        "full": {
+          "file": "desktop/Overview.full.png",
+          "width": 2400,
+          "height": 2808,
+          "expected": {
+            "width": 2400,
+            "height": 2809
+          },
+          "ok": false,
+          "expectedWidth": 2400,
+          "expectedHeight": 2809
+        }
+      },
+      "primaryStates": {
+        "checked": 2,
+        "states": {
+          "default": {
+            "checked": 2,
+            "minRatio": 4.91,
+            "failures": [],
+            "items": [
+              {
+                "text": "开始工作",
+                "ratio": 4.91,
+                "fg": "rgb(240, 255, 251)",
+                "bg": "rgb(14,125,104)"
+              },
+              {
+                "text": "开始工作",
+                "ratio": 14.25,
+                "fg": "rgb(233, 240, 251)",
+                "bg": "rgb(18,32,54)"
+              }
+            ]
+          },
+          "hover": {
+            "checked": 2,
+            "minRatio": 6,
+            "failures": [],
+            "items": [
+              {
+                "text": "开始工作",
+                "ratio": 6,
+                "fg": "rgb(240, 255, 251)",
+                "bg": "rgb(12,110,92)"
+              },
+              {
+                "text": "开始工作",
+                "ratio": 12.6,
+                "fg": "rgb(233, 240, 251)",
+                "bg": "rgb(23,42,69)"
+              }
+            ]
+          },
+          "focus": {
+            "checked": 2,
+            "minRatio": 4.91,
+            "failures": [],
+            "items": [
+              {
+                "text": "开始工作",
+                "ratio": 4.91,
+                "fg": "rgb(240, 255, 251)",
+                "bg": "rgb(14,125,104)"
+              },
+              {
+                "text": "开始工作",
+                "ratio": 14.25,
+                "fg": "rgb(233, 240, 251)",
+                "bg": "rgb(18,32,54)"
+              }
+            ]
+          },
+          "active": {
+            "checked": 2,
+            "minRatio": 6.91,
+            "failures": [],
+            "items": [
+              {
+                "text": "开始工作",
+                "ratio": 7.7,
+                "fg": "rgb(240, 255, 251)",
+                "bg": "rgb(10,92,77)"
+              },
+              {
+                "text": "开始工作",
+                "ratio": 6.91,
+                "fg": "rgb(233, 240, 251)",
+                "bg": "rgb(10,92,77)"
+              }
+            ]
+          }
+        }
+      },
+      "page": "Overview",
+      "viewportName": "desktop"
+    },
+    "tablet/Overview": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "总览",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 2400,
+      "scrollHeight": 3747,
+      "horizontalOverflow": true,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "stageActiveVisibility": [],
+      "stageActiveVisible": null,
+      "stageScrollLeft": null,
+      "networkGeometry": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 2,
+      "contrastWorst": [
+        {
+          "selector": "p#fault-contrast",
+          "text": "INJECTED LOW CONTRAST PROBE",
+          "ratio": 1,
+          "required": 4.5,
+          "fontSize": 14,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "bg": "rgb(102,102,102)",
+          "gradient": false
+        },
+        {
+          "selector": "p#fault-contrast",
+          "text": "INJECTED LOW CONTRAST PROBE",
+          "ratio": 1,
+          "required": 4.5,
+          "fontSize": 14,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "bg": "rgb(102,102,102)",
+          "gradient": false
+        }
+      ],
+      "overlapCount": 2,
+      "overlapSamples": [
+        {
+          "a": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP A",
+            "rect": {
+              "left": 0,
+              "top": 3656.33349609375,
+              "right": 167.2916717529297,
+              "bottom": 3676.33349609375
+            }
+          },
+          "b": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP B",
+            "rect": {
+              "left": 0,
+              "top": 3656.33349609375,
+              "right": 166.0729217529297,
+              "bottom": 3676.33349609375
+            }
+          },
+          "ratioOfSmaller": 1
+        },
+        {
+          "a": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP A",
+            "rect": {
+              "left": 0,
+              "top": 3717.33349609375,
+              "right": 167.2916717529297,
+              "bottom": 3737.33349609375
+            }
+          },
+          "b": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP B",
+            "rect": {
+              "left": 0,
+              "top": 3717.33349609375,
+              "right": 166.0729217529297,
+              "bottom": 3737.33349609375
+            }
+          },
+          "ratioOfSmaller": 1
+        }
+      ],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 396,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 2,
+      "overflowingSamples": [
+        {
+          "selector": "div#fault-overflow",
+          "left": 0,
+          "right": 2400,
+          "width": 2400
+        },
+        {
+          "selector": "div#fault-overflow",
+          "left": 0,
+          "right": 2400,
+          "width": 2400
+        }
+      ],
+      "diagnostics": {
+        ".topbar h1": {
+          "text": "总览",
+          "ratio": 17.09,
+          "fg": "rgb(233, 240, 251)",
+          "bg": "rgb(6,12,22)",
+          "fontSize": "20px",
+          "width": 95,
+          "height": 24,
+          "overflowX": "hidden"
+        },
+        ".page-intro h2": {
+          "text": "Future AI Lab",
+          "ratio": 17.07,
+          "fg": "rgb(233, 240, 251)",
+          "bg": "rgb(7,12,22)",
+          "fontSize": "26px",
+          "width": 280,
+          "height": 29,
+          "overflowX": "visible"
+        }
+      },
+      "pageErrors": [],
+      "screenshots": {
+        "viewport": {
+          "file": "tablet/Overview.png",
+          "width": 768,
+          "height": 1024,
+          "expected": null,
+          "ok": true,
+          "expectedWidth": 768,
+          "expectedHeight": 1024
+        },
+        "full": {
+          "file": "tablet/Overview.full.png",
+          "width": 2400,
+          "height": 3746,
+          "expected": {
+            "width": 2400,
+            "height": 3747
+          },
+          "ok": false,
+          "expectedWidth": 2400,
+          "expectedHeight": 3747
+        }
+      },
+      "page": "Overview",
+      "viewportName": "tablet"
+    },
+    "phone/Overview": {
+      "title": "MAOEH 控制台",
+      "lang": "zh-CN",
+      "h1": "总览",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 2400,
+      "scrollHeight": 4236,
+      "horizontalOverflow": true,
+      "loading": 0,
+      "empty": 0,
+      "errors": [],
+      "stage": null,
+      "stageActiveVisibility": [],
+      "stageActiveVisible": null,
+      "stageScrollLeft": null,
+      "networkGeometry": null,
+      "bodyBackground": "rgb(7, 12, 22)",
+      "colorScheme": "dark",
+      "contrastFailures": 3,
+      "contrastWorst": [
+        {
+          "selector": "p#fault-contrast",
+          "text": "INJECTED LOW CONTRAST PROBE",
+          "ratio": 1,
+          "required": 4.5,
+          "fontSize": 14,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "bg": "rgb(102,102,102)",
+          "gradient": false
+        },
+        {
+          "selector": "p#fault-contrast",
+          "text": "INJECTED LOW CONTRAST PROBE",
+          "ratio": 1,
+          "required": 4.5,
+          "fontSize": 14,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "bg": "rgb(102,102,102)",
+          "gradient": false
+        },
+        {
+          "selector": "p#fault-contrast",
+          "text": "INJECTED LOW CONTRAST PROBE",
+          "ratio": 1,
+          "required": 4.5,
+          "fontSize": 14,
+          "weight": 400,
+          "fg": "rgb(102, 102, 102)",
+          "bg": "rgb(102,102,102)",
+          "gradient": false
+        }
+      ],
+      "overlapCount": 3,
+      "overlapSamples": [
+        {
+          "a": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP A",
+            "rect": {
+              "left": 0,
+              "top": 4083.86474609375,
+              "right": 167.2916717529297,
+              "bottom": 4103.86474609375
+            }
+          },
+          "b": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP B",
+            "rect": {
+              "left": 0,
+              "top": 4083.86474609375,
+              "right": 166.0729217529297,
+              "bottom": 4103.86474609375
+            }
+          },
+          "ratioOfSmaller": 1
+        },
+        {
+          "a": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP A",
+            "rect": {
+              "left": 0,
+              "top": 4144.86474609375,
+              "right": 167.2916717529297,
+              "bottom": 4164.86474609375
+            }
+          },
+          "b": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP B",
+            "rect": {
+              "left": 0,
+              "top": 4144.86474609375,
+              "right": 166.0729217529297,
+              "bottom": 4164.86474609375
+            }
+          },
+          "ratioOfSmaller": 1
+        },
+        {
+          "a": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP A",
+            "rect": {
+              "left": 0,
+              "top": 4205.86474609375,
+              "right": 167.2916717529297,
+              "bottom": 4225.86474609375
+            }
+          },
+          "b": {
+            "selector": "span",
+            "text": "INJECTED OVERLAP B",
+            "rect": {
+              "left": 0,
+              "top": 4205.86474609375,
+              "right": 166.0729217529297,
+              "bottom": 4225.86474609375
+            }
+          },
+          "ratioOfSmaller": 1
+        }
+      ],
+      "clippedCount": 0,
+      "intentionalClippedCount": 1,
+      "clippedSamples": [
+        {
+          "selector": "b",
+          "scrollWidth": 442,
+          "clientWidth": 254,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "intentional": true
+        }
+      ],
+      "overflowingCount": 20,
+      "overflowingSamples": [
+        {
+          "selector": "div.brand-row",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.brand",
+          "left": -250,
+          "right": -161,
+          "width": 89
+        },
+        {
+          "selector": "span",
+          "left": -189,
+          "right": -161,
+          "width": 27
+        },
+        {
+          "selector": "button.sidebar-close",
+          "left": -51,
+          "right": -23,
+          "width": 28
+        },
+        {
+          "selector": "div.company-block",
+          "left": -250,
+          "right": -23,
+          "width": 227
+        },
+        {
+          "selector": "span.company-mark",
+          "left": -250,
+          "right": -220,
+          "width": 30
+        },
+        {
+          "selector": "div",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "strong",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "span.founder-line",
+          "left": -212,
+          "right": -124,
+          "width": 88
+        },
+        {
+          "selector": "nav",
+          "left": -258,
+          "right": -15,
+          "width": 243
+        },
+        {
+          "selector": "div.nav-group",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-label",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "button.active",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-overview",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -199,
+          "width": 26
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        },
+        {
+          "selector": "span.nav-icon.nav-network",
+          "left": -248,
+          "right": -233,
+          "width": 15
+        },
+        {
+          "selector": "span.nav-text",
+          "left": -225,
+          "right": -173,
+          "width": 52
+        },
+        {
+          "selector": "button",
+          "left": -258,
+          "right": -17,
+          "width": 241
+        }
+      ],
+      "diagnostics": {
+        ".topbar h1": {
+          "text": "总览",
+          "ratio": 17.09,
+          "fg": "rgb(233, 240, 251)",
+          "bg": "rgb(6,12,22)",
+          "fontSize": "16px",
+          "width": 95,
+          "height": 19,
+          "overflowX": "hidden"
+        },
+        ".page-intro h2": {
+          "text": "Future AI Lab",
+          "ratio": 17.07,
+          "fg": "rgb(233, 240, 251)",
+          "bg": "rgb(7,12,22)",
+          "fontSize": "26px",
+          "width": 280,
+          "height": 29,
+          "overflowX": "visible"
+        }
+      },
+      "pageErrors": [],
+      "screenshots": {
+        "viewport": {
+          "file": "phone/Overview.png",
+          "width": 390,
+          "height": 844,
+          "expected": null,
+          "ok": true,
+          "expectedWidth": 390,
+          "expectedHeight": 844
+        },
+        "full": {
+          "file": "phone/Overview.full.png",
+          "width": 2400,
+          "height": 4235,
+          "expected": {
+            "width": 2400,
+            "height": 4236
+          },
+          "ok": false,
+          "expectedWidth": 2400,
+          "expectedHeight": 4236
+        }
+      },
+      "page": "Overview",
+      "viewportName": "phone"
+    }
+  },
+  "interactions": [
+    {
+      "name": "sidebar rail collapses and expands",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile navigation drawer opens and closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "network tablet nodes stay centered and reset view restores center",
+      "ok": true,
+      "detail": "{\"initial\":{\"viewport\":{\"left\":244.67,\"top\":630.1,\"width\":498.67,\"height\":500},\"world\":{\"left\":-6,\"top\":560.1,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomBefore\":\"−100%+\",\"zoomAfter\":\"−110%+\",\"dragged\":true,\"reset\":{\"viewport\":{\"left\":244.67,\"top\":262.1,\"width\":498.67,\"height\":500},\"world\":{\"left\":-6,\"top\":192.1,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomReset\":\"−100%+\"}"
+    },
+    {
+      "name": "network phone nodes stay centered and reset view restores center",
+      "ok": true,
+      "detail": "{\"initial\":{\"viewport\":{\"left\":244.67,\"top\":485.63,\"width\":278,\"height\":500},\"world\":{\"left\":-116.33,\"top\":415.63,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomBefore\":\"−100%+\",\"zoomAfter\":\"−110%+\",\"dragged\":true,\"reset\":{\"viewport\":{\"left\":16.67,\"top\":172.14,\"width\":356.67,\"height\":500},\"world\":{\"left\":-305,\"top\":102.14,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomReset\":\"−100%+\"}"
+    },
+    {
+      "name": "deliverables filter switches and restores",
+      "ok": false,
+      "detail": "{\"filterInitial\":{\"selected\":[],\"cards\":[\"设计咨询公司周报生成器\",\"设计咨询公司周报生成器（发布版）\"],\"states\":[\"needAction\",\"completed\"]},\"filterPending\":{\"selected\":[],\"cards\":[\"设计咨询公司周报生成器\",\"设计咨询公司周报生成器（发布版）\"],\"states\":[\"needAction\",\"completed\"]},\"filterRestored\":{\"selected\":[],\"cards\":[\"设计咨询公司周报生成器\",\"设计咨询公司周报生成器（发布版）\"],\"states\":[\"needAction\",\"completed\"]}}"
+    },
+    {
+      "name": "deliverables card opens the result deep link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "delivery approval target evidence switches and restores",
+      "ok": false,
+      "detail": "no task with at least two switchable artifacts"
+    },
+    {
+      "name": "planning requirement selection reveals its editor",
+      "ok": true,
+      "detail": "{\"active\":true,\"nodes\":4,\"textarea\":54}"
+    },
+    {
+      "name": "runtime advanced details expand",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "language switch round-trips Overview",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "primary button default/hover/focus/active evidence captured",
+      "ok": true,
+      "detail": "{\"default\":4.91,\"hover\":6,\"focus\":4.91,\"active\":7.7}"
+    },
+    {
+      "name": "no browser errors during interactions",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "screenshotSummary": {
+    "expectedGroups": null,
+    "capturedGroups": 3,
+    "complete": true,
+    "heightLimit": null,
+    "missing": [],
+    "mismatches": [
+      "desktop/Overview",
+      "tablet/Overview",
+      "phone/Overview"
+    ]
+  },
+  "primaryStateEvidence": {
+    "default": {
+      "ratio": 4.91,
+      "fg": "rgb(240, 255, 251)",
+      "bg": "rgb(14,125,104)",
+      "text": "开始工作"
+    },
+    "hover": {
+      "ratio": 6,
+      "fg": "rgb(240, 255, 251)",
+      "bg": "rgb(12,110,92)",
+      "text": "开始工作"
+    },
+    "focus": {
+      "ratio": 4.91,
+      "fg": "rgb(240, 255, 251)",
+      "bg": "rgb(14,125,104)",
+      "text": "开始工作"
+    },
+    "active": {
+      "ratio": 7.7,
+      "fg": "rgb(240, 255, 251)",
+      "bg": "rgb(10,92,77)",
+      "text": "开始工作"
+    }
+  },
+  "failure": "14 visual/interaction assertion failure(s): screenshot-size, horizontal-overflow, contrast, overlap, interaction",
+  "failures": [
+    {
+      "type": "screenshot-size",
+      "message": "Overview desktop: full image is 2400x2808, page is 2400x2809",
+      "page": "Overview",
+      "viewport": "desktop"
+    },
+    {
+      "type": "horizontal-overflow",
+      "message": "Overview desktop: scrollWidth 2400 > viewport 1440",
+      "page": "Overview",
+      "viewport": "desktop"
+    },
+    {
+      "type": "contrast",
+      "message": "Overview desktop: 1 text contrast failure(s)",
+      "page": "Overview",
+      "viewport": "desktop"
+    },
+    {
+      "type": "overlap",
+      "message": "Overview desktop: 1 text overlap(s)",
+      "page": "Overview",
+      "viewport": "desktop"
+    },
+    {
+      "type": "screenshot-size",
+      "message": "Overview tablet: full image is 2400x3746, page is 2400x3747",
+      "page": "Overview",
+      "viewport": "tablet"
+    },
+    {
+      "type": "horizontal-overflow",
+      "message": "Overview tablet: scrollWidth 2400 > viewport 768",
+      "page": "Overview",
+      "viewport": "tablet"
+    },
+    {
+      "type": "contrast",
+      "message": "Overview tablet: 2 text contrast failure(s)",
+      "page": "Overview",
+      "viewport": "tablet"
+    },
+    {
+      "type": "overlap",
+      "message": "Overview tablet: 2 text overlap(s)",
+      "page": "Overview",
+      "viewport": "tablet"
+    },
+    {
+      "type": "screenshot-size",
+      "message": "Overview phone: full image is 2400x4235, page is 2400x4236",
+      "page": "Overview",
+      "viewport": "phone"
+    },
+    {
+      "type": "horizontal-overflow",
+      "message": "Overview phone: scrollWidth 2400 > viewport 390",
+      "page": "Overview",
+      "viewport": "phone"
+    },
+    {
+      "type": "contrast",
+      "message": "Overview phone: 3 text contrast failure(s)",
+      "page": "Overview",
+      "viewport": "phone"
+    },
+    {
+      "type": "overlap",
+      "message": "Overview phone: 3 text overlap(s)",
+      "page": "Overview",
+      "viewport": "phone"
+    },
+    {
+      "type": "interaction",
+      "message": "deliverables filter switches and restores — {\"filterInitial\":{\"selected\":[],\"cards\":[\"设计咨询公司周报生成器\",\"设计咨询公司周报生成器（发布版）\"],\"states\":[\"needAction\",\"completed\"]},\"filterPending\":{\"selected\":[],\"cards\":[\"设计咨询公司周报生成器\",\"设计咨询公司周报生成器（发布版）\"],\"states\":[\"needAction\",\"completed\"]},\"filterRestored\":{\"selected\":[],\"cards\":[\"设计咨询公司周报生成器\",\"设计咨询公司周报生成器（发布版）\"],\"states\":[\"needAction\",\"completed\"]}}"
+    },
+    {
+      "type": "interaction",
+      "message": "delivery approval target evidence switches and restores — no task with at least two switchable artifacts"
+    }
+  ],
+  "assertions": {
+    "failed": 14,
+    "types": [
+      "screenshot-size",
+      "horizontal-overflow",
+      "contrast",
+      "overlap",
+      "interaction"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+﻿{
+  "--cyan-line": [
+    "apps\\web\\src\\canvas.css",
+    "apps\\web\\src\\canvas.css",
+    "apps\\web\\src\\delivery-package.css",
+    "apps\\web\\src\\delivery-package.css",
+    "apps\\web\\src\\delivery-package.css",
+    "apps\\web\\src\\delivery-package.css",
+    "apps\\web\\src\\delivery-package.css",
+    "apps\\web\\src\\delivery-package.css",
+    "apps\\web\\src\\network.css",
+    "apps\\web\\src\\network.css",
+    "apps\\web\\src\\network.css",
+    "apps\\web\\src\\network.css",
+    "apps\\web\\src\\network.css",
+    "apps\\web\\src\\network.css",
+    "apps\\web\\src\\plan-canvas.css",
+    "apps\\web\\src\\plan-canvas.css",
+    "apps\\web\\src\\plan-canvas.css",
+    "apps\\web\\src\\plan-canvas.css",
+    "apps\\web\\src\\plan-canvas.css",
+    "apps\\web\\src\\plan-canvas.css",
+    "apps\\web\\src\\theater.css",
+    "apps\\web\\src\\theater.css"
+  ],
+  "--edge": [
+    "apps\\web\\src\\network.css"
+  ],
+  "--shadow-tint": [
+    "apps\\web\\src\\network.css",
+    "apps\\web\\src\\network.css",
+    "apps\\web\\src\\promotion.css"
+  ],
+  "--violet-line": [
+    "apps\\web\\src\\theater.css",
+    "apps\\web\\src\\theater.css"
+  ]
+}

@@ -30,11 +30,8 @@ import { WorkflowCanvasPage } from './pages/WorkflowCanvas';
 import { WorkflowsPage } from './pages/Workflows';
 import { clearSession, readSession, signIn, writeSession, type CompanySession } from './ownership';
 import { resultsPath, useRoute } from './router';
+import './tokens.css';
 import './console.css';
-import './canvas.css';
-import './network.css';
-import './document.css';
-import './delivery-package.css';
 import './phase1.css';
 import './phase2.css';
 import './phase3.css';
@@ -53,6 +50,10 @@ import './plan-canvas.css';
 import './delivery-approval.css';
 import './promotion.css';
 import './publication.css';
+import './document.css';
+import './delivery-package.css';
+import './canvas.css';
+import './network.css';
 import './stage-nav.css';
 
 const POLL_INTERVAL_MS = 2500;
@@ -94,6 +95,12 @@ const PAGE_KEYS: Readonly<Record<Page, { readonly title: MessageKey; readonly la
  * reload silently dropped — leaving the kernel paused while every page believed the opposite,
  * with approvals unable to unpause it. It is now persisted per company, next to the session.
  */
+const NARROW_VIEWPORT_QUERY = '(max-width: 700px)';
+const readNarrowViewport = (): boolean => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  return window.matchMedia(NARROW_VIEWPORT_QUERY).matches;
+};
+
 const SIDEBAR_COLLAPSED_KEY = 'maoeh.sidebar.collapsed';
 /**
  * The rail collapses to a 78px icon strip. Remembered per browser, not per company: it is a
@@ -142,6 +149,11 @@ export function App() {
   const [refreshToken, setRefreshToken] = useState(0);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => readPersistedCollapsed());
+  const [narrowViewport, setNarrowViewport] = useState<boolean>(() => readNarrowViewport());
+  const sidebarRef = useRef<HTMLElement | null>(null);
+  const menuToggleRef = useRef<HTMLButtonElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const sidebarWasOpenRef = useRef(false);
   const heldRef = useRef(held);
   /** True while `held` came from storage and has not yet been checked against the live runtime. */
   const adoptRef = useRef(held);
@@ -249,6 +261,77 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [feedback]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const query = window.matchMedia(NARROW_VIEWPORT_QUERY);
+    const sync = (): void => setNarrowViewport(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    window.addEventListener('resize', sync);
+    return () => {
+      query.removeEventListener('change', sync);
+      window.removeEventListener('resize', sync);
+    };
+  }, []);
+
+  // The narrow drawer is modal in practice. Make it behave like one for keyboard and assistive
+  // technology users: closed controls are inert, open focus is trapped inside the aside, Escape
+  // closes it, and every close path returns focus to the menu button.
+  useEffect(() => {
+    const aside = sidebarRef.current;
+    if (!narrowViewport) {
+      sidebarWasOpenRef.current = sidebarOpen;
+      return;
+    }
+    if (aside === null) return;
+    if (!sidebarOpen) {
+      if (sidebarWasOpenRef.current) {
+        sidebarWasOpenRef.current = false;
+        menuToggleRef.current?.focus();
+      }
+      return;
+    }
+    sidebarWasOpenRef.current = true;
+    const focusables = (): HTMLElement[] =>
+      [
+        ...aside.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((element) => element.getClientRects().length > 0);
+    (closeButtonRef.current ?? focusables()[0] ?? null)?.focus();
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setSidebarOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = focusables();
+      if (items.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (first === undefined || last === undefined) {
+        event.preventDefault();
+        return;
+      }
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === null || active === first || !aside.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === null || active === last || !aside.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => document.removeEventListener('keydown', onKeyDown, true);
+  }, [narrowViewport, sidebarOpen]);
+
   const snapshotState = useJson('/api/snapshot', parseSnapshot, refreshToken);
   const snapshot: Snapshot | null = snapshotState.data;
   const context: CommandContext | null = snapshot === null ? null : { companyId: snapshot.company.id, simTime: snapshot.simulation.simTime };
@@ -352,7 +435,12 @@ export function App() {
 
   return <div className={`shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}>
     <div className={`scrim ${sidebarOpen ? 'visible' : ''}`} onClick={() => setSidebarOpen(false)} aria-hidden="true" />
-    <aside className={sidebarOpen ? 'open' : ''}>
+    <aside
+      id="console-sidebar"
+      ref={sidebarRef}
+      className={sidebarOpen ? 'open' : ''}
+      inert={narrowViewport && !sidebarOpen}
+    >
       <div className="brand-row">
         <div className="brand">{t('app.brand')} <span>{t('app.brandSuffix')}</span></div>
         <button
@@ -365,14 +453,14 @@ export function App() {
         >
           {sidebarCollapsed ? '»' : '«'}
         </button>
-        <button className="sidebar-close" type="button" onClick={() => setSidebarOpen(false)} aria-label={t('nav.closeMenu')}>×</button>
+        <button ref={closeButtonRef} className="sidebar-close" type="button" onClick={() => setSidebarOpen(false)} aria-label={t('nav.closeMenu')}>×</button>
       </div>
       <div className="company-block"><span className="company-mark">{snapshot?.company.name.slice(0, 1) ?? 'C'}</span><div><strong>{snapshot?.company.name ?? t('app.companyFallback')}</strong><span>{t('app.tagline')}</span>{founderName !== '' && <span className="founder-line">{founderName}</span>}</div></div>
       <nav aria-label={t('nav.ariaLabel')}>{NAV_GROUPS.map((group) => <div className="nav-group" key={group.labelKey}><span className="nav-label">{t(group.labelKey)}</span>{group.items.map((item) => <button className={item === activeNav ? 'active' : ''} key={item} onClick={() => navigate(item)} title={t(PAGE_KEYS[item].title)} aria-label={t(PAGE_KEYS[item].title)}><span className={`nav-icon nav-${item.toLowerCase()}`} aria-hidden="true" /><span className="nav-text">{t(PAGE_KEYS[item].title)}</span>{item === 'Approvals' && <span className="nav-count" data-count={snapshot?.workflows.filter((workflow) => isOpenApproval(workflow) && workflow['executionPlan'] !== true).length || undefined} aria-hidden="true" />}</button>)}</div>)}</nav>
       <div className="side-foot"><i className="connection-dot" data-connected={connected} /><span className="side-connection-text">{connected ? t('shell.connected') : t('shell.disconnected')}</span><span className={`side-runtime ${simulation?.paused || held ? 'paused' : 'running'}`}>{runtimeLabel}</span><button type="button" className="founder-switch" onClick={leaveCompany} title={t('foundry.switchCompany')}><span className="founder-switch-text">{t('foundry.switchCompany')}</span></button><button type="button" className="founder-switch founder-new" onClick={startNewCompany} title={t('foundry.newCompany')}><span className="founder-switch-text">{t('foundry.newCompany')}</span></button></div>
     </aside>
-    <main>
-      <header className="topbar"><div className="topbar-left"><button className="menu-toggle" type="button" onClick={() => setSidebarOpen(true)} aria-label={t('nav.openMenu')}>☰</button><div><p className="eyebrow">{snapshot?.company.name ?? t('app.eyebrowFallback')}</p><h1>{t(heading)}</h1></div></div><div className="topbar-right"><span className={`connection-status ${connected ? 'connected' : 'offline'}`}><i />{connected ? t('shell.statusConnected') : t('shell.statusOffline')}</span>{simulation !== null && <span className="runtime-status"><b>{runtimeDescription}</b><span>{t('shell.tick', { tick: simulation.tick })}</span></span>}<ModelModeIndicator key={snapshot?.company.id ?? 'unknown'} refreshToken={refreshToken} /><LanguageSwitch /><button type="button" className="topbar-refresh" onClick={snapshotRefresh}>{t('common.refresh')}</button></div></header>
+    <main inert={narrowViewport && sidebarOpen}>
+      <header className="topbar"><div className="topbar-left"><button ref={menuToggleRef} className="menu-toggle" type="button" onClick={() => setSidebarOpen(true)} aria-label={t('nav.openMenu')} aria-expanded={sidebarOpen} aria-controls="console-sidebar">☰</button><div><p className="eyebrow">{snapshot?.company.name ?? t('app.eyebrowFallback')}</p><h1>{t(heading)}</h1></div></div><div className="topbar-right"><span className={`connection-status ${connected ? 'connected' : 'offline'}`}><i />{connected ? t('shell.statusConnected') : t('shell.statusOffline')}</span>{simulation !== null && <span className="runtime-status"><b>{runtimeDescription}</b><span>{t('shell.tick', { tick: simulation.tick })}</span></span>}<ModelModeIndicator key={snapshot?.company.id ?? 'unknown'} refreshToken={refreshToken} /><LanguageSwitch /><button type="button" className="topbar-refresh" onClick={snapshotRefresh}>{t('common.refresh')}</button></div></header>
       <FeedbackBanner feedback={feedback} />
       <section className="content">{control === null ? <Panel title={t(PAGE_KEYS[page].label)}>{snapshotState.error !== null ? <LoadError message={t('app.dataUnavailable')} onRetry={snapshotState.reload} /> : <div className="loading-state"><span className="loading-bar" /><span>{t('app.loadingWorkspace')}</span></div>}</Panel> : route.kind === 'results' ? <ResultsPage control={control} taskId={route.taskId} /> : <><StageNav control={control} page={page} />{renderPage(page, control)}</>}</section>
     </main>

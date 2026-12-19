@@ -1,0 +1,164 @@
+/* ==========================================================================
+   MAOEH design tokens — the single source for theme-independent colour, type,
+   space, radius, elevation and motion. Page styles consume the semantic layer;
+   only this file (and the role identity palette in roles.css, plus the paper
+   document palette below) may spell a literal colour.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Surfaces & lines ------------------------------------------------- */
+  --canvas: #070c16;
+  --canvas-soft: #0a1220;
+  --surface: #0d1728;
+  --surface-subtle: #0a1322;
+  --surface-raised: #122036;
+  --surface-hover: #172a45;
+  --surface-inset: #060b13;
+  --surface-overlay: rgba(7, 12, 22, 0.86);
+  --topbar-bg: rgba(6, 12, 22, 0.88);
+  --scrim: rgba(2, 6, 14, 0.62);
+
+  --nav: #060c16;
+  --nav-soft: #0e1a2c;
+  --nav-ink: #b6c5db;
+  --nav-faint: #6d8099;
+
+  --border: #1a2940;
+  --border-strong: #2a3e5c;
+  --border-soft: rgba(148, 163, 184, 0.14);
+
+  /* ---- Text ------------------------------------------------------------- */
+  --ink: #e9f0fb;
+  --ink-soft: #c5d2e6;
+  --muted: #93a5c1;
+  --faint: #7c90ae;
+  --ink-inverse: #051118;
+
+  /* ---- Brand & semantic ------------------------------------------------- */
+  --green: #35d0ae;
+  --green-strong: #72e8ce;
+  --green-soft: rgba(53, 208, 174, 0.12);
+  --green-line: rgba(53, 208, 174, 0.36);
+  --green-fill: #0e7d68;
+  --green-fill-hover: #0c6e5c;
+  --green-fill-active: #0a5c4d;
+  --green-fill-ink: #f0fffb;
+
+  --amber: #f0b25e;
+  --amber-strong: #ffd08a;
+  --amber-soft: rgba(240, 178, 94, 0.12);
+  --amber-line: rgba(240, 178, 94, 0.36);
+  --amber-fill: #8a5a14;
+  --amber-fill-hover: #a06a1b;
+  --amber-fill-ink: #fff8ec;
+
+  --red: #ff8da1;
+  --red-strong: #ffb3c0;
+  --red-soft: rgba(255, 141, 161, 0.12);
+  --red-line: rgba(255, 141, 161, 0.36);
+  --red-fill: #a53447;
+  --red-fill-hover: #bf4054;
+  --red-fill-ink: #fff6f8;
+
+  --blue: #7cb3ff;
+  --blue-strong: #a9cbff;
+  --blue-soft: rgba(124, 179, 255, 0.14);
+  --blue-line: rgba(124, 179, 255, 0.36);
+  --blue-fill: #2658b8;
+  --blue-fill-hover: #2f69d6;
+  --blue-fill-ink: #f4f9ff;
+
+  --violet: #b09cff;
+  --violet-soft: rgba(176, 156, 255, 0.14);
+  --violet-line: rgba(176, 156, 255, 0.36);
+  --cyan: #5fd2ea;
+  --cyan-soft: rgba(95, 210, 234, 0.12);
+  --cyan-line: rgba(95, 210, 234, 0.36);
+
+  /* ---- Network graph ---------------------------------------------------- */
+  --edge: rgba(148, 163, 184, 0.22);
+  --shadow-tint: rgba(2, 6, 14, 0.55);
+
+  /* ---- Execution canvas (stage 3) -------------------------------------- */
+  --studio-bg: #09131f;
+  --studio-panel: #0d1b2b;
+  --studio-panel-2: #102234;
+  --studio-raised: #152b42;
+  --studio-line: rgba(148, 176, 205, 0.18);
+  --studio-line-strong: rgba(148, 176, 205, 0.32);
+  --studio-accent: #5cc8f0;
+  --studio-accent-soft: rgba(92, 200, 240, 0.14);
+
+  /* ---- Code / artefact previews ---------------------------------------- */
+  --preview-bg: #060d15;
+  --preview-panel: #0a141e;
+  --preview-line: #1d2f42;
+  --preview-ink: #dbe7f2;
+  --preview-muted: #93a6b9;
+
+  /* ---- Paper documents (deliberately light inside the dark console) ---- */
+  --paper-bg: #f4f1e8;
+  --paper-bg-alt: #ebe6da;
+  --paper-ink: #1f2937;
+  --paper-ink-soft: #3f4b5c;
+  --paper-muted: #5a6577;
+  --paper-line: #d9d3c5;
+  --paper-code-bg: #ebe6da;
+  --paper-code-ink: #243042;
+
+  /* ---- Elevation & focus ----------------------------------------------- */
+  --shadow-none: none;
+  --shadow-1: 0 1px 2px rgba(2, 6, 14, 0.4);
+  --shadow-2: 0 10px 30px rgba(2, 6, 14, 0.36);
+  --shadow-pop: 0 22px 60px rgba(2, 6, 14, 0.55);
+  --shadow: var(--shadow-1);
+  --focus-ring: 0 0 0 3px rgba(53, 208, 174, 0.28);
+
+  /* ---- Legacy aliases (existing contracts) ------------------------------ */
+  --line: var(--border);
+
+  /* ---- Radius ------------------------------------------------------------ */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --radius: var(--radius-lg);
+
+  /* ---- Spacing ----------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  /* ---- Typography -------------------------------------------------------- */
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Microsoft YaHei",
+    "PingFang SC", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 650;
+  --weight-heavy: 700;
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 280ms;
+}

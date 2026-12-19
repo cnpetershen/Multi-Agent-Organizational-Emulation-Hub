@@ -1,0 +1,319 @@
+{
+  "report": "docs/ui/evidence/final/report.json",
+  "pages": 57,
+  "failures": 0,
+  "failure": null,
+  "screenshotSummary": {
+    "expectedGroups": 57,
+    "capturedGroups": 57,
+    "complete": true,
+    "heightLimit": null,
+    "missing": [],
+    "mismatches": []
+  },
+  "primaryStateMeasurements": 492,
+  "primaryMinRatios": {
+    "default": 4.91,
+    "hover": 4.91,
+    "focus": 4.91,
+    "active": 4.91
+  },
+  "interactions": [
+    {
+      "name": "sidebar rail collapses and expands",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile navigation drawer opens and closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "network tablet nodes stay centered and reset view restores center",
+      "ok": true,
+      "detail": "{\"initial\":{\"viewport\":{\"left\":16.67,\"top\":586.3,\"width\":734.67,\"height\":500},\"world\":{\"left\":-116,\"top\":516.3,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomBefore\":\"−100%+\",\"zoomAfter\":\"−110%+\",\"dragged\":true,\"reset\":{\"viewport\":{\"left\":244.67,\"top\":262.1,\"width\":498.67,\"height\":500},\"world\":{\"left\":-6,\"top\":192.1,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomReset\":\"−100%+\"}"
+    },
+    {
+      "name": "network phone nodes stay centered and reset view restores center",
+      "ok": true,
+      "detail": "{\"initial\":{\"viewport\":{\"left\":16.67,\"top\":312.8,\"width\":356.67,\"height\":500},\"world\":{\"left\":-305,\"top\":242.8,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomBefore\":\"−100%+\",\"zoomAfter\":\"−110%+\",\"dragged\":true,\"reset\":{\"viewport\":{\"left\":16.67,\"top\":172.14,\"width\":356.67,\"height\":500},\"world\":{\"left\":-305,\"top\":102.14,\"width\":1000,\"height\":640},\"worldCenterDelta\":{\"x\":0,\"y\":0},\"coreCenterDelta\":{\"x\":0,\"y\":0},\"nodeCount\":15,\"maxNodeOffsetError\":0},\"zoomReset\":\"−100%+\"}"
+    },
+    {
+      "name": "deliverables filter switches and restores",
+      "ok": true,
+      "detail": "{\"filterInitial\":{\"selected\":[\"全部2\"],\"cards\":[\"设计咨询公司周报生成器\",\"设计咨询公司周报生成器（发布版）\"],\"states\":[\"needAction\",\"completed\"]},\"filterPending\":{\"selected\":[\"待你决定1\"],\"cards\":[\"设计咨询公司周报生成器\"],\"states\":[\"needAction\"]},\"filterRestored\":{\"selected\":[\"全部2\"],\"cards\":[\"设计咨询公司周报生成器\",\"设计咨询公司周报生成器（发布版）\"],\"states\":[\"needAction\",\"completed\"]}}"
+    },
+    {
+      "name": "deliverables card opens the result deep link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "delivery approval target evidence switches and restores",
+      "ok": true,
+      "detail": "{\"active\":\"implementation/index.html\",\"target\":\"implementation/README.md\",\"goal\":\"交付：可运行交付物\",\"switched\":{\"active\":\"implementation/README.md\",\"previewLabel\":\"implementation/README.md\",\"contentLength\":199},\"restored\":{\"active\":\"implementation/index.html\",\"previewLabel\":\"implementation/index.html\",\"contentLength\":8747},\"contentChanged\":true,\"contentRestored\":true}"
+    },
+    {
+      "name": "planning requirement selection reveals its editor",
+      "ok": true,
+      "detail": "{\"active\":true,\"nodes\":4,\"textarea\":54}"
+    },
+    {
+      "name": "runtime advanced details expand",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "language switch round-trips Overview",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "primary button default/hover/focus/active evidence captured",
+      "ok": true,
+      "detail": "{\"default\":4.91,\"hover\":6,\"focus\":4.91,\"active\":7.7}"
+    },
+    {
+      "name": "no browser errors during interactions",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "networkGeometry": {
+    "desktop/Network": {
+      "viewport": {
+        "left": 284.67,
+        "top": 386.44,
+        "width": 814.67,
+        "height": 521.39
+      },
+      "world": {
+        "left": 284.67,
+        "top": 386.44,
+        "width": 814.67,
+        "height": 521.39
+      },
+      "worldCenterDelta": {
+        "x": 0,
+        "y": 0
+      },
+      "coreCenterDelta": {
+        "x": 0,
+        "y": -0.01
+      },
+      "nodeCount": 15,
+      "maxNodeOffsetError": 0.65
+    },
+    "tablet/Network": {
+      "viewport": {
+        "left": 244.67,
+        "top": 630.1,
+        "width": 498.67,
+        "height": 500
+      },
+      "world": {
+        "left": -6,
+        "top": 560.1,
+        "width": 1000,
+        "height": 640
+      },
+      "worldCenterDelta": {
+        "x": 0,
+        "y": 0
+      },
+      "coreCenterDelta": {
+        "x": 0,
+        "y": 0
+      },
+      "nodeCount": 15,
+      "maxNodeOffsetError": 0
+    },
+    "phone/Network": {
+      "viewport": {
+        "left": 16.67,
+        "top": 680.8,
+        "width": 356.67,
+        "height": 500
+      },
+      "world": {
+        "left": -305,
+        "top": 610.8,
+        "width": 1000,
+        "height": 640
+      },
+      "worldCenterDelta": {
+        "x": 0,
+        "y": 0
+      },
+      "coreCenterDelta": {
+        "x": 0,
+        "y": 0
+      },
+      "nodeCount": 15,
+      "maxNodeOffsetError": 0
+    }
+  },
+  "stageVisibility": {
+    "desktop/Planning": true,
+    "desktop/PlanCanvas": true,
+    "desktop/Workflows": true,
+    "desktop/DeliveryApproval": true,
+    "desktop/Promotion": true,
+    "desktop/Publication": true,
+    "tablet/Planning": true,
+    "tablet/PlanCanvas": true,
+    "tablet/Workflows": true,
+    "tablet/DeliveryApproval": true,
+    "tablet/Promotion": true,
+    "tablet/Publication": true,
+    "phone/Planning": true,
+    "phone/PlanCanvas": true,
+    "phone/Workflows": true,
+    "phone/DeliveryApproval": true,
+    "phone/Promotion": true,
+    "phone/Publication": true
+  },
+  "stageSamples": [
+    {
+      "key": "phone/Workflows",
+      "page": "Workflows",
+      "viewport": "phone",
+      "stage": "implementation",
+      "visible": true,
+      "active": [
+        {
+          "id": "implementation",
+          "text": "第 4/7 步任务实施",
+          "left": 151,
+          "right": 239,
+          "listLeft": 28,
+          "listRight": 362,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "key": "phone/DeliveryApproval",
+      "page": "DeliveryApproval",
+      "viewport": "phone",
+      "stage": "approval",
+      "visible": true,
+      "active": [
+        {
+          "id": "approval",
+          "text": "第 5/7 步交付审批",
+          "left": 151,
+          "right": 239,
+          "listLeft": 28,
+          "listRight": 362,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "key": "phone/Promotion",
+      "page": "Promotion",
+      "viewport": "phone",
+      "stage": "promotion",
+      "visible": true,
+      "active": [
+        {
+          "id": "promotion",
+          "text": "第 6/7 步推广",
+          "left": 182,
+          "right": 270,
+          "listLeft": 28,
+          "listRight": 362,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "key": "phone/Publication",
+      "page": "Publication",
+      "viewport": "phone",
+      "stage": "release",
+      "visible": true,
+      "active": [
+        {
+          "id": "release",
+          "text": "第 7/7 步发布",
+          "left": 274,
+          "right": 362,
+          "listLeft": 28,
+          "listRight": 362,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "key": "tablet/DeliveryApproval",
+      "page": "DeliveryApproval",
+      "viewport": "tablet",
+      "stage": "approval",
+      "visible": true,
+      "active": [
+        {
+          "id": "approval",
+          "text": "第 5/7 步交付审批",
+          "left": 448,
+          "right": 540,
+          "listLeft": 259,
+          "listRight": 729,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "key": "tablet/Promotion",
+      "page": "Promotion",
+      "viewport": "tablet",
+      "stage": "promotion",
+      "visible": true,
+      "active": [
+        {
+          "id": "promotion",
+          "text": "第 6/7 步推广",
+          "left": 541,
+          "right": 633,
+          "listLeft": 259,
+          "listRight": 729,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "key": "tablet/Publication",
+      "page": "Publication",
+      "viewport": "tablet",
+      "stage": "release",
+      "visible": true,
+      "active": [
+        {
+          "id": "release",
+          "text": "第 7/7 步发布",
+          "left": 637,
+          "right": 729,
+          "listLeft": 259,
+          "listRight": 729,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "tallPages": [
+    {
+      "pageView": "desktop/Events",
+      "pageHeight": 12221,
+      "fullImageHeight": 12221,
+      "fullImageWidth": 1440
+    },
+    {
+      "pageView": "tablet/Events",
+      "pageHeight": 15137,
+      "fullImageHeight": 15137,
+      "fullImageWidth": 768
+    }
+  ]
+}

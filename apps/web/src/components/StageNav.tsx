@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { ConsoleControl, Page } from '../control';
 import { useI18n, type MessageKey } from '../i18n';
 import { SEVEN_STAGES, stagesActiveOnPage } from '../stages';
@@ -12,8 +13,39 @@ import { SEVEN_STAGES, stagesActiveOnPage } from '../stages';
  * M3.3 page, not two competing destinations.
  */
 export function StageNav({ control, page }: { readonly control: ConsoleControl; readonly page: Page }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const listRef = useRef<HTMLOListElement | null>(null);
   const active = stagesActiveOnPage(page);
+
+  // The seven steps form a horizontal rail on narrow screens. Keep the current step(s) in view
+  // when paging, resizing or changing language instead of leaving steps off-screen. Locale is an
+  // explicit dependency: English labels are wider and change the scrollable width without
+  // changing the rail's border box, so a ResizeObserver alone would miss the reflow.
+  useEffect(() => {
+    const list = listRef.current;
+    if (list === null) return;
+    const align = (): void => {
+      const current = [...list.querySelectorAll<HTMLElement>('.stage-nav-item.active')];
+      if (current.length === 0) return;
+      const listRect = list.getBoundingClientRect();
+      const first = current[0];
+      const last = current[current.length - 1];
+      if (first === undefined || last === undefined) return;
+      const firstRect = first.getBoundingClientRect();
+      const lastRect = last.getBoundingClientRect();
+      const delta = (firstRect.left + lastRect.right) / 2 - (listRect.left + listRect.right) / 2;
+      if (Math.abs(delta) > 1) list.scrollLeft += delta;
+    };
+    align();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(align);
+    observer?.observe(list);
+    window.addEventListener('resize', align);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', align);
+    };
+  }, [page, locale]);
+
   if (active.length === 0) return null;
 
   const labelOf = (id: (typeof SEVEN_STAGES)[number]['id'], number: number): string =>
@@ -34,7 +66,7 @@ export function StageNav({ control, page }: { readonly control: ConsoleControl; 
           {current.map((stage) => labelOf(stage.id, stage.number)).join(' → ')}
         </span>
       </div>
-      <ol className="stage-nav-list">
+      <ol className="stage-nav-list" ref={listRef}>
         {SEVEN_STAGES.map((stage) => {
           const isActive = active.includes(stage.id);
           const label = labelOf(stage.id, stage.number);

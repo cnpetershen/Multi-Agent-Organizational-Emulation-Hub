@@ -1,0 +1,12 @@
+{
+  "command": "node tests/e2e/ui-visual-audit.mjs --out .tmp/round3-b4-before-zero --only=NoSuchPage",
+  "observedExitCode": 0,
+  "pagesCaptured": 0,
+  "failures": 0,
+  "screenshotSummary": {
+    "expectedGroups": null,
+    "capturedGroups": 0,
+    "complete": true
+  },
+  "note": "Before the round-3 fix the audit exited 0 with complete=true although zero pages were checked."
+}

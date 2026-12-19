@@ -1,0 +1,16 @@
+{
+  "desktop/Events": {
+    "scrollHeight": 12221,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "tablet/Events": {
+    "scrollHeight": 15137,
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    }
+  }
+}

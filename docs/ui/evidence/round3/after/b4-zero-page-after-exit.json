@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "command": "node tests/e2e/ui-visual-audit.mjs --out .tmp/round3-zero-unknown --only=NoSuchPage",
+      "observedExitCode": 1,
+      "pagesCaptured": 0,
+      "failureTypes": ["unknown-page", "page-set"],
+      "complete": false
+    },
+    {
+      "command": "node tests/e2e/ui-visual-audit.mjs --out .tmp/round3-zero-empty --only=",
+      "observedExitCode": 1,
+      "pagesCaptured": 0,
+      "failureTypes": ["page-set"],
+      "complete": false
+    }
+  ],
+  "note": "After the round-3 fix both invalid page selections fail closed with a non-zero exit code and complete=false."
+}

@@ -1,0 +1,47 @@
+{
+  "outDir": "C:\\项目\\Multi-Agent Organizational Emulation Hub\\docs\\ui\\evidence\\final",
+  "expectedGroups": 57,
+  "expectedPages": [
+    "Overview",
+    "Network",
+    "Agents",
+    "Deliverables",
+    "Planning",
+    "PlanCanvas",
+    "Tasks",
+    "Workflows",
+    "Canvas",
+    "Approvals",
+    "DeliveryApproval",
+    "Promotion",
+    "Publication",
+    "Communications",
+    "Theater",
+    "Runtime",
+    "Events",
+    "Results",
+    "Foundry"
+  ],
+  "groups": 57,
+  "imagesChecked": 114,
+  "imagesDecoded": 114,
+  "uniqueImageHashes": 113,
+  "duplicates": [],
+  "tallPagesOver12000": [
+    {
+      "key": "desktop/Events",
+      "pageHeight": 12221,
+      "fullImageHeight": 12221,
+      "fullImageWidth": 1440
+    },
+    {
+      "key": "tablet/Events",
+      "pageHeight": 15137,
+      "fullImageHeight": 15137,
+      "fullImageWidth": 768
+    }
+  ],
+  "failures": 0,
+  "errors": [],
+  "ok": true
+}
