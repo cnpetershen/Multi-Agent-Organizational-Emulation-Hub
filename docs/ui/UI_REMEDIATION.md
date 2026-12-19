@@ -12,7 +12,11 @@
 > **第三轮（2026-12-15）**：Codex 对 `dsh/ui-unification@8d28c5d` 的第二轮独立复核指出四项问题：
 > 语言切换后阶段导航当前步骤不可见（B6）、零页面验收假通过（B4）、截图检查器假通过、
 > 手机抽屉键盘焦点缺陷。第三轮定点修复、正负向证据、完整验收与提交记录见 **第 8 节**；
-> 第 8 节为当前最终结论。
+> 第 8 节为第三轮历史结论。
+>
+> **合并（2026-12-19）**：Codex 第四轮复核 PASS；`dsh/ui-unification@4e38e90` 已通过
+> `--no-ff` 合并至 `main`，合并提交 `9962d77`。合并前 refs、合并后构建/类型检查/核心 UI
+> 验收/`viewport-smoke` 结果与七阶段、三视口确认见 **第 9 节**；第 9 节为当前最终结论。
 
 ## 0. 工作区保护
 
@@ -785,4 +789,67 @@ node tests/e2e/ui-screenshot-check.mjs --out docs/ui/evidence/final --require-57
 > 更新后的 `docs/ui/evidence/final/`。
 > Codex 复审入口：
 > `https://github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub/compare/main...dsh/ui-unification`。
+
+## 9. 合并至 main 与合并后验收（2026-12-19）
+
+> 触发：Codex 第四轮独立复核 PASS，批准将 `dsh/ui-unification` 合并至 `main`。
+> 本节记录合并提交与合并后验证；本节为当前最终结论。
+
+### 9.1 合并前检查
+
+- `main` 与 `origin/main` 均为 `b4186b2520a275007a2cdccc1cbbefe91eddec65`。
+- 目标分支 `dsh/ui-unification` 为 `4e38e90188eada2987b7beeb492698b5907673c1`（包含
+  `4ea3589` 之后的第四轮网络拖拽验收稳定性修复）；本地功能分支先 fast-forward 到该目标，
+  确认没有超出目标的新提交。
+- `main` 是目标分支的祖先。合并前 `git merge-tree --write-tree main 4e38e90` 未报告冲突；
+  目标树与合并树一致。
+- 当前分支切换前跟踪文件工作区干净；`stash@{0}` 保持原样；历史未跟踪文件保留；未跟踪路径
+  与目标树无碰撞；未执行 `git clean`、`reset`、`stash` 操作。
+
+### 9.2 合并与推送
+
+- 在 `main` 上执行 `git merge --no-ff dsh/ui-unification`，生成合并提交
+  `9962d774b9f645d90272b148012720749abb8ae5`。
+- 合并提交父节点：`b4186b2520a275007a2cdccc1cbbefe91eddec65`（合并前 main）与
+  `4e38e90188eada2987b7beeb492698b5907673c1`（Codex 审阅的 `dsh/ui-unification`）。
+- 合并结果树与 `4e38e90` 的树一致，未引入冲突解决或未经审阅的内容变更；未重写历史。
+- 正常推送 `main`：`b4186b2..9962d77`，未使用 force push；合并后
+  `local main == origin/main == 9962d77`。
+- `dsh/ui-unification` 分支保留在 `4e38e90`，未被删除或改写。
+
+### 9.3 合并后验证
+
+在 `main@9962d77` 上重新执行：
+
+| 检查 | 结果 |
+| --- | --- |
+| `pnpm --filter @maoeh/web typecheck` | 通过 |
+| `pnpm --filter @maoeh/web build` | 通过（仅有既有 chunk 提示） |
+| `node tests/e2e/ui-visual-audit.mjs --out .tmp/main-after-merge --interactions` | 通过：19 页 × 3 视口 = **57 组**，`failures: 0`、`assertions.failed: 0`，交互 **19/19** |
+| `node tests/e2e/ui-screenshot-check.mjs --out .tmp/main-after-merge --require-57` | 通过：57 组 / **114 张真实解码** / `errors: []` / `duplicates: []` / `ok: true` |
+| `node tests/e2e/viewport-smoke.mjs` | 通过：Edge 159，1024px 与 390px 各 11 个页面 clean，无横向溢出/控制台/React 错误 |
+
+七阶段与三视口确认（合并后审计报告）：
+
+- 桌面、平板、手机页面组均无失败；`screenshotSummary.complete: true`，
+  `checkedGroups: 57`、`verifiedGroups: 57`，横向溢出、控制台错误、文本对比度/重叠、
+  阶段条可见性、网络几何、主按钮对比度、截图高度全部无失败。
+- 阶段语言切换检查 **18/18**：桌面/平板/手机 × zh/en/zhAfter 均覆盖全部七阶段
+  `sandbox`、`orchestration`、`canvas`、`implementation`、`approval`、`promotion`、`release`，
+  所有相位 `missing: []`。
+- 交互 19/19，包含手机抽屉键盘焦点、网络拖拽/重置、语言切换与阶段导航；主按钮 57 页组
+  共 492 个状态测量、四态最低 4.91:1。
+- `viewport-smoke` 同时确认：1024/390 各 11 页 clean；PlanCanvas 可由侧栏与阶段条直达；
+  七阶段阶段条 clean；Theater / Communications 与回放面保持正常。
+- 本次合并后审计输出位于本地 `.tmp/main-after-merge`（未跟踪临时目录）；已提交的
+  `docs/ui/evidence/final/` 保持 Codex 审阅分支的最终验收证据，不新增覆盖。
+
+### 9.4 保护与最终状态
+
+- 合并结果树与经 Codex 审阅的 `dsh/ui-unification@4e38e90` 一致；合并后仅追加本节
+  文档更新，不修改业务逻辑、数据结构、模型策略或历史实验。
+- `stash@{0}`、既有历史未跟踪文件和 `.tmp` 等本地产物未被清理或覆盖；未使用 force push、
+  `reset --hard`、`git clean` 或历史改写。
+- 合并提交：`9962d77`；本报告更新提交见 `git log -1`。最终 `main` 与 `origin/main`
+  以推送后的同步提交为准。
 
