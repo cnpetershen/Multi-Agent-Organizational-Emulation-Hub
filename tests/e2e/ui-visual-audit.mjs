@@ -1618,8 +1618,16 @@ const main = async () => {
           mobile: false,
         });
         await nav('协同网络');
+        // CDP applies the emulation override asynchronously. Waiting only for the React route
+        // leaves a short interval where the shell has the new height but the network deck still
+        // has the previous responsive width (the phone run observed a transient 278px viewport).
+        // Require the actual canvas rectangle to settle before choosing a drag point.
         await cdp.waitFor(`document.querySelector('.network-viewport .network-world') !== null`, `network canvas ${label}`);
-        await sleep(300);
+        await cdp.waitFor(
+          `(() => { const v = document.querySelector('.network-viewport'); if (!v) return false; const r = v.getBoundingClientRect(); const minimumWidth = ${width} <= 520 ? 300 : 400; return r.height >= 500 && r.width >= minimumWidth; })()`,
+          `network canvas settled ${label}`,
+        );
+        await sleep(180);
         const centered = (geometry) =>
           geometry !== null &&
           Math.abs(geometry.worldCenterDelta.x) <= 1.5 &&
@@ -1668,13 +1676,17 @@ const main = async () => {
             buttons: 1,
             clickCount: 1,
           });
-          await cdp.send('Input.dispatchMouseEvent', {
-            type: 'mouseMoved',
-            x: point.x + 64,
-            y: point.y + 28,
-            button: 'left',
-            buttons: 1,
-          });
+          const steps = 8;
+          for (let step = 1; step <= steps; step += 1) {
+            await cdp.send('Input.dispatchMouseEvent', {
+              type: 'mouseMoved',
+              x: point.x + (64 * step) / steps,
+              y: point.y + (28 * step) / steps,
+              button: 'left',
+              buttons: 1,
+              pointerType: 'mouse',
+            });
+          }
           await cdp.send('Input.dispatchMouseEvent', {
             type: 'mouseReleased',
             x: point.x + 64,
@@ -1682,6 +1694,7 @@ const main = async () => {
             button: 'left',
             buttons: 0,
             clickCount: 1,
+            pointerType: 'mouse',
           });
           await sleep(250);
           const moved = JSON.parse(await cdp.evaluate(NETWORK_GEOMETRY));

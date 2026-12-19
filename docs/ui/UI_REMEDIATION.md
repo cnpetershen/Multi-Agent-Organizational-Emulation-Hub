@@ -533,6 +533,24 @@ node tests/e2e/ui-screenshot-check-selftest.mjs --out docs/ui/evidence/final
 > Codex 复审入口：
 > `https://github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub/compare/main...dsh/ui-unification`。
 
+### 7.10 第四轮定点修复：手机网络拖拽验收稳定性
+
+Codex 第三轮复核在 `4ea3589` 发现唯一阻断：人工拖拽可用，但 `ui-visual-audit.mjs`
+在手机网络页偶发记录 `dragged: false`。根因是 CDP 设备尺寸切换后脚本只等待路由和节点出现，
+未等待 `.network-viewport` 的响应式矩形稳定；随后只发送一个 `mouseMoved`，React Pointer
+事件可能没有经过连续移动阶段。该问题位于验收驱动层，不涉及网络画布业务逻辑。
+
+第四轮只修改 `tests/e2e/ui-visual-audit.mjs`：
+
+- 导航到协同网络后等待画布实际宽度达到稳定阈值且高度至少 500px；
+- 拖拽改为 8 帧连续 CDP `mouseMoved`，保留真实 `mousePressed` / `mouseReleased` 和位移断言；
+- 未跳过 `dragged`，仍要求拖动后中心偏差超过 5px，随后重置回中心并恢复 100%。
+
+验证结果：相同命令连续三轮在 Mock 环境下均通过 57 组页面与全部交互；手机和平板独立鼠标
+操作均观察到真实位移并在重置后恢复中心。回归测试全部通过：unit 1394、integration 272+2、
+acceptance 30、simulation 25、architecture 62、viewport smoke、截图完整性 57/114，
+Web typecheck、全仓 lint 和构建均通过。未调用真实模型。
+
 ### 8.8 第三轮变更文件
 
 - `apps/web/src/components/StageNav.tsx` — B6 语言切换对齐。
