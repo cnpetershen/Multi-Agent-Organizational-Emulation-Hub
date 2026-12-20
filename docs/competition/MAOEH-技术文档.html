@@ -40,9 +40,9 @@
   .toc { page-break-after: always; }
   .toc h2 { font-size: 18pt; color: #0b2545; border-bottom: 2px solid #0369a1; padding-bottom: 8px; }
   .toc ul { padding-left: 0; list-style: none; }
-  .toc li { margin: 6px 0; }
-  .toc li.chapter-entry { margin-top: 10px; font-size: 10.5pt; color: #0b2545; }
-  .toc li.lv2 { margin-left: 20px; font-weight: normal; color: #475569; font-size: 9.4pt; margin: 2px 0 2px 20px; }
+  .toc li { margin: 3px 0; }
+  .toc li.chapter-entry { margin-top: 7px; font-size: 10.2pt; color: #0b2545; }
+  .toc li.lv2 { margin-left: 20px; font-weight: normal; color: #475569; font-size: 9.2pt; margin: 1px 0 1px 20px; }
   .chapter { page-break-before: always; }
   h2 {
     font-size: 15.5pt;
@@ -94,6 +94,8 @@
   }
   th { background: #eff6ff; color: #0b2545; font-weight: 700; }
   tr:nth-child(even) td { background: #f8fafc; }
+  table.api-table { table-layout: fixed; }
+  table.api-table th, table.api-table td { word-break: break-word; overflow-wrap: anywhere; }
   .callout {
     background: #eff6ff;
     border-left: 4px solid #0369a1;
@@ -159,7 +161,7 @@
     在线演示：http://47.117.97.200
   </div>
   <div class="slogan">把所有任务删掉，这家公司仍然活着。</div>
-  <div class="cover-note">文档版本 v2.0 · 2026-12-20 · 与本地最新 main 及阿里云在线实例同步</div>
+  <div class="cover-note">文档版本 v2.1 · 2026-12-20 · 与本地最新 main 及阿里云在线实例同步 · 新增 CDK AI 启发点与扩展章节</div>
 </div>
 
 <!-- ===================== 目录 ===================== -->
@@ -170,22 +172,29 @@
     <li class="lv2">1.1 背景与定位</li>
     <li class="lv2">1.2 五条设计公理</li>
     <li class="lv2">1.3 当前实现与边界</li>
+    <li class="lv2">1.4 与常见多 Agent 系统的差异</li>
+    <li class="lv2">1.5 关键术语</li>
     <li class="chapter-entry"><b>2. 需求分析</b></li>
     <li class="lv2">2.1 用户与典型场景</li>
     <li class="lv2">2.2 功能需求</li>
     <li class="lv2">2.3 非功能需求</li>
     <li class="lv2">2.4 验收基准</li>
+    <li class="lv2">2.5 需求追踪矩阵</li>
     <li class="chapter-entry"><b>3. 系统架构设计</b></li>
     <li class="lv2">3.1 总体架构：六层分层 + CQRS + 事件溯源</li>
     <li class="lv2">3.2 工程结构与边界约束</li>
     <li class="lv2">3.3 事件模型与读写通路</li>
     <li class="lv2">3.4 组织与权限模型</li>
     <li class="lv2">3.5 运行时与调度</li>
+    <li class="lv2">3.6 权限判定与审批升级</li>
+    <li class="lv2">3.7 事件类型与因果链</li>
     <li class="chapter-entry"><b>4. AI 技术方案</b></li>
     <li class="lv2">4.1 技术选型理由</li>
     <li class="lv2">4.2 集成方式：从事件到计划再到事件</li>
-    <li class="lv2">4.3 优化策略</li>
-    <li class="lv2">4.4 效果、验证与边界</li>
+    <li class="lv2">4.3 上下文与输出契约</li>
+    <li class="lv2">4.4 优化策略</li>
+    <li class="lv2">4.5 效果、验证与边界</li>
+    <li class="lv2">4.6 AI 启发点：CDK 三角闭环</li>
     <li class="chapter-entry"><b>5. 核心功能实现</b></li>
     <li class="lv2">5.1 建司与所有权</li>
     <li class="lv2">5.2 任务书、需求沙盘与工作流确认</li>
@@ -193,6 +202,9 @@
     <li class="lv2">5.4 多 Agent 协作与任务记忆</li>
     <li class="lv2">5.5 多角色质询与内容工场</li>
     <li class="lv2">5.6 Web 控制台与统一设计系统</li>
+    <li class="lv2">5.7 主要 API 与页面映射</li>
+    <li class="lv2">5.8 七阶段端到端验收证据</li>
+    <li class="lv2">5.9 页面清单与职责</li>
     <li class="chapter-entry"><b>6. 创新点说明</b></li>
     <li class="lv2">6.1 技术创新点</li>
     <li class="lv2">6.2 应用创新点</li>
@@ -201,9 +213,13 @@
     <li class="lv2">7.2 验证结果</li>
     <li class="lv2">7.3 部署架构与流程</li>
     <li class="lv2">7.4 运维与安全边界</li>
+    <li class="lv2">7.5 发布、回滚与故障处理手册</li>
+    <li class="lv2">7.6 资源与容量观察</li>
     <li class="chapter-entry"><b>8. 总结与展望</b></li>
     <li class="lv2">8.1 总结</li>
     <li class="lv2">8.2 局限与展望</li>
+    <li class="lv2">8.3 与 CDK 对应的后续路线</li>
+    <li class="chapter-entry"><b>附录 A 复现与验收速查</b></li>
   </ul>
 </div>
 
@@ -237,6 +253,35 @@
   <li><b>事件与状态：</b>追加式 JSONL 事件日志 + 进程内状态；公司数据位于仓库之外的用户状态目录；支持重启回放、多公司隔离和所有权记录。</li>
 </ul>
 <div class="warn"><b>当前边界（如实声明）：</b>Agent 具备的是事件投影的“任务级私有记忆”，尚未实现向量检索式长期记忆；交付物的宿主机运行预览已停用，等待隔离执行方案；应用层尚未提供登录鉴权；当前部署为单节点文件存储。详细局限与后续计划见第 8 章。</div>
+
+<h3>1.4 与常见多 Agent 系统的差异</h3>
+<p>为了避免把 MAOEH 误解为“把几个 Prompt 串起来的聊天机器人”，下表从系统抽象、状态、权限与证据四个层面说明它与常见形态的区别。对比描述的是典型设计取向，不是对任何具体产品的评测结论。</p>
+<table>
+  <tr><th style="width:14%">维度</th><th style="width:23%">Chatbot / 单 Agent</th><th style="width:24%">任务流水线式多 Agent</th><th>MAOEH</th></tr>
+  <tr><td>核心抽象</td><td>会话或单次任务</td><td>任务 DAG + 临时拼装的角色提示</td><td>组织：公司、部门、岗位、员工、权限与长期身份</td></tr>
+  <tr><td>状态与持久性</td><td>会话上下文，任务结束即散</td><td>流程与任务状态，角色多数无独立生命周期</td><td>追加式组织事件 + 读模型投影；Agent 独立于任务存在</td></tr>
+  <tr><td>权限与审批</td><td>通常无内置组织权限</td><td>依赖编排器约定或提示词自律</td><td>确定性 <code>AuthzService.can()</code>：按岗位、决策域、L0–L5 等级与资源裁决</td></tr>
+  <tr><td>模型与执行</td><td>模型直接调用工具</td><td>模型或编排器按图执行</td><td>模型只提议结构化计划；内核授权、校验状态机并以幂等方式执行绑定动作</td></tr>
+  <tr><td>多 Agent 协作</td><td>基本没有</td><td>常见为共享上下文/黑板或编排器调度</td><td>事件订阅唤醒、正式协作请求、任务交接双链、审批门；无 Agent 间直接 RPC</td></tr>
+  <tr><td>知识沉淀</td><td>聊天历史</td><td>任务日志或共享工作区</td><td>事件日志、任务记忆、模型调用账本与审计；长期知识库仍在规划</td></tr>
+  <tr><td>人类角色</td><td>使用者</td><td>配置者/观察者</td><td>创始人、董事会、操作者：审批、改派、注入事件、回放证据</td></tr>
+  <tr><td>可复现性</td><td>受模型随机性影响大</td><td>任务结果难以逐条重放</td><td>Mock 全流程、确定性仿真时钟与事件重放；live 可切换但需显式配置</td></tr>
+</table>
+
+<h3>1.5 关键术语</h3>
+<table>
+  <tr><th style="width:18%">术语</th><th>本文含义</th></tr>
+  <tr><td><b>Company / Position / Employee</b></td><td>公司、岗位与员工。岗位声明职责、汇报线与能力；员工是占据岗位的长期 Agent 实例，拥有独立身份与状态。</td></tr>
+  <tr><td><b>ActorContext</b></td><td>行动主体上下文：员工、岗位、部门、各决策域权限等级与关联号；无此上下文不能构建认知或执行动作。</td></tr>
+  <tr><td><b>OrgEvent</b></td><td>组织事件。所有组织状态变更的不可变记录，带序号、因果/关联/追踪编号、仿真时间与业务载荷。</td></tr>
+  <tr><td><b>Work Brief</b></td><td>需求/任务书。人类向组织表达目标的入口；由管理者解码为工作流提案或岗位派发。</td></tr>
+  <tr><td><b>Requirement / Plan</b></td><td>需求方案与执行计划。需求是人确认的目标与约束；计划是待确认的执行图，二者按版本保存并带 provenance。</td></tr>
+  <tr><td><b>Action Space</b></td><td>封闭动作词表。共 47 个动作定义，其中 21 个绑定执行器并出现在模型提示中。</td></tr>
+  <tr><td><b>Workflow / Task</b></td><td>工作流实例与任务。前者组织多步骤与审批门，后者是可被员工领取、开始、提交与验收的最小工作单元。</td></tr>
+  <tr><td><b>SoD</b></td><td>职责分离（Separation of Duties）：提交者与审批者分离、关键交付需人工批准，防止自批自过。</td></tr>
+  <tr><td><b>Provenance</b></td><td>来源标注：区分用户原话、AI 推断、Mock 或真实模型输出，以及人工补充与编辑。</td></tr>
+  <tr><td><b>Reflect / MemoryRecorded</b></td><td>反思动作与任务记忆事件。员工可把本人已完成的任务记录为私有记忆，供后续上下文使用。</td></tr>
+</table>
 </div>
 
 <!-- ===================== 2 需求分析 ===================== -->
@@ -283,6 +328,22 @@
 <h3>2.4 验收基准</h3>
 <p>本文件以 <b>main@e82ad47（2026-12-19）</b> 为代码基线，以 <b>2026-12-20</b> 的本地验收与在线部署检查为当前证据。仓库历史报告中的 1254、1481、1733 等测试数字是各自日期、各自提交的快照，不能当作当前数字；本文件第 7 章只引用本次基线可复核的结果。</p>
 <p>验收从三层展开：<b>机器门禁</b>（类型检查、lint、架构守卫、单元/集成/验收/仿真测试）、<b>真实浏览器 UI 审计</b>（19 页 × 3 视口、交互与语言切换）、<b>在线部署检查</b>（页面、静态资源、API、公司数据与重启恢复）。任何一层失败都应记录失败原因，修后复验，而不是删除或放宽断言。</p>
+
+<h3>2.5 需求追踪矩阵</h3>
+<p>下表把功能需求映射到实现入口与可复核证据，便于评审按条追溯；路径均指仓库内文件或命令，而不是口头承诺。</p>
+<table>
+  <tr><th style="width:9%">需求</th><th style="width:34%">实现入口</th><th>验证证据</th></tr>
+  <tr><td>FR-01</td><td><code>apps/api/src/ownership-store.ts</code>、Foundry 页、<code>/api/ownership*</code></td><td>所有权集成测试、多公司隔离、在线实例公司列表</td></tr>
+  <tr><td>FR-02</td><td><code>packages/organization-model</code>、<code>agents/future-ai-lab/*.yaml</code>、能力词表</td><td>种子组织测试、能力路由与空缺语义测试</td></tr>
+  <tr><td>FR-03</td><td><code>apps/api/src/planning-service.ts</code>、Planning/PlanCanvas 页、<code>/api/requirements*</code>、<code>/api/plans*</code></td><td>N1 七阶段 Mock 验收（需求分析、编排、计划版本 v1→v2→v3 与确认）</td></tr>
+  <tr><td>FR-04</td><td><code>task-system</code>、<code>workflow-engine</code>、审批与交付审批 API</td><td>任务状态机/权限拒绝测试、N1 ④⑤ 阶段、重启持久化</td></tr>
+  <tr><td>FR-05</td><td><code>agent-communication</code>、协作/交接协议、Communications/Theater 页</td><td>协作与交接集成测试、事件生命周期</td></tr>
+  <tr><td>FR-06</td><td><code>apps/kernel/src/simulation/task-memory.ts</code>、<code>Reflect</code></td><td><code>Runtime.MemoryRecorded</code> 投影测试、权限与去重断言</td></tr>
+  <tr><td>FR-07</td><td><code>event-store</code>、<code>/api/events</code>、<code>/api/llm</code>、<code>/api/collaboration/trace</code></td><td>事件回放、LLM 调用账本、协作剧场 SSE 测试</td></tr>
+  <tr><td>FR-08</td><td><code>apps/api/src/sandbox-session.ts</code>、<code>content-studio.ts</code></td><td>沙盘与内容生成测试、消息引用校验</td></tr>
+  <tr><td>FR-09</td><td><code>apps/web</code>、<code>tokens.css</code>、19 个页面组件</td><td>UI 视觉审计 57 组/114 图、交互 19/19、语言 18/18</td></tr>
+  <tr><td>FR-10</td><td><code>apps/api/src/composition.ts</code>、<code>server.mjs</code>、Nginx/PM2、<code>.env</code></td><td><code>pnpm verify</code> 10/10；在线实例 200 检查与回滚目录</td></tr>
+</table>
 </div>
 
 <!-- ===================== 3 系统架构设计 ===================== -->
@@ -358,6 +419,40 @@
 
 <h3>3.5 运行时与调度</h3>
 <p>调度器基于仿真时钟（SimClock）与事件唤醒员工；每次唤醒生成一个运行时周期（<code>Runtime.CycleStarted</code> / <code>Runtime.CycleFinished</code>），周期内执行一次结构化认知调用，然后由确定性计划执行器逐步处理动作。执行前检查授权与幂等键，执行后只通过服务产生事件；失败按类型分类并可重试，非重试失败标记该输入事件已处理，避免死循环。读模型、协作剧场和控制台通过事件/快照持续刷新。</p>
+
+<h3>3.6 权限判定与审批升级</h3>
+<p>权限裁决不是“角色名查表”，而是一次可解释的确定性计算。输入包括 <code>ActorContext</code>、动作、资源引用以及可选的决策域/所需角色/金额等上下文；输出只有三种状态，运行时据此决定直接执行、升级审批或拒绝。</p>
+<pre>AuthzService.can(actor, action, resource, ctx) 的判定顺序：
+  1. actor 非空、员工存在、岗位与 actor 一致、雇佣状态可执行
+       不满足 → deny(OUT_OF_SCOPE / NO_PERMISSION)
+  2. requiredRoles 不满足 / 命中显式 deny 规则 → 拒绝
+  3. 命中 grant 且无 minAuthority 门槛 → ALLOW
+  4. 命中 grant 且有 minAuthority 门槛：
+       actor.authorityByDomain[domain] ≥ level → ALLOW
+       否则 → NEEDS_APPROVAL(requiredAuthority, escalateTo)
+  5. 未命中任何规则 → 拒绝并返回分类原因</pre>
+<table>
+  <tr><th style="width:23%">裁决结果</th><th>运行时行为</th></tr>
+  <tr><td><b>ALLOW</b></td><td>按计划执行动作；仍需通过状态机、幂等与参数校验。</td></tr>
+  <tr><td><b>NEEDS_APPROVAL</b></td><td>不直接执行；转为审批/升级请求，指定所需权限等级与升级对象，由人类或更高权限节点裁决。</td></tr>
+  <tr><td><b>NO_PERMISSION / OUT_OF_SCOPE</b></td><td>拒绝执行并返回分类原因；失败进入事件与调试路径，模型可据此调整计划或请求帮助。</td></tr>
+</table>
+<p><b>L0–L5 与决策域：</b>权限等级为 0–5 六档，按 <code>engineering / product / ops / marketing / finance / org</code> 六个决策域分别绑定在岗位上；<code>AuthorityLevel</code> 与 <code>DecisionDomain</code> 是共享类型的一部分。系统同时支持显式授权/拒绝规则、行为所需的角色约束与权限门槛；权限随岗位而不是个人，员工离职、停职或调岗后，授权服务通过当前组织图与雇佣状态重新判定，历史授权不会“残留”。</p>
+<p><b>审批与职责分离：</b>工作流步骤、招聘和交付审批由确定性代码管理；审批门记录批准、驳回与要求修改的历史，重复决策被幂等保护。模型不能批准自己提交的交付物，也不能通过把动作写进计划来跳过授权——计划中的每一步都要重新经过上述判定。</p>
+
+<h3>3.7 事件类型与因果链</h3>
+<table>
+  <tr><th style="width:21%">事件族</th><th style="width:38%">代表事件</th><th>读模型 / 页面</th></tr>
+  <tr><td><code>Document.Requirement*</code></td><td>RequirementAnalyzed、RequirementConfirmed</td><td>需求版本、Planning 页、Theater 的 sandbox 阶段</td></tr>
+  <tr><td><code>Workflow.*</code></td><td>InstanceStarted、StepEntered、StepCompleted、StepAssignmentOverridden、ApprovalGranted</td><td>Workflows、PlanCanvas、Theater、审批页</td></tr>
+  <tr><td><code>Task.*</code></td><td>Created、Assigned、Accepted、Started、ProgressReported、Completed、HandoffRequested / Completed</td><td>Tasks、Results、协同网络、协作剧场</td></tr>
+  <tr><td><code>Runtime.*</code></td><td>CycleStarted、CycleFinished、MemoryRecorded</td><td>Runtime、Events、下一轮 memoryContext</td></tr>
+  <tr><td><code>Communication.*</code></td><td>MessageSent、MessageDelivered、MessageProcessed / Failed</td><td>Communications、协作轨迹</td></tr>
+  <tr><td><code>Document.Promotion* / Publication*</code></td><td>PromotionGenerated / Confirmed、PublicationDrafted / Confirmed / Published</td><td>Promotion、Publication、发布追溯</td></tr>
+  <tr><td><code>Control.*</code></td><td>Organization.InjectEvent、Organization.InjectTask、工作流/任务控制命令</td><td>Runtime 控制、事件账本、审计</td></tr>
+</table>
+<p><b>关联与因果：</b>事件不只记录“发生了什么”，还通过 <code>causationId</code>（直接原因）、<code>correlationId</code>（同一业务链）和 <code>traceId</code> 连接成可核对的图谱。N1 七阶段验收在重启前后检查了需求、编排、计划版本、任务、审批、推广、发布及其事件，证明“业务闭环”不是单次内存状态。</p>
+<div class="callout"><b>一个重要的边界：</b>需求/计划的编辑与确认保存在 planning store 的不可变版本（如 v1→v2→v3，带乐观锁），不等同于组织事件；工作流画布阶段的事件证据来自 <code>Workflow.StepAssignmentOverridden</code> 等真实事件。文档和答辩中不把 planning store 版本与 OrgEvent 混为一谈。</div>
 </div>
 
 <!-- ===================== 4 AI 技术方案 ===================== -->
@@ -421,7 +516,37 @@ const cognitionOutputSchema = z.strictObject({
 
 <div class="callout"><b>与“十阶段认知循环”的关系：</b>设计文档中保留“唤醒—载入—感知—回忆—推理—规划—授权—行动—观察—反思”的概念模型，用于讨论认知过程；<b>当前代码实现是一次结构化 LLM 调用 + 确定性计划执行</b>，而不是十次独立模型调用。这样把延迟、费用与不可控输出面收敛到可测量的范围，同时保留事件层的观察与授权。</div>
 
-<h3>4.3 优化策略</h3>
+<h3>4.3 上下文与输出契约</h3>
+<p>“让模型知道什么”和“允许模型说什么”同样重要。MAOEH 把上下文装配与输出契约都做成显式工程对象：前者决定模型看到的事实边界，后者决定它能把哪些动作写进计划，以及计划如何被验证。</p>
+<h4>4.3.1 提示词与上下文分区</h4>
+<table>
+  <tr><th style="width:18%">分区 / 输入</th><th style="width:44%">渲染内容</th><th>设计意图</th></tr>
+  <tr><td><b>System prompt</b></td><td>姓名、身份描述、traits、职责、能力、推理/规划/决策/反思风格与固定规则；仅管理者附带管理职责。</td><td>Agent 人格从 YAML 与认知画像程序化装配，不靠手写长提示；管理职责按授权条件出现。</td></tr>
+  <tr><td><b>Current state / 在办任务</b></td><td>仿真时间、雇佣与在场状态、周期、状态版本；每个在办任务的状态、<code>next</code> 动作、合法命令、工作流上下文与验收键。</td><td>把状态机“喂”给模型，降低非法迁移和重复接受任务。</td></tr>
+  <tr><td><b>任务协议与提交规则</b></td><td>assigned→accepted→started→submitted 的状态机；<code>requiredOutputKeys</code> 必须齐全；实现类任务必须给真实文件；QA <code>passed</code> 必须与检查结果一致。</td><td>让“任务完成”绑定可验收证据，减少“写一句完成了”的假交付。</td></tr>
+  <tr><td><b>协作与交接</b></td><td><code>SendMessage</code> 的 request/response 语义；<code>RequestCollaboration</code>；<code>HandoffTask</code> 及接受/拒绝规则；收到回应后应推进自己的任务。</td><td>把协作写成有生命周期的事件契约，避免寒暄式空转。</td></tr>
+  <tr><td><b>组织与能力地图</b></td><td>公司、部门、岗位、汇报线、同事；岗位能力；空缺的两种语义（无人可做 vs 已由上级覆盖）。</td><td>能力路由与招聘判断基于组织事实；防止把“岗位名”当能力。</td></tr>
+  <tr><td><b>通信视图</b></td><td>该 Agent 可见的频道、最近消息与发送参数契约。</td><td>提示的可见域与授权域一致；不给模型看不到的频道和成员。</td></tr>
+  <tr><td><b>Work catalog（仅授权）</b></td><td>可派发岗位、工作流模板、在途实例数；仅当 <code>canDispatchWork</code> 时出现。</td><td>非管理者看不到也无法使用管理目录，“不知道”是第一道权限防线。</td></tr>
+  <tr><td><b>Plan conventions</b></td><td><code>DispatchWork</code> 只指岗位、<code>CreateProposal</code> 用于多阶段任务、被指派为步骤执行者时不得再次派发、<code>RecommendHire</code> 的适用条件。</td><td>约束计划形状，防止把组织协作退化为随意派活。</td></tr>
+  <tr><td><b>Input event / JSON 示例</b></td><td>唤醒本 Agent 的事件（含因果信息）；带真实值类型的输出 JSON 示例与字段规则；只列出 21 个绑定动作。</td><td>事实驱动；降低格式漂移；不诱导模型输出未绑定动作。</td></tr>
+  <tr><td><b>记忆上下文</b></td><td>已完成任务编号（最多 3 条）与可反思候选（最多 3 个）。</td><td>提供有限的自我经验，不把大段正文或他人记忆塞入上下文。</td></tr>
+</table>
+<p><b>装配即校验：</b><code>buildCognitionContext</code> 在进入模型前检查 <code>ActorContext</code>、员工 ID、定义归属、状态归属、输入事件、组织快照与认知画像；任何关键项缺失或身份不一致都返回类型化错误，装配完成的对象深度冻结。这样模型收到的事实来自确定性数据源，而不是残缺或错配的上下文。</p>
+
+<h4>4.3.2 动作绑定与执行面</h4>
+<p>封闭动作空间共有 47 个动作定义，但只有以下 21 个绑定到内核执行器并出现在模型提示中；其余 26 个动作保留在词表中、尚未绑定执行器，模型无法通过它们产生副作用。动作按执行域分组如下：</p>
+<table>
+  <tr><th style="width:20%">执行域</th><th>已绑定动作</th><th style="width:10%">数量</th></tr>
+  <tr><td>工作流与任务</td><td><code>CreateProposal</code>、<code>DispatchWork</code>、<code>ProduceArtifact</code>、<code>AcceptTask</code>、<code>StartTask</code>、<code>ProgressReport</code>、<code>SubmitReport</code>、<code>CompleteTask</code>、<code>RejectTask</code>、<code>BlockTask</code></td><td>10</td></tr>
+  <tr><td>审批与决策</td><td><code>CastVote</code>、<code>ApproveStep</code>、<code>RejectStep</code></td><td>3</td></tr>
+  <tr><td>协作与沟通</td><td><code>SendMessage</code>、<code>RequestCollaboration</code>、<code>HandoffTask</code>、<code>AcceptHandoff</code>、<code>DeclineHandoff</code></td><td>5</td></tr>
+  <tr><td>组织与运行</td><td><code>UpdatePresence</code>、<code>RecommendHire</code></td><td>2</td></tr>
+  <tr><td>记忆</td><td><code>Reflect</code></td><td>1</td></tr>
+</table>
+<div class="callout"><b>为什么要“只暴露已绑定动作”：</b>模型输出未绑定动作会得到 <code>unsupported_action</code>，而这类错误不在可重试集合中，容易浪费周期。提示词与执行器的动作集合保持一致，是降低无效调用和保障封闭动作空间的直接工程措施；剩余 26 个动作作为词表与路线图保留，新增绑定需同时修改契约、实现与测试。</div>
+
+<h3>4.4 优化策略</h3>
 <table>
   <tr><th style="width:18%">优化目标</th><th style="width:37%">具体做法</th><th>实现与可验证约束</th></tr>
   <tr><td><b>降低调用次数与费用</b></td><td>每个认知周期只发起一次逻辑认知调用；DeepSeek thinking 默认关闭；输出 token、超时、重试有上限；记录 token/调用账本。</td><td><code>CognitionExecutor</code> 单次 <code>gateway.generate</code>；<code>MAOEH_LLM_THINKING=disabled</code>、<code>MAOEH_LLM_MAX_TOKENS=8192</code>、<code>timeout=60s</code>、默认总尝试 1 次（不重试）；<code>llm_calls</code> 账本与 <code>/api/llm</code> 可查。</td></tr>
@@ -434,9 +559,77 @@ const cognitionOutputSchema = z.strictObject({
   <tr><td><b>输入治理</b></td><td>结构化需求沙盘区分用户原话与 AI 推断；阻塞问题未回答不可确认；计划草稿人工确认后才创建任务。</td><td>provenance 字段；<code>MAOEH_REQUIRE_PLAN_CONFIRMATION=1</code> 默认；PlanCanvas 的不可变版本与乐观锁。</td></tr>
 </table>
 
-<h3>4.4 效果、验证与边界</h3>
+<h4>4.4.1 从真实失败到提示规则</h4>
+<p>提示词不是一次性写成的。项目在真实运行与验收中发现的问题，会沉淀为提示分区、输出 Schema 或执行器校验；下表列出几条与当前代码一致的规则来源。</p>
+<table>
+  <tr><th style="width:35%">观察到的失败或风险</th><th>沉淀到提示词 / 契约中的规则</th></tr>
+  <tr><td>模型对纯文字描述不敏感，输出格式漂移</td><td>输出 Schema 用真实值类型的 JSON 示例呈现；提示词明确只返回 JSON；网关设置 <code>responseFormat='json'</code>，Zod 再做严格校验。</td></tr>
+  <tr><td>任务已 accepted 时重复 AcceptTask，浪费周期</td><td>每个在办任务渲染状态机计算出的 <code>next=&lt;ACTION&gt;</code> 与合法命令；提示“不要重复接受已接受的任务”，提交前必须先 <code>StartTask</code>。</td></tr>
+  <tr><td>被拒绝后原样重试同一动作</td><td>错误分类引导：<code>invalid_transition</code> 先重读任务状态；<code>invalid_args</code> 修改参数，不重复同一调用。</td></tr>
+  <tr><td>报告“完成”但交付物只是描述</td><td>提交契约要求 <code>requiredOutputKeys</code> 全部出现；实现类任务必须给真实可运行文件；<code>ProduceArtifact</code> 必须给完整内容。</td></tr>
+  <tr><td>策略允许消息但提示中没有频道与契约，组织零通信</td><td>增加通信分区：只渲染本人可见频道、消息参数契约与 request/response 语义；收到回应后据此推进任务。</td></tr>
+  <tr><td>管理者按具体员工或岗位名称硬派活</td><td>能力地图 + 能力路由；<code>DispatchWork</code> 只指岗位；工作目录仅授权管理者可见；空缺语义决定能否 <code>RecommendHire</code>。</td></tr>
+</table>
+
+<h3>4.5 效果、验证与边界</h3>
 <p><b>已验证的部分：</b>默认 Mock 配置下，完整认知—校验—授权—执行链路无需外部网络和 Key 即可运行；本地验收与 UI 审计均在 Mock/隔离状态下重复通过；真实模型调用只在显式 <code>MAOEH_LLM_MODE=live</code> 且配置 Key 时启用，在线演示实例当前采用 live 模式。</p>
 <p><b>不能宣称的部分：</b>结构化校验只保证“格式与可执行约束”，不保证语义一定正确；真实 LLM 的输出不可逐字复现；当前没有向量检索/长期学习、微调或自动提示词搜索；公开在线实例的 live 调用效果受模型版本、网络与配额影响。后续应通过离线评测集、调用账本与人工抽检持续评估，而不是只看单次演示。</p>
+
+<h3>4.6 AI 启发点：CDK 三角闭环</h3>
+<p><b>启发来源：</b>王儒教授提出首创的群智主动协同型工业智能体框架，以「认知–决策–知识」（Cognition–Decision–Knowledge, CDK）三角为核心，三者两两协同形成完整业务闭环。CDK 的重点不是把“感知、推理、执行、记忆”列成清单，而是强调三者互为输入输出：认知结果要沉淀为知识，认知要驱动决策执行，决策经验又要反哺知识。</p>
+<div class="diagram">
+<svg viewBox="0 0 760 255" role="img" aria-label="CDK 认知-决策-知识三角闭环示意图">
+  <defs>
+    <marker id="cdkArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="255" rx="8" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+    <line x1="380" y1="78" x2="170" y2="155" stroke="#94a3b8" stroke-width="2.4" marker-start="url(#cdkArrow)" marker-end="url(#cdkArrow)"/>
+    <line x1="380" y1="78" x2="590" y2="155" stroke="#94a3b8" stroke-width="2.4" marker-start="url(#cdkArrow)" marker-end="url(#cdkArrow)"/>
+    <line x1="260" y1="184" x2="500" y2="184" stroke="#94a3b8" stroke-width="2.4" marker-start="url(#cdkArrow)" marker-end="url(#cdkArrow)"/>
+
+    <rect x="300" y="18" width="160" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="380" y="41" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">C 认知（感知 + 规划）</text>
+    <text x="380" y="60" text-anchor="middle" font-size="9.5" fill="#1e3a8a">多源信息 · 业务梳理 · 流程创建</text>
+
+    <rect x="80" y="155" width="180" height="60" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="170" y="178" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c2d12">D 决策（动作 + 工具）</text>
+    <text x="170" y="197" text-anchor="middle" font-size="9.5" fill="#7c2d12">执行操作 · 识别/调用/组合工具</text>
+
+    <rect x="500" y="155" width="180" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+    <text x="590" y="178" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">K 知识（记忆 + 推理）</text>
+    <text x="590" y="197" text-anchor="middle" font-size="9.5" fill="#14532d">知识存储 · 推理 · 动态演化</text>
+
+    <text x="92" y="104" font-size="9.6" fill="#475569">C–D：认知驱动决策执行</text>
+    <text x="505" y="104" font-size="9.6" fill="#475569">C–K：认知结果沉淀为知识</text>
+    <text x="290" y="215" font-size="9.6" fill="#475569">D–K：决策经验反哺知识</text>
+    <text x="20" y="242" font-size="8.8" fill="#64748b">参考：王儒教授提出的群智主动协同型工业智能体框架 · CDK（认知–决策–知识）三角</text>
+  </g>
+</svg>
+</div>
+<table>
+  <tr><th style="width:10%">要素</th><th style="width:32%">CDK 定义（启发框架）</th><th style="width:34%">MAOEH 当前映射</th><th>当前缺口 / 边界</th></tr>
+  <tr><td><b>C 认知</b></td><td>感知 + 规划：负责多源异构信息获取、业务模型迭代优化、业务逻辑梳理与任务流程创建。</td><td>事件唤醒 → 上下文装配 → YAML 认知画像与提示词 → 单次结构化认知调用 → 计划；需求沙盘、能力地图、任务书解码与工作流提案。</td><td>当前主要接收事件、任务书与文本/结构化上下文；多模态感知、自动业务模型迭代尚未实现；规划质量仍受模型能力影响。</td></tr>
+  <tr><td><b>D 决策</b></td><td>动作 + 工具：负责执行具体操作、识别/调用/组合工具，并将结果输出至问题侧。</td><td>确定性计划执行器、21 个已绑定动作、三态权限闸门、任务/工作流/通信/记忆服务、审批门与幂等；执行结果以事件返回。</td><td>工具范围局限于组织协作与任务动作；交付程序运行预览已停用；尚未接入工业设备/外部工具链与自动工具组合。</td></tr>
+  <tr><td><b>K 知识</b></td><td>记忆 + 推理：负责多维度多模态制造知识存储、神经符号推理与动态演化。</td><td>append-only 事件日志、YAML 规则与岗位/认知档案、任务级记忆（<code>Runtime.MemoryRecorded</code>）、模型调用账本、审计与回放。</td><td>尚未实现向量检索式长期记忆、多模态知识库、神经符号推理引擎和自动动态演化；当前“推理”主要由 LLM 与确定性规则完成。</td></tr>
+</table>
+<table>
+  <tr><th style="width:15%">两两协同</th><th style="width:28%">CDK 的闭环要求</th><th>MAOEH 的对应落点与证据</th></tr>
+  <tr><td><b>C–K</b></td><td>认知结果沉淀为知识。</td><td>需求、计划、审批与执行结果进入可追溯记录；<code>Reflect</code> 将本人已完成任务写入 <code>Runtime.MemoryRecorded</code> 并投影为后续上下文；需求/计划版本带 provenance 保存。缺口：只有轻量任务记忆，尚无自动知识提炼与检索。</td></tr>
+  <tr><td><b>C–D</b></td><td>认知驱动决策执行。</td><td>模型输出计划 → <code>buildPlan</code> 检查 21 个绑定动作/理由引用/步数 → 逐步 <code>AuthzService.can()</code> → 任务/工作流/通信服务执行；关键计划需人类在 PlanCanvas 确认。证据：N1 七阶段 Mock 全链路与 <code>pnpm verify</code> 集成测试。</td></tr>
+  <tr><td><b>D–K</b></td><td>决策经验反哺知识。</td><td>任务完成/失败、审批通过/驳回、交付证据与错误分类都以事件记录，读模型、审计与任务记忆可回看；<code>Reflect</code> 候选由已完成任务生成。缺口：尚未把成功/失败模式自动沉淀为规则或长期知识，也未闭环反哺提示词/策略。</td></tr>
+</table>
+<p><b>对 MAOEH 的具体启发点：</b></p>
+<ol>
+  <li><b>用三角闭环而不是线性流水线评估 Agent 能力。</b>只有认知没有行动，系统退化为聊天；只有行动没有知识，错误会反复发生；只有知识没有认知驱动，知识不会被使用。MAOEH 的“事件—认知—计划—授权—执行—事件”正是把三角放进同一条运行链。</li>
+  <li><b>知识必须是可追溯的结构化记录。</b>CDK 提示我们不要把“记忆”只理解为聊天记录或向量库；YAML 规则、事件历史、任务记忆与调用账本都是知识载体，关键是能回答知识从哪来、被谁使用、何时更新。</li>
+  <li><b>把“行动/工具”作为一等能力建设。</b>MAOEH 用确定性执行器、动作绑定、授权、幂等和检查点把 D 做扎实；模型只负责提议，因此工具调用不会越过权限边界。这与 CDK 强调“调用/组合工具并输出至问题侧”的方向一致。</li>
+  <li><b>用三条协同边做系统自检。</b>C–K 检查“认知是否沉淀、知识是否可检索”；C–D 检查“计划是否能被执行、工具是否足够”；D–K 检查“执行结果是否回灌、失败是否被利用”。任何一条断开，系统都只是局部能力集合。</li>
+  <li><b>评价应覆盖三边而非只看单点准确率。</b>建议指标包括：需求/计划质量、动作授权通过率与执行成功率、任务一次交付率、知识召回/复用率、人工介入次数与模型成本。MAOEH 已有的事件链、<code>llm_calls</code> 账本、审批历史与测试报告为这些指标提供了数据基础。</li>
+</ol>
+<div class="warn"><b>应用边界：</b>MAOEH 当前是 AI 组织仿真平台，不是工业制造执行系统。CDK 原始框架中强调的多源异构、多模态制造知识、神经符号推理与动态演化，在本版本中尚未实现或验证。本文把 CDK 作为设计启发与自检框架进行对照，不把工业场景能力写成已有能力；对应后续路线见 8.3 节。</div>
 </div>
 
 <!-- ===================== 5 核心功能实现 ===================== -->
@@ -475,6 +668,59 @@ const cognitionOutputSchema = z.strictObject({
 <h3>5.6 Web 控制台与统一设计系统</h3>
 <p>控制台由 19 个页面组件构成：17 个导航页（总览、协同网络、Agent、交付物、规划台/需求沙盘、调整画布、任务、工作流、改派画布、审批、交付审批、推广、发布、团队消息、协作剧场、运行时、事件账本）加 Foundry 建司门禁与 Results 交付深链。界面中英双语，支持桌面、平板与手机；移动端抽屉有焦点陷阱与 Escape 关闭，画布支持拖拽平移与缩放，并尊重 <code>prefers-reduced-motion</code>。</p>
 <p>视觉层统一为单一深色设计令牌：<code>tokens.css</code> 是唯一主题令牌源，颜色字面量只允许出现在 tokens 与角色身份色板；断点统一为 520 / 700 / 900 / 1180；主按钮四态最低对比度 4.91:1。2026-12-19 最终 UI 验收：19 页 × 3 视口 = 57 组、114 张解码截图，<code>failures: 0</code>；交互 19/19、阶段语言 18/18 通过（证据 <code>docs/ui/evidence/final/</code>）。</p>
+
+<h3>5.7 主要 API 与页面映射</h3>
+<p>前后端通过一组稳定的 HTTP API 协作；控制台页面只消费读模型和命令接口，不私自持有业务状态。下表列出评审最常用的能力入口（省略查询参数与鉴权辅助参数）。</p>
+<table class="api-table">
+  <tr><th style="width:18%">能力</th><th style="width:50%">主要 API</th><th>页面 / 读模型</th></tr>
+  <tr><td>所有权与建司</td><td><code>GET /api/ownership</code>；<code>POST /api/ownership/companies</code>；<code>POST /api/ownership/session</code></td><td>Foundry 门禁、公司切换</td></tr>
+  <tr><td>需求与编排</td><td><code>GET/POST /api/requirements</code>；<code>POST /api/requirements/analyze</code>；<code>PUT /api/requirements/:id</code>；<code>POST /api/requirements/:id/confirm</code>；<code>POST /api/orchestrations</code></td><td>Planning</td></tr>
+  <tr><td>计划与执行</td><td><code>POST /api/plans</code>；<code>PUT /api/plans/:id</code>；<code>POST /api/plans/:id/confirm</code>；<code>POST /api/plans/:id/start</code>；<code>GET /api/plans/:id/confirmed</code></td><td>PlanCanvas、Tasks、Workflows</td></tr>
+  <tr><td>审批与交付</td><td><code>GET /api/approvals</code>；<code>GET /api/approval-inbox</code>；<code>GET /api/execution-approvals</code>；<code>POST /api/execution-approvals/:id/decide</code></td><td>Approvals、DeliveryApproval、Results</td></tr>
+  <tr><td>推广与发布</td><td><code>/api/promotions</code>（含 <code>PUT</code>、<code>confirm</code>）；<code>/api/publications</code>（含 <code>preflight</code>、<code>confirm</code>、<code>publish</code>、<code>page</code>）</td><td>Promotion、Publication</td></tr>
+  <tr><td>运行时与控制</td><td><code>GET /api/snapshot</code>、<code>/api/agents</code>、<code>/api/tasks</code>、<code>/api/workflows</code>、<code>/api/runtime</code>、<code>/api/events</code>、<code>/api/llm</code>；<code>POST /api/command</code>、<code>/api/tick</code></td><td>Overview、Network、Agents、Tasks、Workflows、Events、Runtime</td></tr>
+  <tr><td>协作与剧场</td><td><code>GET /api/communications</code>；<code>/api/collaboration/protocol</code>、<code>/trace</code>、<code>/messages</code>；<code>GET /api/theater/history</code>；SSE <code>/api/theater/stream</code></td><td>Communications、Theater</td></tr>
+  <tr><td>AI 试验能力</td><td><code>POST /api/sandbox/session</code>；<code>GET /api/sandbox/sessions</code>；<code>POST /api/content/generate</code>；<code>GET/POST /api/content/assets</code></td><td>Results 内嵌沙盘、内容工场</td></tr>
+  <tr><td>预览状态</td><td><code>/api/preview</code>（可读状态；运行类动作在隔离执行实现前返回禁用/403）</td><td>Results 的交付文件查看</td></tr>
+</table>
+
+<h3>5.8 七阶段端到端验收证据</h3>
+<p>为防止“每页都能打开但业务链路不通”，N1 在当前基线（<code>feda94e</code>，之后代码与测试行为在 2026-12-20 的 <code>e82ad47</code> 上由 <code>pnpm verify</code> 重新覆盖）上以确定/Mock 模式跑通了需求到发布的七阶段，并在每个阶段后做重启检查。下表摘要其真实 API、事件与持久化证据：</p>
+<table>
+  <tr><th style="width:13%">阶段</th><th style="width:35%">API / 实现</th><th>事件与重启证据</th></tr>
+  <tr><td>① 需求沙盘</td><td><code>POST /api/requirements/analyze</code>、<code>PUT /api/requirements/:id</code>、<code>POST /api/requirements/:id/confirm</code></td><td><code>Document.RequirementAnalyzed</code>、<code>Document.RequirementConfirmed</code> 各 1 次；重启后需求版本与事件仍在。</td></tr>
+  <tr><td>② 智能体编排</td><td><code>POST /api/orchestrations</code>；能力→岗位路由；draft workflow instance</td><td><code>Workflow.InstanceStarted</code>；编排 ready、未创建 Task；重启后编排记录与 requirement 关联仍在。</td></tr>
+  <tr><td>③ 调整画布</td><td><code>POST /api/plans</code>、<code>PUT /api/plans/:id</code>、<code>POST /api/plans/:id/confirm</code></td><td>Plan v1→v2（人工编辑）→v3（确认）；<code>Workflow.StepAssignmentOverridden</code> ×3；重启后 v2 编辑内容、v3 confirmed、<code>GET /plans/:id/confirmed</code> 与 execution 的 planVersion 一致。</td></tr>
+  <tr><td>④ 任务实施</td><td><code>POST /api/plans/:id/start</code>；kernel/workflow/TaskSystem/Agent 调度（Mock 认知）</td><td>3 个任务全部 completed 且均有 artifacts；<code>Task.Created/Assigned/Accepted/Started/ProgressReported/Completed</code>、<code>Workflow.StepEntered/Completed</code>；重启后任务、artifacts、workflow 状态一致。</td></tr>
+  <tr><td>⑤ 交付审批</td><td><code>POST /api/execution-approvals/:id/decide {action:'approve'}</code></td><td><code>Workflow.ApprovalGranted</code>；审批历史 1 条，含决定人、taskIds 与 artifacts；重启后审批历史与 execution/approval 状态保持。</td></tr>
+  <tr><td>⑥ 推广</td><td><code>POST /api/promotions</code>、<code>PUT /api/promotions/:id</code>、<code>POST /api/promotions/:id/confirm</code></td><td>Promotion v1→v2（人工编辑标题）→v3（确认）；<code>Document.PromotionGenerated/Confirmed</code>；<code>provenance.mode=mock</code>；重启后版本保留。</td></tr>
+  <tr><td>⑦ 发布</td><td><code>POST /api/publications</code>、<code>/confirm</code>、<code>/publish</code></td><td><code>Document.PublicationDrafted/Confirmed/Published</code>；local page/manifest published；<code>GET publicPath</code> 返回 200；重启后发布记录与追溯字段仍在。</td></tr>
+</table>
+<div class="callout"><b>证据边界：</b>N1 是显式 Mock/确定性验收（需求分析、Agent 认知、推广生成走 Mock；计划、工作流、任务、审批、发布、事件和持久化走真实系统路径），不等同于 live 模型质量验收，也不等于真实浏览器执行器验收；live 运行与浏览器 UI 审计分别见第 7 章与 2026-12-19 UI 证据。</div>
+
+<h3>5.9 页面清单与职责</h3>
+<table>
+  <tr><th style="width:18%">页面</th><th>主要职责</th></tr>
+  <tr><td>Overview 总览</td><td>公司主页、运行状态与关键计数；三步了解组织/任务/交付，发起下一步工作。</td></tr>
+  <tr><td>Network 协同网络</td><td>把 Agent、工作流分支与近期交付放入同一张实时画布，联动选中与详情检查器。</td></tr>
+  <tr><td>Agents</td><td>展示 AI 员工的身份、岗位、能力/专长与状态，支持从席位视角理解组织。</td></tr>
+  <tr><td>Planning 规划台</td><td>需求沙盘：需求分析、版本与 provenance、阻塞问题、确认；生成智能体编排。</td></tr>
+  <tr><td>PlanCanvas 调整画布</td><td>编辑计划节点、负责人、依赖与验收标准，DAG 校验、版本/确认与启动执行。</td></tr>
+  <tr><td>Tasks 任务</td><td>任务看板与详情：状态、负责人、进度、验收与交付结果。</td></tr>
+  <tr><td>Workflows 工作流</td><td>工作流实例、当前阶段、步骤与审批门状态；从读模型查看流程推进。</td></tr>
+  <tr><td>Canvas 改派画布</td><td>把团队成员拖到待处理节点进行改派；显示能力、角色、权限、当前席位与 SoD。</td></tr>
+  <tr><td>Approvals 审批</td><td>工作流门禁、招聘与执行审批的统一待办入口；连接交付审批。</td></tr>
+  <tr><td>DeliveryApproval 交付审批</td><td>以执行证据为依据批准/驳回/要求修改，并推进工作流审批门。</td></tr>
+  <tr><td>Deliverables 交付物</td><td>按工作流归组交付包，查看文件、预览静态内容并下载/打包。</td></tr>
+  <tr><td>Promotion 推广</td><td>从已批准执行派生策略、渠道与材料，支持编辑、确认与 provenance。</td></tr>
+  <tr><td>Publication 发布</td><td>生成并确认本地页面/manifest，发布后提供可访问 URL 与追溯信息。</td></tr>
+  <tr><td>Communications 团队消息</td><td>频道/消息事件与投递生命周期，查看 Agent 间通信契约。</td></tr>
+  <tr><td>Theater 协作剧场</td><td>以 SSE 尾部与七阶段映射展示真实事件流，可回放并查看历史。</td></tr>
+  <tr><td>Runtime 运行时</td><td>运行控制与状态查看：暂停/恢复、tick、运行时控制台与运行详情。</td></tr>
+  <tr><td>Events 事件账本</td><td>按类型/前缀查询事件时间线，是审计与回放的直接入口。</td></tr>
+  <tr><td>Foundry 建司门禁</td><td>无密码创建/切换公司、显示所有权与公司列表；未选择公司时作为入口页。</td></tr>
+  <tr><td>Results 成果</td><td>通过 <code>/results/:taskId</code> 深链到达任务成果与交付面板，并内嵌质询沙盘。</td></tr>
+</table>
 </div>
 
 <!-- ===================== 6 创新点说明 ===================== -->
@@ -557,6 +803,53 @@ const cognitionOutputSchema = z.strictObject({
   <li><b>资源与稳定性：</b>2 vCPU/2 GiB 足以支撑演示与小规模使用；构建时使用 <code>--concurrency=1</code> 降低内存峰值；PM2 自动重启、Nginx 独立静态服务、旧版本目录用于快速回滚。未做大规模并发与长稳压测。</li>
   <li><b>模型安全：</b>LLM 只提议、内核校验；提示词禁止虚构组织事实；输出 Schema 与权限闸门提供工程护栏，但不能消除语义幻觉；live 模式下需监控调用账本与费用。</li>
 </ul>
+
+<h3>7.5 发布、回滚与故障处理手册</h3>
+<p><b>发布前检查：</b>确认待发布提交已推送、工作区只含目标改动、旧版本目录可回退，并检查当前实例资源与端口；不要直接在生产目录里实验。</p>
+<pre># 发布前（在实例上）
+free -m; df -h /opt
+pm2 list
+curl -sf http://127.0.0.1:3001/api/ownership > /dev/null && echo API_OK
+
+# 推荐更新方式：旁路构建后切换，尽量缩短不可用窗口
+git clone --depth 1 --branch main &lt;repo-url&gt; /opt/maoeh-new
+cp -a /opt/maoeh/.env /opt/maoeh/.server.mjs /opt/maoeh-new/   # 按实际保留的部署文件
+cd /opt/maoeh-new &amp;&amp; pnpm install --frozen-lockfile
+pnpm exec turbo run build --concurrency=1
+mv /opt/maoeh /opt/maoeh-old-$(date +%Y%m%d-%H%M%S)
+mv /opt/maoeh-new /opt/maoeh
+pm2 restart maoeh-api --update-env &amp;&amp; pm2 save
+
+# 验证（本机 + 公网）
+curl -sf http://127.0.0.1:3001/api/ownership > /dev/null && echo API_OK
+curl -sf http://47.117.97.200/api/ownership | head -c 200
+curl -s http://47.117.97.200/ | grep -o 'assets/index-[^"]*'</pre>
+<table>
+  <tr><th style="width:24%">现象</th><th>优先检查</th><th>处理</th></tr>
+  <tr><td>页面返回 Nginx 502</td><td><code>pm2 list</code> 是否 online；<code>ss -ltnp | grep 3001</code>；<code>/root/.pm2/logs/maoeh-api-error.log</code></td><td>API 未启动或正在重启：<code>pm2 restart maoeh-api --update-env</code>；确认 <code>pm2-root</code> 开机启动；必要时检查内存与启动日志。</td></tr>
+  <tr><td>页面是旧版本或资源 404</td><td>首页引用的 <code>assets/index-*.js</code> 是否为新 hash；浏览器是否缓存</td><td>强制刷新（Ctrl+F5）；确认 Nginx <code>root</code> 指向新目录且构建产物存在。</td></tr>
+  <tr><td>API 启动失败 / 配置报错</td><td>PM2 日志、<code>.env</code> 是否存在且完整、<code>MAOEH_LLM_MODE</code> 与 Key 是否匹配</td><td>修复配置后重启；live 缺 Key 会故意启动失败而不是回退 Mock，不能用“改回 Mock”掩盖配置错误。</td></tr>
+  <tr><td>内存升高或启动变慢</td><td><code>free -m</code>、事件日志目录大小、启动日志中的 recovered N events</td><td>评估事件日志归档/轮转；保留 2GiB swap 作为缓冲；进行构建/回放时避免并发高峰；持续内存高时应做容量评估而不是盲目重启。</td></tr>
+  <tr><td>更新后功能异常</td><td>当前目录、旧版本目录、<code>.env</code> 与 <code>server.mjs</code> 是否保留</td><td>切回旧目录并重启（见下方回滚命令）；数据目录不动；定位后再重新发布。</td></tr>
+</table>
+<pre># 回滚（把 old 换成上一步创建的旧目录）
+mv /opt/maoeh /opt/maoeh-failed-$(date +%Y%m%d-%H%M%S)
+mv /opt/maoeh-old-&lt;timestamp&gt; /opt/maoeh
+cd /opt/maoeh &amp;&amp; pm2 restart maoeh-api --update-env &amp;&amp; pm2 save
+curl -sf http://127.0.0.1:3001/api/ownership > /dev/null &amp;&amp; echo ROLLBACK_API_OK</pre>
+<p class="small">发布与回滚始终保留 <code>/root/.local/state/maoeh</code>（公司记录与事件日志）；不要使用 <code>git clean -fdx</code> 或删除状态目录来“重来”，因为历史事件就是组织的长期状态。</p>
+
+<h3>7.6 资源与容量观察</h3>
+<p>以下为 2026-12-20 在现有实例上的实测观察，用于说明当前演示规模的资源边界，不构成性能承诺：</p>
+<table>
+  <tr><th style="width:26%">观察项</th><th>观察值</th><th>含义 / 建议</th></tr>
+  <tr><td>实例规格</td><td>2 vCPU / 2 GiB 内存 / 40 GiB 系统盘；Alibaba Cloud Linux 3.2104 LTS；2 GiB swap</td><td>满足演示与小规模使用；不新增实例的约束下，通过 swap、单并发构建和旧版本目录控制风险。</td></tr>
+  <tr><td>API 常驻内存</td><td>更新后当前活跃公司为 1 名员工、少量事件时，PM2 观察到的 Node 进程约 97–111 MB；检查时旧进程曾显示约 492 MB。</td><td>内存与加载的公司事件量、回放规模及运行历史相关；高事件量会显著抬高启动与常驻内存，应纳入监控。</td></tr>
+  <tr><td>事件与状态目录</td><td>检查时 <code>/root/.local/state/maoeh</code> 约 333 MB；历史日志中较大公司回放约 65.5 万条事件</td><td>追加式日志会持续增长；需要事件量指标、归档/备份与磁盘告警；长期运行应评估存储引擎与回放策略。</td></tr>
+  <tr><td>构建耗时</td><td>实例上 33 个任务、单并发构建约 162 秒（多数包 32 个可复用缓存）；本地验收构建约 26 秒</td><td>发布窗口应避开访问高峰；构建时限制并发可减少内存峰值。</td></tr>
+  <tr><td>测试/验收环境</td><td>本地 Windows x64，Node 22.22.0、pnpm 9.15.9；强制 Mock；公网实例 Node 22.23.5</td><td>两平台的运行时版本差异在补丁级；上线前以实例构建与在线健康检查为准。</td></tr>
+</table>
+<p>这些数字说明：当前架构适合“小团队/评委/课程演示”的单节点规模；在更高并发、事件量持续增长或真实模型调用繁忙时，需要数据库/事件总线、归档与监控方面的进一步工程化。文档不把单次观察写成容量结论。</p>
 </div>
 
 <!-- ===================== 8 总结与展望 ===================== -->
@@ -583,11 +876,57 @@ const cognitionOutputSchema = z.strictObject({
   <tr><td>真实模型输出不可逐字复现，语义正确性依赖评测与人工抽检。</td><td>建设离线评测集与多维指标（正确性、成本、时延、审批通过率），比较不同模型/提示词/上下文策略，避免只看单次演示。</td></tr>
   <tr><td>部分规划/协作引擎仍为预留或轻量实现，AI 协同研发过程证据仍在持续补齐。</td><td>逐步把会议、升级、决策等引擎纳入确定性内核；继续用契约、测试和证据链约束 AI 生成的实现。</td></tr>
 </table>
+
+<h3>8.3 与 CDK 对应的后续路线</h3>
+<p>4.6 节把 CDK 三角作为 AI 启发点与自检框架；下表把每条“闭环边”落到可验证的小步工作项。它们均为计划或方向，不代表当前版本已经完成。</p>
+<table>
+  <tr><th style="width:15%">CDK 要素 / 协同</th><th>可执行的工作项（下一步）</th><th style="width:28%">建议验证指标</th></tr>
+  <tr><td><b>C 认知</b></td><td>在需求沙盘与计划生成中补充可复核的验收标准与假设；为“需求→能力→计划”建立离线评测集；评估提示词/画像/模型变化对计划合法率与任务一次交付率的影响。</td><td>计划格式合法率、任务一次交付率、人工修改率。</td></tr>
+  <tr><td><b>D 决策 / 工具</b></td><td>在保持授权闸门的前提下扩展绑定动作与工具网关；实现隔离执行服务（容器/沙箱、资源限额、网络白名单）并通过独立验收后再开放交付运行预览。</td><td>授权拒绝路径覆盖、工具成功率、执行隔离验收通过率。</td></tr>
+  <tr><td><b>K 知识</b></td><td>把任务记忆扩展为带来源事件、权限与版本的长期知识；引入可审计的检索/索引（如 PostgreSQL + pgvector 或文件索引）；研究规则校验与神经符号推理的可落地组合。</td><td>知识召回率、引用正确率、上下文 token 成本、过期知识清除。</td></tr>
+  <tr><td><b>C–K 认知→知识</b></td><td>把需求确认、计划修正、反思与交付经验按策略沉淀为知识条目；保留“来源事件—知识—使用记录”的链；提供人工审核与删除。</td><td>知识复用率、人工纠错率、知识污染回溯时间。</td></tr>
+  <tr><td><b>C–D 认知→决策</b></td><td>继续扩展从计划到绑定动作的覆盖率；对每个新动作同步添加 Schema、授权规则、执行器与测试；关键动作默认走人工审批。</td><td>动作绑定覆盖率、计划到执行的成功率、审批时长。</td></tr>
+  <tr><td><b>D–K 决策→知识</b></td><td>把成功/失败/审批/返工模式自动汇总为候选经验，经校验后反哺记忆或提示规则；用对照实验确认是否真的改善后续任务。</td><td>失败复现率、重复错误下降幅度、返工率、模型费用。</td></tr>
+</table>
+<p>推进原则是“先可审计，再自动化”：每条协同边先用事件与测试证明输入、输出和权限，再考虑引入检索、自动规则或模型优化；不把规划中的能力写成当前完成度。</p>
 <p>长期愿景是让 MAOEH 成为研究“人机组织如何协作”的可审计实验平台：人类不只是下指令，而是作为组织成员参与目标、审批和纠偏；AI 不只是完成任务，而是在岗位、权限与事件历史中持续存在。当前版本已经把这条路径的骨架跑通，下一步是在记忆、隔离执行、安全与可观测性上把它变成可持续运行的系统。</p>
+
+<h2 style="page-break-before:auto">附录 A 复现与验收速查</h2>
+<p>以下命令在 <code>main@e82ad47</code> 上执行；除在线部署检查外，全部为本地/隔离环境，不读取真实模型 Key，不产生 API 费用。</p>
+<pre># 1. 环境自检与一键 Mock 验收（typecheck → lint → architecture → unit → integration
+#    → acceptance → simulation → build → 隔离启动冒烟）
+pnpm check:environment
+pnpm verify
+
+# 2. 七阶段持久化链路（Mock；含重启后状态检查）
+pnpm exec vitest run tests/integration/observability-events.test.ts
+
+# 3. 单独运行测试分层
+pnpm test:unit
+pnpm test:integration
+pnpm test:acceptance
+pnpm test:simulation
+
+# 4. 隔离启动（默认 Mock；临时状态；端口被占用时自动换空闲端口）
+pnpm start:isolated
+pnpm start:isolated --check
+
+# 5. 真实浏览器 UI 审计（需本机 Chrome/Edge；隔离 API/Web）
+node tests/e2e/viewport-smoke.mjs
+node tests/e2e/ui-visual-audit.mjs --out docs/ui/evidence/final --interactions</pre>
+<table>
+  <tr><th style="width:24%">检查项</th><th>预期 / 本次结果</th><th style="width:38%">证据位置</th></tr>
+  <tr><td>本地一键验收</td><td>10/10 步骤通过；测试合计 269 文件 / 1785 条（Mock）</td><td><code>.maoeh/acceptance/2026-12-20T03-16-53-254Z-39980/report.json</code>（本地）</td></tr>
+  <tr><td>七阶段链路</td><td>①需求→⑦发布全部 PASS；每阶段后有重启检查</td><td><code>docs/competition/N1_SEVEN_STAGE_ACCEPTANCE.md</code></td></tr>
+  <tr><td>UI 视觉审计</td><td>19 页 × 3 视口 = 57 组；114 张截图；<code>failures: 0</code></td><td><code>docs/ui/evidence/final/report.json</code>；<code>docs/ui/UI_REMEDIATION.md</code></td></tr>
+  <tr><td>在线实例</td><td><code>GET /api/ownership</code> 200；前端资源为 <code>index-Bs5QyHI2.js</code>；公司数据保留</td><td>2026-12-20 部署检查；旧版本目录 <code>/opt/maoeh-old-20261220-110853</code></td></tr>
+  <tr><td>明确不验证</td><td>真实模型质量、公网并发/长稳压测、真实浏览器执行器、隔离执行服务</td><td>本文件各章的“覆盖边界 / 当前局限”</td></tr>
+</table>
+
 <p class="quote" style="margin-top:18px;text-align:center">把所有任务删掉，这家公司仍然活着。</p>
 
 <p class="small" style="margin-top:18px">证据与参考（仓库内）：</p>
-<p class="refs">README.md；AGENTS.md；docs/architecture/ARCHITECTURE-BASELINE.md；docs/architecture/10-task-memory.md；packages/shared-types/src/index.ts；packages/llm-gateway/src；packages/agent-cognition/src；apps/kernel/src/simulation/plan-executor.ts；apps/kernel/src/simulation/task-memory.ts；apps/api/src/composition.ts；apps/web/src/pages；docs/ui/UI_REMEDIATION.md；docs/ui/evidence/final/report.json；docs/competition/NATIONAL_FINAL_METRICS.md；本地验收报告 .maoeh/acceptance/2026-12-20T03-16-53-254Z-39980/report.json（未跟踪）；在线实例 47.117.97.200 于 2026-12-20 的部署检查。</p>
+<p class="refs">README.md；AGENTS.md；docs/architecture/ARCHITECTURE-BASELINE.md；docs/architecture/10-task-memory.md；packages/shared-types/src/index.ts；packages/llm-gateway/src；packages/agent-cognition/src；apps/kernel/src/simulation/plan-executor.ts；apps/kernel/src/simulation/task-memory.ts；apps/api/src/composition.ts；apps/web/src/pages；docs/ui/UI_REMEDIATION.md；docs/ui/evidence/final/report.json；docs/competition/N1_SEVEN_STAGE_ACCEPTANCE.md；docs/competition/NATIONAL_FINAL_METRICS.md；CDK 启发框架（王儒教授群智主动协同型工业智能体框架，团队提供资料）；本地验收报告 .maoeh/acceptance/2026-12-20T03-16-53-254Z-39980/report.json（未跟踪）；在线实例 47.117.97.200 于 2026-12-20 的部署检查。</p>
 </div>
 
 </body>
