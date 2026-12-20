@@ -39,10 +39,10 @@
   .cover .cover-note { margin-top: 18px; font-size: 9pt; color: #64748b; }
   .toc { page-break-after: always; }
   .toc h2 { font-size: 18pt; color: #0b2545; border-bottom: 2px solid #0369a1; padding-bottom: 8px; }
-  .toc ul { padding-left: 0; list-style: none; }
-  .toc li { margin: 3px 0; }
-  .toc li.chapter-entry { margin-top: 7px; font-size: 10.2pt; color: #0b2545; }
-  .toc li.lv2 { margin-left: 20px; font-weight: normal; color: #475569; font-size: 9.2pt; margin: 1px 0 1px 20px; }
+  .toc ul { padding-left: 0; list-style: none; margin: 0; }
+  .toc li { margin: 1px 0; line-height: 1.38; }
+  .toc li.chapter-entry { margin-top: 4px; font-size: 10pt; color: #0b2545; }
+  .toc li.lv2 { margin-left: 20px; font-weight: normal; color: #475569; font-size: 9pt; margin: 0 0 0 20px; }
   .chapter { page-break-before: always; }
   h2 {
     font-size: 15.5pt;
@@ -144,6 +144,12 @@
   .flow .arrow { display: flex; align-items: center; justify-content: center; color: #0369a1; font-size: 14pt; }
   .flow .step.wide { grid-column: span 5; }
   .quote { font-size: 10.5pt; color: #0b2545; font-weight: 700; }
+  table.figtable { border-collapse: collapse; width: 100%; margin: 4px 0 8px 0; page-break-inside: avoid; }
+  table.figtable td { border: none !important; background: transparent !important; padding: 0 4px 4px 4px; vertical-align: top; width: 50%; }
+  figure.shot { margin: 0; page-break-inside: avoid; }
+  figure.shot img { width: 100%; height: auto; display: block; border: 1px solid #cbd5e1; border-radius: 4px; }
+  figure.shot.phone img { width: auto; height: 78mm; max-width: 100%; margin: 0 auto; }
+  figure.shot figcaption { font-size: 8.1pt; color: #475569; margin-top: 3px; line-height: 1.4; }
   h2.keep { page-break-before: auto; }
 </style>
 </head>
@@ -161,7 +167,7 @@
     在线演示：http://47.117.97.200
   </div>
   <div class="slogan">把所有任务删掉，这家公司仍然活着。</div>
-  <div class="cover-note">文档版本 v2.1 · 2026-12-20 · 与本地最新 main 及阿里云在线实例同步 · 新增 CDK AI 启发点与扩展章节</div>
+  <div class="cover-note">文档版本 v2.2 · 2026-12-20 · 与本地最新 main 及阿里云在线实例同步 · 补充使用方式、AI 测试技术落地、运行截图、发表/获奖与原创性说明</div>
 </div>
 
 <!-- ===================== 目录 ===================== -->
@@ -174,6 +180,9 @@
     <li class="lv2">1.3 当前实现与边界</li>
     <li class="lv2">1.4 与常见多 Agent 系统的差异</li>
     <li class="lv2">1.5 关键术语</li>
+    <li class="lv2">1.6 使用方式</li>
+    <li class="lv2">1.7 发表与获奖情况</li>
+    <li class="lv2">1.8 原创性与基础项目说明</li>
     <li class="chapter-entry"><b>2. 需求分析</b></li>
     <li class="lv2">2.1 用户与典型场景</li>
     <li class="lv2">2.2 功能需求</li>
@@ -205,6 +214,7 @@
     <li class="lv2">5.7 主要 API 与页面映射</li>
     <li class="lv2">5.8 七阶段端到端验收证据</li>
     <li class="lv2">5.9 页面清单与职责</li>
+    <li class="lv2">5.10 运行截图</li>
     <li class="chapter-entry"><b>6. 创新点说明</b></li>
     <li class="lv2">6.1 技术创新点</li>
     <li class="lv2">6.2 应用创新点</li>
@@ -215,6 +225,7 @@
     <li class="lv2">7.4 运维与安全边界</li>
     <li class="lv2">7.5 发布、回滚与故障处理手册</li>
     <li class="lv2">7.6 资源与容量观察</li>
+    <li class="lv2">7.7 AI 测试技术落地使用情况</li>
     <li class="chapter-entry"><b>8. 总结与展望</b></li>
     <li class="lv2">8.1 总结</li>
     <li class="lv2">8.2 局限与展望</li>
@@ -282,6 +293,35 @@
   <tr><td><b>Provenance</b></td><td>来源标注：区分用户原话、AI 推断、Mock 或真实模型输出，以及人工补充与编辑。</td></tr>
   <tr><td><b>Reflect / MemoryRecorded</b></td><td>反思动作与任务记忆事件。员工可把本人已完成的任务记录为私有记忆，供后续上下文使用。</td></tr>
 </table>
+
+<h3>1.6 使用方式</h3>
+<p>项目提供两种使用方式：<b>在线体验</b>（评委最快路径）与<b>本地运行</b>（可复现、零模型费用）。两种方式的操作主线一致：建司/进入公司 → 提交任务书 → 确认需求与计划 → 观察执行 → 审批交付 → 推广发布。</p>
+<p><b>在线体验：</b>浏览器打开 <code>http://47.117.97.200</code>（当前为 live 模式演示实例，右上角可切换 中文 / US English）。实例没有登录鉴权，请只做正常演示操作，不要输入或上传敏感信息。建议按以下路径体验，约 5–10 分钟：</p>
+<table>
+  <tr><th style="width:6%">步骤</th><th style="width:22%">在哪里做</th><th>做什么 / 看到什么</th></tr>
+  <tr><td>1</td><td>Foundry 建司门禁</td><td>输入创始人姓名与公司名创建并进入自己的 AI 公司（新公司从 1 名 CEO + 完整岗位图起步）；也可切换到默认公司 Future AI Lab。</td></tr>
+  <tr><td>2</td><td>总览 → 开始工作（或规划台）</td><td>写一个真实目标（如“为一家 20 人设计咨询公司做周报生成器”），系统给出带 provenance 的需求方案；确认后由管理者按岗位能力生成工作流草稿。</td></tr>
+  <tr><td>3</td><td>调整画布</td><td>核对/编辑节点、负责人、依赖与验收标准；确认方案（版本留痕）后才会创建任务。</td></tr>
+  <tr><td>4</td><td>任务 / 工作流 / 协作剧场 / 运行时</td><td>观察 AI 员工接活、沟通、交接与提交；需要人裁决的步骤停在审批门。</td></tr>
+  <tr><td>5</td><td>交付审批 → 交付成果</td><td>按验收标准检查交付包（Markdown/HTML 预览、文件下载与 zip 打包），批准、驳回或要求修改。</td></tr>
+  <tr><td>6</td><td>推广 → 发布</td><td>从已批准交付生成推广材料与本地发布页面；每一步都可回到事件账本追溯。</td></tr>
+</table>
+<p><b>本地运行：</b>需要 Node.js ≥ 22 与 pnpm 9.15.9。首次安装后执行环境自检、一键验收或隔离启动：</p>
+<pre><code>pnpm install --frozen-lockfile
+pnpm check:environment      # Node/pnpm/依赖/端口检查，不读取或输出 API Key
+pnpm verify                 # 一键 Mock 验收（强制 Mock，不产生模型费用）
+pnpm start:isolated         # 隔离启动：默认 Mock，临时状态，端口占用时自动换空闲端口
+# 默认 Web http://127.0.0.1:5173 · API http://127.0.0.1:3001（以启动日志为准）</code></pre>
+<p>默认 <code>MAOEH_LLM_MODE=mock</code>：不联网、不需要 API Key，模型调用由确定性 Mock provider 返回，适合本地体验与验收。要接真实模型，在 <code>.env</code> 中设置 <code>MAOEH_LLM_MODE=live</code> 与 DeepSeek/OpenAI 兼容的 Key、baseUrl、model（见 <code>.env.example</code>）；live 缺少 Key 会直接启动失败，不会静默回退 Mock。在线实例的部署、更新与回滚步骤见 7.3、7.5；常见问题与安全边界见 7.4。</p>
+
+<h3>1.7 发表与获奖情况</h3>
+<p>截至本文档定稿（2026-12-20），本项目<b>尚未发表论文</b>，未申请专利或软件著作权，<b>暂无获奖记录</b>。项目当前对外公开、可核验的成果为：源代码仓库（GitHub）、在线演示实例、仓库内的测试与验收证据（见第 7 章）以及公开证据包 <code>v1.0-national-evidence.1</code>。如后续取得论文发表、知识产权或获奖成果，将在本文件与仓库 README 中更新。</p>
+
+<h3>1.8 原创性与基础项目说明</h3>
+<p><b>本项目由团队独立自研，不是在既有开源项目或其他项目基础上的 fork / 二次开发。</b>组织建模、事件溯源内核、权限与审批、确定性计划执行、Agent 运行时、自研 <code>llm-gateway</code>、Web 控制台与测试体系均为项目原创实现；React、Vite、Turborepo、TypeScript、Zod、Vitest、fast-check、dependency-cruiser 等开源组件仅作为通用库按各自许可证使用，不构成本项目的基础代码。</p>
+<p><b>设计启发（非代码基础）：</b>4.6 节的 CDK（认知–决策–知识）三角来自王儒教授提出的群智主动协同型工业智能体框架。本项目仅把它作为设计启发与自检框架，不包含该框架的代码或工业制造场景实现；MAOEH 是通用 AI 组织仿真平台，两者的能力差异与后续路线已在 4.6 与 8.3 如实标注。</p>
+<p><b>针对“常见多 Agent 系统的缺口”所补齐的部分：</b>项目没有用现成框架拼装演示，而是逐项自建并验证：① 缺少长期组织身份与岗位模型 → 公司/部门/岗位/员工/汇报线与能力词表；② 权限靠提示词约定 → 确定性 AuthzService 三态裁决与 L0–L5 决策域；③ 缺少人类审批与职责分离 → 审批门、SoD 与幂等；④ 状态不可追溯 → append-only 事件日志、因果链与重启回放；⑤ 模型调用不可复现、不可计费 → 自研网关、Mock/live 双模式与调用账本；⑥ 结构易腐化 → 29 个包 + 4 个应用的依赖规则与架构守卫；⑦ 演示与交付割裂 → 七阶段主线与 19 页双语控制台。当前尚未补齐的部分（长期记忆、隔离执行、登录鉴权、多租户等）在 8.2 中明确列出，不作为已完成能力。</p>
+<p><b>AI 辅助开发声明：</b>开发过程使用 AI 编码代理，在人工冻结的架构与验收契约内实现代码、补测试；架构与验收决策、最终合并与事实口径由人工负责，过程证据见 <code>docs/prompt-history/</code> 与 <code>AGENTS.md</code>。这不改变项目代码为原创自研的事实。</p>
 </div>
 
 <!-- ===================== 2 需求分析 ===================== -->
@@ -721,12 +761,43 @@ const cognitionOutputSchema = z.strictObject({
   <tr><td>Foundry 建司门禁</td><td>无密码创建/切换公司、显示所有权与公司列表；未选择公司时作为入口页。</td></tr>
   <tr><td>Results 成果</td><td>通过 <code>/results/:taskId</code> 深链到达任务成果与交付面板，并内嵌质询沙盘。</td></tr>
 </table>
+
+<h3>5.10 运行截图</h3>
+<p>以下截图取自仓库内的最终 UI 验收证据（<code>docs/ui/evidence/final/</code>，2026-12-19，Mock 模式，真实浏览器渲染），覆盖建司入口、需求沙盘、调整画布、交付审批、交付成果、协同网络、事件账本与移动端视口。它们用于说明界面形态与七阶段主线，不代表真实模型输出质量；原图与 57 组 / 114 张截图报告见该目录。</p>
+<table class="figtable">
+  <tr>
+    <td><figure class="shot"><img src="../ui/evidence/final/desktop/Foundry.png" alt="Foundry 建司入口"/><figcaption>图 5-1　Foundry 建司入口：输入创始人与公司名即可创建 AI 公司。</figcaption></figure></td>
+    <td><figure class="shot"><img src="../ui/evidence/final/desktop/Network.png" alt="协同网络"/><figcaption>图 5-2　协同网络：员工、工作流分支与近期交付放在同一张画布。</figcaption></figure></td>
+  </tr>
+</table>
+<table class="figtable">
+  <tr>
+    <td colspan="2"><figure class="shot"><img src="../ui/evidence/final/desktop/Planning.png" alt="需求沙盘"/><figcaption>图 5-3　需求沙盘（规划台）：七阶段主线第 1–2 步，保留用户原话与 AI 推断的 provenance。</figcaption></figure></td>
+  </tr>
+</table>
+<table class="figtable">
+  <tr>
+    <td colspan="2"><figure class="shot"><img src="../ui/evidence/final/desktop/PlanCanvas.png" alt="调整画布"/><figcaption>图 5-4　调整画布：七阶段主线第 3 步，节点负责人/依赖/验收标准可编辑，确认后才创建任务。</figcaption></figure></td>
+  </tr>
+</table>
+<table class="figtable">
+  <tr>
+    <td><figure class="shot"><img src="../ui/evidence/final/desktop/DeliveryApproval.png" alt="交付审批"/><figcaption>图 5-5　交付审批：按验收标准核对任务交付与文件，再作批准/驳回决定。</figcaption></figure></td>
+    <td><figure class="shot"><img src="../ui/evidence/final/desktop/Deliverables.png" alt="交付成果"/><figcaption>图 5-6　交付成果：按工作流分组查看交付包与待决策事项。</figcaption></figure></td>
+  </tr>
+</table>
+<table class="figtable">
+  <tr>
+    <td><figure class="shot"><img src="../ui/evidence/final/desktop/Events.png" alt="事件账本"/><figcaption>图 5-7　事件账本：组织状态变化的唯一事实来源，可查询、回放与审计。</figcaption></figure></td>
+    <td><figure class="shot phone"><img src="../ui/evidence/final/phone/Planning.png" alt="手机视口"/><figcaption>图 5-8　手机视口（390px）：同一需求沙盘页面在移动端的布局。</figcaption></figure></td>
+  </tr>
+</table>
 </div>
 
 <!-- ===================== 6 创新点说明 ===================== -->
 <div class="chapter">
 <h2>6. 创新点说明</h2>
-<p>以下创新均对应仓库中的可核验实现，不以“用了大模型”作为创新点本身。</p>
+<p><b>本章即项目亮点。</b>以下创新（5 个技术创新点 T1–T5、5 个应用创新点 A1–A5）均对应仓库中的可核验实现，不以“用了大模型”作为创新点本身。</p>
 
 <h3>6.1 技术创新点</h3>
 <table>
@@ -850,6 +921,20 @@ curl -sf http://127.0.0.1:3001/api/ownership > /dev/null &amp;&amp; echo ROLLBAC
   <tr><td>测试/验收环境</td><td>本地 Windows x64，Node 22.22.0、pnpm 9.15.9；强制 Mock；公网实例 Node 22.23.5</td><td>两平台的运行时版本差异在补丁级；上线前以实例构建与在线健康检查为准。</td></tr>
 </table>
 <p>这些数字说明：当前架构适合“小团队/评委/课程演示”的单节点规模；在更高并发、事件量持续增长或真实模型调用繁忙时，需要数据库/事件总线、归档与监控方面的进一步工程化。文档不把单次观察写成容量结论。</p>
+
+<h3>7.7 AI 测试技术落地使用情况概述</h3>
+<p>本项目中的“AI 测试技术”分两类落地：<b>用 AI 生产与执行测试</b>（AI 编码代理写测试、LLM 评审、多角色质询），以及<b>测试 AI 系统本身</b>（对模型输出、权限、状态机、持久化与界面的自动化验证）。总体原则是：AI 负责扩大测试与评估的覆盖面，<b>最终裁决权留给确定性断言、事件证据与人工验收</b>；AI 自述结果不当作独立验收结论。</p>
+<table>
+  <tr><th style="width:15%">落地场景</th><th style="width:29%">使用的 AI 测试技术 / 方法</th><th style="width:31%">落地产物与证据</th><th>边界与约束</th></tr>
+  <tr><td><b>AI 生成与补全测试</b></td><td>AI 编码代理在人工冻结的契约、验收标准与架构边界内生成单元/集成/验收/仿真测试，并配合失败修复迭代。</td><td><code>tests/</code> 下四层测试与架构守卫（11 文件 / 62 条）；<code>AGENTS.md</code>、DSH/Codex 协作协议与 <code>docs/prompt-history/</code> 记录提示、失败与人工纠偏。</td><td>AI 不得放宽断言或修改架构来“制造绿色”；人工审查后合并，事实口径与验收由人工负责。</td></tr>
+  <tr><td><b>面向 LLM 输出的契约测试</b></td><td>确定性 Mock provider 让模型调用可离线复现；Zod strictObject + 真实值示例 + buildPlan 检查动作、理由引用与步数上限；对非法 JSON、缺字段、未知字段、未绑定动作、步数超限等做负向测试。</td><td><code>packages/llm-gateway</code>、<code>packages/agent-cognition</code> 及对应单元测试；live 缺 Key 时启动失败而非静默回退 Mock。</td><td>只保证格式与可执行约束，不保证语义正确；CI 强制 Mock，不调用真实模型。</td></tr>
+  <tr><td><b>权限、状态机与持久化测试</b></td><td>权限三态判定、SoD、幂等、非法迁移、越权/重复提交的拒绝路径断言；事件回放与重启恢复测试。</td><td>N1 七阶段 Mock 验收在每阶段后重启检查需求→发布全链路；<code>tests/acceptance</code> 10 文件 / 30 条、<code>tests/simulation</code> 4 文件 / 25 条（2026-12-20 基线）。</td><td>验证确定性内核与持久化路径；不代表 live 模型质量或真实浏览器执行器验收。</td></tr>
+  <tr><td><b>真实浏览器 UI 自动化审计</b></td><td>真实浏览器渲染并逐页检查 19 页 × 3 视口：截图完整性、对比度、横向溢出、控制台/React 错误、语言切换、移动端焦点陷阱、网络拖拽。</td><td><code>tests/e2e/ui-visual-audit.mjs</code>、<code>viewport-smoke.mjs</code>；<code>docs/ui/evidence/final/report.json</code>：57 组 / 114 张截图、failures: 0、交互 19/19、阶段语言 18/18。</td><td>Mock 数据与隔离 API/Web；不替代公网并发、长稳与真实模型演示。</td></tr>
+  <tr><td><b>LLM-as-judge（AI 评审）</b></td><td>多角色对抗质询由提案/质询/答辩/评审四个真实岗位角色按顺序发言；评审输出结构化评分，每个维度必须引用本次会话的具体消息 ID，解析器校验引用是否存在。</td><td><code>apps/api/src/sandbox-session.ts</code>、<code>sandbox-page.ts</code>；独立运行时与独立事件日志；会话可保存、回看、导出；引用缺失会标记“未引用具体发言”。</td><td>评审是 AI 自评，不等同独立验收；评分有随机性，需人工抽检；会话与演示公司数据隔离。</td></tr>
+  <tr><td><b>离线评测与对照实验</b></td><td>冻结真值与评分脚本；同题对比单员工、普通多员工与 MAOEH 三种组织形态；评分与用量记录可复算。</td><td><code>docs/competition/</code> 下 <code>decision-study/</code>、<code>generalization/</code>、<code>decision-efficiency/</code>、<code>candidate-audit/</code> 的 <code>runs.json</code>、<code>report.json</code> 与 <code>scripts/score-*.mjs</code>；数字口径见 <code>NATIONAL_FINAL_METRICS.md</code>。</td><td>历史小样本实验，受模型版本与随机性影响，不代表当前版本 live 质量；原始模型正文按协议只在本机加密归档。</td></tr>
+</table>
+<p><b>已落地与未落地的边界：</b>上述能力用于开发、验收与演示环境，均已进入仓库脚本或产品入口；生产运行时<b>没有</b>开启“AI 自动修改代码/自动放行验收”，QA Agent 的 <code>passed</code> 只是 Agent 自述，不代表独立自动化测试（见 <code>README.md</code> 的能力边界）。当前也未建设持续运行的线上模型质量监控与自动回归评测流水线，真实模型质量仍靠离线评测、调用账本与人工抽检。</p>
+<p><b>效果概述：</b>AI 生成测试与契约测试把模型输出收敛为可判定的断言：2026-12-20 基线 <code>pnpm verify</code> 10/10 步通过，测试合计 269 个文件 / 1785 条（架构 11/62、单元 173/1394、集成 70/272 + 预览 1/2、验收 10/30、仿真 4/25）；浏览器 UI 审计 57 组 / 114 张截图无失败；LLM 评审的引用校验把“评分必须有证据”变成可执行约束。另一方面，模型语义质量、真实执行与公网并发不在这些自动化测试的覆盖范围内，本文件不把它们写成已验证结论。</p>
 </div>
 
 <!-- ===================== 8 总结与展望 ===================== -->
