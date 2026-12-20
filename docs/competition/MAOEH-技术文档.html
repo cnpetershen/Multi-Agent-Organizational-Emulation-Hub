@@ -4,61 +4,61 @@
 <meta charset="UTF-8">
 <title>MAOEH 技术文档</title>
 <style>
-  @page {
-    size: A4;
-    margin: 18mm 16mm 18mm 16mm;
-  }
+  @page { size: A4; margin: 15mm 14mm 15mm 14mm; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
-    font-size: 10.5pt;
-    line-height: 1.62;
-    color: #1e293b;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.52;
+    color: #0f172a;
   }
   .cover {
     height: 252mm;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    page-break-after: always;
     text-align: center;
+    page-break-after: always;
   }
   .cover .badge {
     display: inline-block;
     margin: 0 auto 18px auto;
     padding: 4px 14px;
-    border: 1px solid #1f6feb;
+    border: 1px solid #0e7490;
     border-radius: 999px;
-    color: #1f6feb;
-    font-size: 10pt;
+    color: #0e7490;
+    font-size: 9.6pt;
     letter-spacing: 2px;
   }
-  .cover h1 { font-size: 30pt; margin: 0 0 8px 0; color: #0b2545; letter-spacing: 1px; }
-  .cover .sub { font-size: 14pt; color: #475569; margin-bottom: 30px; }
-  .cover .meta { font-size: 10.5pt; color: #64748b; line-height: 2; }
-  .cover .slogan { margin-top: 44px; font-size: 11pt; color: #1f6feb; }
+  .cover h1 { font-size: 34pt; margin: 0 0 8px 0; color: #0b2545; letter-spacing: 3px; }
+  .cover .sub { font-size: 13.5pt; color: #475569; margin-bottom: 30px; }
+  .cover .meta { font-size: 10pt; color: #475569; line-height: 2; }
+  .cover .slogan { margin-top: 42px; font-size: 11.5pt; color: #0369a1; font-weight: 700; }
+  .cover .cover-note { margin-top: 18px; font-size: 9pt; color: #64748b; }
   .toc { page-break-after: always; }
-  .toc h2 { font-size: 18pt; color: #0b2545; border-bottom: 2px solid #1f6feb; padding-bottom: 8px; }
-  .toc ol { padding-left: 22px; }
-  .toc li { margin: 5px 0; }
-  .toc li.lv2 { margin-left: 18px; font-weight: normal; color: #475569; font-size: 10pt; }
+  .toc h2 { font-size: 18pt; color: #0b2545; border-bottom: 2px solid #0369a1; padding-bottom: 8px; }
+  .toc ul { padding-left: 0; list-style: none; }
+  .toc li { margin: 6px 0; }
+  .toc li.chapter-entry { margin-top: 10px; font-size: 10.5pt; color: #0b2545; }
+  .toc li.lv2 { margin-left: 20px; font-weight: normal; color: #475569; font-size: 9.4pt; margin: 2px 0 2px 20px; }
   .chapter { page-break-before: always; }
   h2 {
-    font-size: 16pt;
+    font-size: 15.5pt;
     color: #0b2545;
-    border-left: 6px solid #1f6feb;
+    border-left: 6px solid #0369a1;
     padding-left: 10px;
-    margin: 4px 0 14px 0;
+    margin: 0 0 12px 0;
   }
-  h3 { font-size: 12.5pt; color: #1d4ed8; margin: 18px 0 6px 0; }
-  h4 { font-size: 11pt; color: #334155; margin: 12px 0 4px 0; }
-  p { margin: 6px 0; text-align: justify; }
-  ul, ol { margin: 6px 0; padding-left: 22px; }
-  li { margin: 3px 0; }
+  h3 { font-size: 11.4pt; color: #075985; margin: 13px 0 5px 0; page-break-after: avoid; }
+  h4 { font-size: 10pt; color: #334155; margin: 10px 0 4px 0; page-break-after: avoid; }
+  p { margin: 4px 0; text-align: justify; }
+  ul, ol { margin: 5px 0; padding-left: 20px; }
+  li { margin: 2px 0; }
   code {
     font-family: Consolas, "Courier New", monospace;
-    font-size: 9pt;
+    font-size: 8.7pt;
     background: #f1f5f9;
     padding: 1px 4px;
     border-radius: 3px;
@@ -66,531 +66,528 @@
   }
   pre {
     font-family: Consolas, "Courier New", monospace;
-    font-size: 8.6pt;
-    line-height: 1.5;
+    font-size: 8.2pt;
+    line-height: 1.48;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-left: 3px solid #1f6feb;
+    border-left: 3px solid #0369a1;
     border-radius: 4px;
-    padding: 8px 10px;
+    padding: 7px 9px;
     overflow: hidden;
     page-break-inside: avoid;
     white-space: pre-wrap;
-    word-break: break-all;
+    word-break: break-word;
   }
   pre code { background: none; padding: 0; color: #1e293b; }
   table {
     border-collapse: collapse;
     width: 100%;
-    margin: 8px 0;
-    font-size: 9.3pt;
+    margin: 7px 0;
+    font-size: 8.4pt;
     page-break-inside: avoid;
   }
   th, td {
     border: 1px solid #cbd5e1;
-    padding: 5px 8px;
+    padding: 4px 7px;
     text-align: left;
     vertical-align: top;
   }
-  th { background: #eff6ff; color: #0b2545; }
+  th { background: #eff6ff; color: #0b2545; font-weight: 700; }
   tr:nth-child(even) td { background: #f8fafc; }
   .callout {
     background: #eff6ff;
-    border-left: 4px solid #1f6feb;
-    padding: 8px 12px;
-    margin: 10px 0;
+    border-left: 4px solid #0369a1;
+    padding: 7px 11px;
+    margin: 8px 0;
     page-break-inside: avoid;
   }
   .warn {
     background: #fff7ed;
     border-left: 4px solid #d97706;
-    padding: 8px 12px;
-    margin: 10px 0;
+    padding: 7px 11px;
+    margin: 8px 0;
     page-break-inside: avoid;
   }
-  .small { font-size: 9pt; color: #64748b; }
+  .small { font-size: 8.6pt; color: #64748b; }
+  .refs { font-size: 8.2pt; color: #64748b; line-height: 1.5; page-break-inside: avoid; }
   .tag {
     display: inline-block;
-    font-size: 8.5pt;
+    font-size: 8pt;
     padding: 0 6px;
     border-radius: 3px;
     background: #e0f2fe;
     color: #075985;
     margin-right: 4px;
   }
-  .refs { font-size: 8.8pt; color: #64748b; page-break-inside: avoid; }
+  .diagram { margin: 8px 0; page-break-inside: avoid; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr 26px 1fr 26px 1fr;
+    gap: 6px 0;
+    align-items: stretch;
+    margin: 8px 0;
+    page-break-inside: avoid;
+  }
+  .flow .step {
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #0369a1;
+    border-radius: 5px;
+    background: #f8fafc;
+    padding: 6px 8px;
+    font-size: 8.3pt;
+    line-height: 1.42;
+  }
+  .flow .step b { display: block; color: #0b2545; font-size: 8.8pt; margin-bottom: 2px; }
+  .flow .arrow { display: flex; align-items: center; justify-content: center; color: #0369a1; font-size: 14pt; }
+  .flow .step.wide { grid-column: span 5; }
+  .quote { font-size: 10.5pt; color: #0b2545; font-weight: 700; }
+  h2.keep { page-break-before: auto; }
 </style>
 </head>
 <body>
 
 <!-- ===================== 封面 ===================== -->
 <div class="cover">
-  <div><span class="badge">AI 协同开发作品 · 技术文档</span></div>
+  <div><span class="badge">AI 组织仿真平台 · 技术文档</span></div>
   <h1>MAOEH</h1>
   <div class="sub">多智能体组织仿真平台<br/>Multi-Agent Organizational Emulation Hub</div>
   <div class="meta">
     技术栈：TypeScript · Node.js 22 · pnpm + Turborepo · React 19 · Vitest · DeepSeek LLM<br/>
+    代码基线：main@e82ad47（2026-12-19）<br/>
     仓库：github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub<br/>
-    规模：30 个领域包 + 4 个应用 · 173 个测试文件 · 1254 个测试用例
+    在线演示：http://47.117.97.200
   </div>
   <div class="slogan">把所有任务删掉，这家公司仍然活着。</div>
+  <div class="cover-note">文档版本 v2.0 · 2026-12-20 · 与本地最新 main 及阿里云在线实例同步</div>
 </div>
 
 <!-- ===================== 目录 ===================== -->
 <div class="toc">
   <h2>目录</h2>
-  <ol>
-    <li><b>项目概述</b></li>
-    <li class="lv2">1.1 项目定位与核心理念</li>
-    <li class="lv2">1.2 五条不可妥协的设计公理</li>
-    <li class="lv2">1.3 项目能做什么</li>
-    <li><b>架构设计：AI 生成代码采用的架构与约束机制</b></li>
-    <li class="lv2">2.1 总体架构：六层分层 + CQRS + 事件溯源</li>
-    <li class="lv2">2.2 Monorepo 包结构与职责边界</li>
-    <li class="lv2">2.3 如何约束 AI 生成的代码：四层机器强制</li>
-    <li class="lv2">2.4 文档即契约：架构冻结基线与变更流程</li>
-    <li class="lv2">2.5 反退化检查清单</li>
-    <li><b>意图控制策略：上下文与 Prompt 的设计</b></li>
-    <li class="lv2">3.1 总体思路：把 LLM 的自由文本压进可验证的窄通道</li>
-    <li class="lv2">3.2 上下文装配：十二道校验的 CognitionContext</li>
-    <li class="lv2">3.3 系统提示词：档案装配而非手写人设</li>
-    <li class="lv2">3.4 认知提示词：分区渲染的运行时事实</li>
-    <li class="lv2">3.5 输出端约束：封闭动作空间 + Zod Schema</li>
-    <li class="lv2">3.6 执行端约束：授权闸门，零 LLM 的确定性裁决</li>
-    <li class="lv2">3.7 Prompt 的实战迭代：从真实失败中沉淀规则</li>
-    <li class="lv2">3.8 确定性兜底与预算护栏</li>
-    <li><b>可复现性论证</b></li>
-    <li class="lv2">4.1 事件溯源：复现的结构性保证</li>
-    <li class="lv2">4.2 实测因果链：一次真实协作的完整回放</li>
-    <li class="lv2">4.3 LLM 调用记账与出处标注</li>
-    <li class="lv2">4.4 确定性 Mock 与分级的可复现承诺</li>
-    <li class="lv2">4.5 质量门禁与诚实归因</li>
-    <li class="lv2">4.6 证据链索引与版本回滚点</li>
-    <li class="lv2">4.7 复现步骤</li>
-    <li><b>关键功能实现</b></li>
-    <li class="lv2">5.1 十阶段认知循环</li>
-    <li class="lv2">5.2 工作流闭环：从任务书到审批发布</li>
-    <li class="lv2">5.3 多 Agent 协作原语</li>
-    <li class="lv2">5.4 赛博沙盘：多角色对抗质询</li>
-    <li class="lv2">5.5 一鱼多吃：多平台内容工场</li>
-    <li class="lv2">5.6 交付物预览运行时</li>
-    <li class="lv2">5.7 Web 控制台与改派工作室</li>
-    <li><b>AI 协同开发过程</b></li>
-    <li class="lv2">6.1 开发范式：人定义架构，AI 生成实现</li>
-    <li class="lv2">6.2 过程证据：里程碑验收文档链</li>
-    <li><b>局限与边界</b></li>
-    <li><b>总结</b></li>
-  </ol>
+  <ul>
+    <li class="chapter-entry"><b>1. 项目概述</b></li>
+    <li class="lv2">1.1 背景与定位</li>
+    <li class="lv2">1.2 五条设计公理</li>
+    <li class="lv2">1.3 当前实现与边界</li>
+    <li class="chapter-entry"><b>2. 需求分析</b></li>
+    <li class="lv2">2.1 用户与典型场景</li>
+    <li class="lv2">2.2 功能需求</li>
+    <li class="lv2">2.3 非功能需求</li>
+    <li class="lv2">2.4 验收基准</li>
+    <li class="chapter-entry"><b>3. 系统架构设计</b></li>
+    <li class="lv2">3.1 总体架构：六层分层 + CQRS + 事件溯源</li>
+    <li class="lv2">3.2 工程结构与边界约束</li>
+    <li class="lv2">3.3 事件模型与读写通路</li>
+    <li class="lv2">3.4 组织与权限模型</li>
+    <li class="lv2">3.5 运行时与调度</li>
+    <li class="chapter-entry"><b>4. AI 技术方案</b></li>
+    <li class="lv2">4.1 技术选型理由</li>
+    <li class="lv2">4.2 集成方式：从事件到计划再到事件</li>
+    <li class="lv2">4.3 优化策略</li>
+    <li class="lv2">4.4 效果、验证与边界</li>
+    <li class="chapter-entry"><b>5. 核心功能实现</b></li>
+    <li class="lv2">5.1 建司与所有权</li>
+    <li class="lv2">5.2 任务书、需求沙盘与工作流确认</li>
+    <li class="lv2">5.3 任务执行、审批与交付</li>
+    <li class="lv2">5.4 多 Agent 协作与任务记忆</li>
+    <li class="lv2">5.5 多角色质询与内容工场</li>
+    <li class="lv2">5.6 Web 控制台与统一设计系统</li>
+    <li class="chapter-entry"><b>6. 创新点说明</b></li>
+    <li class="lv2">6.1 技术创新点</li>
+    <li class="lv2">6.2 应用创新点</li>
+    <li class="chapter-entry"><b>7. 测试与部署</b></li>
+    <li class="lv2">7.1 测试体系</li>
+    <li class="lv2">7.2 验证结果</li>
+    <li class="lv2">7.3 部署架构与流程</li>
+    <li class="lv2">7.4 运维与安全边界</li>
+    <li class="chapter-entry"><b>8. 总结与展望</b></li>
+    <li class="lv2">8.1 总结</li>
+    <li class="lv2">8.2 局限与展望</li>
+  </ul>
 </div>
 
 <!-- ===================== 1 项目概述 ===================== -->
 <div class="chapter">
 <h2>1. 项目概述</h2>
 
-<h3>1.1 项目定位与核心理念</h3>
-<p>MAOEH（Multi-Agent Organizational Emulation Hub）是一个 <b>AI 组织仿真平台</b>：让一群长期存在的 AI 员工在一家虚拟科技公司里工作、沟通、协作、决策、积累经验，并把整个过程暴露为<b>可回放的事件流</b>，供人类观察者观看、干预、甚至与 AI 同事并肩工作。</p>
-<p>它刻意划清了与四类常见系统的边界——不是 Chatbot，不是单 Agent 助手，不是 Multi-Agent 任务流水线，不是 Prompt Chain。判定一个设计是否"退化成普通 Agent Workflow"的试金石只有一条：<b>把所有任务删掉，这个系统还剩下什么？</b>在 MAOEH 里，剩下的是一家仍然活着的公司——有组织架构、有上下级、有权限、有记忆、有关系、有议程。任务只是这家公司在某个时刻<b>产生</b>的东西。</p>
+<h3>1.1 背景与定位</h3>
+<p>大模型已经能够完成单点推理、内容生成与代码编写，但把多个 AI 角色放进真实组织时，决定系统是否可用的往往不是一次回答的质量，而是更接近组织治理的问题：<b>谁有资格行动、谁批准、为什么这样做、结果留在哪里、失败后如何追溯。</b>常见的多 Agent 系统以任务流水线为中心，Agent 往往是一次性调用或被编排器临时拼装的“角色”，缺少独立身份、岗位权限、审批关系与可回放的组织历史。</p>
+<p>MAOEH（Multi-Agent Organizational Emulation Hub）是一个<b>AI 组织仿真平台</b>：把“组织”而不是“任务”作为第一抽象，让具有身份、岗位、能力、权限的 AI 员工在虚拟公司中长期存在、被事件唤醒、沟通协作、提交交付物并接受人类审批。平台以<b>事件</b>作为唯一事实来源，使组织状态、任务过程、审批决定和模型调用都可以被观察、回放和审计。</p>
+<p>项目的价值主张可以压缩成一句话：<b>“把所有任务删掉，这家公司仍然活着。”</b>任务只是组织在某个时刻产生的工作；系统的本体是公司、岗位、成员、权限与它们之间持续发生的事件。</p>
 
-<h3>1.2 五条不可妥协的设计公理</h3>
-<p>全部工程决策都从以下五条公理推导，它们被写入架构冻结基线，并有对应的机器验证：</p>
+<h3>1.2 五条设计公理</h3>
+<p>全部工程决策从以下五条公理推导，并落实为代码边界、架构守卫和测试断言：</p>
 <table>
-  <tr><th style="width:6%">#</th><th style="width:26%">公理</th><th>工程含义</th></tr>
-  <tr><td><b>A1</b></td><td>组织先于任务</td><td>任何副作用操作必须携带 <code>ActorContext</code>（工号 + 岗位 + 权限域）。内核拒绝无主体的操作。</td></tr>
-  <tr><td><b>A2</b></td><td>Agent 是长期实体，不是函数</td><td>独立于任务的生命周期与持久状态。没有任务时，系统仍能描述"每个员工此刻在做什么"。</td></tr>
-  <tr><td><b>A3</b></td><td>一切组织状态变更都是事件</td><td>唯一写入口是 <code>event-store.append(event)</code>。状态变更不可绕过事件总线，可回放即可解释。</td></tr>
-  <tr><td><b>A4</b></td><td>LLM 只能提议，内核才能执行</td><td>LLM 输出被限制为结构化 Intent。权限校验、状态机跳转、审批判定 100% 由确定性代码完成。LLM 永不直接产生副作用。</td></tr>
-  <tr><td><b>A5</b></td><td>员工之间不直接调用</td><td>没有 Agent RPC，只有消息事件与订阅唤醒。耦合只发生在事件契约上。</td></tr>
+  <tr><th style="width:7%">编号</th><th style="width:22%">公理</th><th>工程含义</th></tr>
+  <tr><td><b>A1</b></td><td>组织先于任务</td><td>任何副作用操作必须携带 <code>ActorContext</code>（员工、岗位、部门、关联号）；内核拒绝无主体的行动。</td></tr>
+  <tr><td><b>A2</b></td><td>Agent 是长期实体，不是函数</td><td>Agent 有独立于任务的生命周期与状态；没有任务时，系统仍能描述每个员工在岗、在场与工作状态。</td></tr>
+  <tr><td><b>A3</b></td><td>一切组织状态变更都是事件</td><td>唯一写入口是 <code>append(OrgEvent)</code>；状态不可绕过事件总线修改，可回放即可解释。</td></tr>
+  <tr><td><b>A4</b></td><td>LLM 只能提议，内核才能执行</td><td>模型输出被限制为结构化 JSON 提议；权限校验、状态机跳转、审批判定由确定性代码完成，模型不直接产生副作用。</td></tr>
+  <tr><td><b>A5</b></td><td>员工之间不直接调用</td><td>没有 Agent RPC；协作依靠消息事件、协作请求与任务交接事件，由订阅/调度唤醒接收方。</td></tr>
 </table>
-<div class="callout">A4 与 A5 是本项目区别于"玩具 Demo"的工程底线。它们同时解决了多 Agent 系统最普遍的三种失败：越权操作、错误在调用链上复利放大、以及不可观测的隐式耦合。</div>
+<div class="callout"><b>A4 与 A5 是工程底线。</b>它们同时针对多 Agent 系统最常见的三类失败：越权操作、错误沿调用链放大、以及不可观测的隐式耦合。二者都有对应的源码扫描、边界测试与架构规则。</div>
 
-<h3>1.3 项目能做什么</h3>
-<p>一家典型的 MAOEH 公司有 6–10 名 AI 员工（当前演示公司为 7 名员工、5 个部门、15 个岗位），每个员工拥有完整的"岗位人格"——身份（工号、背景故事、价值观）、岗位（部门、汇报线、职责范围）、技能（会成长也会生疏）、记忆（历史决策与项目经验）、关系（信任度随协作事件演化）、决策权（L0–L5 决策等级与决策域）。</p>
-<p>系统让它们像真实企业成员一样自动运转：被事件唤醒、回忆经验、推理判断、规划行动、通过权限闸门、产出事件、写下记忆、更新关系。人类作为董事会观察者，<b>看见</b>这一切、<b>审批</b>重大决策、甚至<b>注入</b>外部事件（如竞品发布、用户投诉），观察组织如何响应。</p>
-<p>当前实现已覆盖：组织内核与权限体系、10 阶段认知循环、事件溯源存储、工作流引擎、任务系统、仿真调度器、Agent 通信（频道 / @提及 / 协作请求 / 任务交接）、协同网络画布、改派工作室、交付物预览运行时、多角色对抗质询沙盘、多平台内容工场，以及中英双语 Web 控制台。技术选型上采用 TypeScript（Node ≥ 22）全栈、pnpm workspaces + Turborepo 管理模块边界、React 19 + Vite 6 构建控制台、自研 llm-gateway 统一接入 LLM（Mock / OpenAI 兼容 / DeepSeek）。</p>
+<h3>1.3 当前实现与边界</h3>
+<ul>
+  <li><b>工程形态：</b>TypeScript 严格模式、Node.js ≥ 22；<b>29 个领域包 + 4 个应用</b>（api / kernel / projector / web），共 33 个 TypeScript 工作区项目；pnpm workspaces + Turborepo；前端 React 19 + Vite 6；测试 Vitest + fast-check；模型接入使用自研 <code>llm-gateway</code>。</li>
+  <li><b>组织与角色：</b>公司 / 部门 / 岗位 / 员工 / 权限 / 汇报线建模；默认种子公司 Future AI Lab 有 6 名员工、5 个部门、15 个岗位；新建公司从 CEO 起步并保留完整岗位图，空缺岗位通过招聘补齐。</li>
+  <li><b>Agent 与 AI：</b>6 类 YAML 认知画像（战略、技术、产品、质量等）；单一结构化认知调用 + 确定性计划执行；47 个动作在封闭词表中定义，其中 <b>21 个已绑定执行器</b>并暴露给模型；支持 Mock 与 OpenAI 兼容/DeepSeek 两种运行模式。</li>
+  <li><b>控制台：</b>19 个页面组件（17 个导航页 + Foundry 建司门禁 + Results 交付深链）；中英双语；统一深色令牌化设计系统；面向桌面、平板、手机三种视口的自动化视觉验收。</li>
+  <li><b>事件与状态：</b>追加式 JSONL 事件日志 + 进程内状态；公司数据位于仓库之外的用户状态目录；支持重启回放、多公司隔离和所有权记录。</li>
+</ul>
+<div class="warn"><b>当前边界（如实声明）：</b>Agent 具备的是事件投影的“任务级私有记忆”，尚未实现向量检索式长期记忆；交付物的宿主机运行预览已停用，等待隔离执行方案；应用层尚未提供登录鉴权；当前部署为单节点文件存储。详细局限与后续计划见第 8 章。</div>
 </div>
 
-<!-- ===================== 2 架构设计 ===================== -->
+<!-- ===================== 2 需求分析 ===================== -->
 <div class="chapter">
-<h2>2. 架构设计：AI 生成代码采用的架构与约束机制</h2>
+<h2>2. 需求分析</h2>
 
-<h3>2.1 总体架构：六层分层 + CQRS + 事件溯源</h3>
-<p>本项目采用<b>六层分层架构 + CQRS + Event Sourcing</b>。命令下行、事件上行：写入路径为 <code>Intent → Command → 内核裁决（权限/状态机/审批）→ append(OrgEvent)</code>；读取路径为 <code>org_events → Projector（投影成读模型）+ Reactor（唤醒/推进流程）+ Streamer（推给人类）</code>。</p>
-<pre>⑥ 观测与交互层   Web 控制台（组织架构图 · 收件箱 · 决策档案 · 事件时间线 · 成本账本）· 人类观察者
-⑤ 编排层        SimClock + Scheduler · Workflow Engine · Decision Engine · Meeting Engine · Escalation     [确定性]
-④ Agent 层      Agent Runtime（认知循环）· AI 员工（Identity/Role/Cognition/Memory/Skill）· Tool Gateway  [概率性]
-③ 组织层        Company · Department · Position · Employee · Permission & Authority · Relationship Graph  [确定性]
-② 基础设施层    Event Bus（Outbox + Stream）· 存储 · llm-gateway（路由/预算/结构化输出）· Observability
-① 证据基础      事件日志（append-only，唯一真相源）</pre>
-<p>分层的核心价值在于<b>确定性与概率性的物理隔离</b>：组织层与编排层不含任何 LLM 调用，可被单元测试 100% 覆盖；只有 Agent 层调用 LLM，且输出必须穿过授权闸门；基础设施层只提供机制，不承载业务判断；人类看到的永远是事件流的投影。</p>
-
-<h3>2.2 Monorepo 包结构与职责边界</h3>
-<p>仓库由 <b>30 个领域包 + 4 个应用</b>组成，模块边界即目录边界：</p>
+<h3>2.1 用户与典型场景</h3>
 <table>
-  <tr><th style="width:24%">分组</th><th>包</th></tr>
-  <tr><td>组织内核（Domain）</td><td>organization-model（纯函数领域模型）、organization-control（控制平面）、permission-system（RBAC+ABAC+L0–L5 决策等级）、identity-system、authority-engine、policy-engine、shared-types</td></tr>
-  <tr><td>事件基础设施</td><td>event-system（事件分类法+注册+信封）、event-store（FileEventStore / InMemoryEventStore，可回放）、persistence（唯一 DB 连接持有者）</td></tr>
-  <tr><td>Agent 层</td><td>agent-definition（YAML 档案加载+Zod 校验）、agent-cognition（全系统唯一 Prompt 归属地）、agent-runtime（认知循环）、agent-memory、agent-tools</td></tr>
-  <tr><td>编排层</td><td>workflow-engine、task-system、runtime-scheduler、decision-engine、meeting-engine、escalation-engine、agent-communication</td></tr>
-  <tr><td>支撑设施</td><td>llm-gateway（唯一 LLM 出口）、runtime-state、observability（llm_calls 账本）、audit-system、artifact-system、knowledge-system、config</td></tr>
-  <tr><td>应用</td><td>apps/api（HTTP 服务）、apps/kernel（仿真内核）、apps/projector（读模型投影）、apps/web（React 控制台）</td></tr>
+  <tr><th style="width:18%">角色</th><th style="width:42%">核心诉求</th><th>对应能力</th></tr>
+  <tr><td><b>创始人 / 经营者</b></td><td>低成本建立一家 AI 公司；给目标而不是逐条派活；看清进度、风险和待决策事项；把握重大决定。</td><td>Foundry 建司、所有权与公司切换、需求沙盘、任务书、审批、总览与协同网络</td></tr>
+  <tr><td><b>管理者 / 岗位员工</b></td><td>在岗位权限内接活、拆解、协作、交接；谁做了什么有记录；不允许越权或自批自过。</td><td>YAML 岗位与员工定义、权限闸门、任务状态机、工作流与 SoD、消息/协作/交接</td></tr>
+  <tr><td><b>研究者 / 教师 / 评审</b></td><td>观察组织如何运转；解释一次决定从何而来；查看证据而非只看结论；能重复验证。</td><td>追加式事件日志、因果链、回放、LLM 调用账本、协作剧场、UI 审计证据</td></tr>
+  <tr><td><b>开发者 / 架构师</b></td><td>增加 Agent、能力或工作流而不破坏边界；模型可替换；CI 能拦住架构退化。</td><td>YAML + Zod、能力词表、Monorepo 依赖规则、架构守卫、AGENTS.md 契约</td></tr>
+  <tr><td><b>运维 / 演示者</b></td><td>在线用真实模型演示；离线零成本、确定性地复现；发布和回滚可控。</td><td>Mock / live 双模式、仓库外状态目录、Nginx + PM2、构建/重启/回滚流程</td></tr>
 </table>
-<p>关键的职责切分被冻结为契约，例如：<code>agent-runtime</code> 可以读、校验、执行 Plan，但<b>不知道任何一句 Prompt 内容</b>；Prompt 定义与常量全部归属 <code>agent-cognition</code>；权限判定归属 <code>permission-system.can()</code>，runtime 的授权阶段只能调用它、不能自行判断；通信原语归 <code>agent-communication</code>，但可见性由权限系统裁决。</p>
 
-<h3>2.3 如何约束 AI 生成的代码：四层机器强制</h3>
-<p>本项目由 AI 编码代理协作开发（见第 6 章）。要让 AI 在 30 个包的复杂度下持续产出符合架构的代码，靠"人肉 review"是不可靠的——约束必须<b>机器化、可在 CI 中一票否决</b>。我们建立了四层独立机制：</p>
+<h3>2.2 功能需求</h3>
+<table>
+  <tr><th style="width:9%">编号</th><th style="width:27%">需求</th><th>验收点</th></tr>
+  <tr><td>FR-01</td><td>建司与多公司所有权</td><td>输入创始人/公司名即可创建并切换公司；公司记录持久化；每个公司拥有独立事件日志；默认种子公司可用。</td></tr>
+  <tr><td>FR-02</td><td>组织、岗位与能力模型</td><td>公司/部门/岗位/员工可加载；能力按岗位声明而非按岗位名称硬编码；空缺、汇报线与能力地图可见。</td></tr>
+  <tr><td>FR-03</td><td>需求与任务书到工作流</td><td>用户目标可结构化、带 provenance 与确认状态；多阶段任务书经能力路由生成工作流草稿和人工确认，再创建任务。</td></tr>
+  <tr><td>FR-04</td><td>任务、审批与交付闭环</td><td>任务状态机完整；审批门与 SoD 有效；交付审批、推广、发布与结果页可追溯；重复提交/越权被拒绝。</td></tr>
+  <tr><td>FR-05</td><td>多 Agent 协作</td><td>频道消息、协作请求、任务交接有授权与生命周期事件；接收方可接受/拒绝交接；全链路可查。</td></tr>
+  <tr><td>FR-06</td><td>任务级私有记忆</td><td>员工可用 Reflect 记录本人已完成任务；重启可恢复；注入上下文有数量上限；不泄露他人记忆。</td></tr>
+  <tr><td>FR-07</td><td>可观测与回放</td><td>组织快照、事件时间线、协同网络、协作轨迹、LLM 调用账本可查询；事件可重建状态；故障后可从日志恢复。</td></tr>
+  <tr><td>FR-08</td><td>多角色质询与多平台内容</td><td>四角色质询产生带发言引用的评分；一份素材生成四个平台差异化文案并标注来源/编辑状态。</td></tr>
+  <tr><td>FR-09</td><td>Web 控制台体验</td><td>19 个页面可访问；中英双语；桌面/平板/手机无横向溢出、无控制台错误；关键操作有明确状态。</td></tr>
+  <tr><td>FR-10</td><td>部署与运行模式</td><td>Mock 模式零外部调用可运行；live 模式可配置 DeepSeek；状态与密钥不进入仓库；服务可重启、回滚、健康检查。</td></tr>
+</table>
 
-<h4>第一层：依赖方向守卫（dependency-cruiser）</h4>
-<p>十条 forbidden 规则（含环禁令）覆盖全部架构底线，其中最关键的五条：</p>
-<pre>no-circular        依赖环 = 立即阻断（无例外）
-not-to-apps        packages/* 永不依赖 apps/*（F1）
-domain-pure        领域包零 I/O、零 LLM、零 agent-* 引用，只可依赖同组包
-single-llm-egress  LLM Provider SDK 只允许出现在 packages/llm-gateway（F6）
-runtime-no-prompt  agent-runtime 不得 import agent-cognition 的任何 Prompt（F8）
-control-plane-pure 控制平面不得直连 llm-gateway / agent-cognition / runtime / persistence（ADR-013）</pre>
-<p>每条规则不只是"风格约定"，而是与公理一一对应：例如 <code>single-llm-egress</code> 保证全仓任何地方都不可能私自直连模型厂商 SDK——AI 生成的代码若引入违规 import，CI 在架构检查阶段即失败。</p>
+<h3>2.3 非功能需求</h3>
+<table>
+  <tr><th style="width:14%">维度</th><th>要求与实现方式</th></tr>
+  <tr><td><b>可审计 / 可解释</b></td><td>组织状态变更只通过事件；读模型由事件投影；事件携带 <code>causationId</code> / <code>correlationId</code> / <code>traceId</code>；人类可沿事件链还原“谁、何时、为什么、结果如何”。</td></tr>
+  <tr><td><b>可复现</b></td><td>默认 Mock provider 确定性返回；仿真时间 SimClock 与墙钟分离；事件可重放；离线环境无网络、无 API Key 也能运行测试与启动冒烟。</td></tr>
+  <tr><td><b>安全与权限</b></td><td>每个计划步骤在执行前经过 <code>AuthzService.can()</code>；权限随岗位；审批与职责分离由确定性代码判定；模型不持有执行权。应用级登录/租户隔离仍需后续补强。</td></tr>
+  <tr><td><b>可扩展</b></td><td>新增 Agent 主要是新增 YAML 档案与认知画像，无需修改 TypeScript；能力词表驱动路由；包边界和架构守卫约束扩展方式。</td></tr>
+  <tr><td><b>成本与时延</b></td><td>每轮认知只发起一次结构化模型调用；默认关闭 DeepSeek thinking；输出 token、超时、重试有上限；记录调用与用量；公开部署的 live 模式需要访问控制。</td></tr>
+  <tr><td><b>兼容与可用</b></td><td>Node ≥ 22、pnpm 9.15.9；Windows 开发/验收与 Alibaba Cloud Linux 3 部署均已验证；React 控制台覆盖三种视口；事件存储采用追加式 JSONL。</td></tr>
+  <tr><td><b>可运维</b></td><td>公司状态与事件日志位于仓库外；环境变量加载；PM2 进程自动重启；Nginx 静态资源与 API 反代解耦；旧版本目录保留用于回滚。</td></tr>
+</table>
 
-<h4>第二层：导入边界（ESLint）</h4>
-<p>补充 dependency-cruiser 之外的细粒度规则：provider SDK 单出口、<code>@maoeh/persistence</code> 白名单、<code>apps/web</code> 禁止导入任何后端包（前端只经 HTTP API 访问领域）。</p>
-
-<h4>第三层：结构守卫测试（Vitest）</h4>
-<p><code>tests/architecture/</code> 用测试断言结构事实：Package Registry 与目录树双向一致；A4 公理的源码扫描（全仓无绕过 ActorContext 的 LLM 调用）；A5 公理的启发式（<code>Agent</code> 类型上不得存在指向另一个 <code>Agent</code> 的方法）；迁移冻结；控制平面边界（C1–C4、C10 的静态断言）。当前架构门禁为 10 个守卫文件、55 个测试用例，dependency-cruiser 零违规。</p>
-
-<h4>第四层：CI 固定顺序</h4>
-<pre>pnpm typecheck（全部工作区项目 tsc --noEmit）
-  → pnpm lint（全仓 ESLint）
-  → pnpm architecture:check（dependency-cruiser + 结构守卫）
-  → pnpm test:unit
-  → pnpm test:integration</pre>
-<p>顺序不可交换：类型与架构先于功能测试，任何一层失败即阻断合入。当前规模：53 个 typecheck 任务、173 个测试文件、1254 个测试用例。</p>
-
-<h3>2.4 文档即契约：架构冻结基线与变更流程</h3>
-<p><code>docs/architecture/ARCHITECTURE-BASELINE.md</code> 是全仓最高权威的 17 节架构契约：代码与文档冲突时<b>以文档为准</b>；"先改代码后补文档"被定义为违规并阻断合入。任何架构变更必须走固定流程：</p>
-<pre>Architecture Change（提案）
-  → ADR 写入 08-adr.md（含理由 / 备选方案 / 复审触发条件）
-  → 更新 ARCHITECTURE-BASELINE.md（受影响章节）
-  → 更新 package-registry.md / dependency-graph.md / 索引
-  → 更新实现代码（与文档同批）
-  → Architecture Audit 全量复检 → 重新 FROZEN（版本号 +1）</pre>
-<div class="callout">对 AI 协同开发而言，这套流程的作用是双向的：它既约束人类工程师，更约束 AI——AI 编码代理在每轮修改前被要求先理解基线、指出受影响模块与影响面（见仓库根 AGENTS.md 的 Coding Rules），架构文档成为 AI 的"工作说明"，使 AI 生成的代码天然贴合既定架构，而不是每轮对话重新发明。</div>
-<p>同样地，仓库根部的 <code>AGENTS.md</code> 是写给 AI 开发代理的行为契约：先理解现有架构、识别受影响模块、解释潜在影响；偏好清晰模块 / 强类型 / 可测试组件 / 显式接口；禁止硬编码行为、重复逻辑、隐藏依赖；"不要为了快速 Demo 牺牲架构"。</p>
-
-<h3>2.5 反退化检查清单</h3>
-<p>每个里程碑结束时逐条核对，任一条不通过即为架构回退：</p>
-<ul>
-  <li><b>无任务存活测试</b>——清空所有 Task 后，系统仍能输出组织架构、员工状态、日报与关系网；</li>
-  <li><b>无匿名 LLM</b>——不存在可绕过 <code>ActorContext</code> 调用 LLM 的公开 API；</li>
-  <li><b>无越权副作用</b>——所有副作用经过 <code>AuthzService.can()</code>，单测覆盖拒绝路径；</li>
-  <li><b>无 Agent 间 RPC</b>——<code>Agent</code> 类型上不存在指向另一个 <code>Agent</code> 的方法；</li>
-  <li><b>可回放</b>——<code>replay(0, now)</code> 能重建出与当前一致的读模型；</li>
-  <li><b>工作流可偏离</b>——Agent 能提出改步 / 退回 / 升级请求，且被内核记录而非静默忽略；</li>
-  <li><b>记忆可追溯</b>——每条长期记忆都能回答"我在哪条事件上学到的"；</li>
-  <li><b>人类可解释</b>——界面上任意组织状态都能一键跳到导致它的事件链。</li>
-</ul>
+<h3>2.4 验收基准</h3>
+<p>本文件以 <b>main@e82ad47（2026-12-19）</b> 为代码基线，以 <b>2026-12-20</b> 的本地验收与在线部署检查为当前证据。仓库历史报告中的 1254、1481、1733 等测试数字是各自日期、各自提交的快照，不能当作当前数字；本文件第 7 章只引用本次基线可复核的结果。</p>
+<p>验收从三层展开：<b>机器门禁</b>（类型检查、lint、架构守卫、单元/集成/验收/仿真测试）、<b>真实浏览器 UI 审计</b>（19 页 × 3 视口、交互与语言切换）、<b>在线部署检查</b>（页面、静态资源、API、公司数据与重启恢复）。任何一层失败都应记录失败原因，修后复验，而不是删除或放宽断言。</p>
 </div>
 
-<!-- ===================== 3 意图控制策略 ===================== -->
+<!-- ===================== 3 系统架构设计 ===================== -->
 <div class="chapter">
-<h2>3. 意图控制策略：上下文与 Prompt 的设计</h2>
+<h2>3. 系统架构设计</h2>
 
-<h3>3.1 总体思路：把 LLM 的自由文本压进可验证的窄通道</h3>
-<p>"意图控制"要解决的问题是：LLM 天然产生自由文本，而组织仿真要求<b>可验证、可授权、可审计</b>的行为。我们的策略是把 LLM 的输出从"一段话"压缩为"一个结构化提议"，再把提议交给确定性内核裁决。控制链路分三段：</p>
-<pre>输入端：上下文装配（12 道校验的事实渲染） + 系统提示词（档案装配）
-   ↓
-输出端：封闭动作空间（47 个枚举动作） + Zod strictObject 输出契约
-   ↓
-执行端：授权闸门 AuthzService.can()（零 LLM）→ 确定性内核执行或拒绝</pre>
-<p>三段各回答一个问题：输入端回答"AI 此刻能知道什么"（防止幻觉），输出端回答"AI 只能说什么"（防止格式漂移），执行端回答"AI 说的算不算数"（防止越权）。LLM 的文本永远不会直接成为一个副作用。</p>
+<h3>3.1 总体架构：六层分层 + CQRS + 事件溯源</h3>
+<p>系统采用<b>六层分层 + CQRS + Event Sourcing</b>。分层的关键不是目录整齐，而是把<b>确定性</b>与<b>概率性</b>物理隔离：组织层、编排层、权限与状态机不调用 LLM；只有 Agent 层调用模型，且模型输出必须穿过授权闸门；基础设施层提供机制，不承载业务判断。</p>
+<div class="diagram">
+<svg viewBox="0 0 760 320" role="img" aria-label="MAOEH 六层架构示意图">
+  <rect x="0" y="0" width="760" height="320" rx="8" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+    <rect x="22" y="14" width="716" height="40" rx="6" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="36" y="39" font-size="12.5" font-weight="700" fill="#0c4a6e">⑥ 观测与交互层</text>
+    <text x="170" y="39" font-size="10.5" fill="#0c4a6e">Web 控制台（19 页面 · 中英双语 · 审批 / 改派 / 回放） · 人类观察者与操作者</text>
 
-<h3>3.2 上下文装配：十二道校验的 CognitionContext</h3>
-<p>认知上下文由 <code>agent-cognition/src/context/build-context.ts</code> 装配，采用 fail-fast 策略逐项校验，任何一项不满足即拒绝构建（返回类型化错误，绝不带着残缺上下文调用模型）：</p>
-<ul>
-  <li><code>actorContext</code> 必填——"没有 ActorContext 就没有 CognitionContext（A4）"，直接从源头杜绝匿名 LLM 调用；</li>
-  <li>三重身份一致性——<code>definition.employeeId</code>、<code>actorContext.employeeId</code>、<code>state.employeeId</code> 必须与目标 Agent 一致，防止"拿 A 的档案、用 B 的身份"这类错配；</li>
-  <li><code>inputEvent</code>（唤醒事件）、<code>organization</code>（组织快照）、<code>profile</code>（认知画像）全部必填；</li>
-  <li>装配完成的上下文 <code>Object.freeze()</code> 深度冻结，杜绝后续环节篡改。</li>
-</ul>
-<p>这套校验的意义：<b>LLM 收到的每一个事实都来自确定性数据源</b>（事件日志、组织快照、状态机视图），而不是模型自己想象。</p>
+    <rect x="22" y="62" width="716" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="36" y="87" font-size="12.5" font-weight="700" fill="#1e3a8a">⑤ 编排层</text>
+    <text x="170" y="87" font-size="10.5" fill="#1e3a8a">SimClock + Scheduler · Workflow Engine · Task System · 审批 / 升级 / 会议 · 确定性</text>
 
-<h3>3.3 系统提示词：档案装配而非手写人设</h3>
-<p>系统提示词（<code>prompts/system.ts</code>）不是手写的"人设小作文"，而是从结构化档案<b>程序化装配</b>：</p>
-<pre>You are ${definition.identity.name}, an employee inside a simulated organization.
+    <rect x="22" y="110" width="716" height="40" rx="6" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="36" y="135" font-size="12.5" font-weight="700" fill="#7c2d12">④ Agent 层</text>
+    <text x="170" y="135" font-size="10.5" fill="#7c2d12">Agent Runtime · 认知 / 规划 / 记忆上下文 · 唯一调用 LLM 的层 · 概率性</text>
 
-Your traits:          ← 来自 agent-definition YAML 的 identity.traits
-Your responsibilities: ← 来自 YAML 的 responsibilities
-Your capabilities:   ← 来自 YAML 的 capabilities
-Reasoning style: ${profile.reasoningStyle}          ← 来自 cognition/*.yaml 认知画像
-Planning style:   ${profile.planningStyle}
-Decision framework: ${profile.decisionFramework}
-Reflection policy: ${profile.reflectionPolicy}
+    <rect x="22" y="158" width="716" height="40" rx="6" fill="#dcfce7" stroke="#15803d"/>
+    <text x="36" y="183" font-size="12.5" font-weight="700" fill="#14532d">③ 组织与权限层</text>
+    <text x="170" y="183" font-size="10.5" fill="#14532d">Company / Department / Position / Employee · 权限与决策等级 · 关系图 · 确定性</text>
 
-Rules:
-- Act only within the authority granted by your role.
-- Never invent employees, departments or facts that are not provided in the context.
-- Answer with a single JSON object and nothing else: no prose, no markdown fences.
-- The JSON object must satisfy the schema described in the request exactly.</pre>
-<p>认知画像是四个维度的显式数据（例如技术岗画像 <code>tech-task</code>：<code>reasoning_style: technical</code>、<code>planning_style: task_oriented</code>、<code>decision_framework: first_principles</code>、<code>reflection_policy: after_action</code>）。仓库已为战略 / 技术 / 产品 / 质量等角色准备了 6 类画像文件。系统提示词四条硬规则各司其职：权限内行事（授权闸门的提示侧预声明）、禁止虚构（反幻觉——上下文没有的组织事实一律不可发明）、只回 JSON（输出契约）、严格按 Schema（结构化输出）。</p>
-<div class="callout"><b>工程收益</b>：新增一个 AI 员工 = 新增一组 YAML 文件，不需要改任何 TypeScript。Agent 的"人格"是数据而非代码，校验由 Zod Schema 保证（8 层档案缺一不可装配），这正是"不要只靠写 Prompt 创建 Agent"原则的落地形态。</div>
+    <rect x="22" y="206" width="716" height="40" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+    <text x="36" y="231" font-size="12.5" font-weight="700" fill="#4c1d95">② 基础设施层</text>
+    <text x="170" y="231" font-size="10.5" fill="#4c1d95">Event Bus（Outbox + Stream）· Event Store · llm-gateway · 可观测性 · 工具/产物存储</text>
 
-<h3>3.4 认知提示词：分区渲染的运行时事实</h3>
-<p>每次唤醒的用户提示词（<code>prompts/cognition.ts</code>）按分区渲染<b>当下世界的最小完备事实</b>，每个分区都有明确的授权语义：</p>
+    <rect x="22" y="254" width="716" height="40" rx="6" fill="#f1f5f9" stroke="#334155"/>
+    <text x="36" y="279" font-size="12.5" font-weight="700" fill="#0f172a">① 事件事实源</text>
+    <text x="170" y="279" font-size="10.5" fill="#0f172a">append-only JSONL 事件日志（唯一真相源）· 可重放 · 可投影 · 可恢复</text>
+
+    <text x="36" y="310" font-size="9.5" fill="#475569">写入：Intent / Command → 内核裁决（权限 · 状态机 · 审批）→ append(OrgEvent)　｜　读取：事件 → Projector / Reactor → 读模型 / 界面 / 下一轮唤醒</text>
+  </g>
+</svg>
+</div>
+<p><b>写路径：</b>人类操作、Agent 提议或调度事件 → Command / Intent → 控制面校验与授权 → <code>append(OrgEvent)</code>。<b>读路径：</b>事件 → Projector 生成组织/任务/审批读模型，Reactor/调度器据此唤醒下一轮，SSE 将协作过程推给人类界面。任何界面上的组织状态都可以追溯到导致它的事件链。</p>
+
+<h3>3.2 工程结构与边界约束</h3>
 <table>
-  <tr><th style="width:20%">分区</th><th>渲染内容与设计意图</th></tr>
-  <tr><td>Current state</td><td>仿真时间、雇佣状态、在场状态、议程。时间来自 SimClock 而非墙钟，保证可重放。</td></tr>
-  <tr><td>Your open tasks</td><td>每个在办任务渲染 <code>status</code> 与 <code>next=&lt;ACTION&gt;</code>（由状态机计算的唯一合法下一动作），以及该状态下的 <code>legal commands</code>——把任务状态机"喂"给模型，使其提议天然合法。</td></tr>
-  <tr><td>Task execution protocol</td><td>任务状态机的全局协议：<code>assigned → AcceptTask → accepted → StartTask → started → SubmitReport/ProduceArtifact</code>；被拒后如何重试（见 3.7）。</td></tr>
-  <tr><td>Non-negotiable submission rule</td><td>提交报告的 <code>data</code> 必须包含任务的<b>全部</b> <code>requiredOutputKeys</code>，键名逐字一致、不得同义替换；实现类任务的交付物必须是<b>真实可运行文件</b>（如完整的 <code>index.html</code>），"一段描述"不算交付。这是确定性验收器关闭任务的依据。</td></tr>
-  <tr><td>Organization</td><td>公司 / 部门 / 岗位 / 汇报线 / 同事，以及<b>能力地图</b>——"公司能做什么"的全景（岗位 × 能力 × 空缺状态）。空缺分两种语义：<code>(vacant)</code>（无人可做）与 <code>(vacant, covered by [岗位])</code>（汇报链已上收），只有前者才允许 <code>RecommendHire</code>。</td></tr>
-  <tr><td>Communication</td><td>只渲染该 Agent 所在的频道与最近消息，并给出 <code>SendMessage</code> 参数契约；"只能发往所在频道、不得发明 channelId、每周期最多一条、不得只发感谢"等通信规则全部就地声明——提示的可见域与授权服务的裁决域严格一致。</td></tr>
-  <tr><td>Work catalog</td><td><b>仅当授权结果 canDispatchWork=true 时渲染</b>：可派发岗位（含权威等级、在办任务数）、工作流模板、在途实例数。非管理者永远收不到它无法使用的目录——"不知道"就是第一道权限防线。</td></tr>
-  <tr><td>Plan conventions</td><td>每个复杂动作的参数契约与使用条件：DispatchWork 只指岗位不指人、多阶段任务书必须 CreateProposal 走工作流、被指派为流程步骤执行者时不得再向下派发等。</td></tr>
-  <tr><td>Input event</td><td>唤醒本 Agent 的原始事件（JSON，含 causation 信息），保证模型基于事实而非转述。</td></tr>
-  <tr><td>Required JSON schema</td><td>输出契约，用<b>真实值类型的示例</b>而非描述性文字给出（见 3.7）。</td></tr>
+  <tr><th style="width:15%">分组</th><th style="width:43%">主要包</th><th>职责</th></tr>
+  <tr><td>组织内核</td><td><code>organization-model</code>、<code>organization-control</code>、<code>permission-system</code>、<code>identity-system</code>、<code>authority-engine</code>、<code>policy-engine</code>、<code>shared-types</code></td><td>实体/值对象、控制面命令与事件、权限与决策等级、共享动作与类型</td></tr>
+  <tr><td>事件与持久化</td><td><code>event-system</code>、<code>event-store</code>、<code>persistence</code></td><td>事件分类/注册/信封；FileEventStore 与 InMemoryEventStore；持久化接口</td></tr>
+  <tr><td>Agent 层</td><td><code>agent-definition</code>、<code>agent-cognition</code>、<code>agent-runtime</code>、<code>agent-memory</code>、<code>agent-tools</code></td><td>YAML 档案加载与校验；上下文、提示词、Schema、规划；运行时循环；记忆/工具（后者为占位/预留）</td></tr>
+  <tr><td>编排层</td><td><code>workflow-engine</code>、<code>task-system</code>、<code>runtime-scheduler</code>、<code>agent-communication</code>、<code>decision-engine</code>、<code>meeting-engine</code>、<code>escalation-engine</code></td><td>工作流状态机与审批门、任务生命周期、唤醒调度、消息/协作/交接；部分引擎为占位</td></tr>
+  <tr><td>支撑设施</td><td><code>llm-gateway</code>、<code>runtime-state</code>、<code>observability</code>、<code>audit-system</code>、<code>artifact-system</code>、<code>knowledge-system</code>、<code>config</code></td><td>唯一模型出口与预算/账本；Agent 状态；审计；产物与文档；配置</td></tr>
+  <tr><td>应用</td><td><code>apps/api</code>、<code>apps/kernel</code>、<code>apps/projector</code>、<code>apps/web</code></td><td>HTTP API、仿真内核、读模型投影、React 控制台</td></tr>
 </table>
-<p>分区的共同原则：<b>渲染给模型的每一个选项，都必须是授权服务事后会放行的选项</b>。提示词不是"请求"，而是授权域的镜像。</p>
+<p>包边界由四层机制约束：<b>dependency-cruiser</b> 禁止循环依赖、领域包 I/O/LLM 依赖、跨层反向依赖，并限定 LLM provider SDK 只能出现在 <code>llm-gateway</code>；<b>ESLint</b> 约束细粒度导入与前端边界；<b>Vitest 架构守卫</b>（11 个文件、62 条测试）断言包注册表、结构边界与 A4/A5 等公理；<b>文档契约与 AGENTS.md</b> 要求改动前先说明受影响模块，变更架构需走 ADR 与基线更新。CI 顺序固定为 typecheck → lint → architecture → unit → integration → acceptance → simulation。</p>
 
-<h3>3.5 输出端约束：封闭动作空间 + Zod Schema</h3>
-<p>LLM 的计划只能取自 <code>shared-types</code> 中的封闭动作空间——47 个枚举动作（任务生命周期 8 个、通信 5 个、协作与交接 4 个、审批决策 8 个、组织治理 6 个、控制面 5 个等），纯加法扩展（ADR-013/014 各追加动作时走架构变更流程）。动作空间之外不存在任何"逃生口"。</p>
-<p>输出本身由 Zod Schema 强制（<code>schemas/cognition-output.ts</code>）：</p>
-<pre>const cognitionOutputSchema = z.strictObject({
-  interpretation: z.string().min(1),            // 对输入事件的理解
-  considerations: z.array(z.string().min(1)).min(1).max(12),  // 权衡因素
+<h3>3.3 事件模型与读写通路</h3>
+<p>每条 <code>OrgEvent</code> 包含：<code>seq</code>、<code>eventId</code>、<code>companyId</code>、<code>occurredAtSim</code>、<code>occurredAtWall</code>、<code>actorKind</code>/<code>actorId</code>、<code>causationId</code>、<code>correlationId</code>、<code>traceId</code>、<code>type</code> 与 <code>payload</code>。事件不可变，只追加；文件存储以 JSONL 落盘，服务启动时按公司重放，重建组织、Agent、任务、工作流与记忆投影。</p>
+<ul>
+  <li><b>多公司隔离：</b>默认公司使用 <code>future-ai-lab/events.jsonl</code>，其他公司写入 <code>future-ai-lab/&lt;companyId&gt;/events.jsonl</code>；所有权记录在 <code>companies.json</code>。</li>
+  <li><span style="white-space:nowrap"><b>读模型：</b></span><code>/api/snapshot</code>、<code>/api/tasks</code>、<code>/api/workflows</code>、<code>/api/events</code>、<code>/api/llm</code>、<code>/api/ownership</code>、<code>/api/collaboration/trace</code> 等均从事件投影而来；控制台不另建隐藏状态。</li>
+  <li><b>记忆示例：</b><code>Reflect</code> 通过内核写入 <code>Runtime.MemoryRecorded</code>，事件正文只有系统生成的任务编号；重启后投影恢复，且同一员工同一任务只记一次。</li>
+</ul>
+<pre>事件示例（语义）：
+  Task.Assigned   → 唤醒执行者，任务进入 assigned
+  Task.Started    → accepted → started
+  Task.Submitted  → 进入提交/审批
+  Workflow.*      → 工作流草稿、确认、步骤与审批门
+  Runtime.MemoryRecorded → 员工私有任务记忆投影
+  Communication.* → 消息 / 协作请求 / 交接生命周期</pre>
+
+<h3>3.4 组织与权限模型</h3>
+<p><code>ActorContext</code> 至少包含 <code>employeeId</code>、<code>positionId</code>、<code>departmentId</code> 与 <code>correlationId</code>。权限系统将 RBAC、ABAC 与 L0–L5 决策等级结合，<code>AuthzService.can(actor, action, resource, ctx)</code> 返回三态：<b>允许</b>、<b>需上级审批（并给出升级对象）</b>、<b>拒绝（带分类原因）</b>。权限绑定岗位而不是个人；离职/停职/调岗后，执行权限通过状态判定收敛。</p>
+<p>在执行每个计划步骤前，内核重新校验雇佣状态、角色与权限；高风险步骤进入审批门，职责分离（SoD）阻止自批自过。模型的可见范围与授权范围保持镜像：例如管理者的 Work catalog 只有在 <code>canDispatchWork</code> 为真时才渲染。人类通过审批、改派和注入事件参与组织，但同样需要遵守权限与事件路径。</p>
+
+<h3>3.5 运行时与调度</h3>
+<p>调度器基于仿真时钟（SimClock）与事件唤醒员工；每次唤醒生成一个运行时周期（<code>Runtime.CycleStarted</code> / <code>Runtime.CycleFinished</code>），周期内执行一次结构化认知调用，然后由确定性计划执行器逐步处理动作。执行前检查授权与幂等键，执行后只通过服务产生事件；失败按类型分类并可重试，非重试失败标记该输入事件已处理，避免死循环。读模型、协作剧场和控制台通过事件/快照持续刷新。</p>
+</div>
+
+<!-- ===================== 4 AI 技术方案 ===================== -->
+<div class="chapter">
+<h2>4. AI 技术方案</h2>
+<p>本章回答三个问题：<b>为什么这样选型</b>（模型、接入层、输出协议与执行方式）、<b>如何集成到组织运行时</b>（从事件到上下文、到模型、再到确定性执行），以及<b>如何优化</b>成本、时延、输出稳定性与可复现性。设计目标不是让模型“自由发挥”，而是把概率性能力放进可验证、可授权、可计费、可回放的工程边界内。</p>
+
+<h3>4.1 技术选型理由</h3>
+<table>
+  <tr><th style="width:16%">环节</th><th style="width:26%">选型</th><th>理由与约束</th></tr>
+  <tr><td><b>基座模型</b></td><td>DeepSeek Chat Completions（默认 <code>deepseek-flash</code>；<code>deepseek-v4-pro</code> 等可配置）；OpenAI 兼容协议</td><td>中文组织语境、代码与结构化输出能力满足任务书/计划场景，调用成本适合多 Agent 多轮运行；OpenAI 兼容接口使 Moonshot、Qwen、vLLM、Ollama 等只需切换 <code>baseUrl</code>/<code>model</code>。DeepSeek thinking 模式默认开启且思考模式下温度等参数无效，因此项目显式默认 <code>disabled</code>，避免隐性成本和参数失效。</td></tr>
+  <tr><td><b>接入层</b></td><td>自研 <code>llm-gateway</code>，而非通用 Agent 框架</td><td>本项目最重要的约束是权限、事件与可复现性，这些需要内核级控制。通用框架难以同时保证“唯一模型出口、确定性 Mock、调用账本、结构化校验、预算/重试”。自研网关只负责模型接入与治理，编排、授权、状态机由确定性内核完成。</td></tr>
+  <tr><td><b>输出协议</b></td><td><code>response_format: {type:'json_object'}</code> + 提示词示例 + Zod <code>strictObject</code></td><td>DeepSeek 对示例的遵循优于纯文字描述（提示词中明确记录这一经验），因此输出 Schema 用真实值类型示例呈现；Zod 在边界拒绝未知字段、缺失字段和类型错误，再交给 <code>buildPlan</code> 检查动作与步数。</td></tr>
+  <tr><td><b>行为定义</b></td><td>YAML 员工档案 + 6 类认知画像 + Zod 校验</td><td>新增 Agent = 新增一组 YAML，不需要改 TypeScript；系统提示词由档案程序化装配，避免手写人设。认知画像可声明角色化 <code>max_plan_steps</code>（如战略 8、技术 7、质量 6），在同一套机制下控制计划规模。</td></tr>
+  <tr><td><b>执行内核</b></td><td>确定性 <code>planExecutor</code> + 封闭动作空间</td><td>动作词表中共 47 个动作，只有 21 个已绑定执行器且会被提示词展示；模型不能发明动作。每个步骤在执行前由 <code>AuthzService.can()</code> 裁决，并带幂等键；LLM 永远不能绕过权限或状态机。</td></tr>
+  <tr><td><b>记忆机制</b></td><td>事件投影的任务级私有记忆</td><td><code>Reflect</code> 记录本人已完成任务，写入 <code>Runtime.MemoryRecorded</code>；内核按公司、员工、任务校验并去重，认知上下文最多注入 3 条已完成任务编号与 3 个可反思候选。选择事件投影而不是黑盒向量库，是为了让记忆可审计、可恢复，并与“事件是唯一真相源”保持一致；向量检索与长期记忆将在后续扩展。</td></tr>
+  <tr><td><b>测试与评估</b></td><td>默认确定性 Mock；live 显式开启</td><td>Mock provider 与真实 provider 走同一网关与同一认知/执行链路；CI 和本地验收对模型调用强制 Mock，不读 API Key、不产生费用。live 模式缺少 Key 会启动失败而不是悄悄退回 Mock，避免“以为是真模型、其实是 Mock”的混淆。</td></tr>
+</table>
+
+<h3>4.2 集成方式：从事件到计划再到事件</h3>
+<p>模型在 MAOEH 中不是独立服务，而是运行时周期中的一个“提议函数”。一次完整的认知周期如下：</p>
+<div class="flow">
+  <div class="step"><b>① 事件唤醒</b>调度器、消息或审批事件触发周期；绑定 <code>ActorContext</code>、<code>correlationId</code> 与因果链。</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>② 上下文装配</b>AgentState、组织快照、在办任务、能力地图、授权镜像与 <code>memoryContext</code>；缺少关键项立即失败。</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>③ 单次结构化调用</b>系统提示词来自 YAML 档案与认知画像；用户提示词按分区渲染事实；<code>responseFormat='json'</code>。</div>
+  <div class="step"><b>④ 校验与计划</b>JSON 解析 → Zod <code>strictObject</code> → <code>buildPlan</code> 检查 21 个绑定动作、<code>reasonRef</code>、角色步数上限与幂等键。</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>⑤ 授权与执行</b>逐步调用 <code>AuthzService.can()</code>；状态机迁移、幂等与检查点；失败分类，必要时重试。</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>⑥ 事件与账本</b>只通过服务 <code>append(OrgEvent)</code>；<code>llm_calls</code> 记录用量；Reflect 写任务记忆；投影刷新控制台。</div>
+</div>
+
+<ol>
+  <li><b>上下文装配（输入端）：</b><code>buildCognitionContext</code> 要求 <code>ActorContext</code>、员工身份一致（定义/身份/状态三方一致）、输入事件、组织快照与认知画像；缺失或不一致直接返回类型化错误，不带着残缺上下文调用模型。装配结果 <code>Object.freeze</code> 防止后续篡改。</li>
+  <li><b>提示词装配：</b>系统提示词由 <code>agent-definition</code> 与认知画像程序化生成（身份、职责、能力、推理/规划/决策/反思风格与规则）；认知提示词按分区渲染：当前状态、在办任务（状态对应的 <code>next</code> 动作与合法命令）、任务执行协议、交接协议、提交规则、组织与能力地图、通信、管理目录（仅授权时）、计划惯例、输入事件与 JSON 示例。</li>
+  <li><b>模型调用：</b>每次周期由 <code>CognitionExecutor</code> 调用 <code>gateway.generate</code> 一次；请求带有 <code>ActorContext</code>、<code>requestId</code>、<code>responseFormat: 'json'</code>。网关统一处理 provider 选择、超时、重试、预算、响应解析与调用记账。</li>
+  <li><b>输出校验：</b>模型返回的文本先严格解析为 JSON，再过 Zod Schema；随后 <code>buildPlan</code> 过滤到 <code>PLAN_SUPPORTED_ACTIONS</code> 并检查 <code>reasonRef</code> 边界、空目标与步数上限。任何失败都变成可分类错误，而不是静默继续。</li>
+  <li><b>执行：</b>运行时逐步骤调用 <code>planExecutor.execute</code>；每个已绑定动作映射到任务、工作流、通信或记忆服务，并在服务内再次校验授权、状态与幂等。计划执行不会直接修改内存状态，只产生事件。</li>
+  <li><b>记忆与收尾：</b><code>Reflect</code> 的 <code>taskId</code> 必须指向本人已提交并完成的任务；通过权限和归属校验后写入 <code>Runtime.MemoryRecorded</code>。周期结束产生 <code>Runtime.CycleFinished</code>，读模型与界面随事件刷新。</li>
+</ol>
+
+<pre>输出 Schema（当前实现，节选）：
+const cognitionOutputSchema = z.strictObject({
+  interpretation: z.string().min(1),
+  considerations: z.array(z.string().min(1)).min(1).max(12),
   conclusion: z.string().min(1),
-  confidence: z.number().min(0).max(1),         // 数值而非字符串
+  confidence: z.number().min(0).max(1),
   plan: z.strictObject({
     goal: z.string().min(1),
     doneWhen: z.string().min(1),
     steps: z.array(z.strictObject({
-      action: z.string().min(1),                // 必须命中封闭动作空间
+      action: z.string().min(1),
       args: z.record(z.string(), z.unknown()),
-      reasonRef: z.number().int().min(0),       // 强制引用 considerations 的下标
-    })).min(1).max(8),                           // 单周期计划 ≤ 8 步
+      reasonRef: z.number().int().min(0),
+    })).min(1).max(8),
   }),
-});</pre>
-<p>四个细节体现了意图控制的精度：<code>strictObject</code> 拒绝任何未声明键（模型不能夹带私货）；<code>reasonRef</code> 强制每一步给出理由指针，计划天然自带解释；<code>confidence</code> 用类型约束挡住"92%"这类字符串；<code>steps.max(8)</code> 与运行时预算护栏呼应，防止单周期计划爆炸。</p>
+});
+// buildPlan 进一步要求 action 属于 21 个绑定动作，reasonRef 指向存在的 consideration，并按角色 maxPlanSteps 检查。</pre>
 
-<h3>3.6 执行端约束：授权闸门，零 LLM 的确定性裁决</h3>
-<p>认知循环第 7 阶段 Authorize 是整个系统的安全核心，完全由确定性代码执行：</p>
-<pre>LLM：「我要发布 v1.0」（意图）
-        ↓
-AuthzService.can(cto, 'workflow.approve', 'wf:product_dev#step:release')
-        ├── allow          → 执行
-        ├── NEEDS_APPROVAL → 改写为 RequestApproval(escalateTo: 'ceo')
-        └── NO_PERMISSION → 改写为 Escalate(reason)</pre>
-<p>权限模型为 RBAC + ABAC + L0–L5 决策等级三层合一：<code>can(actor, action, resource, ctx)</code> 返回三态决策（允许 / 需上级审批并指明升级对象 / 拒绝并给出分类原因）。签名契约冻结为"必须携带完整 ActorContext"——<code>can(actor, action)</code> 这类丢失上下文的退化签名被架构基线明文禁止。权限随岗位不随人：停职即失效，有效权限由权限闭包收敛计算，而非档案声明。</p>
-<p>此外每一步执行前由 Runtime 落检查点并填充幂等键（<code>Step.idempotencyKey</code>），按 <code>employeeId</code> 做单写者并发控制（乐观版本号），重启后从检查点恢复、无副作用泄漏。LLM 即使反复输出同一动作，内核也只执行一次。</p>
+<div class="callout"><b>与“十阶段认知循环”的关系：</b>设计文档中保留“唤醒—载入—感知—回忆—推理—规划—授权—行动—观察—反思”的概念模型，用于讨论认知过程；<b>当前代码实现是一次结构化 LLM 调用 + 确定性计划执行</b>，而不是十次独立模型调用。这样把延迟、费用与不可控输出面收敛到可测量的范围，同时保留事件层的观察与授权。</div>
 
-<h3>3.7 Prompt 的实战迭代：从真实失败中沉淀规则</h3>
-<p>意图控制策略不是一次设计完成的，每一条提示规则背后都有一次真实失败。这是本策略最重要的经验：<b>把"事后归因"沉淀为"事前提示契约"</b>。代表性迭代：</p>
+<h3>4.3 优化策略</h3>
 <table>
-  <tr><th style="width:30%">真实观察到的失败</th><th>沉淀进提示词 / Schema 的规则</th></tr>
-  <tr><td>DeepSeek 对描述性文字不敏感，输出格式漂移</td><td>输出 Schema 分区不再用文字描述，改用<b>真实值类型的 JSON 示例</b>渲染（提示词内注释明确记录了这一发现："DeepSeek respects examples over descriptions"）。</td></tr>
-  <tr><td>模型在任务已 accepted 时再次 AcceptTask，浪费周期</td><td>每个在办任务渲染状态机计算出的 <code>next=&lt;ACTION&gt;</code>；明示"不要重复接受已接受的任务"、"提交前必须先 StartTask"。</td></tr>
-  <tr><td>被内核拒绝后原样重试同一调用</td><td>拒绝分类引导：<code>invalid_transition</code> → 重读任务状态再重试；<code>invalid_args</code> → 修改参数，绝不重复同一调用。</td></tr>
-  <tr><td>提交报告"完成了"但交付物只是一段描述</td><td>非协商提交规则：<code>data</code> 必须含全部 <code>requiredOutputKeys</code>；实现类任务必须附真实可运行文件。确定性验收器据此关闭任务，"完成但没产品"不可能通过。</td></tr>
-  <tr><td>策略允许 SendMessage 但提示词没有任何频道与契约，线上组织零通信事件</td><td>新增 Communication 分区：只渲染本人所在频道、给出参数契约与"请求-回应"协议（收到 request 必须实质回应；收到 response 应据此完成自己的任务，不再客套回复）。</td></tr>
-  <tr><td>规划者只知道自己的能力标签，把多能力任务拆成单薄一步</td><td>能力地图分区：渲染"公司能提供什么"（能力 → 声明该能力的岗位席位），并区分两种空缺语义，使 <code>RecommendHire</code> 只在真正无人可做时出现。</td></tr>
-  <tr><td>管理者试图直接"命令"某个具体员工</td><td>管理者规则四条：任务书是承诺不是回复；每项工作必须指名一个岗位与一个可验证产出；"你无法命令任何人，只能派发给岗位、让组织唤醒它"。</td></tr>
+  <tr><th style="width:18%">优化目标</th><th style="width:37%">具体做法</th><th>实现与可验证约束</th></tr>
+  <tr><td><b>降低调用次数与费用</b></td><td>每个认知周期只发起一次逻辑认知调用；DeepSeek thinking 默认关闭；输出 token、超时、重试有上限；记录 token/调用账本。</td><td><code>CognitionExecutor</code> 单次 <code>gateway.generate</code>；<code>MAOEH_LLM_THINKING=disabled</code>、<code>MAOEH_LLM_MAX_TOKENS=8192</code>、<code>timeout=60s</code>、默认总尝试 1 次（不重试）；<code>llm_calls</code> 账本与 <code>/api/llm</code> 可查。</td></tr>
+  <tr><td><b>降低格式漂移</b></td><td>JSON 模式 + 真实示例 + <code>strictObject</code>；解析/校验错误分类；不静默吞掉。</td><td>Zod 拒绝多余键、缺失字段和类型错误；<code>parseOutput</code> 处理代码围栏等边界；失败进入认知错误路径；live 模式不悄悄回退 Mock。</td></tr>
+  <tr><td><b>减少无效动作</b></td><td>只向模型展示 21 个已绑定动作；在办任务给出状态对应的 <code>next</code> 与合法命令；明确 <code>invalid_transition</code> 的重读规则。</td><td><code>ACTION_SPACE = PLAN_SUPPORTED_ACTIONS</code>；<code>buildPlan</code> 再校验动作集合；任务状态机规则内嵌提示词并由任务服务复核。</td></tr>
+  <tr><td><b>控制计划规模</b></td><td>计划最多 8 步；认知画像按角色收紧步数；单周期事件预算；步骤幂等。</td><td>Zod <code>max(8)</code>；YAML <code>max_plan_steps</code>（6/7/8）；<code>maxEmittedEvents</code>；<code>Step.idempotencyKey = requestId:index</code>。</td></tr>
+  <tr><td><b>缩小上下文与权限泄漏</b></td><td>只渲染该 Agent 可见的频道、任务与组织事实；管理目录仅授权者可见；记忆只带任务编号且最多 3 条。</td><td><code>buildCognitionPrompt</code> 条件渲染 Work catalog/Communication；<code>memoryContext</code> 最多 3+3；事件载荷不含推理正文。</td></tr>
+  <tr><td><b>提升计划与交付质量</b></td><td>能力路由按 <code>Position.capabilities</code> 而非岗位名称；管理者提示规则要求“任务书是承诺、每个工作项指明岗位与可验证产出”；从真实失败沉淀提示规则。</td><td>能力词表 + 能力地图；<code>requiredOutputKeys</code> 强制校验；QA <code>passed</code> 必须与检查结果一致；提示词历史迭代与测试覆盖。</td></tr>
+  <tr><td><b>可复现与可审计</b></td><td>Mock provider 确定性返回；真实 provider 可切换；每次模型调用与事件因果关联；生产 live 需显式配置。</td><td><code>MAOEH_LLM_MODE=mock</code> 为默认；CI 强制 Mock；<code>createLlmUsageMeter</code> 记录调用；事件带 <code>causationId</code>/<code>correlationId</code>/<code>traceId</code>。</td></tr>
+  <tr><td><b>输入治理</b></td><td>结构化需求沙盘区分用户原话与 AI 推断；阻塞问题未回答不可确认；计划草稿人工确认后才创建任务。</td><td>provenance 字段；<code>MAOEH_REQUIRE_PLAN_CONFIRMATION=1</code> 默认；PlanCanvas 的不可变版本与乐观锁。</td></tr>
 </table>
-<p>这些规则全部以代码形式存在于 <code>prompts/cognition.ts</code>，与授权服务的裁决逻辑一一对应，可被版本控制、diff 和测试——提示词在本项目中是<b>一等工程制品</b>，不是一次性文本。</p>
 
-<h3>3.8 确定性兜底与预算护栏</h3>
+<h3>4.4 效果、验证与边界</h3>
+<p><b>已验证的部分：</b>默认 Mock 配置下，完整认知—校验—授权—执行链路无需外部网络和 Key 即可运行；本地验收与 UI 审计均在 Mock/隔离状态下重复通过；真实模型调用只在显式 <code>MAOEH_LLM_MODE=live</code> 且配置 Key 时启用，在线演示实例当前采用 live 模式。</p>
+<p><b>不能宣称的部分：</b>结构化校验只保证“格式与可执行约束”，不保证语义一定正确；真实 LLM 的输出不可逐字复现；当前没有向量检索/长期学习、微调或自动提示词搜索；公开在线实例的 live 调用效果受模型版本、网络与配额影响。后续应通过离线评测集、调用账本与人工抽检持续评估，而不是只看单次演示。</p>
+</div>
+
+<!-- ===================== 5 核心功能实现 ===================== -->
+<div class="chapter">
+<h2>5. 核心功能实现</h2>
+
+<h3>5.1 建司与所有权</h3>
+<p>“Foundry” 提供无密码建司流程：输入创始人姓名与公司名，系统创建 <b>Founder → Company</b> 所有权记录并激活该公司。后端提供 <code>GET /api/ownership</code>、<code>POST /api/ownership/companies</code> 与 <code>POST /api/ownership/session</code>；所有权记录写入仓库之外的 <code>companies.json</code>，每个公司使用独立事件日志。默认安装自带 Guest Founder 的 Future AI Lab（6 名员工、5 个部门、15 个岗位）。</p>
+<p>新建公司采用 starter 规则：保留顶层岗位（通常为 CEO）的在岗员工，其余岗位作为空缺保留在组织图中，由招聘/审批流程逐步补齐。因此新公司从“1 名 CEO + 完整岗位图”开始，而不是一次性生成全部员工。</p>
+
+<h3>5.2 任务书、需求沙盘与工作流确认</h3>
+<p>人类对工作的入口是<b>需求/任务书</b>，而不是把任务直接塞给某个 Agent。需求沙盘（Planning 页）把用户目标结构化为带版本与 provenance 的需求方案：用户原话逐字保留，其余字段标注“AI 推断”；阻塞问题未回答前不能确认。需求分析支持三种来源：<b>live</b>（真实模型 + 严格 Schema）、<b>sandbox</b>（质询会话转写）与 <b>deterministic</b>（Mock/无模型，只保留原话并从既有能力词表识别能力）。</p>
+<p>任务书被管理者认知解码后，按<b>能力</b>而不是岗位名称匹配组织能力地图：多阶段/多能力任务生成 <code>CreateProposal</code> 工作流提案，草稿进入调整画布（PlanCanvas）编辑节点、负责人、依赖与验收标准，并经过 DAG 拓扑校验、不可变版本与乐观锁；<b>人类确认前不会创建任何任务</b>（默认 <code>MAOEH_REQUIRE_PLAN_CONFIRMATION=1</code>）。</p>
+<pre>七阶段业务主线（M3.1–M3.9）：
+① 需求沙盘 → ② 智能体编排 → ③ 调整画布（人工确认）→ ④ 任务实施
+→ ⑤ 交付审批 → ⑥ 推广 → ⑦ 发布（本地页面 / manifest）</pre>
+
+<h3>5.3 任务执行、审批与交付</h3>
+<p>任务由状态机驱动：<code>assigned → accepted → started → submitted → completed</code>，支持拒绝、阻塞与返工；每个状态都有合法命令，非法迁移返回分类原因。工作流步骤创建真实任务并唤醒对应员工，结果与交付物通过服务写入事件，支持幂等启动、检查点恢复与审批门交接。审批包括工作流步骤、招聘与交付审批；SoD 阻止自批，批准/驳回/要求修改均留痕。</p>
+<p>交付物按工作流归集为“交付包”：支持 Markdown/HTML 静态查看、OBJ/STL 线框 3D 预览、逐文件下载与浏览器内 zip 打包；Results 页提供任务深链。<b>宿主机运行预览已停用</b>：在隔离执行服务实现并验收前，平台不启动 Agent 生成的程序，以免把宿主机当作安全沙箱。</p>
+
+<h3>5.4 多 Agent 协作与任务记忆</h3>
+<table>
+  <tr><th style="width:22%">原语</th><th>实现与约束</th></tr>
+  <tr><td><code>SendMessage</code></td><td>频道消息（request/response 语义）；可见范围与发送权限由组织/通信服务校验；消息生命周期通过事件记录（sent → delivered → processed/failed）。</td></tr>
+  <tr><td><code>RequestCollaboration</code></td><td>正式协作请求：指名同事、关联自己名下任务与目的，写入可追踪的协作记录；临时提问用消息。</td></tr>
+  <tr><td><code>HandoffTask</code> / <code>AcceptHandoff</code> / <code>DeclineHandoff</code></td><td>真实任务转移：请求方发出后任务不动，接收方在下个周期决定接受或拒绝并给出理由；接受后重指派，结果仍留在同一 taskId，发起方可读取 <code>Task.HandoffCompleted</code>。</td></tr>
+  <tr><td><code>Reflect</code> / 任务记忆</td><td>仅能记录本人已提交且完成的任务；内核校验公司、<code>Reflect</code> 权限与任务归属后写入 <code>Runtime.MemoryRecorded</code>；同一员工同一任务去重；重启后由事件投影恢复。</td></tr>
+</table>
+<p>协作剧场与团队消息页只读展示协作过程；任务记忆最多向下一轮上下文注入 3 条已完成任务编号与 3 个可反思候选。当前实现不保存或注入大段任务正文，以避免上下文膨胀与跨员工泄露。</p>
+
+<h3>5.5 多角色质询与内容工场</h3>
+<p><b>赛博沙盘（多角色对抗质询）：</b>入口在 <code>/api/sandbox</code> 与 Results 页内嵌。四个角色来自真实组织员工定义：提案方、质询方、答辩方与评审方；每场会话在独立组装的运行时与独立事件日志中按顺序发言，不污染演示公司日志。评审返回结构化评分，每个维度需要引用本次会话的具体消息 ID；解析器校验引用是否存在，否则标记为“未引用具体发言”。会话可保存、回看、导出，并有有限重试。</p>
+<p><b>多平台内容工场：</b>入口 <code>/api/studio</code> 与 <code>/api/content/generate</code>。一份素材生成小红书、抖音、B站、公众号四个平台的文案，每个平台有独立的长度、结构、钩子与标签约束，每个平台一次模型调用（live 模式为真实调用，Mock 模式确定性返回）。产物支持人工编辑、审核与 JSON 导出，并如实标注 <code>mock</code> 或真实模型来源及人工补充。</p>
+
+<h3>5.6 Web 控制台与统一设计系统</h3>
+<p>控制台由 19 个页面组件构成：17 个导航页（总览、协同网络、Agent、交付物、规划台/需求沙盘、调整画布、任务、工作流、改派画布、审批、交付审批、推广、发布、团队消息、协作剧场、运行时、事件账本）加 Foundry 建司门禁与 Results 交付深链。界面中英双语，支持桌面、平板与手机；移动端抽屉有焦点陷阱与 Escape 关闭，画布支持拖拽平移与缩放，并尊重 <code>prefers-reduced-motion</code>。</p>
+<p>视觉层统一为单一深色设计令牌：<code>tokens.css</code> 是唯一主题令牌源，颜色字面量只允许出现在 tokens 与角色身份色板；断点统一为 520 / 700 / 900 / 1180；主按钮四态最低对比度 4.91:1。2026-12-19 最终 UI 验收：19 页 × 3 视口 = 57 组、114 张解码截图，<code>failures: 0</code>；交互 19/19、阶段语言 18/18 通过（证据 <code>docs/ui/evidence/final/</code>）。</p>
+</div>
+
+<!-- ===================== 6 创新点说明 ===================== -->
+<div class="chapter">
+<h2>6. 创新点说明</h2>
+<p>以下创新均对应仓库中的可核验实现，不以“用了大模型”作为创新点本身。</p>
+
+<h3>6.1 技术创新点</h3>
+<table>
+  <tr><th style="width:7%">编号</th><th style="width:25%">创新点</th><th>实现与证据</th></tr>
+  <tr><td><b>T1</b></td><td><b>组织先于任务的事件溯源多智能体架构</b></td><td>把 Company/Department/Position/Employee/Permission 作为一等模型；五条公理（A1–A5）写入架构契约；命令/事件 CQRS 与 append-only JSONL 事件日志；事件带因果/关联/追踪编号与仿真时间，支持多公司隔离和重启回放。不同于以任务 DAG 为中心的 Multi-Agent 框架，系统在“删掉所有任务”后仍保有组织、岗位、权限和历史。</td></tr>
+  <tr><td><b>T2</b></td><td><b>“窄通道”意图控制 + 确定性执行内核</b></td><td>每次认知只做一次结构化模型调用（JSON mode + Zod <code>strictObject</code>）；47 个动作的封闭词表中仅 21 个已绑定动作暴露给模型；<code>buildPlan</code> 检查动作、理由引用与步数上限；每个步骤执行前经过三态权限闸门与幂等/检查点，失败按类型分类。模型只能提出计划，不能直接产生副作用。</td></tr>
+  <tr><td><b>T3</b></td><td><b>面向 AI 编码代理的机器化架构治理</b></td><td>29 个包 + 4 个应用的边界由 dependency-cruiser、ESLint、11 个架构守卫文件（62 条测试）、AGENTS.md 协作契约和文档基线共同约束；CI 固定门禁顺序；开发过程中人工定义架构与验收、AI 在冻结契约内实现并补测试。它把“AI 能写代码”转化为“AI 不能悄悄改变架构”。</td></tr>
+  <tr><td><b>T4</b></td><td><b>双模式可复现 AI 运行底座</b></td><td>自研 <code>llm-gateway</code> 同时支持确定性 Mock 与 OpenAI 兼容真实 provider；CI/本地验收强制 Mock，不读 Key、不产生费用；live 缺少 Key 时直接失败而非静默回退；每次调用进入 <code>llm_calls</code> 账本，输出解析与 Schema 校验在边界完成。同一代码路径可支撑离线验收与在线演示。</td></tr>
+  <tr><td><b>T5</b></td><td><b>事件投影式任务级私有记忆</b></td><td><code>Reflect</code> → <code>Runtime.MemoryRecorded</code> → 内核投影 → <code>memoryContext</code>；按公司/员工/任务去重，核对本人完成状态与权限，最多注入 3 条已完成任务编号；重启后从事件重建。相比黑盒向量记忆，这一 MVP 记忆可审计、可回放、可控制上下文规模，并为后续长期记忆/向量检索预留接口。</td></tr>
+</table>
+
+<h3>6.2 应用创新点</h3>
+<table>
+  <tr><th style="width:7%">编号</th><th style="width:25%">创新点</th><th>应用价值与实现</th></tr>
+  <tr><td><b>A1</b></td><td><b>无密码 AI 公司创建与多公司所有权</b></td><td>Foundry 让用户输入创始人/公司名即可创建并切换 AI 公司；新公司以 CEO 起步、保留完整岗位图，通过招聘与任务逐步扩充；所有权与各公司事件日志隔离持久化。它把“开一家 AI 公司”做成可操作的产品流程，而不是配置文件操作。</td></tr>
+  <tr><td><b>A2</b></td><td><b>任务书驱动的组织协作闭环</b></td><td>从需求沙盘、能力路由、工作流草稿、人工确认，到任务执行、交付审批、推广与发布，形成七阶段主线；人类只在需求确认、计划确认、审批等治理节点介入，Agent 在岗位权限内执行并留下事件证据。能力路由按能力而非岗位名称，避免“按名字派活”。</td></tr>
+  <tr><td><b>A3</b></td><td><b>可观察、可干预的 AI 公司控制台</b></td><td>19 页控制台提供组织总览、协同网络画布、调整/改派画布、任务/工作流、审批、交付包、协作剧场与事件账本；中英双语、三视口适配、统一设计令牌与可达性审计。人类可观察“正在发生什么”，也能在关键节点改派、审批或注入事件。</td></tr>
+  <tr><td><b>A4</b></td><td><b>多角色对抗质询与多平台内容生产</b></td><td>四个真实岗位角色在隔离会话中提案/质询/答辩/评审，评分必须引用具体发言消息；一份素材按四个平台的平台规范生成差异化文案并标注来源。适用于 AI 方案的内部评审、课程演示与内容运营，而不是只输出一份模板化“多平台版本”。</td></tr>
+  <tr><td><b>A5</b></td><td><b>真实模型演示与零成本验收的双轨部署</b></td><td>同一实例可配置 DeepSeek live 模式用于在线演示，也可在 CI/答辩环境以 Mock 模式确定性运行；部署采用现有 2 vCPU/2 GiB 阿里云 ECS + Nginx + PM2，仓库外状态目录、旧版本目录回滚、健康检查与进程自动重启。它证明平台在不新增昂贵基础设施的情况下可交付、可演示、可复现。</td></tr>
+</table>
+<p class="small">补充：项目自身采用 AI 编码代理协作开发，仓库保留 AGENTS.md、DSH/Codex 协作协议、里程碑契约、验收报告与过程证据。人工负责架构决策与验收，AI 负责实现、测试与证据整理；本书的创新点主要落在“AI 组织运行时”与“AI 生成代码的治理”两个层面。</p>
+</div>
+
+<!-- ===================== 7 测试与部署 ===================== -->
+<div class="chapter">
+<h2>7. 测试与部署</h2>
+
+<h3>7.1 测试体系</h3>
+<table>
+  <tr><th style="width:17%">层级</th><th style="width:37%">覆盖内容</th><th>当前规模 / 命令</th></tr>
+  <tr><td><b>类型与静态</b></td><td>全部 TypeScript 工作区项目（29 个包 + 4 个应用）的类型检查；tracked source lint。</td><td><code>pnpm typecheck</code>；<code>pnpm verify</code> 中 lint 只扫描 638 个已跟踪源文件（6 批）。</td></tr>
+  <tr><td><b>架构守卫</b></td><td>包注册表与目录一致、依赖方向、LLM 单出口、控制面/仿真/工作流边界、A4/A5 结构断言、迁移冻结。</td><td><code>pnpm architecture:check</code>：11 个文件 / 62 条测试；dependency-cruiser 0 违规。</td></tr>
+  <tr><td><b>单元测试</b></td><td>领域模型、权限、事件、认知 Schema/规划、任务、工作流、通信、Web 组件/设计系统等。</td><td>173 个文件 / 1394 条测试（2026-12-19 最终 UI 验收；本轮详见 7.2）。</td></tr>
+  <tr><td><b>集成测试</b></td><td>多模块协作、所有权、公司创建、任务交接、权限拒绝、HTTP 闭环。</td><td>70 个文件 / 272 条；预览 HTTP 另 1 个文件 / 2 条。</td></tr>
+  <tr><td><b>Acceptance / Simulation</b></td><td>运行时健康度、预览行为、失败—返工、七阶段和仿真确定性/恢复。</td><td>Acceptance 10 个文件 / 30 条；Simulation 4 个文件 / 25 条。</td></tr>
+  <tr><td><b>浏览器 E2E / UI</b></td><td>真实点击、语言切换、移动端抽屉焦点、网络拖拽、对比度/溢出/控制台错误、截图完整性。</td><td><code>viewport-smoke</code>：11 个核心页 × 1024/390；<code>ui-visual-audit</code>：19 页 × 3 视口 = 57 组。</td></tr>
+  <tr><td><b>部署验证</b></td><td>构建产物、静态资源、API 健康、浏览器加载、数据保留、重启恢复。</td><td>第 7.3 节的在线实例检查与本地 <code>pnpm verify</code> 隔离启动冒烟。</td></tr>
+</table>
+<p>本地一键验收命令为 <code>pnpm verify</code>：环境预检 → typecheck → lint → architecture → unit → integration → acceptance → simulation → build → 隔离启动 API/Web 冒烟。它强制 <code>MAOEH_LLM_MODE=mock</code>，不读取真实 Key，也不包含真实模型调用；浏览器 E2E 另行用独立脚本运行，以保持确定性与可隔离。</p>
+
+<h3>7.2 验证结果</h3>
+<p><b>本轮（2026-12-20，main@e82ad47）</b>在本地执行完整 <code>pnpm verify</code>（强制 Mock，<code>trackedChanges=0</code>）：<b>10/10 步骤通过</b>；环境预检、typecheck、tracked-source lint（638 个文件、6 批）、构建（33/33 任务）与隔离 API/Web 启动冒烟均通过。测试分项：架构守卫 11 文件 / 62 条；单元 173 文件 / 1394 条；集成 70 文件 / 272 条（预览 HTTP 另 1 文件 / 2 条）；Acceptance 10 文件 / 30 条；Simulation 4 文件 / 25 条；合计 <b>269 个文件 / 1785 条</b>（verify 范围）。报告位于 <code>.maoeh/acceptance/2026-12-20T03-16-53-254Z-39980/report.json</code>（本地未跟踪证据）。</p>
+<p><b>真实浏览器 UI 验收（2026-12-19，main@e82ad47 的合并后验证，记录于 <code>docs/ui/UI_REMEDIATION.md</code> §9）：</b>19 页 × 3 视口共 57 组，<code>failures: 0</code>、<code>assertions.failed: 0</code>；截图检查 57 组 / 114 张真实解码 / 无重复无错误；交互 19/19（含移动端抽屉键盘焦点、网络拖拽与重置、语言切换）；阶段语言切换 18/18；主按钮 57 页组共 492 个状态测量，四态最低对比度 4.91:1；<code>viewport-smoke</code> 在 1024px 与 390px 下检查 11 个页面无横向溢出/控制台错误。</p>
+<p><b>覆盖边界：</b>上述自动验收不调用真实模型，不替代公网负载/并发/长稳测试；真实模型调用与历史 live 验收属于另一组记录（2026-11-15 的 M3 七阶段 live 验收），不能与本轮 Mock 结果混写。当前在线实例的 live 配置只证明服务以该模式运行并返回 200，不代表对所有模型输出的质量背书。</p>
+
+<h3>7.3 部署架构与流程</h3>
+<p>当前在线演示运行在<b>已有阿里云 ECS</b> 上，不涉及新增实例或服务器采购：2 vCPU / 2 GiB 内存 / 40 GiB 系统盘，Alibaba Cloud Linux 3.2104 LTS，公网 IP <code>47.117.97.200</code>；Node.js 22.23.5、pnpm 9.15.9、Nginx 1.24.0、PM2。</p>
+<pre>部署拓扑（2026-12-20 检查）：
+  浏览器 ──HTTP:80──▶ Nginx 1.24.0
+                       ├─ 静态：/opt/maoeh/apps/web/dist（index.html、assets/index-Bs5QyHI2.js）
+                       └─ /api/ ──▶ 127.0.0.1:3001（仅本机监听）
+                                      │
+                                      ▼
+                              PM2: maoeh-api（root）
+                              /opt/maoeh/server.mjs → startApiServer()
+                                      │
+                    ┌─────────────────┴──────────────────┐
+                    ▼                                    ▼
+     /root/.local/state/maoeh/companies.json        DeepSeek API（live 模式）
+     /root/.local/state/maoeh/future-ai-lab/<companyId>/events.jsonl
+
+  nginx 配置：root /opt/maoeh/apps/web/dist；location /api/ proxy_pass http://127.0.0.1:3001；
+              proxy_buffering off；client_max_body_size 50m；proxy_read_timeout 3600s。
+  仓库：/opt/maoeh（git 检出 main@e82ad47）；旧版本备份：/opt/maoeh-old-20261220-110853。</pre>
+<p><b>本次更新流程（2026-12-20）：</b>在实例上克隆最新 <code>main</code> 到旁路目录 → <code>pnpm install --frozen-lockfile</code> → <code>pnpm exec turbo run build --concurrency=1</code>（33/33 任务成功）→ 保留 <code>.env</code> 与 <code>server.mjs</code> → 切换目录 → <code>pm2 restart maoeh-api --update-env</code> → <code>pm2 save</code>；旧目录保留用于回滚。后续更新命令为：</p>
+<pre>ssh root@47.117.97.200 "cd /opt/maoeh && git pull --ff-only && pnpm install --frozen-lockfile \
+  && pnpm exec turbo run build --concurrency=1 && pm2 restart maoeh-api --update-env"</pre>
+<p><b>健康检查与现场现象：</b>更新后本地与公网检查 <code>GET /api/ownership</code> 为 200，首页资源 hash 从旧的 <code>index-G-A2NVrb.js</code> 更新为 <code>index-Bs5QyHI2.js</code>；浏览器强行刷新后公司列表正常显示并可进入控制台。此前页面出现 Nginx 502 的直接原因是实例刚重启时 Nginx 已就绪、API 尚未完成启动；PM2 与 Nginx 均已设为开机启动（<code>pm2-root</code>、<code>nginx</code> 为 enabled），API 进程当前在线且错误日志为空。建议后续增加对 <code>/api/ownership</code> 的外部健康探测与启动顺序/告警，避免重启窗口被误认为服务故障。</p>
+
+<h3>7.4 运维与安全边界</h3>
 <ul>
-  <li><b>Mock Provider</b>：自研 llm-gateway 内置确定性 in-process provider，同一输入恒定输出，是 CI 与离线仿真的基石；真实 DeepSeek 调用仅用于实证运行（live 模式）。</li>
-  <li><b>唯一出口</b>：任何包（经 agent-cognition）调用 LLM 必须携带 ActorContext，经 llm-gateway 统一路由 / 重试 / 结构化输出校验 / Token 预算 / 成本记账；无 actor 即拒绝。</li>
-  <li><b>周期护栏</b>：单周期计划 ≤ 8 步、Token 预算上限、重试白名单；超限即停，由确定性代码兜住概率性组件的一切越界行为。</li>
+  <li><b>访问控制：</b>应用层目前没有登录鉴权，在线实例对公网开放且使用 live 模型；任何访问者都能创建公司、触发任务并消耗模型额度。上线前应至少增加 Nginx Basic Auth 或安全组/IP 白名单，并建议启用 HTTPS；<code>.env</code> 与 API Key 不得进入仓库或文档。</li>
+  <li><b>数据与密钥：</b>公司数据在仓库外，升级/切换不清理状态目录；应定期备份 <code>companies.json</code> 与事件日志；事件日志随使用增长，需要规划轮转/归档与磁盘告警。建议 SSH 使用专用部署密钥并限制来源 IP。</li>
+  <li><b>资源与稳定性：</b>2 vCPU/2 GiB 足以支撑演示与小规模使用；构建时使用 <code>--concurrency=1</code> 降低内存峰值；PM2 自动重启、Nginx 独立静态服务、旧版本目录用于快速回滚。未做大规模并发与长稳压测。</li>
+  <li><b>模型安全：</b>LLM 只提议、内核校验；提示词禁止虚构组织事实；输出 Schema 与权限闸门提供工程护栏，但不能消除语义幻觉；live 模式下需监控调用账本与费用。</li>
 </ul>
 </div>
 
-<!-- ===================== 4 可复现性论证 ===================== -->
+<!-- ===================== 8 总结与展望 ===================== -->
 <div class="chapter">
-<h2>4. 可复现性论证</h2>
-<p>可复现性在本项目中被当作架构属性而非文档态度：不是"我们承诺可以复现"，而是<b>系统结构上无法不复现</b>。论证分六层展开。</p>
+<h2>8. 总结与展望</h2>
 
-<h3>4.1 事件溯源：复现的结构性保证</h3>
-<p>一切组织状态变更的唯一写入口是 <code>event-store.append(event)</code>，事件 immutable、append-only，不存在 UPDATE/DELETE 业务路径（A3）。每条事件携带 <code>causationId</code>（直接原因）与 <code>correlationId</code>（同一业务链），以及仿真时间与墙钟时间双时间戳。因此：</p>
+<h3>8.1 总结</h3>
+<p>MAOEH 把“组织”放在“任务”之前：Agent 是长期存在的组织成员，权限与审批由确定性内核掌握，所有组织状态变更都进入事件日志，模型只在受控的上下文中提出计划。当前版本已经形成可运行、可演示、可验证的垂直切片：</p>
 <ul>
-  <li><b>状态可重建</b>：所有读模型（组织图、任务板、收件箱、时间线）都从事件流投影而来，<code>replay(0, now)</code> 必须重建出与当前一致的读模型——这是反退化检查清单的固定条目；</li>
-  <li><b>行为可追溯</b>：任何 Agent 行为都能沿 causation 链回溯到最初触发它的那条事件，沿 correlation 链还原完整业务过程；</li>
-  <li><b>时间可重放</b>：调度基于 SimClock（分钟精度仿真时间）而非墙钟，重放模式（Replay Mode）以事件日志驱动 SimClock，使"回到第 N 天"成为数据操作而非魔法。</li>
+  <li><b>架构：</b>六层分层 + CQRS + 事件溯源；29 个领域包 + 4 个应用；机器化的依赖和结构守卫；多公司所有权与独立事件日志。</li>
+  <li><b>AI 技术方案：</b>自研 <code>llm-gateway</code>、DeepSeek/OpenAI 兼容与确定性 Mock 双模式、单次结构化认知调用、Zod 严格校验、21 个绑定动作的封闭计划、三态权限闸门、任务级私有记忆与调用账本。</li>
+  <li><b>核心功能：</b>Foundry 建司、需求沙盘、能力路由、调整画布确认、任务执行、审批与交付、多 Agent 协作与交接、多角色质询、多平台内容工场、19 页中英双语控制台。</li>
+  <li><b>测试与部署：</b>本地 Mock 验收、架构/单元/集成/验收/仿真测试、57 组 UI 审计；在现有 2C2G 阿里云 ECS 上完成 Nginx + PM2 部署、版本更新、数据保留与回滚准备。</li>
 </ul>
+<p>最重要的工程结论是：多 Agent 系统的可信度不来自“模型更聪明”，而来自<b>组织与权限的确定性边界、事件的可追溯性、以及把模型输出约束在可验证路径上的能力</b>。MAOEH 的设计把这三件事做成了代码与机器门禁，而不是只写在提示词或文档里。</p>
 
-<h3>4.2 实测因果链：一次真实协作的完整回放</h3>
-<p>以下不是设计描述，而是 2026-11-14 两次独立隔离运行（不同时间、不同事件日志、每次重新调用真实 DeepSeek）实际落盘的事件因果链，两次结构完全一致：</p>
-<pre>msg1 (cto-john → engineer-mike, request)   causationId = evt-4  (Task.Assigned)
-msg2 (engineer-mike → cto-john, response)  causationId = evt-7  (msg1 的事件)
-cto cycle 3（采纳工程师方案并提交）          causationId = evt-11 (msg2 的事件)
-correlationId：全程一致，贯穿整条业务链
-
-任务生命周期：Created → Assigned → Accepted → Started → ProgressReported → Completed</pre>
-<p>判定脚本对每次运行给出 6/6 项 true（任务闭环、消息成对、因果链完整、隔离性、无污染、复跑一致）。任何人拿到这两份日志，可以不看源码就还原"谁、何时、为什么、做了什么、结果如何"——这正是 A3 + A4 + A5 公理在数据层面的投影。</p>
-
-<h3>4.3 LLM 调用记账与出处标注</h3>
-<p>llm-gateway 对每次调用落 <code>llm_calls</code> 账本（真相源），成本进入每个认知周期的 <code>CycleResult.cost</code>。这带来两重可复现保证：</p>
-<ul>
-  <li><b>出处透明</b>：界面上每个 LLM 产物都标注 provenance（如 <code>LLM · deepseek / deepseek-flash</code>），多平台内容工场明确显示"4 次调用"；区分"模型生成"与"人工补充"——人工编辑被如实标注为人工补充，不冒充模型输出。</li>
-  <li><b>输入可重放</b>：请求与响应全量记录，同一 prompt + 同一模型可复查；CI 默认走确定性 Mock，不烧钱、不抖动。</li>
-</ul>
-
-<h3>4.4 确定性 Mock 与分级的可复现承诺</h3>
-<p>我们把"可复现"按对外承诺的强度分为三级，并明确每一级的前提，不夸大：</p>
+<h3>8.2 局限与展望</h3>
 <table>
-  <tr><th style="width:16%">级别</th><th style="width:26%">承诺</th><th>支撑</th></tr>
-  <tr><td><b>A 级 · 全流程确定性</b></td><td>无网络、无 API key、无外部依赖，从启动到组织运转、任务闭环、工作流审批全部可复现</td><td>默认 Mock 模式：确定性 in-process provider + 文件事件存储；CI 全绿即证明（typecheck 53 项、lint、架构守卫、1254 个测试）</td></tr>
-  <tr><td><b>B 级 · 真实 LLM 可复跑</b></td><td>配置 <code>.env</code> 后，协作、质询、多平台生成等真实模型链路可重复运行</td><td>两次独立隔离运行结构一致（4.2）；沙盘四角色会话、四平台生成均有审计目录与 provenance</td></tr>
-  <tr><td><b>C 级 · 历史证据可核验</b></td><td>论文/材料中的每个数字都能在仓库或日志中指到出处</td><td><code>.maoeh/audit/**</code> 审计目录：浏览器 10 项判定 report.json、协作 6/6 判定、内容资产 JSON、测试日志（见 4.6）</td></tr>
+  <tr><th style="width:22%">当前局限</th><th>后续方向</th></tr>
+  <tr><td>任务记忆仅记录本人完成任务编号，最多 3 条注入；向量检索、经验总结与长期学习尚未实现。</td><td>引入可审计的长期记忆与检索（如 PostgreSQL + pgvector / 文件索引），保留来源事件与权限边界；让反思真正影响后续决策，并用对照实验验证收益与成本。</td></tr>
+  <tr><td>交付程序运行预览已停用；当前只支持静态查看和下载。</td><td>实现隔离执行服务（容器/沙箱、资源限额、网络白名单、超时与日志），通过独立验收后再开放运行预览。</td></tr>
+  <tr><td>应用层没有登录/多租户鉴权；公开实例的 live 模式存在滥用与费用风险。</td><td>加入 Nginx Basic Auth/安全组白名单作为最小加固；进一步设计用户、租户、角色与审计，支持真正的多人使用。</td></tr>
+  <tr><td>单节点进程 + JSONL 文件存储；未做大并发、长稳态、跨平台全量测试。</td><td>按需演进到数据库/事件总线与多 Worker，补压力测试、故障注入、备份恢复演练与可观测性告警。</td></tr>
+  <tr><td>真实模型输出不可逐字复现，语义正确性依赖评测与人工抽检。</td><td>建设离线评测集与多维指标（正确性、成本、时延、审批通过率），比较不同模型/提示词/上下文策略，避免只看单次演示。</td></tr>
+  <tr><td>部分规划/协作引擎仍为预留或轻量实现，AI 协同研发过程证据仍在持续补齐。</td><td>逐步把会议、升级、决策等引擎纳入确定性内核；继续用契约、测试和证据链约束 AI 生成的实现。</td></tr>
 </table>
-<div class="warn">诚实声明：真实 LLM 的逐字输出不可复现（温度 &gt; 0 的模型本身如此），但可复现的是<b>结构</b>——事件类型、因果链形状、状态机迁移、验证规则与验收结果。这是事件溯源带来的本质区别：我们复现"组织行为学"，不是复现"模型文本"。</div>
+<p>长期愿景是让 MAOEH 成为研究“人机组织如何协作”的可审计实验平台：人类不只是下指令，而是作为组织成员参与目标、审批和纠偏；AI 不只是完成任务，而是在岗位、权限与事件历史中持续存在。当前版本已经把这条路径的骨架跑通，下一步是在记忆、隔离执行、安全与可观测性上把它变成可持续运行的系统。</p>
+<p class="quote" style="margin-top:18px;text-align:center">把所有任务删掉，这家公司仍然活着。</p>
 
-<h3>4.5 质量门禁与诚实归因</h3>
-<p>可复现性依赖门禁真实。我们的原则是<b>不删除、不放宽任何既有断言</b>，失败如实归因。以 2026-11-14 最终验收为例（全部日志存档）：</p>
-<table>
-  <tr><th>门禁</th><th>结果</th></tr>
-  <tr><td><code>pnpm typecheck</code></td><td>exit 0（53/53 个项目）</td></tr>
-  <tr><td><code>pnpm lint</code></td><td>exit 0</td></tr>
-  <tr><td><code>pnpm architecture:check</code></td><td>exit 0（10 守卫文件 / 55 测试；dependency-cruiser 0 违规）</td></tr>
-  <tr><td>全量测试 #1</td><td>173 文件 / 1254 测试，1253 通过 1 失败（exit 1）</td></tr>
-  <tr><td>失败项单独复跑</td><td>2/2 通过（1.5s，exit 0）</td></tr>
-  <tr><td>全量测试 #2</td><td>1254/1254 全绿（exit 0）</td></tr>
-</table>
-<p>同一份代码、同一份断言，两次全量之间没有任何修改。失败项固定为 <code>tests/integration/preview-runtime-http.test.ts</code>——并行负载下真实预览子进程 60s 内未启动。归因结论如实写入验收文档：<b>环境/负载敏感的 flake，不是代码缺陷被掩盖</b>。这种"失败 → 归因 → 修复"的记录本身（见 docs/review/ 与 docs/competition/ 的里程碑报告链）就是工程规范的最强证据。</p>
-
-<h3>4.6 证据链索引与版本回滚点</h3>
-<ul>
-  <li><b>证据目录</b>：<code>.maoeh/audit/</code> 下按运行时戳归档——browser（headless Edge + CDP 真实点击，10 项机器判定 + 截图）、collaboration（两次独立协作运行）、content-studio（四平台生成与导出）、sandbox（对抗质询会话）；<code>.maoeh/logs/</code> 存全量测试与门禁日志。</li>
-  <li><b>复现脚本</b>：<code>scripts/</code> 提供 verify-collaboration、verify-preview、verify-browser、deliver-product、dump-events、diagnose-events 等独立脚本，验收不依赖肉眼截图。</li>
-  <li><b>回滚点</b>：Git 标签 <code>checkpoint-2026-11-14-night</code> 与同名分支指向验收时的可运行状态；里程碑驱动的提交历史（M1.0 → M3.9）完整保留。</li>
-  <li><b>文档链</b>：每个里程碑都有实现契约（docs/architecture/M*.md）与验收报告（docs/competition/M*_REPORT / ACCEPTANCE），审计-修复-复验的闭环全部落档。</li>
-</ul>
-
-<h3>4.7 复现步骤</h3>
-<pre># 环境：Node.js ≥ 22，pnpm 9.15.9（仓库锁定版本）
-git clone https://github.com/cnpetershen/Multi-Agent-Organizational-Emulation-Hub
-cd Multi-Agent-Organizational-Emulation-Hub
-pnpm install            # 首次安装
-pnpm build              # 构建全部包（演示前建议 turbo run build --force，避免缓存旧产物）
-pnpm dev                # 并发启动：Web 控制台 http://localhost:5173 · API http://localhost:3001
-
-# 质量门禁（与 CI 同序）
-pnpm typecheck
-pnpm lint
-pnpm architecture:check
-pnpm test               # unit + integration + simulation + acceptance
-
-# 启用真实 LLM（可选；默认 Mock 模式无需任何 key）
-cp .env.example .env    # MAOEH_LLM_MODE=live / MAOEH_LLM_API_KEY=... / BASE_URL / MODEL</pre>
-<p>启动后系统自带种子公司（Future AI Lab，Guest Founder 所有）；也可以在控制台 Foundry 页创建自己的 AI 公司（自动生成 CEO / CTO / CPO / Backend / Frontend / QA 完整初建组织）。黄金演示路径：注入"用户流失严重，建议做新手引导"类任务书 → 经理解码并规划 → 工作流草稿在画布上等待人类确认 → 执行者逐步交付 → 审批 → 交付物在交付包中预览 / 下载——每一步在 Events 时间线中都有对应事件。</p>
-</div>
-
-<!-- ===================== 5 关键功能 ===================== -->
-<div class="chapter">
-<h2>5. 关键功能实现</h2>
-
-<h3>5.1 十阶段认知循环</h3>
-<p>每个 AI 员工的每次行动都走同一条 10 阶段流水线：</p>
-<pre>① Wake 唤醒      事件 / 日程 / 发言权 → WakeRequest（6 种唤醒原因，优先级 0–9 防饿死）
-② Load 载入      AgentState + 工作记忆 + 收件箱增量
-③ Perceive 感知  原始输入 → 结构化 Perception                          ← LLM
-④ Recall 回忆    记忆检索 → RecallBundle                                ← 记忆系统
-⑤ Deliberate 推理 "这件事对我意味着什么？我该做吗？"                    ← LLM
-⑥ Plan 规划      产出 Plan（动作取自封闭 Action Space）                  ← LLM
-⑦ Authorize 授权 ★ 确定性代码，零 LLM —— 权限闸门（3.6 节）
-⑧ Act 行动       逐 Step 执行，每步前落检查点、填幂等键
-⑨ Observe 观察   成功 / 失败 / 返工 / 拒绝（拒绝原因分类落档）
-⑩ Reflect 更新   写记忆 · 更新关系 · 更新技能 · 自调度</pre>
-<p>只有 ③⑤⑥ 三段调用 LLM，其余全部确定性。这是"概率性组件被确定性骨架包裹"的完整形态。</p>
-
-<h3>5.2 工作流闭环：从任务书到审批发布</h3>
-<p>人类对"工作"只有一个写入口：<b>任务书（Work Brief）</b>——不存在人类直接把任务塞给某个 Agent 的一等公民路径（ADR-014）。闭环流程：</p>
-<pre>人类提交任务书 → 管理者认知解码（"任务书是承诺，不是回复"）
-  → 能力分析：按能力 id（而非岗位名）匹配组织能力地图
-  → 多阶段简报自动生成工作流提案（CreateProposal），单能力原子项才允许 DispatchWork
-  → 草稿在工作流画布上等待人类确认（带"等待确认"横幅，确认前不执行）
-  → 确认后逐步骤执行：每位执行者收到 Task.Assigned 被唤醒，按状态机交付
-  → 审批门（SoD 职责分离）：如 QA 不能自测、发布需上级审批
-  → 交付物归集进交付包（游戏 / 文档 / 3D / 文件同屏），可预览、可下载 .zip</pre>
-<p>工作流支持 Agent 提出偏离（改步 / 退回 / 升级），偏离被内核记录并等待人类裁定，而非静默忽略——"工作流可偏离"是反退化检查的固定条目。</p>
-
-<h3>5.3 多 Agent 协作原语</h3>
-<table>
-  <tr><th style="width:22%">原语</th><th>语义与约束</th></tr>
-  <tr><td>SendMessage</td><td>频道消息（request/response 语义配对）；只能发往所在频道、每周期最多一条；可见性由权限系统裁决。</td></tr>
-  <tr><td>RequestCollaboration</td><td>正式协作请求：指名同事 + 关联自己名下的 taskId + 目的。必须留下记录的正式依赖用它，临时提问用 SendMessage。</td></tr>
-  <tr><td>HandoffTask / AcceptHandoff / DeclineHandoff</td><td>任务交接是真实的工作转移：请求方发出后任务不动，接收方在本周期决定接受或拒绝（必须给理由）；接受后任务重指派、结果留在同一 taskId，发起方可从 <code>Task.HandoffCompleted</code> 读到结局。</td></tr>
-</table>
-<p>全部协作都经事件流：A 产出事件 → 订阅匹配 → 唤醒 B。不存在 Agent 持有另一个 Agent 引用直接调用的情况（A5，机器可验证）。</p>
-
-<h3>5.4 赛博沙盘：多角色对抗质询</h3>
-<p>入口 <code>/api/sandbox</code>（apps/api 的 sandbox-session）。四个角色来自真实组织定义——提案方 CTO、质询方 QA、答辩方工程师、评审 CEO——在<b>独立组装的运行时与独立事件日志</b>中逐轮发言，不污染演示公司日志。每条发言经 CommunicationService 授权校验后写入真实的 <code>Communication.MessageSent</code>，transcript 即这些事件本身。评审返回结构化评分，每个维度必须引用具体 <code>messageId</code>，解析器校验该 id 确实存在于本次会话，否则标注"未引用具体发言"——<b>评分必须指认证据</b>。</p>
-<p>浏览器实跑（headless Edge + CDP 真实点击，2026-11-14）：4 角色 / 4 条消息 / 评分 78/100，4/4 条评分全部引用具体发言；会话可保存、回看、导出。运行判定 10 项全部 true。</p>
-
-<h3>5.5 一鱼多吃：多平台内容工场</h3>
-<p>入口 <code>/api/studio</code> + <code>/api/content/generate</code>：一份素材、四个平台（小红书 / 抖音 / B站 / 公众号）各一次<b>真实 LLM 调用</b>。实测四平台文案长度 341–821 字、两两 4-gram 最大重合度 ≤ 0.098——差异化是真实的、可度量的。产物支持人工编辑（如实标注"人工补充"）、审核、导出 JSON（含编辑与审核状态、provenance）。当前仅文本 provider，图片 / 音频 / 视频未实现，文档与页面均不声称。</p>
-
-<h3>5.6 交付物预览运行时</h3>
-<p>Agent 交付的产物不是摆设：交付的 Python / Node / 单文件 HTML 项目会被复制到隔离目录、真实启动子进程、动态分配端口、以真实 URL 访问。例如已交付的赛博沙盘单文件版（deliverables/cyber-sandbox/index.html，零依赖可双击运行）与 Python 实现的俄罗斯方块（deliverables/ss-tetris，含 server / client / run.py）。文档类交付按 Markdown / HTML 纸面渲染（HTML 在禁用脚本的 sandbox 帧中）；OBJ / STL 有零依赖线框 3D 预览；整个交付包可浏览器内打包 .zip 下载。</p>
-
-<h3>5.7 Web 控制台与改派工作室</h3>
-<p>React 19 控制台包含 Overview、协同网络画布（Agent × 工作流 × 交付物的实时关系图，节点全部来自 snapshot / workflows / tasks 读模型，不新增状态）、Agents 档案、Events 时间线、Tasks、Workflows、Canvas 改派工作室、Runtime 控制（暂停 / 恢复 / 注入任务）、Deliverables 交付包、Foundry 建司、Communications、Approvals 审批，中英双语。</p>
-<p>改派工作室：CEO 排好的流程以节点图呈现；把团队成员拖到待处理节点完成改派，节点显示能力 / 角色 / 权限 / 当前席位 / SoD 标记；已进入的步骤锁定并说明原因。要点：<b>内核在写入前仍然复核雇佣状态、角色与权限，LLM 不参与改派</b>——UI 便捷性从不换取授权安全。</p>
-</div>
-
-<!-- ===================== 6 AI 协同开发 ===================== -->
-<div class="chapter">
-<h2>6. AI 协同开发过程</h2>
-
-<h3>6.1 开发范式：人定义架构，AI 生成实现</h3>
-<p>本项目的代码主体由 AI 编码代理（Qoder / Codex 等）在人类主导下生成。我们的协同范式是：<b>人类负责架构决策与验收，AI 负责在冻结契约内生成实现</b>。</p>
-<table>
-  <tr><th style="width:24%">环节</th><th>人类</th><th>AI 编码代理</th></tr>
-  <tr><td>架构</td><td>定义公理、分层、包边界、依赖禁令；裁决 ADR</td><td>按基线落地方案（每次修改前被要求先理解架构、指出受影响模块）</td></tr>
-  <tr><td>意图</td><td>撰写里程碑契约（docs/architecture/M*.md：实现契约 + 验收标准）</td><td>按契约实现，产出的偏差需回指 ADR</td></tr>
-  <tr><td>实现</td><td>验收</td><td>生成 TypeScript 代码 / 测试 / 文档（30 包、万行级）</td></tr>
-  <tr><td>质量</td><td>拒绝放宽断言；要求失败归因</td><td>跑门禁、写归因报告、修复后复验</td></tr>
-</table>
-<p>约束 AI 的机制即第 2 章所述的四层机器强制 + AGENTS.md 行为契约 + 文档先行的变更流程。实践效果：AI 生成的代码从一开始就生长在受护栏保护的骨架内——依赖方向违规在架构门禁即被拦下，无需人工逐文件审查。</p>
-
-<h3>6.2 过程证据：里程碑验收文档链</h3>
-<p>AI 协同过程在仓库中留有完整可审计的轨迹：</p>
-<ul>
-  <li><b>实现契约</b>：M1.0–M3.9 每个里程碑一份（docs/architecture/），先写契约后写代码；</li>
-  <li><b>验收报告</b>：docs/competition/ 下的 M*_REPORT / ACCEPTANCE / FINAL_STATUS 系列，含真实运行判定、失败归因、遗留清单——包括"修复沙箱页语法、修复失败分支与 Results 数据源"、"记录操作者身份限制"、"记录暂停守卫修复"等修复证据提交；</li>
-  <li><b>审计修正</b>：docs/review/ 的架构评审、修订日志、以及"角色代理无法完成任务"等专项分析，每次都是"失败 → 归因 → 沉淀规则（多数沉淀进提示词，见 3.7）→ 复验"；</li>
-  <li><b>Git 历史</b>：里程碑驱动的分支与合并（feat/m2-workflow-closed-loop 等）、检查点标签，提交信息与验收文档互相对应。</li>
-</ul>
-<div class="callout">一个有代表性的闭环：审计发现"策略允许 SendMessage 但提示词没有任何频道契约，导致线上组织零通信事件"——修复方式不是改代码硬塞消息，而是补齐 Communication 上下文分区与提示契约，让真实模型<b>自发</b>产出可授权的消息；随后两次独立隔离运行验证因果链完整。这条从失败到规则再到复验的路径，是"意图控制策略"与"可复现性"两章共享的方法论。</div>
-</div>
-
-<!-- ===================== 7 局限与边界 ===================== -->
-<div class="chapter">
-<h2>7. 局限与边界</h2>
-<p>按工程规范，已知不足保留陈述、不悄悄删除：</p>
-<table>
-  <tr><th style="width:32%">事项</th><th>事实与计划</th></tr>
-  <tr><td>长期记忆尚未接入向量库</td><td>MVP 规划的 PostgreSQL 16 + pgvector / Redis 未引入；当前采用文件事件存储 + 进程内状态，换取确定性仿真离线可跑。记忆分表与反投毒规则（共享事实须 ≥2 佐证来源）已冻结为架构约束，待执行载体。</td></tr>
-  <tr><td>认知画像尚未全量异构绑定</td><td>6 类认知画像文件（战略 / 技术 / 产品 / 质量等）已就位，但尚未全部绑定到 7 名员工（审计时全部为 exec-strategic）；认知异构（同一输入不同角色产出可比较的差异）列入冲刺计划。</td></tr>
-  <tr><td>图片 / 音频 / 视频生成未实现</td><td>llm-gateway 当前只有文本 provider；页面与文档一律不声称已生成图片。</td></tr>
-  <tr><td>沙盘多轮稳定性未充分验证</td><td>对抗质询已真实跑通（4 角色 / 引用式评分），但 ≥3 轮连续会话、并发会话队列、评分解析失败重试仍在计划中。</td></tr>
-  <tr><td>个别测试环境敏感</td><td>preview-runtime-http 集成测试在重负载并行下偶发超时（已归因为 flake，单独复跑通过）；计划做隔离/重试策略，不放宽断言。</td></tr>
-  <tr><td>频道成员不随招聘更新</td><td>新员工入职暂不自动进入公司频道，需要 <code>Channel.MembersChanged</code> 类事件（列入计划）。</td></tr>
-</table>
-<p>项目同时划定了永久红线：不做通用工作流编排引擎（不与 n8n / Zapier 同台）；永不取消授权闸门让 LLM 直接产生副作用；永不用隐藏状态驱动行为；不做自动扩编 / 自动优化组织结构——组织变革必须是被决策的，否则系统退化为优化器，不再能回答"组织是如何运作的"。本项目的价值在于<b>理解</b>，不在于最优。</p>
-</div>
-
-<!-- ===================== 8 总结 ===================== -->
-<div class="chapter">
-<h2>8. 总结</h2>
-<p>MAOEH 交付的不是一组 AI 功能，而是一台<b>能被审计的 AI 公司</b>：每个 AI 员工做什么、为什么做、谁批准、结果如何，都能从一条事件链里还原。三个重点的最终回答：</p>
-<table>
-  <tr><th style="width:22%">重点</th><th>回答</th></tr>
-  <tr><td><b>意图控制策略</b></td><td>三段窄通道：十二道校验的事实装配 + 档案化系统提示词 + 分区渲染的授权镜像（输入端）；47 个封闭动作 + Zod strictObject（输出端）；零 LLM 的三态授权闸门与幂等内核（执行端）。提示规则全部从真实失败中沉淀，是一等工程制品。</td></tr>
-  <tr><td><b>架构设计</b></td><td>六层分层 + CQRS + 事件溯源，30 包 Monorepo，确定性与概率性物理隔离；AI 生成的代码被"冻结基线 + dependency-cruiser 十条禁令 + ESLint 边界 + Vitest 结构守卫 + CI 固定顺序"四层机器强制约束在架构之内。</td></tr>
-  <tr><td><b>可复现性论证</b></td><td>结构上不可不复现：append-only 事件 + causation/correlation 因果链 + SimClock 重放 + llm_calls 记账；分级承诺（A 级确定性全流程 / B 级真实 LLM 可复跑 / C 级证据可核验），1254 个测试与全量审计目录背书，失败如实归因。</td></tr>
-</table>
-<p>一句话定位：<b>把所有任务删掉，这家公司仍然活着</b>——而这正是它区别于一切"多 Agent 任务流水线"的根本。</p>
-<p class="small" style="margin-top:24px">主要参考（仓库内）：</p>
-<p class="refs">
-README.md · AGENTS.md · docs/architecture/ARCHITECTURE-BASELINE.md（冻结基线 v1.1）· docs/architecture/package-registry.md · docs/architecture/dependency-graph.md · docs/architecture/01–08 系列设计文档 · docs/architecture/M1.0–M3.9 里程碑契约 · docs/competition/FINAL_STATUS.md、PROVINCIAL_FIRST_PLAN.md 及各里程碑验收报告 · docs/review/ 评审与修订日志 · .dependency-cruiser.mjs · .github/workflows/ci.yml · packages/agent-cognition/src/{prompts,context,schemas} · packages/shared-types/src/index.ts（ACTIONS）· packages/llm-gateway/src · scripts/verify-*.mjs · .maoeh/audit/** · Git 标签 checkpoint-2026-11-14-night
-</p>
+<p class="small" style="margin-top:18px">证据与参考（仓库内）：</p>
+<p class="refs">README.md；AGENTS.md；docs/architecture/ARCHITECTURE-BASELINE.md；docs/architecture/10-task-memory.md；packages/shared-types/src/index.ts；packages/llm-gateway/src；packages/agent-cognition/src；apps/kernel/src/simulation/plan-executor.ts；apps/kernel/src/simulation/task-memory.ts；apps/api/src/composition.ts；apps/web/src/pages；docs/ui/UI_REMEDIATION.md；docs/ui/evidence/final/report.json；docs/competition/NATIONAL_FINAL_METRICS.md；本地验收报告 .maoeh/acceptance/2026-12-20T03-16-53-254Z-39980/report.json（未跟踪）；在线实例 47.117.97.200 于 2026-12-20 的部署检查。</p>
 </div>
 
 </body>
