@@ -37,3 +37,9 @@ Thumbs.db
 # 日志
 *.log
 npm-debug.log*
+.pnpm-store/
+.tmp-*.json
+.workbuddy/
+
+
+
